@@ -1,0 +1,134 @@
+# The game's own rooms, as Grave pasted them on 2026-12-28. Names, exits and texts are the game's. Players in the rooms are left out.
+# exits: alias, name, where it leads. Rooms with no text here were not in the paste.
+spireways:
+  name: The Spireways
+  location: Grand Convergence
+  exits: [[B, Bin Agal, Bin Agal Spire], [D1, Drasin, Drasin Spire], [D2, Delerath, Delerath Spire], [E, Everendel, Everendel Spire], [LS, Lost, Lost Spire]]
+  desc: |-
+    The Spireways are glowing roads of energy that carve a path through Gapspace. The barrier between reality and nonreality appears as a paper-thin shimmer at the edges of the road, and it is inadvisable to test what occurs on the other side of that shimmer. Gravity appears to be oriented towards the road itself. The nondescript flat non-light of Gapspace is broken up by the sparks of light of other Worlds some incomprehensible distance away.
+
+    Travel on, wanderer, and may you find your destination.
+bin_spire:
+  name: Bin Agal Spire
+  location: Grand Convergence
+  exits: [[RE, Raccoon City, Resident Evil - Raccoon City], [GA, Gaia, "FF7:CC - Gaia"], [CA, California, Classic WoD - California], [B, Bleach, Bleach], [C, Creation, "Exalted: The Age of Sorrows - Creation"], [E, Eorzea, FF14 - Eorzea], [M, Mid-Childa, Nanoha StrikerS - Mid-Childa], [G, Galianda, "FF ACT:CLASS - Galianda"], [S, Spireway, The Spireways], ["2", Second Shell, Bin Agal - Upper District]]
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+upper_district:
+  name: Bin Agal - Upper District
+  location: Second Shell
+  exits: [[V, VC, Vale's Cafe], [EX, EXP, Wildrose Lodge], [AS, ASCAP, The Duchess' Arms], [S, South, Bin Agal - Council Building], [W, West, Bin Agal - Central Precinct], [N, North, Anos - Old Town], [I, Inwards, Bin Agal Spire]]
+  desc: |-
+    Location of the new spire that Bin Agal's government and biggest businesses congregated towards. More business than government here, the bureaucracy prefers to keep a little distance but not too much.
+precinct:
+  name: Bin Agal - Central Precinct
+  location: Second Shell
+  exits: [[E, East, Bin Agal - Upper District]]
+  desc: |-
+    A squat, square, utilitarian box of a building, the Central Precinct was built for efficiency rather than beauty, but some architectural flourishes managed to find their way into the design so it doesn't look too out of place among the classical architecture that dominates Bin Agal.
+
+    While every Borough maintains its own police force, Central Precinct acts as the hub of coordination for them to smooth over rivalries and resolve jurisdictional clashes. It maintains the central database of known criminals in Grand Convergence, acts as a headquarters for the few investigators approved to work across multiple boroughs, and runs training programs for standard and special units used across the city.
+council:
+  name: Bin Agal - Council Building
+  location: Second Shell
+  exits: [[E, East, Bin Agal - Grand Stage], [N, North, Bin Agal - Upper District]]
+  desc: |-
+    The largest government building in Grand Convergence, the Council Building is a stunning combination of towering glass and steel, with two sweeping arms extending in arcs towards the broad double-laned highway that handles most of the road traffic bound for the Council.
+
+    The building is new by Bin Agal's standards, constructed to centralise the bureaucracy, and most of the roads and rails leading to it were constructed or upgraded at the same time to handle the demands such a bureaucracy and its contact with the public would create. Police presence is high, and weapons are strictly prohibited - those who are unable to easily disarm must present themselves via remote office telepresence or obtain special dispensation to enter.
+stage:
+  name: Bin Agal - Grand Stage
+  location: Second Shell
+  exits: [[W, West, Bin Agal - Council Building]]
+  desc: |-
+    Built from a particularly ornate ruin left in Anos, the Grand Stage is the centerpiece of cultural life in Grand Convergence, an open amphitheatre of generous proportions and ample seating. Plays and productions are frequent, as is the showcasing of individual talents and designs. Due to long-standing tradition, there are no restrictions on who can put on a production, as long as it won't harm anyone. A condition quite liberally defined to include any effect that might 'change' others, even temporarily.
+
+    The duration of any performance is restricted by a timer, a format that some bemoan as restricting their vision, but the proprietors remain unswayed by their arguments to alter it. Merely getting in to see certain performances on the schedule is an artform in itself, with those jockeying for places often turning spots in the queue into favours or funding.
+old_town:
+  name: Anos - Old Town
+  location: Second Shell
+  exits: [[LS, Theatre, The Lantern Stage], [N, North, Anos - Temple Circle], [E, East, Anos - Gallows Row], [S, South, Bin Agal - Upper District], [O, Oubliette, Anos - The Oubliette], [GC, Court, Anos - Grand Courthouse]]
+  desc: |-
+    The Old Town is not an exaggeration, and Anos has the documentation to prove it. This region of Grand Convergence is the oldest continuously populated zone and it shows not in the styles, as many of them have been in and out of fashion many times over the millenia, but the age of the stone, the stains that have become integral parts of them. Frescoes and fountains that have stood for so long that their fine details have worn away under even delicate cleaning. More than a few tour guides will openly dismiss two thousand year old towers and refurbishments as mere 'additions' to the main building they're attached to.
+
+    Historical repositories naturally gravitate to stability, and Anos is lousy with libraries and museums of all sorts, historical archives and galleries that can claim truly ancient status. The dimming of the Anos Spire and subsequent shift of focus to Bin Agal is an epochal change in Anos's fortunes that the borough will probably take centuries to fully notice. While the day-to-day functions of government shifted in the relative blink of an eye, the courts and temples will remain here for several lifetimes before they consider uprooting from their comfortable seats, if the Anos Spire's deactivation isn't just a momentary blip.
+lantern:
+  name: The Lantern Stage
+  location: Second Shell
+  exits: [[O, Out, Anos - Old Town]]
+  desc: |-
+    The Lantern Stage is an old theatre that has been restored to a degree. Warm lantern light fills the corridors from old fashioned flame lanterns, kept alight through some unseen means. The front lobby has a feeling of dark wood, polished brass, and just barely faded crimson velvet. A quiet scent of dust and timber fills it with faint music coming from the doors to the auditorium.
+
+    Beyond that lobby, the auditorium rises beneath a broad balcony, its rows of seats facing a deep stage framed by heavy red curtains. Small lanterns line the walls and balconies, their flames steady and warm. One occasionally seems to brighten when someone speaks or laughs.
+
+    Though it is old, the Lantern Stage has that peculiar feeling of a place that has been waiting a very long time to welcome its guests home. Some of the staff tend to flicker as if they were projected by a lantern themselves on occasion.
+
+    Besides some slightly refitted lighting and sound equipment, the only other modern item is a cash register in the ticket booth.
+temple_circle:
+  name: Anos - Temple Circle
+  location: Second Shell
+  exits: [[S, South, Anos - Old Town], [I, Inwards, Anos - Defunct Spire]]
+  desc: |-
+    At the base of the defunct spire of Anos, the Circle houses many of the city's major temples. Clustered around the Spire, the first row of ornate houses of worship crowded the lifeline that connected it to the rest of Grand Convergence, forcing the next ring to build higher, in order to be seen from the Spire's exits. Then the next row had to be built higher again, turning Temple Circle into something more resembling a bowl, where different faiths jockey for attention with brightly coloured banners, holy symbols, and wildly disparate styles of construction.
+
+    While greatly respected and revered, the gods and their priests hold no official power within the city. Unofficially, the various faiths make their wills known through their followers, and have occasionally exercised that power to great effect... when enough of the priests of Grand Convergence can agree on a topic of contention. Smaller temples might establish themselves in any given borough, but the faithful make frequent pilgrimages here for larger services or observations, a task somewhat complicated by the loss of the Anos Spire.
+defunct_spire:
+  name: Anos - Defunct Spire
+  location: Second Shell
+  exits: [[O, Out, Anos - Temple Circle]]
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside.
+
+    ...but not this one. While the architecture is still dimensionally transcendant, Anos Spire is famously inactive, a hollow shell that shut itself off decades ago and prompted the central government to move offices to Bin Agal. Today, the Spireguard maintains a detachment here to stop idle curiosity or malicious intentions regarding the Spire, but it has become part of the background, a curiosity instead of a focal point of Grand Convergence's day-to-day life.
+oubliette:
+  name: Anos - The Oubliette
+  location: Second Shell
+  exits: [[O, Out, Anos - Old Town]]
+  desc: |-
+    When the central government migrated to Bin Agal, it left behind a shockingly staid building that was both sprawling and incredibly well-fortified. It was eventually converted into the Oubliette, a supermax prison for the most notorious and dangerous criminals in Grand Convergence. Relatively few prisoners are housed here, each one considered too dangerous to be allowed to work off their debts under the eyes of the Apiax.
+
+    Where it was staid before, the Oubliette is outright hostile now. The building is surrounded by wrought-iron fences, harsh lighting that leaves no shadows to hide in during Bin Agal's nights, and for those that can hear or otherwise sense it, bursting with sensor sweeps and surveillance systems of all kinds. The whole building says 'go away'.
+
+    The inside is as unfriendly as the outside, with sterile metal corridors, cold lights and unfriendly expressions everywhere. Each cell is designed to counter the skills and abilities of the specific prisoner it was made to hold, and the guards are some of the most loyal, well-trained and committed people in the city. That so many of them are stationed here speaks to how serious the Council is about keeping these prisoners contained.
+courthouse:
+  name: Anos - Grand Courthouse
+  location: Second Shell
+  exits: [[O, Out, Anos - Old Town]]
+  desc: |-
+    Violations of the Grand Laws are tried here at the Grand Courthouse, a looming, cathedral-like structure built during one of Convergence's gothic periods and since adapted for its current purpose. Perched in an isolated court of the district, and purpose-built for the task of housing the highest court in the city, the Courthouse's light caseload means its official purpose takes up relatively little of the building. Thus, legal offices were permitted some space, and the primary law library was relocated here as well.
+
+    The decor of the Courthouse trends towards bare stone, clearly not built for the comfort of clerks and bureaucrats. Banners, wall scrolls and tapestries are quite popular in the building's offices as a way of covering up all the bare, dark stone, but the public galleries and court rooms themselves remain spartan and forbidding.
+gallows:
+  name: Anos - Gallows Row
+  location: Second Shell
+  exits: [[Leave, Leave, Bin Agal Spire], [W, West, Anos - Old Town]]
+  desc: |-
+    Originally a site for public executions in earlier times, this locale has been converted to a solemn site of remembrance for the people killed in Grand Convergence's darker history. Perpetually lit flames illuminate the largest park in the borough, lighting up the trees with a reflected glow that bathes the park in a golden light.
+
+    The central feature of the park is the Pillar of Freedom: A large cenotaph of polished granite, inscribed with the names of every person who has given their life protecting Grand Convergence and its people.
+vales_cafe:
+  name: Vale's Cafe
+  location: Second Shell
+  exits: [[O, Out, Bin Agal - Upper District]]
+  desc: |-
+    Vale's Cafe sits within a covered shopping arcade, opening directly onto a broad pedestrian passage lined with small, independent businesses. The cafe's front windows face the arcade, where several round tables for four are arranged each morning for customers who want to sit beneath the covered walkway and watch people pass. Across the fifteen-foot-wide arcade pathway is a welcoming bookshop, its windows crowded with stacked novels, handwritten recommendations, and changing seasonal displays. Customers often drift between the two shops, carrying coffee toward the bookshop or arriving at the cafe with a newly chosen book beneath one arm.
+
+    Inside, Vale's Cafe is built around a broad bar area connected to the main service counter. Behind it are the familiar tools of a busy cafe: espresso machines, grinders, kettles, blenders, refrigerators, cups, syrups, and the supplies needed to keep the morning rush moving. A glass display case near the register is filled with cakes and pies, while a second case holds pastries, quiches, sandwiches, and other foods ready to be warmed. The air smells most strongly of fresh coffee, softened by the buttery sweetness of baked goods and the warmer notes of cinnamon, vanilla, fruit, and other spices.
+
+    Square tables for four fill the interior, spaced to leave room for customers and staff to move comfortably between them. They can be pushed together for families, study groups, friends, or anyone arriving with more people than a single table can hold. A phonograph occupies a place of pride along one wall, surrounded by a carefully displayed collection of vinyl records. Between the music, the hiss of steaming milk, the clink of cups, the low murmur of conversation, and the familiar aromas of coffee and baking, Vale's Cafe feels less like a business than a neighborhood refuge where people can linger, talk, read, or simply be welcomed.
+wildrose:
+  name: Wildrose Lodge
+  location: Second Shell
+  exits: [[O, Out, Bin Agal - Upper District]]
+  desc: |-
+    The Exploration Club's home is a redbrick terrace house in a quiet Bin Agal street, earning its name from the rose bushes that have sent canes up the waterspouts and across its window ledges, wreathing windows and the solid oak door in pink blooms. Only constant trimming keeps them from engulfing the wrought iron fence and stairs leading up to the front door.
+
+    The first room past the heavy door is a spacious vestibule. The Lodge's occupants can usually be tallied just by looking at the variety of coats, cloaks and other outerwear hung on the pegs in this room, and shoes sitting on the racks by the seats. Two more doors lead to the rest of the house - straight ahead, a hallway with a staircase going up and access to the kitchen and workshops; to the right, a wood-panelled sitting room with a large fireplace, dominated by a long table with high-backed chairs. It also has numerous armchairs and tables scattered around to accomodate guests and Club members when they're socialising. An upright piano and an orchestrion are placed opposite the fireplace, while the trophy cabinet at the far end of the room houses an assortment of curios and mementos from the Club's past expeditions.
+
+    At night, the lamp by the door and light spilling from the windows casts a warm glow onto the street, promising comfort, rest and a save point to weary travelers.
+duchess:
+  name: The Duchess' Arms
+  location: Second Shell
+  exits: [[O, Out, Bin Agal - Upper District]]
+  desc: |-
+    This is the bar next to the main check-in desk. There are some stools, a few seats, and a TV that gets tuned to the best sports out of Charnel, but the commentary is usually drowned out by the lounge music.

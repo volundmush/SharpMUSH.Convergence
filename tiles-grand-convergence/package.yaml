@@ -1,0 +1,258 @@
+format: "1.34"
+package: tiles-grand-convergence
+title: "Grand Convergence Tiles"
+version: 1.0.0
+kind: tile_map
+authors: [SharpMUSH]
+description: "Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [tiles, map, world, pixel art, floating]
+category: Tile Maps
+requires_server: ">=1.3.1"
+
+tile_maps:
+  - id: outer-shell
+    name: First Shell
+    scale: overworld
+    genres: [Fantasy, High Fantasy, Science Fiction, Adventure]
+    size: 32
+    light: { glow: 16, clouds: 16, blur: 32 }
+    ground:
+      - { id: spirit, types: [spirit-river, water, stream], category: water, tiles: tiles/outer-shell/spirit.png, texture: true, frames: 4, liquid: true }
+      - { id: falls, types: [falls, waterfall], category: water, tiles: tiles/outer-shell/spirit.png, texture: true, frames: 4, cliff: tiles/outer-shell/pour.png }
+      - { id: lake, types: [lake, river, pond], category: water, tiles: tiles/outer-shell/lake.png, texture: true, frames: 4, liquid: true }
+      - { id: mire, types: [mire, swamp, marsh, bog], category: water, tags: [danger], tiles: tiles/outer-shell/mire.png, texture: true, frames: 4, liquid: true }
+      - { id: crag, types: [rock, stone, crags], category: rocks, tiles: tiles/outer-shell/crag.png, texture: true, bank: tiles/outer-shell/low-crag.png, cliff: tiles/outer-shell/under-crag.png, scatter: [ { file: tiles/outer-shell/pebbles.png, variants: 4, count: 3, chance: 0.35 } ], cover: [ { file: tiles/outer-shell/crags.png, depth: tiles/outer-shell/crags-depth.png, variants: 3, chance: 0.22, shadow: cast, stray: 5 }, { file: tiles/outer-shell/boulders.png, depth: tiles/outer-shell/boulders-depth.png, variants: 3, chance: 0.16, shadow: cast, stray: 6 } ] }
+      - { id: energy, types: [spireway, light], category: water, tags: [power], tiles: tiles/outer-shell/beam.png, texture: true, frames: 4, liquid: true, light: { colour: "#f45cc8", reach: 2 } }
+      - { id: burnt, types: [burnt-ground, scorched, ash], category: ground, tiles: tiles/outer-shell/burnt.png, texture: true, bank: tiles/outer-shell/low-burnt.png, cliff: tiles/outer-shell/under-burnt.png, joins: [crag], scatter: [ { file: tiles/outer-shell/pebbles.png, variants: 4, count: 3, chance: 0.3 } ], cover: [ { file: tiles/outer-shell/stumps.png, depth: tiles/outer-shell/stumps-depth.png, category: plants, variants: 3, chance: 0.16, stray: 6, shadow: cast }, { file: tiles/outer-shell/weeds.png, depth: tiles/outer-shell/weeds-depth.png, category: plants, variants: 4, kinds: 2, chance: 0.14, stray: 7, shadow: cast } ] }
+      - { id: red, types: [red-grass, marshland, heath], category: ground, tiles: tiles/outer-shell/red.png, texture: true, bank: tiles/outer-shell/low-red.png, cliff: tiles/outer-shell/under-red.png, rim: tiles/outer-shell/rim-red.png, joins: [crag, burnt], scatter: [ { file: tiles/outer-shell/pebbles.png, variants: 4, count: 2, chance: 0.08 } ], cover: [ { file: tiles/outer-shell/redbush.png, depth: tiles/outer-shell/redbush-depth.png, category: plants, variants: 4, kinds: 2, chance: 0.3, stray: 7, shadow: cast }, { file: tiles/outer-shell/redtrees.png, depth: tiles/outer-shell/redtrees-depth.png, category: plants, tags: [trees], variants: 9, kinds: 3, frames: 4, chance: 0.06, stray: 5, shadow: cast } ] }
+      - { id: redwood, types: [red-forest], category: plants, tags: [trees], on: red, cover: [ { file: tiles/outer-shell/redtrees.png, depth: tiles/outer-shell/redtrees-depth.png, variants: 9, kinds: 3, frames: 4, chance: 0.9, stray: 4, shadow: cast, between: true } ] }
+      - { id: silverwood, types: [silverwood], category: plants, tags: [trees], on: red, cover: [ { file: tiles/outer-shell/silver.png, depth: tiles/outer-shell/silver-depth.png, variants: 6, kinds: 2, frames: 4, chance: 0.9, stray: 4, shadow: cast, between: true } ] }
+      - { id: grass, types: [grass, plains, plain, field, grassland], category: ground, tiles: tiles/outer-shell/grass.png, texture: true, bank: tiles/outer-shell/low-grass.png, cliff: tiles/outer-shell/under-grass.png, rim: tiles/outer-shell/rim-grass.png, joins: [crag, burnt, red], scatter: [ { file: tiles/outer-shell/tufts.png, variants: 4, count: 2, chance: 0.4 }, { file: tiles/outer-shell/blooms.png, variants: 12, kinds: 4, count: 5, clump: { size: 3, chance: 0.16 } }, { file: tiles/outer-shell/blooms.png, variants: 12, kinds: 4, count: 2, chance: 0.06 }, { file: tiles/outer-shell/caps.png, variants: 6, kinds: 2, count: 6, chance: 0.012, spread: 90, ring: true } ], cover: [ { file: tiles/outer-shell/trees.png, depth: tiles/outer-shell/trees-depth.png, category: plants, tags: [trees], variants: 9, kinds: 3, frames: 4, chance: 0.5, clump: { size: 5, chance: 0.1 }, shadow: cast, stray: 5 }, { file: tiles/outer-shell/bush.png, depth: tiles/outer-shell/bush-depth.png, category: plants, variants: 4, kinds: 2, chance: 0.08, stray: 7, shadow: cast }, { file: tiles/outer-shell/boulders.png, depth: tiles/outer-shell/boulders-depth.png, category: rocks, variants: 3, chance: 0.02, stray: 6, shadow: cast } ] }
+      - { id: meadow, types: [meadow, flowers], category: plants, on: grass, scatter: [ { file: tiles/outer-shell/blooms.png, variants: 12, kinds: 4, count: 6, clump: { size: 3, chance: 0.6 } } ] }
+      - { id: farm, types: [farm, farmland, crops], category: plants, tags: [farm, crops], tiles: tiles/outer-shell/soil.png, texture: true, straight: true, bank: tiles/outer-shell/low-grass.png, cliff: tiles/outer-shell/under-grass.png, joins: [crag, burnt, red, grass], cover: [ { file: tiles/outer-shell/crops.png, depth: tiles/outer-shell/crops-depth.png, variants: 4, chance: 1 } ] }
+      - { id: wood, types: [forest, wood, woods], category: plants, tags: [trees], on: grass, scatter: [ { file: tiles/outer-shell/caps.png, variants: 6, kinds: 2, count: 3, chance: 0.5, clump: { size: 3, chance: 0.2 }, spread: 60 }, { file: tiles/outer-shell/caps.png, variants: 6, kinds: 2, count: 6, chance: 0.04, spread: 90, ring: true } ], cover: [ { file: tiles/outer-shell/trees.png, depth: tiles/outer-shell/trees-depth.png, variants: 9, kinds: 3, frames: 4, chance: 0.94, shadow: cast, stray: 4, between: true }, { file: tiles/outer-shell/bush.png, depth: tiles/outer-shell/bush-depth.png, variants: 4, kinds: 2, chance: 0.5, stray: 6, shadow: cast } ] }
+      - { id: hills, types: [hills, hill, highland], category: rocks, on: grass, cover: [ { file: tiles/outer-shell/hills.png, depth: tiles/outer-shell/hills-depth.png, variants: 3, chance: 0.85, stray: 5, soft: 30 } ] }
+      - { id: peak, types: [mountain, mountains, peak], category: rocks, tags: [stone], on: crag, cover: [ { file: tiles/outer-shell/peaks.png, depth: tiles/outer-shell/peaks-depth.png, variants: 3, group: true, shadow: cast, soft: 25 }, { file: tiles/outer-shell/crags.png, depth: tiles/outer-shell/crags-depth.png, variants: 3, between: true, shadow: cast, soft: 25 } ] }
+      - { id: paving, types: [plaza, paving, square, city, floor], category: ground, tags: [paved], tiles: tiles/outer-shell/paving.png, texture: true, straight: true, bank: tiles/outer-shell/low-deck.png, cliff: tiles/outer-shell/under-deck.png, rim: tiles/outer-shell/kerb.png, joins: [crag, burnt, red, grass, farm] }
+      - { id: span, types: [span, platform], category: ground, tags: [metal, bridge], tiles: tiles/outer-shell/deck.png, texture: true, straight: true, bank: tiles/outer-shell/low-deck.png, cliff: tiles/outer-shell/under-deck.png, rim: tiles/outer-shell/rim-deck.png, joins: [crag, burnt, red, grass, farm, paving] }
+      - { id: domefarm, types: [dome-farm, greenhouse], category: buildings, tags: [farm], on: grass, cover: [ { file: tiles/outer-shell/greendome.png, depth: tiles/outer-shell/greendome-depth.png, landmark: true, shadow: cast, light: [[0, -26, 90]] }, { file: tiles/outer-shell/domefarm.png, depth: tiles/outer-shell/domefarm-depth.png, variants: 3, shadow: cast, light: [[0, -10, 40]] } ] }
+      - { id: homestead, types: [homestead, village, house, home, houses], category: homes, on: grass, cover: [ { file: tiles/outer-shell/farmsteads.png, depth: tiles/outer-shell/farmsteads-depth.png, variants: 5, shadow: cast, stray: 2, light: [[0, -6, 44]] } ] }
+      - { id: lodge, types: [lodge, hunting-post, camp, cabin], category: homes, on: grass, cover: [ { file: tiles/outer-shell/lodge.png, depth: tiles/outer-shell/lodge-depth.png, shadow: cast, light: [[0, -5, 46]] } ] }
+      - { id: grendith, types: [grendith-cross], category: buildings, on: red, cover: [ { file: tiles/outer-shell/grendith.png, depth: tiles/outer-shell/grendith-depth.png, landmark: true, shadow: cast, light: [[0, -40, 80]] } ] }
+      - { id: laketown, types: [laketown], category: buildings, on: grass, cover: [ { file: tiles/outer-shell/laketown.png, depth: tiles/outer-shell/laketown-depth.png, landmark: true, shadow: cast, light: [[0, -26, 96]] } ] }
+      - { id: emberpelt, types: [emberpelt-house], category: homes, on: burnt, cover: [ { file: tiles/outer-shell/emberpelts.png, depth: tiles/outer-shell/emberpelts-depth.png, variants: 2, shadow: cast, light: [[-11, -4, 44]] } ] }
+      - { id: borderstone, types: [borderstone], category: monuments, on: grass, cover: [ { file: tiles/outer-shell/borderstone.png, depth: tiles/outer-shell/borderstone-depth.png, shadow: cast, light: [[0, -16, 44]] } ] }
+      - { id: snarl, types: [snarl, ley-fount], category: monuments, tags: [magic], on: grass, cover: [ { file: tiles/outer-shell/snarl.png, depth: tiles/outer-shell/snarl-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -24, 96], [0, -54, 80]] } ] }
+      - { id: goldhall, types: [gold-hall, town, palace, hall], category: buildings, on: paving, cover: [ { file: tiles/outer-shell/goldhalls.png, depth: tiles/outer-shell/goldhalls-depth.png, variants: 3, shadow: cast, light: [[0, -10, 50]] } ] }
+      - { id: spire-gate, types: [spire-gate, harbour], category: buildings, on: paving, cover: [ { file: tiles/outer-shell/spiregate.png, depth: tiles/outer-shell/spiregate-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -56, 96]] } ] }
+      - { id: mint, types: [mint, vault], category: buildings, on: paving, cover: [ { file: tiles/outer-shell/mint.png, depth: tiles/outer-shell/mint-depth.png, landmark: true, shadow: cast, light: [[0, -20, 60]] } ] }
+      - { id: bank, types: [bank], category: buildings, on: crag, cover: [ { file: tiles/outer-shell/bank.png, depth: tiles/outer-shell/bank-depth.png, shadow: cast, light: [[0, -12, 60]] } ] }
+      - { id: observatory, types: [observatory], category: buildings, on: crag, cover: [ { file: tiles/outer-shell/observatory.png, depth: tiles/outer-shell/observatory-depth.png, landmark: true, shadow: cast, light: [[0, -68, 80]] } ] }
+      - { id: wizard, types: [wizard-tower], category: buildings, tags: [magic], on: grass, cover: [ { file: tiles/outer-shell/wizard.png, depth: tiles/outer-shell/wizard-depth.png, shadow: cast, light: [[-3, -54, 90]] } ] }
+      - { id: command, types: [command, fort, fortress, keep], category: buildings, tags: [military], on: paving, cover: [ { file: tiles/outer-shell/command.png, depth: tiles/outer-shell/command-depth.png, landmark: true, shadow: cast, light: [[0, -22, 90]] } ] }
+      - { id: silverhome, types: [silver-homestead, cottage], category: homes, on: red, cover: [ { file: tiles/outer-shell/silverhomes.png, depth: tiles/outer-shell/silverhomes-depth.png, variants: 5, shadow: cast, stray: 2, light: [[0, -6, 44]] } ] }
+      - { id: regrets, types: [tree-of-regrets], category: plants, tags: [trees], on: red, cover: [ { file: tiles/outer-shell/regrets.png, depth: tiles/outer-shell/regrets-depth.png, landmark: true, shadow: cast, light: [[0, -26, 70]] } ] }
+      - { id: cross, types: [cross, crossroads], category: monuments, on: red, cover: [ { file: tiles/outer-shell/cross.png, depth: tiles/outer-shell/cross-depth.png, shadow: cast, light: [[0, -36, 44]] } ] }
+      - { id: mast, types: [mast, dock, docks, pier], category: buildings, tags: [air], on: span, cover: [ { file: tiles/outer-shell/mast.png, depth: tiles/outer-shell/mast-depth.png, shadow: cast, light: [[0, -54, 50]] } ] }
+      - { id: lamps, types: [lamp], category: objects, on: paving, cover: [ { file: tiles/outer-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
+      - { id: titanbear, types: [titanbear, bear], category: objects, on: grass, cover: [ { file: tiles/outer-shell/bear.png, depth: tiles/outer-shell/bear-depth.png, frames: 4, shadow: cast } ] }
+      - { id: spire, types: [spire, tower], category: monuments, tags: [power], on: paving, cover: [ { file: tiles/outer-shell/spire.png, depth: tiles/outer-shell/spire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96], [0, -20, 90]] } ] }
+      - { id: mechbase, types: [mecha-base, hangar], category: buildings, tags: [military, technology], on: span, cover: [ { file: tiles/outer-shell/mechbase.png, depth: tiles/outer-shell/mechbase-depth.png, landmark: true, frames: 4, shadow: cast, light: [[-15, -34, 80], [27, -78, 70]] } ] }
+    ways:
+      - { id: road, types: [road, path, trail], joins: [homestead, spire, paving, lodge, snarl, domefarm, goldhall, span, causeway, boardwalk], tiles: tiles/outer-shell/trail.png, rim: tiles/outer-shell/trail-rim.png, width: 12, wide: true }
+      - { id: causeway, types: [road, path, trail], over: [paving], joins: [spire, road, goldhall], tiles: tiles/outer-shell/causeway.png, rim: tiles/outer-shell/causeway-rim.png, width: 12, wide: true }
+      - { id: boardwalk, types: [boardwalk, jetty], on: mire, joins: [road, spire, paving, silverhome, cross, regrets], tiles: tiles/outer-shell/boards.png, rim: tiles/outer-shell/boards-rim.png, width: 13, wide: true, turn: true }
+      - { id: jetty, types: [jetty], on: lake, joins: [road, spire, paving], tiles: tiles/outer-shell/boards.png, rim: tiles/outer-shell/boards-rim.png, width: 13, wide: true, turn: true }
+    rooms:
+      layout: streets
+      room: plaza
+      exit: road
+      around: [grass, forest]
+      buildings: [homestead, lodge]
+      houses: [farmsteads]
+      corners: [lamp]
+    palettes:
+      - { id: night, name: Night, colours: tiles/outer-shell/windows.png, night: true, light: { glow: 60, mist: 14, blur: 35 } }
+    sky:
+      - { id: ship, name: Airships, file: tiles/outer-shell/ship.png, frames: 4, speed: 0.6, height: 3 }
+      - { id: drake, name: Drakes, file: tiles/outer-shell/drake.png, frames: 2, speed: 1.5, height: 3 }
+  - id: second-shell
+    name: Second Shell
+    scale: overworld
+    genres: [Science Fiction, Cyberpunk, Fantasy, Adventure]
+    size: 32
+    light: { glow: 16, clouds: 16, blur: 32 }
+    ground:
+      - { id: pool, types: [pool, water, river, lake], category: water, tiles: tiles/second-shell/pool.png, texture: true, frames: 4, liquid: true }
+      - { id: falls, types: [falls, waterfall], category: water, tiles: tiles/second-shell/pool.png, texture: true, frames: 4, cliff: tiles/second-shell/pool-fall.png }
+      - { id: blight, types: [blight, withering], category: ground, tags: [danger], tiles: tiles/second-shell/blight.png, texture: true, bank: tiles/second-shell/low-dust.png, cliff: tiles/second-shell/under-dust.png, scatter: [ { file: tiles/second-shell/pebbles.png, variants: 4, count: 3, chance: 0.3 } ], cover: [ { file: tiles/second-shell/corn.png, depth: tiles/second-shell/corn-depth.png, category: plants, variants: 3, chance: 0.34, stray: 4, shadow: cast } ], light: { colour: "#4aa8e8", reach: 1.4 } }
+      - { id: dust, types: [wasteland, dust, ground, rubble], category: ground, tiles: tiles/second-shell/dust.png, texture: true, bank: tiles/second-shell/low-dust.png, cliff: tiles/second-shell/under-dust.png, joins: [blight], scatter: [ { file: tiles/second-shell/pebbles.png, variants: 4, count: 3, chance: 0.35 } ], cover: [ { file: tiles/second-shell/deadwood.png, category: plants, tags: [trees], variants: 4, frames: 4, chance: 0.07, stray: 6, shadow: cast }, { file: tiles/second-shell/cars.png, depth: tiles/second-shell/cars-depth.png, category: vehicles, variants: 3, chance: 0.05, stray: 6, shadow: cast } ] }
+      - { id: green, types: [park, grass, garden, plains], category: ground, tiles: tiles/second-shell/green.png, texture: true, bank: tiles/second-shell/low-green.png, cliff: tiles/second-shell/under-green.png, rim: tiles/second-shell/rim-green.png, joins: [blight, dust], scatter: [ { file: tiles/second-shell/tufts.png, variants: 4, count: 2, chance: 0.4 }, { file: tiles/second-shell/blooms.png, variants: 9, kinds: 3, count: 5, clump: { size: 3, chance: 0.16 } }, { file: tiles/second-shell/blooms.png, variants: 9, kinds: 3, count: 2, chance: 0.06 }, { file: tiles/second-shell/caps.png, variants: 3, count: 6, chance: 0.012, spread: 90, ring: true } ], cover: [ { file: tiles/second-shell/trees.png, depth: tiles/second-shell/trees-depth.png, category: plants, tags: [trees], variants: 9, kinds: 3, frames: 4, chance: 0.24, shadow: cast, stray: 5 }, { file: tiles/second-shell/hedge.png, depth: tiles/second-shell/hedge-depth.png, category: plants, variants: 1, chance: 0.1, shadow: cast, stray: 3 } ] }
+      - { id: grove, types: [orchard, forest, wood], category: plants, tags: [trees], on: green, cover: [ { file: tiles/second-shell/trees.png, depth: tiles/second-shell/trees-depth.png, variants: 9, kinds: 3, frames: 4, chance: 0.9, shadow: cast, stray: 4, between: true } ] }
+      - { id: brown, types: [old-street, square, plaza, city], category: ground, tags: [paved], tiles: tiles/second-shell/brown.png, texture: true, bank: tiles/second-shell/low-brown.png, cliff: tiles/second-shell/under-brown.png, rim: tiles/second-shell/rim-brown.png, joins: [blight, dust, green] }
+      - { id: old, types: [old-town], category: ground, tags: [paved], tiles: tiles/second-shell/old.png, texture: true, bank: tiles/second-shell/low-old.png, cliff: tiles/second-shell/under-old.png, rim: tiles/second-shell/rim-old.png, joins: [blight, dust, green, brown] }
+      - { id: white, types: [white-court, court], category: ground, tags: [paved], tiles: tiles/second-shell/white.png, texture: true, straight: true, bank: tiles/second-shell/low-white.png, cliff: tiles/second-shell/under-white.png, rim: tiles/second-shell/rim-white.png, joins: [blight, dust, green, brown, old] }
+      - { id: neon, types: [neon-street, promenade], category: ground, tags: [paved], tiles: tiles/second-shell/neon.png, texture: true, straight: true, bank: tiles/second-shell/low-neon.png, cliff: tiles/second-shell/under-neon.png, rim: tiles/second-shell/rim-neon.png, joins: [blight, dust, green, brown, old, white] }
+      - { id: deck, types: [span, platform], category: ground, tags: [metal, bridge], tiles: tiles/second-shell/deck.png, texture: true, straight: true, bank: tiles/second-shell/low-deck.png, cliff: tiles/second-shell/under-deck.png, rim: tiles/second-shell/rim-deck.png, joins: [blight, dust, green, brown, old, white, neon] }
+      - { id: agal, types: [townhouse, houses, house, home], category: homes, on: brown, cover: [ { file: tiles/second-shell/agal.png, depth: tiles/second-shell/agal-depth.png, variants: 6, shadow: cast, light: [[0, -8, 50]] } ] }
+      - { id: lampstreet, types: [lamp-street], category: objects, tags: [light], on: brown, cover: [ { file: tiles/second-shell/hanglamps.png, depth: tiles/second-shell/hanglamps-depth.png, variants: 2, shadow: cast, light: [[0, -20, 64]] } ] }
+      - { id: council, types: [council, government, palace], category: buildings, on: brown, cover: [ { file: tiles/second-shell/council.png, depth: tiles/second-shell/council-depth.png, landmark: true, shadow: cast, light: [[0, -34, 96]] } ] }
+      - { id: hall, types: [hall, library, museum], category: buildings, on: brown, cover: [ { file: tiles/second-shell/halls.png, depth: tiles/second-shell/halls-depth.png, variants: 3, shadow: cast, light: [[0, -12, 56]] } ] }
+      - { id: oldwalls, types: [ruins, old-walls], category: monuments, tags: [ruined], on: brown, cover: [ { file: tiles/second-shell/oldwalls.png, depth: tiles/second-shell/oldwalls-depth.png, variants: 4, shadow: cast } ] }
+      - { id: lantern, types: [lantern-stage], category: buildings, on: old, cover: [ { file: tiles/second-shell/lantern.png, depth: tiles/second-shell/lantern-depth.png, shadow: cast, light: [[0, -10, 60]] } ] }
+      - { id: track, types: [race-track], category: buildings, on: neon, cover: [ { file: tiles/second-shell/track.png, depth: tiles/second-shell/track-depth.png, landmark: true, shadow: cast, light: [[0, -22, 96]] } ] }
+      - { id: ballroom, types: [ballroom, nightclub], category: buildings, on: neon, cover: [ { file: tiles/second-shell/ballroom.png, depth: tiles/second-shell/ballroom-depth.png, shadow: cast, light: [[0, -26, 80]] } ] }
+      - { id: precinct, types: [precinct], category: buildings, on: brown, cover: [ { file: tiles/second-shell/precinct.png, depth: tiles/second-shell/precinct-depth.png, shadow: cast, light: [[0, -6, 60]] } ] }
+      - { id: stage, types: [stage, theatre], category: buildings, on: brown, cover: [ { file: tiles/second-shell/stage.png, depth: tiles/second-shell/stage-depth.png, landmark: true, shadow: cast, light: [[0, -18, 90]] } ] }
+      - { id: oldhouse, types: [old-house], category: homes, on: old, cover: [ { file: tiles/second-shell/oldtown.png, depth: tiles/second-shell/oldtown-depth.png, variants: 5, shadow: cast, light: [[0, -8, 46]] } ] }
+      - { id: dormant, types: [dormant-spire, temple-circle, temple], category: monuments, tags: [sacred], on: old, cover: [ { file: tiles/second-shell/dormant.png, depth: tiles/second-shell/dormant-depth.png, landmark: true, shadow: cast, light: [[-9, -8, 60], [9, -8, 60]] } ] }
+      - { id: courthouse, types: [courthouse], category: buildings, on: old, cover: [ { file: tiles/second-shell/court.png, depth: tiles/second-shell/court-depth.png, landmark: true, shadow: cast, light: [[0, -24, 90]] } ] }
+      - { id: pillar, types: [pillar-of-freedom, monument], category: monuments, on: green, cover: [ { file: tiles/second-shell/pillar.png, depth: tiles/second-shell/pillar-depth.png, shadow: cast, light: [[0, -12, 70]] } ] }
+      - { id: oubliette, types: [oubliette, prison], category: buildings, on: old, cover: [ { file: tiles/second-shell/oubliette.png, depth: tiles/second-shell/oubliette-depth.png, landmark: true, shadow: cast, light: [[0, -18, 96]] } ] }
+      - { id: shellhouse, types: [white-house, clinic], category: homes, on: white, cover: [ { file: tiles/second-shell/shellhouses.png, depth: tiles/second-shell/shellhouses-depth.png, variants: 3, shadow: cast, stray: 2, light: [[0, -8, 46]] } ] }
+      - { id: hospital, types: [hospital], category: buildings, on: white, cover: [ { file: tiles/second-shell/hospital.png, depth: tiles/second-shell/hospital-depth.png, landmark: true, shadow: cast, light: [[0, -18, 90]] } ] }
+      - { id: academy, types: [academy, school], category: buildings, tags: [learning], on: green, cover: [ { file: tiles/second-shell/academy.png, depth: tiles/second-shell/academy-depth.png, landmark: true, shadow: cast, light: [[0, -24, 90]] } ] }
+      - { id: basin, types: [fountain], category: monuments, on: white, cover: [ { file: tiles/second-shell/basin.png, depth: tiles/second-shell/basin-depth.png, frames: 4, shadow: cast } ] }
+      - { id: sign, types: [neon-tower, shops, shop, building], category: buildings, tags: [shop], on: neon, cover: [ { file: tiles/second-shell/signs.png, depth: tiles/second-shell/signs-depth.png, variants: 6, shadow: cast, light: [[0, -14, 66]] } ] }
+      - { id: bazaar, types: [bazaar, market, stalls], category: buildings, tags: [shop], on: neon, cover: [ { file: tiles/second-shell/bazaar.png, depth: tiles/second-shell/bazaar-depth.png, variants: 3, shadow: cast, light: [[0, -8, 46]] } ] }
+      - { id: gmi, types: [gmi-ring], category: buildings, on: neon, cover: [ { file: tiles/second-shell/gmi.png, depth: tiles/second-shell/gmi-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -24, 96]] } ] }
+      - { id: screen, types: [screen-tower], category: buildings, on: neon, cover: [ { file: tiles/second-shell/screen.png, depth: tiles/second-shell/screen-depth.png, shadow: cast, light: [[0, -44, 90]] } ] }
+      - { id: husk, types: [husk, dead-city], category: buildings, tags: [ruined], on: dust, cover: [ { file: tiles/second-shell/husks.png, depth: tiles/second-shell/husks-depth.png, variants: 5, shadow: cast, stray: 2 } ] }
+      - { id: deco, types: [deco-house, town, village], category: homes, on: dust, cover: [ { file: tiles/second-shell/deco.png, depth: tiles/second-shell/deco-depth.png, variants: 4, shadow: cast, light: [[0, -8, 60]] } ] }
+      - { id: visitors, types: [visitors-center], category: buildings, on: dust, cover: [ { file: tiles/second-shell/visitors.png, depth: tiles/second-shell/visitors-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -12, 90]] } ] }
+      - { id: mall, types: [mall, backrooms], category: buildings, on: dust, cover: [ { file: tiles/second-shell/mall.png, depth: tiles/second-shell/mall-depth.png, landmark: true, shadow: cast } ] }
+      - { id: stand, types: [farm-stand], category: buildings, tags: [shop], on: dust, cover: [ { file: tiles/second-shell/bazaar.png, depth: tiles/second-shell/bazaar-depth.png, variants: 3, shadow: cast, light: [[0, -8, 40]] } ] }
+      - { id: corn, types: [metal-corn, corn, farmland], category: plants, on: blight, cover: [ { file: tiles/second-shell/corn.png, depth: tiles/second-shell/corn-depth.png, variants: 3, shadow: cast, between: true } ] }
+      - { id: lamps, types: [lamp], category: objects, on: brown, cover: [ { file: tiles/second-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
+      - { id: spire, types: [spire, tower], category: monuments, tags: [power], on: deck, cover: [ { file: tiles/second-shell/spire.png, depth: tiles/second-shell/spire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96], [0, -20, 90]] } ] }
+    ways:
+      - { id: street, types: [road, street], joins: [deco, visitors, spire, mall, stand], tiles: tiles/second-shell/asphalt.png, rim: tiles/second-shell/asphalt-rim.png, width: 14, wide: true }
+      - { id: path, types: [path, trail], joins: [shellhouse, hospital, academy, basin, spire, street], tiles: tiles/second-shell/path.png, rim: tiles/second-shell/path-rim.png, width: 11, wide: true }
+    rooms:
+      layout: streets
+      room: square
+      exit: path
+      around: [park, orchard]
+      buildings: [agal, hall]
+      houses: [agal]
+      corners: [lamp]
+    palettes:
+      - { id: night, name: Night, colours: tiles/second-shell/windows.png, night: true, light: { glow: 60, mist: 14, blur: 35 } }
+    sky:
+      - { id: ship, name: Airships, file: tiles/second-shell/ship.png, frames: 4, speed: 0.6, height: 3 }
+      - { id: pod, name: Flying cars, file: tiles/second-shell/pod.png, frames: 4, speed: 1.6, height: 2 }
+  - id: third-shell
+    name: Third Shell
+    scale: overworld
+    genres: [Horror, Cyberpunk, Fantasy, Adventure]
+    size: 32
+    light: { glow: 24, clouds: 10, blur: 32 }
+    ground:
+      - { id: lake, types: [lake, water, river], category: water, tiles: tiles/third-shell/lake.png, texture: true, frames: 4, liquid: true }
+      - { id: falls, types: [falls, waterfall], category: water, tiles: tiles/third-shell/lake.png, texture: true, frames: 4, cliff: tiles/third-shell/lake-fall.png }
+      - { id: molten, types: [molten, lava], category: water, tags: [danger], tiles: tiles/third-shell/molten.png, texture: true, frames: 4, liquid: true, light: { colour: "#ff8a3a", reach: 2 } }
+      - { id: molten-falls, types: [molten-falls], category: water, tiles: tiles/third-shell/molten.png, texture: true, frames: 4, cliff: tiles/third-shell/molten-fall.png }
+      - { id: sheaf, types: [badwater, sewer], category: water, tags: [danger], tiles: tiles/third-shell/sheaf.png, texture: true, frames: 4, liquid: true }
+      - { id: sheaf-falls, types: [badwater-falls], category: water, tiles: tiles/third-shell/sheaf.png, texture: true, frames: 4, cliff: tiles/third-shell/sheaf-fall.png }
+      - { id: sand, types: [desert, sand, dunes], category: ground, tiles: tiles/third-shell/sand.png, texture: true, bank: tiles/third-shell/low-sand.png, cliff: tiles/third-shell/under-sand.png, rim: tiles/third-shell/rim-sand.png, scatter: [ { file: tiles/third-shell/pebbles.png, variants: 4, count: 2, chance: 0.1 } ], cover: [ { file: tiles/third-shell/dry.png, depth: tiles/third-shell/dry-depth.png, category: plants, variants: 4, chance: 0.1, stray: 6, shadow: cast } ] }
+      - { id: dunehills, types: [dune-hills, hills], category: rocks, on: sand, cover: [ { file: tiles/third-shell/dunehills.png, depth: tiles/third-shell/dunehills-depth.png, variants: 3, chance: 0.85, stray: 5, soft: 30 } ] }
+      - { id: relics, types: [godgrave-field, bones], category: monuments, tags: [ruined], on: sand, cover: [ { file: tiles/third-shell/relics.png, depth: tiles/third-shell/relics-depth.png, variants: 3, chance: 0.8, stray: 5, shadow: cast } ] }
+      - { id: green, types: [terrace-garden, grass, garden, plains], category: ground, tiles: tiles/third-shell/green.png, texture: true, bank: tiles/third-shell/low-green.png, cliff: tiles/third-shell/under-green.png, rim: tiles/third-shell/rim-green.png, joins: [sand], scatter: [ { file: tiles/third-shell/tufts.png, variants: 4, count: 2, chance: 0.4 }, { file: tiles/third-shell/blooms.png, variants: 6, kinds: 2, count: 5, clump: { size: 3, chance: 0.16 } }, { file: tiles/third-shell/blooms.png, variants: 6, kinds: 2, count: 2, chance: 0.06 }, { file: tiles/third-shell/caps.png, variants: 3, count: 6, chance: 0.012, spread: 90, ring: true } ], cover: [ { file: tiles/third-shell/ferns.png, depth: tiles/third-shell/ferns-depth.png, category: plants, tags: [trees], variants: 6, kinds: 2, frames: 4, chance: 0.24, shadow: cast, stray: 5 } ] }
+      - { id: jungle, types: [jungle, forest], category: plants, tags: [trees], on: green, cover: [ { file: tiles/third-shell/ferns.png, depth: tiles/third-shell/ferns-depth.png, variants: 6, kinds: 2, frames: 4, chance: 0.9, shadow: cast, stray: 4, between: true } ] }
+      - { id: terrace, types: [terrace-stone, square, plaza, city, court], category: ground, tags: [paved], tiles: tiles/third-shell/terrace.png, texture: true, straight: true, bank: tiles/third-shell/low-terrace.png, cliff: tiles/third-shell/under-terrace.png, rim: tiles/third-shell/rim-terrace.png, joins: [sand, green] }
+      - { id: gloom, types: [gloom-street, night-street], category: ground, tags: [paved], tiles: tiles/third-shell/gloom.png, texture: true, bank: tiles/third-shell/low-gloom.png, cliff: tiles/third-shell/under-gloom.png, rim: tiles/third-shell/rim-gloom.png, joins: [sand, green, terrace] }
+      - { id: iron, types: [foundry-floor, floor], category: ground, tags: [metal], tiles: tiles/third-shell/iron.png, texture: true, straight: true, bank: tiles/third-shell/low-iron.png, cliff: tiles/third-shell/under-iron.png, joins: [sand, green, terrace, gloom] }
+      - { id: sandstone, types: [sandstone, causeway], category: ground, tags: [paved], tiles: tiles/third-shell/sandstone.png, texture: true, straight: true, bank: tiles/third-shell/low-sand.png, cliff: tiles/third-shell/under-sand.png, joins: [sand, green, terrace, gloom, iron] }
+      - { id: deck, types: [span, platform], category: ground, tags: [metal, bridge], tiles: tiles/third-shell/deck.png, texture: true, straight: true, bank: tiles/third-shell/low-deck.png, cliff: tiles/third-shell/under-deck.png, rim: tiles/third-shell/rim-deck.png, joins: [sand, green, terrace, gloom, iron, sandstone] }
+      - { id: stepped, types: [terrace-house, village, house, houses, home], category: homes, on: terrace, cover: [ { file: tiles/third-shell/stepped.png, depth: tiles/third-shell/stepped-depth.png, variants: 3, shadow: cast, light: [[0, -10, 50]] } ] }
+      - { id: hive, types: [city-hive, palace], category: buildings, on: terrace, cover: [ { file: tiles/third-shell/hive.png, depth: tiles/third-shell/hive-depth.png, landmark: true, shadow: cast, light: [[0, -30, 96]] } ] }
+      - { id: dockhouse, types: [dock-house, dock, docks, harbour], category: homes, tags: [water], on: lake, cover: [ { file: tiles/third-shell/dockhouses.png, depth: tiles/third-shell/dockhouses-depth.png, variants: 3, light: [[0, -14, 50]] } ] }
+      - { id: boat, types: [boat, ship], category: vehicles, tags: [water], on: lake, cover: [ { file: tiles/third-shell/boat.png, depth: tiles/third-shell/boat-depth.png, frames: 4 } ] }
+      - { id: pipeworks, types: [pipeworks, waterworks], category: buildings, on: terrace, cover: [ { file: tiles/third-shell/pipeworks.png, depth: tiles/third-shell/pipeworks-depth.png, landmark: true, shadow: cast, light: [[0, 0, 70]] } ] }
+      - { id: gothic, types: [gothic-tower, building, shops], category: buildings, on: gloom, cover: [ { file: tiles/third-shell/gothics.png, depth: tiles/third-shell/gothics-depth.png, variants: 5, shadow: cast, light: [[0, -18, 60]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: cathedral, types: [neutral-ground, cathedral, church], category: buildings, on: gloom, cover: [ { file: tiles/third-shell/cathedral.png, depth: tiles/third-shell/cathedral-depth.png, landmark: true, shadow: cast, light: [[0, -32, 96]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: hellpit, types: [hellpit, arena], category: buildings, on: gloom, cover: [ { file: tiles/third-shell/hellpit.png, depth: tiles/third-shell/hellpit-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -20, 96]], flame: { colour: "#ff7a48", flicker: 40 } } ] }
+      - { id: inn, types: [four-winds, inn, tavern], category: buildings, on: gloom, cover: [ { file: tiles/third-shell/inn.png, depth: tiles/third-shell/inn-depth.png, shadow: cast, light: [[0, -8, 70]], flame: { colour: "#4cb4f4", flicker: 40 } } ] }
+      - { id: foundry, types: [foundry, works, factory, forge], category: buildings, on: iron, cover: [ { file: tiles/third-shell/foundries.png, depth: tiles/third-shell/foundries-depth.png, variants: 3, shadow: cast, light: [[0, -6, 60]], smoke: { at: [[-15, -60]], colour: "#8c7c74", strength: 45, size: 0.7, rise: 1.6 } } ] }
+      - { id: crucible, types: [crucible, forgeworks], category: buildings, on: iron, cover: [ { file: tiles/third-shell/crucible.png, depth: tiles/third-shell/crucible-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -24, 96]] } ] }
+      - { id: chemdome, types: [chemworks], category: buildings, on: iron, cover: [ { file: tiles/third-shell/chemdome.png, depth: tiles/third-shell/chemdome-depth.png, landmark: true, shadow: cast, light: [[0, -20, 90]] } ] }
+      - { id: terraces, types: [craft-house, workshop], category: homes, on: iron, cover: [ { file: tiles/third-shell/crafthouses.png, depth: tiles/third-shell/crafthouses-depth.png, variants: 5, shadow: cast, light: [[0, -8, 48]] } ] }
+      - { id: tanks, types: [tanks], category: objects, on: iron, cover: [ { file: tiles/third-shell/tanks.png, depth: tiles/third-shell/tanks-depth.png, shadow: cast } ] }
+      - { id: pylon, types: [pylon, power-hub], category: buildings, tags: [power], on: iron, cover: [ { file: tiles/third-shell/pylon.png, depth: tiles/third-shell/pylon-depth.png, frames: 4, shadow: cast, light: [[0, -44, 70]] } ] }
+      - { id: barracks, types: [barracks], category: homes, on: iron, cover: [ { file: tiles/third-shell/barracks.png, depth: tiles/third-shell/barracks-depth.png, variants: 3, shadow: cast, light: [[0, -6, 46]] } ] }
+      - { id: wheel, types: [waterwheel, mill], category: buildings, tags: [water], on: sheaf, cover: [ { file: tiles/third-shell/wheel.png, depth: tiles/third-shell/wheel-depth.png, frames: 4 } ] }
+      - { id: goz, types: [occupation-zone, arcade, mall], category: buildings, tags: [shop], on: iron, cover: [ { file: tiles/third-shell/goz.png, depth: tiles/third-shell/goz-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -32, 96]] } ] }
+      - { id: corrections, types: [corrections, prison], category: buildings, on: terrace, cover: [ { file: tiles/third-shell/corrections.png, depth: tiles/third-shell/corrections-depth.png, landmark: true, shadow: cast, light: [[0, -6, 80]] } ] }
+      - { id: pond, types: [settling-pond, pond], category: objects, tags: [water], on: terrace, cover: [ { file: tiles/third-shell/pond.png, depth: tiles/third-shell/pond-depth.png, frames: 4, shadow: cast } ] }
+      - { id: ballcourt, types: [ball-court], category: objects, on: terrace, cover: [ { file: tiles/third-shell/ballcourt.png, depth: tiles/third-shell/ballcourt-depth.png, shadow: cast } ] }
+      - { id: folktail, types: [folktail-home, windmill], category: homes, on: terrace, cover: [ { file: tiles/third-shell/folktail.png, depth: tiles/third-shell/folktail-depth.png, frames: 4, shadow: cast, light: [[0, -8, 46]] } ] }
+      - { id: ringspire, types: [ring-spire], category: monuments, tags: [power], on: sand, cover: [ { file: tiles/third-shell/ringspire.png, depth: tiles/third-shell/ringspire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -50, 90]] } ] }
+      - { id: godgrave, types: [godgraves], category: monuments, tags: [ruined], on: sand, cover: [ { file: tiles/third-shell/godgraves.png, depth: tiles/third-shell/godgraves-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -30, 96], [0, -90, 90]] } ] }
+      - { id: memorial, types: [blank-memorial], category: monuments, on: sandstone, cover: [ { file: tiles/third-shell/memorial.png, depth: tiles/third-shell/memorial-depth.png, shadow: cast } ] }
+      - { id: tents, types: [nomad-camp, camp], category: homes, on: sand, cover: [ { file: tiles/third-shell/tents.png, depth: tiles/third-shell/tents-depth.png, variants: 3, shadow: cast, light: [[0, -6, 46]] } ] }
+      - { id: gigapede, types: [gigapede], category: objects, on: sand, cover: [ { file: tiles/third-shell/gigapede.png, depth: tiles/third-shell/gigapede-depth.png, frames: 4, shadow: cast } ] }
+      - { id: lamps, types: [lamp], category: objects, on: terrace, cover: [ { file: tiles/third-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
+      - { id: redlamps, types: [red-lamp], category: objects, on: gloom, cover: [ { file: tiles/third-shell/redlamp.png, shadow: cast, light: [[0, -18, 60]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: spire, types: [spire, tower], category: monuments, tags: [power], on: deck, cover: [ { file: tiles/third-shell/spire.png, depth: tiles/third-shell/spire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96], [0, -20, 90]] } ] }
+    ways:
+      - { id: path, types: [path, road, street, trail], joins: [stepped, hive, spire, pipeworks, deck], tiles: tiles/third-shell/path.png, rim: tiles/third-shell/path-rim.png, width: 12, wide: true }
+      - { id: track, types: [track], joins: [ringspire, memorial, tents, sandstone, deck], tiles: tiles/third-shell/track.png, rim: tiles/third-shell/track-rim.png, width: 12, wide: true }
+      - { id: jetty, types: [jetty, boardwalk], on: lake, joins: [dockhouse, path, stepped], tiles: tiles/third-shell/jetty.png, rim: tiles/third-shell/jetty-rim.png, width: 12, wide: true, turn: true }
+      - { id: gantry, types: [gantry, walkway], on: molten, joins: [foundry, crucible, spire, terraces, iron, goz], tiles: tiles/third-shell/gantry.png, rim: tiles/third-shell/gantry-rim.png, width: 10, wide: true, turn: true }
+      - { id: arch, types: [arch-bridge], on: sheaf, joins: [path, barracks, iron, gantry], tiles: tiles/third-shell/arch.png, rim: tiles/third-shell/arch-rim.png, width: 12, wide: true, turn: true }
+      - { id: rail, types: [rail, railway], on: deck, joins: [deck, spire], tiles: tiles/third-shell/rail.png, rim: tiles/third-shell/rail-rim.png, width: 9, wide: true }
+    rooms:
+      layout: streets
+      room: terrace-stone
+      exit: path
+      around: [terrace-garden, jungle]
+      buildings: [stepped]
+      houses: [stepped]
+      corners: [lamp]
+    palettes:
+      - { id: night, name: Night, colours: tiles/third-shell/windows.png, night: true, light: { glow: 60, mist: 14, blur: 35 } }
+    sky:
+      - { id: raven, name: Ravens, file: tiles/third-shell/raven.png, frames: 2, speed: 1.4, height: 2 }
+  - id: depths
+    name: Under the Third Shell
+    scale: overworld
+    genres: [Horror, Science Fiction, Adventure]
+    size: 32
+    light: { glow: 28, clouds: 0, blur: 32 }
+    ground:
+      - { id: haze, types: [haze, sky, air, void, fog], category: ground, tags: [air, danger], tiles: tiles/depths/haze.png, texture: true, frames: 4, liquid: true }
+      - { id: black, types: [black-pool, crimson-pool, water], category: water, tags: [danger], tiles: tiles/depths/black.png, texture: true, frames: 4, liquid: true, light: { colour: "#d83c4c", reach: 1.6 } }
+      - { id: ash, types: [dead-sector, wasteland, ground], category: ground, tags: [danger], tiles: tiles/depths/ash.png, texture: true, bank: tiles/depths/under-ash.png, cliff: tiles/depths/under-ash.png, rim: tiles/depths/rim-ash.png, scatter: [ { file: tiles/depths/pebbles.png, variants: 4, count: 3, chance: 0.3 } ], cover: [ { file: tiles/depths/shards.png, depth: tiles/depths/shards-depth.png, category: rocks, tags: [stone], variants: 3, chance: 0.16, stray: 6, shadow: cast } ] }
+      - { id: street, types: [dead-street, square, city], category: ground, tags: [paved], tiles: tiles/depths/street.png, texture: true, straight: true, bank: tiles/depths/under-street.png, cliff: tiles/depths/under-street.png, rim: tiles/depths/rim-street.png, joins: [ash] }
+      - { id: labfloor, types: [lab-floor], category: ground, tags: [metal], tiles: tiles/depths/labfloor.png, texture: true, straight: true, bank: tiles/depths/under-labfloor.png, cliff: tiles/depths/under-labfloor.png, rim: tiles/depths/rim-labfloor.png, joins: [ash, street] }
+      - { id: plating, types: [plating, floor, platform], category: ground, tags: [metal], tiles: tiles/depths/plating.png, texture: true, straight: true, bank: tiles/depths/under-plating.png, cliff: tiles/depths/under-plating.png, rim: tiles/depths/rim-plating.png, joins: [ash, street, labfloor] }
+      - { id: engine, types: [machinery, factory, works], category: buildings, tags: [machine], on: plating, cover: [ { file: tiles/depths/engines.png, depth: tiles/depths/engines-depth.png, variants: 4, shadow: cast, light: [[0, -14, 50]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: cog, types: [great-wheel], category: objects, tags: [machine], on: plating, cover: [ { file: tiles/depths/cog.png, depth: tiles/depths/cog-depth.png, frames: 4, shadow: cast, light: [[0, -22, 40]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: deadtower, types: [dead-tower, building, house, houses], category: buildings, tags: [ruined], on: street, cover: [ { file: tiles/depths/gobos.png, depth: tiles/depths/gobos-depth.png, variants: 5, shadow: cast, light: [[0, -30, 40]] } ] }
+      - { id: forum, types: [gobos-forum, hall], category: buildings, tags: [ruined], on: street, cover: [ { file: tiles/depths/forum.png, depth: tiles/depths/forum-depth.png, landmark: true, shadow: cast, light: [[0, -20, 90]] } ] }
+      - { id: coil, types: [siphon-coil], category: buildings, tags: [power], on: plating, cover: [ { file: tiles/depths/coil.png, depth: tiles/depths/coil-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96]], flame: { colour: "#ffc060", flicker: 40 } } ] }
+      - { id: core, types: [core], category: monuments, tags: [power], on: plating, cover: [ { file: tiles/depths/core.png, depth: tiles/depths/core-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -50, 96]], flame: { colour: "#ff5070", flicker: 40 } } ] }
+      - { id: root, types: [spire-foot, spire, tower], category: monuments, tags: [power], on: plating, cover: [ { file: tiles/depths/root.png, depth: tiles/depths/root-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -20, 96], [0, -70, 80]], flame: { colour: "#f45cc8", flicker: 40 } } ] }
+      - { id: lab, types: [laboratory, lab], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/labs.png, depth: tiles/depths/labs-depth.png, variants: 4, shadow: cast, light: [[0, -8, 50]], flame: { colour: "#8cd8f4", flicker: 40 } } ] }
+      - { id: sun, types: [midnight-sun], category: monuments, tags: [power], on: labfloor, cover: [ { file: tiles/depths/sun.png, depth: tiles/depths/sun-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -92, 96], [0, -40, 96]], flame: { colour: "#8ce8f4", flicker: 40 } } ] }
+      - { id: fractal, types: [fractal-foundation], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/fractal.png, depth: tiles/depths/fractal-depth.png, shadow: cast, light: [[0, -12, 60]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
+      - { id: research, types: [research-centre], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/research.png, depth: tiles/depths/research-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -18, 96]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
+      - { id: siphon, types: [siphon-complex], category: buildings, tags: [power], on: labfloor, cover: [ { file: tiles/depths/siphon.png, depth: tiles/depths/siphon-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -30, 96]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
+      - { id: shard, types: [shards, rock, cave], category: rocks, on: ash, cover: [ { file: tiles/depths/shards.png, depth: tiles/depths/shards-depth.png, variants: 3, shadow: cast, stray: 4 } ] }
+      - { id: lamps, types: [lamp], category: objects, on: plating, cover: [ { file: tiles/depths/lamp.png, shadow: cast, light: [[0, -18, 50]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+    ways:
+      - { id: cable, types: [catwalk, road, path], joins: [plating, labfloor, root, engine, core, coil, deadtower, sun, research, siphon, lab], tiles: tiles/depths/cable.png, rim: tiles/depths/cable-rim.png, width: 10, wide: true, turn: true }
+    rooms:
+      layout: streets
+      room: square
+      exit: catwalk
+      around: [haze, dead-sector]
+      buildings: [engine, deadtower]
+      houses: [gobos]
+      corners: [lamp]
+    palettes:
+      - { id: night, name: Night, colours: tiles/depths/windows.png, night: true, light: { glow: 60, mist: 14, blur: 35 } }
+    sky:
+      - { id: spark, name: Crimson sparks, file: tiles/depths/spark.png, variants: 3, motion: fall, speed: 0.5, height: 3 }

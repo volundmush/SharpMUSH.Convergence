@@ -1,0 +1,73 @@
+# A player rides the Spires, takes the game's own exits, and walks the land between the rooms.
+install: [world-map, world-grid, tiles-grand-convergence, grand-convergence]
+players:
+  ann:
+steps:
+  # The Spireways join the five Spires, and a Spire leads to each Shell it serves.
+  - god: "@tel ${ann}=${object:grand-convergence/spireways}"
+  - as: ann
+    run: everendel
+    sees: ["Everendel Spire", "First Shell", "Second Shell", "Third Shell", "Spireway"]
+  - as: ann
+    run: third shell
+    sees: "Apiaxtlan - Thousand Tears Lake"
+  - as: ann
+    run: bridge
+    sees: "Apiaxtlan - Shore"
+  - as: ann
+    run: uphill
+    sees: "Apiaxtlan - The Plaza"
+
+  # A room's own exit comes before the map's exit of the same name.
+  - god: "@tel ${ann}=${object:grand-convergence/upper_district}"
+  - as: ann
+    run: north
+    sees: "Anos - Old Town"
+  - as: ann
+    run: north
+    sees: "Anos - Temple Circle"
+
+  - god: "@tel ${ann}=${object:grand-convergence/red_marsh}"
+  - as: ann
+    run: medjai
+    sees: "MEDJAI Base"
+  - god: "@tel ${ann}=${object:grand-convergence/space}"
+  - as: ann
+    run: garden
+    sees: "Vados' Garden"
+  - as: ann
+    run: space
+    sees: "Grand Convergence - Space"
+
+  # The land between the rooms has descriptions of its own.
+  - god: "@tel ${ann}=${object:grand-convergence/laketown}"
+  - as: ann
+    run: southeast
+  - as: ann
+    run: look
+    sees: "inside the line of the borderstones"
+  - eval: zone(loc(${ann}))
+    sees: "${object:grand-convergence/world}"
+
+  # Only a Spire leads from Shell to Shell.
+  - god: "@tel ${ann}=${object:grand-convergence/hotline}"
+  - as: ann
+    run: down
+  - eval: loc(${ann})
+    sees: "${object:grand-convergence/hotline}"
+  - god: "@tel ${ann}=${object:grand-convergence/ever_spire}"
+  - as: ann
+    run: up
+    sees: "Up and down lead along the Spire to the other Shells."
+  - as: ann
+    run: down
+  - eval: loc(${ann})
+    sees: "${object:grand-convergence/ever_spire}"
+
+  # Every room of the game stands on the map.
+  - eval: words(iter(get(${object:grand-convergence/world}/PLACED),1,|))
+    is: "70"
+  - eval: worldplace(${object:grand-convergence/siphon_complex},z)
+    is: "0"
+  - eval: worldplace(${object:grand-convergence/spireways},z)
+    is: "4"

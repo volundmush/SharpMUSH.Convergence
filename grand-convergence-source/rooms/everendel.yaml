@@ -1,0 +1,99 @@
+# The game's own rooms, as Grave pasted them on 2026-12-28. Names, exits and texts are the game's. Players in the rooms are left out.
+ever_spire:
+  name: Everendel Spire
+  location: Grand Convergence
+  exits: [[E, Eorann, FFXIV - Eorann], [SAO, Aincrad, Sword Art Online - Floating Castle Aincrad], [A, Arendelle, Frozen - Arendelle], [M, Magixia, Winx Club Alt - The Magic Dimension], [Ter, Terra, Terra - Arknights], [T, Theldesia, Theldesia - Akiba Region], [Z, Zemuria, Zemuria - The Endless Expanse], ["1", First Shell, Aurborea - Laketown], ["2", Second Shell, Everendel - The Roads Of Recovery], ["3", Third Shell, Apiaxtlan - Thousand Tears Lake], [S, Spireway, The Spireways]]
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+laketown:
+  name: Aurborea - Laketown
+  location: First Shell
+  exits: [[O, Out, Aurborea - The Hotline], [In, Inwards, Everendel Spire]]
+  desc: |-
+    The largest body of fresh water on Grand Convergence is fed by many rivers, and is a natural location for people to congregate on the First Shell. Laketown itself is built under a large geodesic dome, but only contains a few densely packed buildings. The majority of Laketown's inhabitants are spread out among the densest cluster of dome Farms on the Shell, making the most of the easy access to water and the established foothold against the jungle. Spontaneous predation by wild vegetation isn't /too/ bad here, and the maintenance can be handled between other farming duties.
+
+    Unlike the quiet desperation or mistrustful determination of the Red Marsh's inhabitants, the people here are generally cheerful and gregarious. Just don't abuse their good nature and generosity. Everyone is expected to help out in some way, if they're taking advantage of the homesteaders' hospitality.
+
+    The majority of Grand Convergence's food is grown here, whether in Laketown or farther afield. Fruits, vegetables, and grains are all grown inside the dome farms. Animals can also be ranched, though predators are a constant problem for anyone daring enough to let their flocks or herds graze outside. Sometimes they're daring or powerful enough to break in anyway. Still, it proves there's more than one meat source available in Aurborea, if you're feeling up to it.
+hotline:
+  name: Aurborea - The Hotline
+  location: First Shell
+  exits: [[D, Deeper, Aurborea - The Snarl], [T, Town, Aurborea - Laketown]]
+  desc: |-
+    Spare a thought for the ranger who has to manage Aurborea's lively, occasionally murderous, and exceedingly fast-growing forests. Beyond the reach of Laketown and the borderstones that mark the edges of its civilising influence on the landscape, a buffer zone must be ruthlessly maintained against the encroachment of plantlife. The Hotline is that zone, constantly patrolled and maintained by the foresters' guild.
+
+    Despite their efforts, patches of bracken, kudzu and other fast-growing weeds regularly establish footholds in the repeatedly burned and hard-packed dirt. Larger burnbacks are used sparingly within the Hotline for fear of the wind turning, but the incorrigible Emberpelts will happily venture past the border to pacify the jungle directly.
+
+    The Emberpelts are some of the more 'enthusiastic' members of the guild, dark red and sooty-coated beavers who channel their obsession with the flame into beating back the jungle with equal violence. They build with more adobe and metal than wood, and only grudgingly maintain the flood control structures built by their Folktail cousins to prevent flash floods sweeping the broad plains of Laketown. Their true passion is and always will be putting the Aurborean jungle to the torch. Praise zOrg and pass the flamethrowers.
+snarl:
+  name: Aurborea - The Snarl
+  location: First Shell
+  exits: [[R, Retreat, Aurborea - The Hotline]]
+  desc: |-
+    Past Laketown's borders, past the Hotline, even past the outer marches of Aurborea's untamed jungle lies a region where the atmosphere takes a shift for the more nakedly savage. The Snarl is a particularly dense tangle of growth deep in Aurborea that has become a twisting, labyrinthine warren of life.
+
+    This interconnected mass of root, bramble, branch and vine is particularly resistant to damage, growing back all too quickly after each attempt to cut it back or burn it out (much to the Emberpelts' annoyance) and with unpredictable results, forming new and esoteric pathways each time someone attempts to damage it. The place boils and teems with life, dozens of species jostling for space and all too willing to supplement their diet with whatever happens to disturb them. Several attempts have already been made to clean the Snarl, but it always returns in a matter of days. The growth cannot be said to be malignant in nature, even after multiple cleansings, and its consistent size and changing panoply of creatures make it a common testing ground for hunters and other travelers.
+
+    Aurborea provides a constant influx of food and organic resources for Grand Convergence, often bringing life to places that could otherwise not sustain it. Harvesting those resources tends to be a constant and ever-shifting challenge however, as many of the plants let alone the animals are perfectly happy to use any available resource, including blood, to supplement their diet. Wild mutations are commonplace under the ceaseless glare of Gapspace, ensuring that the creatures that evolve to flourish here continue to advance in ways that keep hunters on their toes, with their weapons sharp and guns warm.
+recovery:
+  name: Everendel - The Roads Of Recovery
+  location: Second Shell
+  exits: [[E, East, Everendel - Academy Of Domestic Arts], [I, In, Everendel Spire]]
+  desc: |-
+    A long, sprawling complex dedicated towards the healing of any disease or biological malady one can imagine and many that openly defy description. The Road of Recovery also refers to the many individual hospitals and clinics placed within it.
+
+    The entire area is part of the 'front' side of the Everendel plate, carefully shaped to provide as much of a universally pleasant experience as possible. The Everen seek to take in anyone who wishes assistance in their recovery, though their methodologies are sometimes strange to those who receive them. The Everen do not coerce. That would be against the health of the patient. They do not even insist. They simply offer.
+academy:
+  name: Everendel - Academy Of Domestic Arts
+  location: Second Shell
+  exits: [[W, West, Everendel - The Roads Of Recovery]]
+  desc: |-
+    The Academy is the center of Everen dedication to their craft. It is where they develop new treatment protocols and apply the most complex of their alterations, endlessly striving to advance the depth and complexity of their knowledge of life itself. The ADA is considered the crown jewel of Everen culture, showing much of the true Everen aesthetic and displaying many of their finest achievements.
+
+    The location is, to put it mildly, exceptionally alien to most Travelers. The entire building is alive, crafted from products sourced by the different disciplines of their craft. Gold and ivory feature prominently in sweeping, organic arcs, many ridges built up over decades of careful husbandry. The strange and valued creations of the Everen are commonplace here, and those who are greatly trusted and show an aptitude may, in time, even be able to secure an invitation to begin learning alongside them, though such things are extremely rare.
+tears_lake:
+  name: Apiaxtlan - Thousand Tears Lake
+  location: Third Shell
+  exits: [[B, Bridge, Apiaxtlan - Shore], [S, Spire, Everendel Spire]]
+  desc: |-
+    One of the greatest engineering feats of the Apiax at large was to design a method to capture freshwater throughout the surrounding Plates and collect it in a central reservoir. This large artificial lake is the result, connected directly to the Spire to allow aquatic beings and ships to travel as they please. A wide circle of different ports allow ships of different sizes and styles to dock. The collection system above results in what appears to be eternal rain falling into the reservoir, lending itself to the name.
+
+    The lower levels of Apiaxtlan form the support structures for the docking area, lending a much more open feel thanks to the inevitable mingling of cultures and maritime traditions. Aquatic races are allowed to build homes in the lake if they wish, though bureaucratic measures are heavy and residents are monitored quite carefully to make sure they do not contaminate the waters.
+shore:
+  name: Apiaxtlan - Shore
+  location: Third Shell
+  exits: [[N, Uphill, Apiaxtlan - The Plaza], [E, East, Apiaxtlan - Water Treatment And Pipeworks], [B, Bridge, Apiaxtlan - Thousand Tears Lake]]
+  desc: |-
+    Lower Apiaxtlan, abutting Thousand Tears Lake, is a melting pot of cultures like any seaport of significant size. The nature of the Apiaxtlan Spire and the cross-dimensional traffic it brings inevitably guarantees that this port is even livelier than most. It also means it is /livelier/ than most, with pirates making port next to merchants or a privateer, fights are inevitable even under the strict neutrality policy practiced at port, leading to plenty of volunteers for the Apiax General Corrections program.
+
+    A large part of the trade to and from Grand Convergence comes through this port, entailing plenty of dock work and logistics management, most of it occurring within squat, functional buildings built, again, by the Apiax. Some trade goes to Delerath via rail, some of it heads back out to the lake, destined for the First, or more usually, Second Shell, entailing a longer path to get the goods where they need to go.
+plaza:
+  name: Apiaxtlan - The Plaza
+  location: Third Shell
+  exits: [[N, North, Apiaxtlan - City-Hive Entrance], [E, East, Apiaxtlan - General Corrections], [S, Downhill, Apiaxtlan - Shore]]
+  desc: |-
+    Upper Apiaxtlan is dominated by the Apiax heirarchy, dictating everything about this section of Apiaxtlan without compromises over certain issues such as the street layout and the function of certain areas. Small ball courts and general training areas regularly dot the district, free for anyone's use, including the Apiax themselves. Friendly competition is welcome, even encouraged in these cross-caste locales. Signs are hung on certain walls next to small holes, attended by workers who provide trade or assistance when called upon.
+
+    The streets are kept scrupulously clean by the workers, and water features are very prominent in the architecture, emphasising the Apiax's connection with water and making artwork out of simple functional installations. Bright decoration adorns many of these spaces and tools, giving them a flair and cheerful colour that the much more sedate Everen wouldn't, and probably can't match.
+city_hive:
+  name: Apiaxtlan - City-Hive Entrance
+  location: Third Shell
+  exits: [[S, South, Apiaxtlan - The Plaza]]
+  desc: |-
+    While Apiax follow their interests and can be found everywhere in GC, they are most strongly associated with their nexus in Apiaxtlan. While friendly and welcoming, few outsiders ever visit the inner reaches of the city, considered very unpleasant for anyone who isn't an Apiax. The tunnels are disorienting, pitch black and terribly hot. They are extremely wide but a little too short for a normal human to travel, following a logic only the Apiax can understand.
+corrections:
+  name: Apiaxtlan - General Corrections
+  location: Third Shell
+  exits: [[W, West, Apiaxtlan - The Plaza], [S, South, Apiaxtlan - Water Treatment And Pipeworks]]
+  desc: |-
+    While the Oubliette in Bin Agal is reserved for dangerous prisoners, General Corrections handles sentences for most of the petty criminals and general population in Grand Convergence. Rather than concentrating them all in a single superblock, jails and prisons are spread out among the industrial districts and settling ponds to ease the risk of a jailbreak.
+
+    The Apiax rehabilitation program ensures prisoners are doing something useful for the city during their stay. While a variety of basic maintenance or recycling labours are carried out by prisoners in the long, high-roofed factories, the most notorious duty they handle is cleaning the sewer pipes and wastewater treatment systems alongside the drones. 'Down the Pipes' is common slang for this unpleasant fate, but General Corrections has no shortage of street-sweepers either and is overall one of the better-kept districts of Grand Convergence.
+pipeworks:
+  name: Apiaxtlan - Water Treatment And Pipeworks
+  location: Third Shell
+  exits: [[W, West, Apiaxtlan - Shore], [N, North, Apiaxtlan - General Corrections]]
+  desc: |-
+    A twisty maze of pipes and aqueducts built into and over the stonework of Apiaxtlan. This sprawling second stage of water treatment systems after General Corrections started out as an orderly series of channels and floodgates cut with painstaking precision into the terraces, but has since grown to have more than a passing resemblance to the Snarl.
+
+    The Folktails, a cheerful clan of earthy-skinned beavers, build their homes, windmills and waterwheels into the landscape, creaking wooden axles transmitting power to their workshops. Most of the floodgates and other water management tools are made of treated wood brought down from Aurborea, per their preferences, and they are constantly producing replacement components for the Apiax-designed systems.

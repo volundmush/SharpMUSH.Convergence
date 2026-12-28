@@ -1,0 +1,89 @@
+# The game's own rooms, as Grave pasted them on 2026-12-28. Names, exits and texts are the game's. Players in the rooms are left out.
+dele_spire:
+  name: Delerath Spire
+  location: Grand Convergence
+  exits: [[C, Champions, "Champions: New Horizon - Oak Hollow Park"], [TU, TRON, "TRON: Uprising - The Grid"], [MMX, Megaman, Megaman X - Abel City], [WF, Warframe, Warframe - The Origin System], [S, Spireway, The Spireways], [FW, Third Shell, Delerath - Forgeworks], [MS, Third Shell, Istamnir - Midnight Sun]]
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+forgeworks:
+  name: Delerath - Forgeworks
+  location: Third Shell
+  exits: [[ST, Steelsilk, Steelsilk Enterprises], [U, Up, Delerath - Craftsman's Terrace], [W, West, Delerath - The Chemworks], [D, Down, Grid Occupation Zone], [I, In, Delerath Spire]]
+  desc: |-
+    Several towers lit from within and without by harsh artificial lighting and the intense glow of smelters and forges are the iconic image of Delerath. The Forgeworks is the source of that imagery, as a massive complex of interconnected smelteries that take in raw materials - virgin ores and recycled scrap - to smelt them into usable billets, rods, ingots and many other kinds of stock materials for further work into useful items. The equipment here is loud, heavy, and very hazardous, attracting certain kinds of people like moths to the flame to work here.
+
+    In such a huge complex, there is plenty of room to diversify or specialise, and some operators will do just that, turning out mass-produced castings for weapons or armor, or pursuing niche applications like small runs of magical alloys on commission. If you have a special request, there's someone who can fulfil it here.
+terrace:
+  name: Delerath - Craftsman's Terrace
+  location: Third Shell
+  exits: [[D, Down, Delerath - Forgeworks]]
+  desc: |-
+    The local name for the highest point of Delerath, atop the huge towers that house the smelters and heavy industry Delerath is stereotypically known for, Craftsman's Terrace is dominated by those who produce the small goods used in everyday life, from factories to alchemy labs, chairs to basic healing potions.
+
+    While most goods are imported from Neighbor Worlds, those with specialized skills have set up workshops in the uppermost levels to ply their trade, either creating trade goods or selling directly from storefronts attached to their workshops. "Boomtown" is also a part of the terrace, where the more volatile tinkers reside. The reason for the name becomes quickly apparent, though any intrepid souls who manage to survive detonating their workshop are expected to repair any damage they do.
+chemworks:
+  name: Delerath - The Chemworks
+  location: Third Shell
+  exits: [[S, South, Delerath - Sheffield], [E, East, Delerath - Forgeworks]]
+  desc: |-
+    Due to the volatile nature of the products and processes, all bulk chemical producers are contained within a domed structure called the Chemworks. With the potential for one accident to cause problems for everyone who operates there, naturally a guild formed to regulate every facet of operations within the Chemworks.
+
+    Just like the Forgeworks, mass production rules the roost, batch cycles or continuous production turning out vast amounts of the chemicals used in every aspect of life on Grand Convergence. The guild of the Chemworks demands every pipe be labeled, every delivery be rigorously inspected and verified, because the real ruler here is paranoia, and it is a demanding master. The layers of the Chemworks are divided like a cake, individual bays assigned as needed. The smell can be absolutely foul, and working here for any significant amount of time tends to have ill effects on people's health, even the Apiax drones.
+sheffield:
+  name: Delerath - Sheffield
+  location: Third Shell
+  exits: [[N, North, Delerath - The Chemworks]]
+  desc: |-
+    Part canal, part natural waterway, the Sheaf winds its way across Delerath by covered channels, fed via storm drains, air filter stations and the numerous factories' wastewater lines. It becomes an open watercourse here, where the reeking effluent is usually downwind of the rest of Delerath. Named for the infamous sewer that the river has become, Sheffield houses a number of foundries specialised in recycling scrap material, flushing the dross and impurities directly into the watercourse.
+
+    The blue-skinned Iron Teeth beavers make their homes along the heavily-polluted river in close-built, utilitarian barracks complexes. They bridge the river at many points with sturdy wood and steel arches, massive waterwheels, and ceramic pumps to pull the 'badwater' through filters and centrifuges, isolating various extracts that they use and trade with other beaver clans. The Iron Teeth themselves are far from innocent when it comes to creating pollution, eschewing Grand Convergence's power grid to run their industrial workshops with steam and internal combustion engines.
+goz:
+  name: Grid Occupation Zone
+  location: Third Shell
+  exits: [[U, Up, Delerath - Forgeworks], [D, Down, Istamnir - Primary Power Siphon Complex]]
+  desc: |-
+    The magical land of GOZ grows wild and unfettered like a strange cheerful kudzu vine from one of the central logistics hubs in the industrial zones, winding its creepers throughout the rest of Grand Convergence. A blaring storefront of neon and advertising that changes to suit the tastes of the viewer is one of its hallmarks, alongside an endless parade of faceless automated clerks and chipper vending machines.
+
+    While its little arcades are manifesting all over Grand Convergence, THE Grid Occupation Zone is sandwiched between Delerath and Istamnir, inserting itself into the elevator stop list for your convenience, <CUSTOMER>! A brightly-lit, cheery paradise of booths, shops, malls, dealerships, front desks, back rooms, meeting rooms, appointment rooms, rest rooms and many more!
+
+    Sure, the location may leave a little to be desired, but who's going to make it and who's going to be stuck faking it with that kind of attitude? After all, when life gives you lemons, you <DATA REDACTED>!
+siphon_complex:
+  name: Istamnir - Primary Power Siphon Complex
+  location: Third Shell
+  exits: [[U, Up, Grid Occupation Zone], [W, West, Istamnir - High-Energy Research Centre], [D, Down, Istamnir - Midnight Sun]]
+  desc: |-
+    The receptacle for the Midnight Sun's energy flows is a large, reinforced facility that looks quite boring, actually. Much of it is built downwards from the ceiling, a circular arrangement of vast wedge-shaped conductors that tame the energy flows from the Midnight Sun and turn them into something usable by the rest of Grand Convergence. The distribution infrastructure is buried behind many layers of systems and bulkheads to insulate it from harm and to protect you from it, should something go catastrophically wrong.
+
+    Unfortunately, the original design of Istamnir was never intended to house anything but the Power Siphon, so as the city has grown and the need for vast amounts of energy that could only be safely delivered within Istamnir itself developed, Istamnir has slowly been expanded, new tunnels carved into the rock, and suspended gantries, bridges and other walkways built down into the open space. As long as one checks their tag and strictly limits their direct exposure to the Midnight Sun, everything will be fine.
+research_centre:
+  name: Istamnir - High-Energy Research Centre
+  location: Third Shell
+  exits: [[FSF, Entrance, Istamnir - Fractal Exploration Foundation], [W, West, Istamnir - Primary Power Siphon Complex]]
+  desc: |-
+    Much of the research conducted into Grand Convergence's physics and the nature of its reality, Gapspace and other troubling topics is done here, where the deleterious effects of Gaplight and Gap energy exposure can be minimised.
+
+    Robots make up the majority of the workforce here, though the ever-dependable Apiax are also a significant portion. While proposals are submitted through the bureaucracy, the actual work is largely done by these technicians, often involving reconfiguring accelerators and other exotic particle-smashing equipment into new and bizarre configurations.
+fractal:
+  name: Istamnir - Fractal Exploration Foundation
+  location: Third Shell
+  exits: [[O, Out, Istamnir - High-Energy Research Centre]]
+  desc: |-
+    A bizarrely small building for what it contains, the FEF, or Fractal Exploration Foundation holds the secrets of a powerful technology that allows the scientists to create miniature slices of reality, testing all kinds of physical and magical facets within their confines. Access to the technology is always hotly contested as the local scientific community is constantly racing to test their latest theories.
+
+    The systems are hideously expensive in terms of energy, however, making these simulations strictly limited. There has been extensive care taken to upgrade and maintain the technology, especially after several accidents in the recent past resulted in one simulation escaping containment to insert itself into local spacetime.
+midnight_sun:
+  name: Istamnir - Midnight Sun
+  location: Third Shell
+  exits: [[Leave, Leave, Delerath Spire], [U, Up, Istamnir - Primary Power Siphon Complex]]
+  desc: |-
+    At the bottom of the large basin Istamnir is built into and across, the Istamnir Spire glows with a steady halo of Gaplight as the most advanced technology in Grand Convergence extracts a steady flow of energy from the Spire directly. Floating panels orbit the Midnight Sun endlessly, maintaining the nanoscale Dyson Sphere's integrity. All craftsdwarfship is of the highest quality.
+
+    The bottom half of Istamnir is a vast open space entirely set aside for the Midnight Sun and its 'minimum safe distance'. Most of the infrastructure down here is built a healthy distance from the Spire to avoid interference anyway, so the only reason to get closer would be to sightsee, and while the coruscating patterns are quite pretty, they tend to have the same effect on one's psyche as a crackling geiger meter.
+steelsilk:
+  name: Steelsilk Enterprises
+  location: Third Shell
+  exits: [[Leave, Leave, Delerath Spire], [O, Out, Delerath - Forgeworks]]
+  desc: |-
+    Steelsilk's primary hangar is the main component of a huge building located in the rear and center of the building. The bay is long and tall enough to take large vehicles or even mecha. Above the whole thing is a crane system that can traverse the entire depth of the bay. Either side is fitting with machinery, tools, diagnostic system and spare parts along with several craft and armours often in various states of repair. the harsh artificial lighting make it easy to see ones work but makes the feeling of one may being inside a giant machine, near the doors at the rear are several hologram units used for design work and other tasks.
+
+    Towards the front of the building are the rather mundane-looking offices, which have some promotional material on display. Above on the second floor is the commons living area, along with private rooms for those either living or spending long periods on site.

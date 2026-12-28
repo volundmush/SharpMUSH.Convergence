@@ -1,0 +1,262 @@
+# The game's own rooms, as Grave pasted them on 2026-12-28. Names, exits and texts are the game's. Players in the rooms are left out.
+lost_spire:
+  name: Lost Spire
+  location: Grand Convergence
+  exits:
+  - - AT
+    - Tower
+    - Ar Tonelico - Tower of Saranoyomei
+  - - SF
+    - St. Fountain
+    - Honkai Impact 3rd - St. Fountain
+  - - H
+    - Hyrule
+    - Shattered Hyrule
+  - - D
+    - Diablo
+    - Diablo - Sanctuary
+  - - CT
+    - Crystal Toky
+    - Fantasy Moon - Crystal Tokyo
+  - - FO
+    - Fallout
+    - Fallout - The Commonwealth
+  - - NE
+    - New Eridu
+    - ZZZ - New Eridu
+  - - RCE
+    - RCE
+    - Rifts - Chaos Earth
+  - - NM
+    - New Mobius
+    - StH Oblivion Road - New Mobius
+  - - '1'
+    - First Shell
+    - The Quiet - Red Marsh
+  - - '2'
+    - Second Shell
+    - The Desolation - Visitor's Center
+  - - '3'
+    - Third Shell
+    - The Skorch - Oasis
+  - - S
+    - Spireway
+    - The Spireways
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside.
+
+    The Lost Spire is different from the others. Few people travel through this Spire and the ones who do, often do so quickly. There is a sense of disrepair and age here that is approaching, but not quite abandonment. The seemingly eternal nature of the Spire seems to endure, but the lack of bustling crowds and freight tends to lend itself to emphasize the immense emptiness within.
+
+    ... But are you really alone?
+red_marsh:
+  name: The Quiet - Red Marsh
+  location: First Shell
+  exits:
+  - - M
+    - MEDJAI
+    - MEDJAI Base
+  - - G
+    - Grove
+    - The Quiet - Aithreachas
+  - - T
+    - Town
+    - The Quiet - Grendith Cross
+  - - I
+    - In
+    - Lost Spire
+  desc: |-
+    Where Aurborea is a vicious struggle for primacy between macrofauna, the jungle and the hunters who keep civilisation's foothold firmly established on the First Shell, the Red Marsh is a much more patient field of battle. Indeed, the literal marsh itself has been slowly overrunning old ruins, swallowing the buildings and trappings of civilisations long passed from memory.
+
+    Most of the grass and other plants have at least a tinge of red, but red or not, many plants have at least some interesting uses, and very potent reagents can be found easily, obtained from the flesh of beasts and rarest of all, scavenged from the ruins that are occasionally released from the boggy ground for a time before sinking again.
+
+    The homesteads of the living tend to be insular, very tight-knit communities who are not precisely hostile to outsiders, but always wary of them. Trust is precious, and not easily earned.
+aithreachas:
+  name: The Quiet - Aithreachas
+  location: First Shell
+  exits:
+  - - A
+    - Away
+    - The Quiet - Red Marsh
+  desc: |-
+    One of the largest and most well-known tethers to stability in the Red Marsh, Aithreachas is a silver mangrove tree the size of a mansion, bearing many scars of violence and runes carved into its wood.
+
+    Predators avoid the area around the tree, making it a safe haven from the natural hazards of the borough. Like any haven in a dangerous land, it has become venerated by the locals, who have built shrines around the base of Aithreachas and hold ceremonies and festivals under its branches, reinforcing wild animals' preference to keep their distance from the tree.
+grendith_cross:
+  name: The Quiet - Grendith Cross
+  location: First Shell
+  exits:
+  - - O
+    - Out
+    - The Quiet - Red Marsh
+  desc: |-
+    The largest settlement in the Red Marsh, where bounties are plentiful and trade is second only to the Farmer's Market one shell below. The present version of Grendith Cross is built on the bones of an earlier settlement that collapsed after the Spire connection failed. Today, the partially flooded buildings are used as foundations, build upon and reworked into livable structures.
+
+    The city has been divided into rings, and only the outermost one, the Travelers' Ward, is accessible to outsiders. The greater safety of Grendith Cross, compared to smaller homesteads out in the wilderness, only extends so far before the natives revert to old habits. Still, as tight-lipped as they can be, rumours have gradually slipped out that fear and paranoia are slowly strangling the city, whispers that the town's warding silverwood tree has died and it is only a matter of time before cataclysm claims the settlement again.
+visitors_center:
+  name: The Desolation - Visitor's Center
+  location: Second Shell
+  exits:
+  - - R
+    - Road
+    - The Desolation - Broken Highway
+  - - B
+    - Backdoor
+    - The Desolation - Backrooms
+  - - I
+    - In
+    - Lost Spire
+  desc: |-
+    A long abandoned complex made from the shells of giant beasts, the bones of factories and the wreckage of train stations, military outposts, barricades and other detritus that have accumulated around the Spire. Old quarantine banners still hang on some of the buildings. Graffiti, half finished wards of protection and gang symbols layer the walls.
+
+    As do clawmarks and scorching from plasma fire. This is not just a decaying urban skeleton, and like any untamed land, signs of life bring predators. Over time the complex has been turned into a maze of barricades, staircases and boarded up doors that has no particular rhyme or reason. Some of these doors open onto nooks of relative safety, some of them open to blank walls. It is all too easy to find one that leads /elsewhere/, though, and you may spend a minute or two walking down a weirdly long corridor before you realise you're in the Backrooms.
+
+    Outside the Center, the Desolation is a more typical vision of post-apocalyptic urban decay. Ruined and collapsing buildings, cracked roads, abandoned vehicles. Arid scrubland is gradually reclaiming the city, in bitter conflict with the creeping patches of cracked soil that gleam with a bluish glow at night, trying to push in towards the Spire.
+broken_highway:
+  name: The Desolation - Broken Highway
+  location: Second Shell
+  exits:
+  - - C
+    - Cerise
+    - The Desolation - Cerise
+  - - O
+    - Off The Road
+    - The Desolation - The Withering
+  - - S
+    - Safety
+    - The Desolation - Visitor's Center
+  desc: |-
+    The buildings quickly thin out the further you get from the Visitor's Center, collapsed piles of rubble and cracked foundations growing weeds. There are more fences still standing than buildings as you reach the outskirts of 'town' and get to see what the Desolation really looks like.
+
+    While the highway is dilapidated, broken up and full of potholes, it is at least a normal kind of decay. Rotted-out husks of cars have been pushed aside to clear the road, allowing for a clear path to the Visitors' Center. The metal stalks of the Withering encroach on the highway, but have not choked off this last lifeline for Cerise, the last living town still standing in the Desolation. Travellers and the town inhabitants are very vigilant about beating the relentless growth back. Doing this makes no headway, but doing nothing would guarantee Cerise's isolation. Even as lacking as their trust is in the rest of Grand Convergence, they are not willing to let go of the rope.
+cerise:
+  name: The Desolation - Cerise
+  location: Second Shell
+  exits:
+  - - R
+    - Road
+    - The Desolation - Broken Highway
+  desc: |-
+    Close to the edge of the Borough, the last sign of any kind of civilisation is Cerise, the most populous, and dangerous, settlement on the plate. On the outskirts is a big friendly sign built from hammered-out scrap taken from some ancient war machine. Great corroded gashes have weathered the surface, making the words illegible. Little is known about how Cerise came to be. It has all the comforts and amenties of civilisation, but everything, from buildings and signs to neatly manicured trees, grass and shrubs, is a careful facsimile made in glass and scrap metal. It has a peculiar Art Deco aesthetic, but dissonant in certain factors.
+
+    There are no reflective surfaces. Every statue, book, picture and street sign has been mutiliated into faceless oblivion by scratch marks. The town has a washed out quality to it, muted colors and cracked pavement blending into a muddy sameness save for garish red highlights.
+
+    Despite the Withering's best efforts, Cerise is one of the few remaining shelters from its encroachment, bustling with activity, though violence is always simmering shallowly beneath the surface. It's a crowded camp of scavenger gangs, fanatics, smugglers, mages, necromancers and the insane. It's also the location of the Farmer's Market, the largest black market in all of Grand Convergence and a powerful dimensionally transcendant realm accessed from a cul-de-sac called Harvest Circle. Not that any signs could tell you that.
+withering:
+  name: The Desolation - The Withering
+  location: Second Shell
+  exits:
+  - - R
+    - Road
+    - The Desolation - Broken Highway
+  desc: |-
+    Away from the greatest redoubts of life in the borough, a palpable malice begins to take hold in the atmosphere. Moving through the wilderness from the Visitors' Center past abandoned farms still crewed by dutiful automata, life begins to feel /unwelcome/, especially in areas where the withered soil cracks, an unhealthy blue glow rising from the cursed earth. Razor sharp stalks of metal vaguely resembling corn grow throughout and around these areas. Whether they are a cause or an effect is hard to say.
+
+    In some places, aspects of physics have broken down entirely. The most obvious of these are grisly tableaus of stranded Travellers and frozen moments of rain, or collapsing rockslides, slices of time that could be plucked out of the air and put in a painting. Something is killing the Desolation, and the death is being drawn out in an agonisingly painful process.
+backrooms:
+  name: The Desolation - Backrooms
+  location: Second Shell
+  exits:
+  - - E
+    - Escape
+    - The Desolation - Visitor's Center
+  desc: |-
+    The Backrooms stretch like an intricate web from the Visitor Center to ruined complexes and doors outside of what should be 'normal' spacetime in the Visitors' Center. Most of it has been destroyed, but pieces of the area can still be accessed accidentally, or with special keys left behind by the previous tenants.
+
+    The rules of reality are stretched thin in these liminal spaces, endless twisting, turning hallways, inflicting damage on gravity, space and time. You do not belong here. No-one belongs here, not even the things that call it home, but there are still opportunities to be found, if one dares to remove secret texts, weapons or artifacts they are fortunate enough to find. If you trust them.
+
+    Paths that are sufficiently mapped to be reliable routes can be as precious as any tangible thing, providing secret ways between many places on Grand Convergence, regardless of the dangers inherent in relying on this weird space.
+oasis:
+  name: The Skorch - Oasis
+  location: Third Shell
+  exits:
+  - - O
+    - Out
+    - The Skorch - Shifting Sands
+  - - I
+    - In
+    - Lost Spire
+  desc: |-
+    A small locus of respite from the chaotic nature of the Skorch, possibly protected by the Spire's power, this mesa is not especially large, having a roughly circular shape and being circled at the edges by sandstone walls engraved with runes and symbols in various languages, most of them lost to time. Compacted clay and dirt covers most of the rocky outcropping, but a few familiar-looking stalks of metal are clustered around the few ruins up here.
+
+    Caution is advised when approaching the gaps between the engraved walls, as the ground rapidly gives way to a long drop to the floor of the desert on three sides, and a steep, broken path on the fourth to get down by more survivable means.
+
+    A paraglider would come in handy here. Or wings. Or a jetpack. Or...
+shifting_sands:
+  name: The Skorch - Shifting Sands
+  location: Third Shell
+  exits:
+  - - N
+    - North
+    - The Skorch - Great Sandy Waste
+  - - C
+    - Center
+    - The Skorch - Godgraves
+  - - SW
+    - Southwest
+    - The Skorch - Blank Memorial
+  - - R
+    - Red Mesa
+    - The Skorch - Oasis
+  desc: |-
+    The largest distinct region of the Skorch is the Shifting Sands, named for the rolling dunes that...well, sometimes roll like ocean waves. When the stormsurges overtake this region, the sand can become a roiling ocean. Surviving a stormsurge unprepared is a lifetime experience. The sane, the greedy and the prepared will hunker down at Oasis, inside exposed Vault chambers or at the borders of this zone, waiting for the surge to run out of power and die down.
+
+    These are the times when a different kind of chaos erupts, as the nomadic natives and harvesters from other boroughs of Grand Convergence race inwards in skiffs, hovercraft and other vehicles to scoop up and filter the rare, potential dangerous grains of materials spontaneously generated by the stormsurge. They will compete with each other, and the gigapedes and other lifeforms hungry to devour what Prospectors see as their payday.
+
+    One could try hunting a gigapede instead, of course. One might also search for an unearthed entrance to Gobos, the fabled dead technocity said to lie beneath the Godgraves. Both likely have about the same risk/reward ratio.
+great_sandy_waste:
+  name: The Skorch - Great Sandy Waste
+  location: Third Shell
+  exits:
+  - - C
+    - Camp
+    - The Skorch - The Chorus
+  - - S
+    - South
+    - The Skorch - Shifting Sands
+  desc: |-
+    To the north of the Shifting Sands there are the Wastes, a dramatically different terrain of rising hills and falling valleys. Hardy vegetation can be found here, but not much of it, certainly not enough to sustain most of the creatures that live in the Skorch, who prefer feasting on the exotic metals and other matter created by the stormsurges. A clear hint to their origins.
+
+    The valleys barely provide a respite from the stagnant heat of the Skorch, yet the Chorus always lingers in the northern zone of the borough.
+chorus:
+  name: The Skorch - The Chorus
+  location: Third Shell
+  exits:
+  - - O
+    - Out
+    - The Skorch - Great Sandy Waste
+  desc: |-
+    The largest nomad community takes their oasis with them as they travel, using a limited terraforming technology combined with storm conduits that seem more resilient to the storm's predations. They claim a significant portion of the Great Sandy Wastes as their territory, but will mostly tolerate incursions from outsiders, so long as they don't overstay their welcome at their campsites.
+
+    When they aren't out scouring the surface for resources, the Chorus will travel between the handful of subterranean refuges they've dug out, taken over or pacified themselves where they store precious water and use it to grow edible crops. These places are precious for their survival, and being permitted inside one is a great privilege indeed.
+godgraves:
+  name: The Skorch - Godgraves
+  location: Third Shell
+  exits:
+  - - O
+    - Out
+    - The Skorch - Shifting Sands
+  desc: |-
+    The center of the Skorch is the 'eye of the storm'. Abnormally calm just feet from the border of the vortex, the Godgraves are a massive monument carved with vibrant images and text, possibly out of a single titanic chunk of stone. The stories and living sagas of many Worlds and cultures have somehow been recorded here, and the images can spring to life at the slightest touch, manifesting wonders or monsters in equal measure.
+
+    At the heart of the Godgraves is the font of creation that has locked the borough into its current state - a storm of boundless energy flowing up and out from an artifact warped by time and damage, constantly animating and forming new life like an immune system reaction gone out of control. Mercifully, most of these forms are short-lived. The ones that were not... well, you probably had to deal with them on the way in.
+blank_memorial:
+  name: The Skorch - Blank Memorial
+  location: Third Shell
+  exits:
+  - - NE
+    - Northeast
+    - The Skorch - Shifting Sands
+  desc: |-
+    Embedded in the wall of sandstone on the south-western edge of the borough is a rectangular block of corroded scrap metal, an obelisk of interlock pieces of scrap metal that seem to have just...flowed through each other. A flimsy-looking blue tag that will not come off reads 'Hi! My name is ___' in a jaunty, eye-wateringly white font.
+
+    The Blank Memorial has not yielded up its secrets to anyone that has tried to discover them, and the obelisk is mainly a landmark now, for those coming from or heading to the Skorch via the accessible pass cut through the range that separates it from Delerath, the borough that so generously donates most of its waste heat to the desert.
+medjai_base:
+  name: MEDJAI Base
+  location: First Shell
+  exits: [[O, Out, The Quiet - Red Marsh]]
+  desc: |-
+    Descending down from the surface on a massive inclined elevator designed for moving heavy equipment the view opens up into a truly cavernous hangar. At the bottom of the elevator was a number of tracks that led to various paddocks aligned on either side of the hangar. They allowed for equipment to be moved to deployment without the need for tugs and the like. Instead the entire floor that the machine was on would simply be moved and positioned on the elevator to be brought up to the surface.
+
+    The walls and ceilings had a vaguely crystalline appearance to them, but cut and polished to an almost metallic finish. Several of the paddocks were already occupied with mecha and transport craft, the whole area abuzz with activity as maintenance work was carried out around the clock. Several gantries and walk-ways extended along the upper levels of the hangars, letting people move through the facility wihout getting caught in the way of any machine that was about to be sent out on deployment.
+
+    Near the back of the hangar was another elevator that led into the rest of the facility proper.

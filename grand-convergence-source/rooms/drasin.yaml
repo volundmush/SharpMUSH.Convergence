@@ -1,0 +1,244 @@
+# The game's own rooms, as Grave pasted them on 2026-12-28. Names, exits and texts are the game's. Players in the rooms are left out.
+drasin_spire:
+  name: Drasin Spire
+  location: Grand Convergence
+  exits:
+  - - NWoD
+    - NWoD
+    - NWoD - Boston
+  - - WHAL
+    - 40K
+    - Warhammer 40K - Aizir System
+  - - H
+    - Hellaverse
+    - Hellaverse - Pentagram City
+  - - SC
+    - Starcraft
+    - Starcraft - The Koprulu Sector
+  - - ZD
+    - ZD
+    - Zodiac Defenders - Kyoto
+  - - C
+    - Cyberpunk
+    - Cyberpunk 2077 - Night City
+  - - PV
+    - PV
+    - Pokemon Violet - Paldea
+  - - E
+    - Edgerunners
+    - Cyberpunk Edgerunners - Night City
+  - - WoD
+    - WoD
+    - Exalted vs World of Darkness
+  - - '1'
+    - First Shell
+    - Drakkenweald - Enhasa
+  - - '2'
+    - Second Shell
+    - Drasin - Grand Market Initiative HQ
+  - - '3'
+    - Third Shell
+    - Charnel - The Nameless City
+  - - S
+    - Spireway
+    - The Spireways
+  desc: |-
+    The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+enhasa:
+  name: Drakkenweald - Enhasa
+  location: First Shell
+  exits:
+  - - U
+    - Up
+    - Grand Convergence - Space
+  - - N
+    - North
+    - Drakkenweald - The Mint
+  - - SW
+    - Southwest
+    - Drakkenweald - Nomanisan Island
+  - - D
+    - Down
+    - Drakkenweald - Gapspace Observatory
+  - - I
+    - In
+    - Drasin Spire
+  desc: |-
+    Carved from the rock of Grand Convergence's outer Shell, and raised into the skies as a safety measure... or a statement, depending on who you talk to, Drakkenweald's greatest concentration of islands is a lavish momument to the Titans of Commerce's success and power. Much of Drakkenweald is designed for the use of people who are much larger than the average native, constructed with classical styles and patience by exceedingly well-paid artisans as the embodiment of the phrase 'spared no expense'.
+
+    The streets are wide, uncluttered and uncrowded. Though the banks are built into the mountains themselves to be protected as a dragon's hoard (which they literally are, in many cases), the buildings atop them and built elsewhere would be accurately described as 'palaces'. The kind of business deals done here involve the prosperity of nations, can shift economic tides across the other boroughs and make or break individual fortunes as a side effect.
+
+    Needless to say, Drakkenweald businessmen act slowly and with considerable care for the second- and third-order effects of their dealings. No-one wants to make the first bad decision that culminates in recession and be summoned to answer for their misstep by Clan Zahhak. When you stand in the highest room at the top of the tallest tower, it is a mighty long fall from that gilded monument to the ground.
+space:
+  name: Grand Convergence - Space
+  location: Grand Convergence
+  exits:
+  - - VG
+    - Garden
+    - Vados' Garden
+  - - D
+    - Down
+    - Drakkenweald - Enhasa
+  desc: |-
+    Above the outermost of Grand Convergence's Shells, the planetoid floats in the midst of the Gap like a speck in its eye, an aberration against the Gap's nonexistence that it cannot snuff out.
+
+    The inhabitants of Drakkenweald float their islands as high as deemed safe, but this judgement leaves a vast amount of clearance between their lofty seats and the actual hazards of the Gap. Near the edge of reality's sway, flocks of Stirge Shards and other flying Unmade can be encountered regularly, a sure sign that you are perilously close to the Gap.
+
+    The grating of Nothingness against Somethingness generates the Gaplight that illuminates the outer Shell with unnerving uniformity, among other things. Spireway paths manifesting in the upper atmosphere can trigger storm formation or auroras, and the gapfoam that Prospectors collect at the risk of exposure to the Gap underpins Grand Convergence's economy and its unique technologies.
+mint:
+  name: Drakkenweald - The Mint
+  location: First Shell
+  exits:
+  - - S
+    - South
+    - Drakkenweald - Enhasa
+  desc: |-
+    A specially marked and armored floating island containing the technology required to condense the quantum foam harvested from the borders of Gapspace. Not much of the natural structure is visible beneath the bunker-like structure of the Mint or the numerous turrets festooning the island, tracking any object that approaches the island regardless of whether it has authorisation or not.
+
+    Prospectors dock here to turn in their findings and gain their share of the haul. As one might expect of the local currency printer, security is extremely high and only a very select few are allowed to disembark, even among the patrols assigned to protect the island. Regular exports of processed Gapcrystal Prisms are shipped under similarly heavy guard to the local banks of Drakkenweald to ensure that their vaults remain liquid.
+nomanisan_island:
+  name: Drakkenweald - Nomanisan Island
+  location: First Shell
+  exits:
+  - - NE
+    - Northeast
+    - Drakkenweald - Enhasa
+  desc: |-
+    This distant island is a rather modest affair by Drakkenweald standards, but nonetheless is still an unfathomably lavish display of wealth by the standards of most of Grand Convergence. About a hundred yards across, the heavily warded island is bordered by a ring of precisely-cut stones. The grounds have been patiently formed into an idyllic, if eccentric, garden with some interesting features, such as the unsettlingly lifelike topiary statues of people and animals, a hedge maze whose walls are barely a foot tall, what looks like a squirrel-sized obstacle course, and a pond partly obscured by tall rushes. A sign near the water's edge says: 'Beware Of Goose'.
+
+    The garden in turn surrounds a wizard's tower that resembles a squat lighthouse more than an observatory, or the crown of some vast arcane working. The light operates at regular intervals out of some spiteful desire to annoy the neighbours, perhaps, pointless in a world that is perpetually lit by the void of Gapspace. Presuming you can get close enough to see, the coat of white paint has started flecking off again, revealing patches of an even older coat underneath. The door, flanked by two lanterns, has another sign hanging from it.
+
+    'Go Away'
+gapspace_observatory:
+  name: Drakkenweald - Gapspace Observatory
+  location: First Shell
+  exits:
+  - - U
+    - Up
+    - Drakkenweald - Enhasa
+  desc: |-
+    Set upon the highest peak of Drakkenweald is not a palace, but an observatory dome. The Gapspace Observatory is a centerpoint for Gapspace study and a central clearinghouse for the monitoring gear that take readings of space all around Grand Convergence, staffed by an eclectic mixture of people from all walks of life on Grand Convergence who have committed themselves wholeheartedly to the Observatory's role in its defence. They are often the first to be aware of any Unmade attack, and play a vital role in the alert system that runs through every populated Spire. The Spireguard headquarters is also present here, an adjunct of the Observatory and a base of operations to deploy rapidly from, whether through the air to surrounding areas or through the Spire to elsewhere in Grand Convergence.
+grand_market_initiative_hq:
+  name: Drasin - Grand Market Initiative HQ
+  location: Second Shell
+  exits:
+  - - N
+    - North
+    - Drasin - Grand Bazaar
+  - - I
+    - In
+    - Drasin Spire
+  desc: |-
+    Built in a large ring around the Spire, the Grand Market Initiative is the organizer of a number of hopeful interdimensional trading groups vying for control and prosperity within the booming interdimensional swap meet that is Grand Convergence. The headquarters itself is not an unbroken ring, but the buildings are all built in an identical, Art Deco style that flaunts the wealth of the Initiative, and reminds everyone who passes between them on the arterial roads leading to and from the Spire who holds the leash on these markets.
+
+    In the innumerable offices of these buildings deals are struck, hands shook, and goods are exchanged every second. The Initiative also assists with the logistics of this grand commerce, as well as security in trying to verify that the goods being sold in Drasin are (mostly) legitimate.
+grand_bazaar:
+  name: Drasin - Grand Bazaar
+  location: Second Shell
+  exits:
+  - - B
+    - Ballroom
+    - Drasin - Interplanetary Ballroom
+  - - E
+    - East
+    - Drasin - The Golden Road
+  - - S
+    - South
+    - Drasin - Grand Market Initiative HQ
+  desc: |-
+    A street market that consumed an entire section of the district, the Grand Bazaar runs in a thick seam through the main thoroughfare of Drasin, from the Spire out to the very edge of the Plate. Customs are lax but rules strictly enforced, with GMI passing through on regular intervals checking for illegitimate shops. The entire area is a chaotic whirlwind of a place, with shops appearing or disappearing depending on the day. Vicious if non-violent competition breaks out over primary locations, with bright signs and sounds and smells melding into a thick stew that can be difficult to navigate within. The center of the street is relegated to vehicles, but every inch of space is otherwise accounted for.
+
+    More reliable shopping can be found indoors, where the prices are a good deal higher, but so are the sellers' reliability. Merchandise is traded from other worlds or delivered on contract from Delerath or Everendel to stock their shelves, the exotic and novel favoured over the plain and dependable. Fads bloom and fade constantly, a state of affairs mirrored by Drasin itself.
+
+    The fortunes of different parts of Drasin and the Bazaar can be tracked by how well the roads, pathways and infrastructure are kept, since the government here never has enough resources to maintain everything and the maintenance crews are exceedingly corrupt when it comes to prioritising work. Those with less deep pockets are forced to rely on private contractors of less reliable skill, but the baleful eyes of the borough's street clocks are never neglected, providing a basic service anywhere you go in Drasin.
+interplanetary_ballroom:
+  name: Drasin - Interplanetary Ballroom
+  location: Second Shell
+  exits:
+  - - O
+    - Out
+    - Drasin - Grand Bazaar
+  desc: |-
+    Supposedly based on the true Interplanetary Ballroom, Convergence's Interplanetary Ballroom has been around longer than anyone can remember. Run by an enigmatic extra-dimensional being known only as The DJ, the Ballroom is the premiere spot in Convergence for music and dance.
+
+    The actual interior of the Interplanetary is frequently redesigned, and you can never be quite sure what you'll find when you walk in, whether a trendy nightclub, an elegant ballroom or a refined concert hall. Whatever the design, the club is always huge, always open and always features exceptional music; packed with beings from all different worlds and with a bar that can serve whatever you want, the Interplanetary Ballroom is THE place to be in Convergence.
+golden_road:
+  name: Drasin - The Golden Road
+  location: Second Shell
+  exits:
+  - - O
+    - Out
+    - Drasin - Grand Bazaar
+  desc: |-
+    A high-speed expanse of reinforced concrete and bitumen, the Golden Road is Grand Convergence's premiere race track, where skill, speed and sheer audacity determine who crosses the finish line first. Built for technology-agnostic competition to the best of the designers' abilities, the Golden Road accomodates everything from street racers to certain mecha, allowing competitors to push their machines to the limit.
+
+    Towering stands line the circuit, draped in neon-lit advertisements, sponsorship banners and racing syndicate insignias. The spectacular views are augmented by colossal projection screens with live feeds from cameras throughout the course where the stands can't see the action directly. The circuit itself is composed of numerous sections that can be opened or blocked off to offer a twisting blend of long straights and tight turns, a more forgiving (and sturdy) track for massive machines to clash on, and a long straight that can be converted into a dragstrip.
+
+    But for the nigh-suicidal adrenaline junkies willing to risk everything, the configuration they consider the true Golden Road is a death-defying sequence of sweeping curves, dips and hills, hairpins and chicanes that looks like it belongs in an anime, requiring breakneck speeds and masterful control simply to stay on the track, and not even a Kwik-Save device is guaranteed to save their lives in the quite likely event of a crash.
+nameless_city:
+  name: Charnel - The Nameless City
+  location: Third Shell
+  exits:
+  - - FW
+    - Bar
+    - Charnel - Four Winds
+  - - A
+    - Arena
+    - Charnel - The Hellpit
+  - - W
+    - West
+    - Charnel - Neutral Ground
+  - - I
+    - In
+    - Drasin Spire
+  desc: |-
+    A mere 'wretched hive of scum and villainy' only starts to describe the unnamed metropolis that sits at the heart of Charnel, a distinct section of the city with gothic iron and black stone architecture that has been deliberately preserved since time immemorial, much like its masters.
+
+    The streets here are often slick from rainfall, but that's far from the only reason to watch your step. The lighting tends to be sickly, and for whatever reason the illumination arrays on the underside of the Second Shell rarely cast their light on Charnel, revealing the borough's decay in full. Most of the time neon signs drench surfaces in pale green or hot pink, emphasising the long shadows between storefronts and making the silent buildings that don't attempt to advertise their presence even more imposing by contrast.
+
+    Drawing attention to oneself on the streets is not a good idea, but don't TRY to look like you're not drawing attention to yourself. Walk casual. But briskly.
+four_winds:
+  name: Charnel - Four Winds
+  location: Third Shell
+  exits:
+  - - O
+    - Out
+    - Charnel - The Nameless City
+  desc: |-
+    The largest clearing house for Fixers - free agents, mercenaries and people who solve problems - in Grand Convergence, the Four Winds is a club situated on the border of the Nameless City and the less hostile outer reaches of the borough. The Four Winds is where anyone who wants to be in Fixer society or to be SEEN in that society gathers, new blood mingles with legends while the drinks and meals are served by Carrie and Susie, a pair of winsome waitresses who handle the floor.
+
+    The Four Winds' decor is more modern than much of Charnel, its current incarnation using industrial decor like grates, sheet metal panelling and chromed accents everywhere the designers could get away with. The booths and bar are lit by cool blue fluorescent lighting, while yellowish-green LED strips are stuck just about everwhere else to banish any shadows.
+
+    Private rooms for clientele are plentiful and secure. Just don't make a mess of the place or anyone in them.
+hellpit:
+  name: Charnel - The Hellpit
+  location: Third Shell
+  exits:
+  - - O
+    - Out
+    - Charnel - The Nameless City
+  desc: |-
+    A roughly round stadium of stone and steel, studded with looming towers inscribed with horned skulls. Decorated with actual skulls of many different species, the menacing face of the building leaves no question about what they deal in here.
+
+    Aside from the open air arena that is its namesake, the Hellpit has many different rings and stages of varying decor. Even small, panelled rooms that allow contests to feel almost intimate, draping a silk-thin veneer of civility over what is at its heart, an affirmation of the oldest principle.
+
+    The Arenamaster's endless stamina for announcing the matches in the main arena is only matched by the crowd themselves. Whispered chants of 'Kar En Tuk' will set the contestants' blood pumping, but the chants never stay whispered, reaching a fever pitch of 'RIP AND TEAR' as blood waters the sands yet again, sanctifying the Hellpit as a haven for unfathomable violence.
+neutral_ground:
+  name: Charnel - Neutral Ground
+  location: Third Shell
+  exits:
+  - - E
+    - East
+    - Charnel - The Nameless City
+  desc: |-
+    Built into and atop a hill, the massive structure called Neutral Ground began life as a cathedral, but whatever god or gods were worshipped there have long since withdrawn their blessing. The structure is large enough and riddles the hill it stands atop thoroughly enough that multiple nightclubs and bars have been permitted to operate within it, handling a similar purpose for less exclusive clientele. Neutral Ground itself hosts a near-perpetual rave or less frenzied concerts, but the upper levels are much more heavily guarded, reserved for much more exclusive patrons. With the right connections or an invitation, one can have a (hopefully) brief glance into the world of the Architects.
+
+    The true Neutral Ground is a much quieter place of deliberate contrasts, some as subtle as a brick to the face. Vapourwave pink and blue neon lighting. Monsters profaning a vast, holy sanctuary converted into a restaurant. White and black marble tiling. A strictly enforced neutral territory where the Architects can have a sit-down, so the important work of murder and extortion can continue. As the Architects are slowly ground down by the Titans - the one group they hate more than each other - the margin of patience and tolerance for each other grows razor-thin, but Neutral Ground's sanctity remains absolute. To violate it would be to invite one's destruction at the hands of every other player at the table, without hesitation or mercy.
+vados_garden:
+  name: Vados' Garden
+  location: Grand Convergence
+  exits: [[S, Space, Grand Convergence - Space]]
+  desc: |-
+    A planetoid floating in space that appears to be an upside down purple pyramid with two segments. A miniature sun, and two mini-moons orbit it to approximate a day-night cycle. They move on the standard 24 hour period. One moon is red, the other is a lunar white. And those affected by such lunar bodies will experience the normal reaction. The flat upper portion of the world is surrounded in a lush forest. Upon it, a giant leafless tree bigger than most mortal cities, centers the platform. Buildings are built into it, including a dojo, many many homes, and other structures. Most of which are vacant unless a visiting Kaio or other Deity is staying over.
+
+    The middle platform, between the upper and lower sections has many bushy plants growing around its parameter but within is a dedicated training arena with fluctuating gravity, temperatures, and alternating magnetic waves. It is here the blood sweat and tears of warriors stain the ground as they strive to achieve perfection. Pushing their limits in the mystic light of the celestial body.
