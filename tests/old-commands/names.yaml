@@ -25,7 +25,7 @@ steps:
   - eval: "loc(locate(${staff},${cup},*))"
     is: "${staff}"
   - as: staff
-    run: +give 5 to ${bo.name}
+    run: +give ${bo.name}=5
     not_sees: "Huh?"
   - as: ann
     run: +desc Coat=A %b[red] coat, 50% wool.

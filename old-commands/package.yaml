@@ -18,8 +18,23 @@ commands:
   - name: "+inf"
     object: old
     attribute: CMD`WORD
-  # Without a line of its own, +l would be short for +log.
+  # Without a line of its own, each of these could be read as short for a longer command: +l for +log, +get for +getlost.
   - name: "+l"
+    object: old
+    attribute: CMD`WORD
+  - name: "+look"
+    object: old
+    attribute: CMD`WORD
+  - name: "+b"
+    object: old
+    attribute: CMD`WORD
+  - name: "+get"
+    object: old
+    attribute: CMD`WORD
+  - name: "+give"
+    object: old
+    attribute: CMD`WORD
+  - name: "+drop"
     object: old
     attribute: CMD`WORD
   - name: "+log"
