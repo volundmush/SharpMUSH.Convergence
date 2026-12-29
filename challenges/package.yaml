@@ -255,10 +255,10 @@ objects:
         value: |-
           [if(gt(%q<roll_tries>,1),%q<roll_tries>x%b)]%q<roll_label>[if(%q<roll_modifier>,/[if(gt(%q<roll_modifier>,0),+)]%q<roll_modifier>)]: [u(%!/FUN`ROLL`DICE)][u(%!/FUN`SIGNED,%q<roll_value>)][u(%!/FUN`SIGNED,%q<roll_modifier>)] = [tone(strong,%q<roll_total>)] [tone(muted,%(roll %q<roll_id>%))]
         flags: [funsyntax]
-      # What the dice came to: one try's total, or every try's.
+      # What the dice came to: one try's total, or every try's. The last dice roll() lists are the tries themselves.
       FUN`ROLL`DICE:
         value: |-
-          if(eq(%q<roll_tries>,1),sub(%q<roll_total>,%q<roll_value>,%q<roll_modifier>),best of [itemize(json_map(%!/FUN`ROLL`TRY,json_query(%q<roll_record>,extract,$.dice%[0%].results),|),|)])
+          if(eq(%q<roll_tries>,1),sub(%q<roll_total>,%q<roll_value>,%q<roll_modifier>),best of [itemize(json_map(%!/FUN`ROLL`TRY,json_query(%q<roll_record>,extract,$.dice%[-1%].results),|),|)])
         flags: [funsyntax]
       FUN`ROLL`TRY:
         value: |-
