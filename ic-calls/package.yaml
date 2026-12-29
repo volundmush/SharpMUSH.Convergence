@@ -79,11 +79,24 @@ objects:
       DATA`CONFIG`MAX-PEOPLE`EXAMPLE: |-
         10
 
+      # The switches of +call: DATA`SWITCH`<SWITCH> is what it does. Several names may do the same, and the start of a
+      # name is enough while it can mean only one thing.
+      DATA`SWITCH`LIST: |-
+        LIST
+      DATA`SWITCH`SHOW: |-
+        LIST
+      DATA`SWITCH`WHO: |-
+        LIST
+      DATA`SWITCH`REPLY: |-
+        REPLY
+      DATA`SWITCH`ANSWER: |-
+        REPLY
+
       # ---- the commands ---------------------------------------------------------------
       # +call and +text are one command.
       CMD`CALL:
         value: |-
-          $(?is)^\+(call|text)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3)); @assert match(|list|reply,%q<call_switch>,|)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn); @include %!/INC`CALL`[firstof(ucstr(%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))]
+          $(?is)^\+(call|text)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3)); think setq(call_route,if(strlen(%q<call_switch>),u(%!/FUN`SWITCH,%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))); @assert strlen(%q<call_route>)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn); @include %!/INC`CALL`%q<call_route>
         flags: [regexp, cmdsyntax]
       CMD`RCALL:
         value: |-
@@ -131,6 +144,11 @@ objects:
         flags: [funsyntax]
 
       # ---- reads ------------------------------------------------------------------------
+      # %0 a switch as typed: what it does. Empty when no switch starts so.
+      FUN`SWITCH:
+        value: |-
+          if(regmatch(%0,^%[a-z%]+$),firstof(get(%!/DATA`SWITCH`%0),if(eq(words(setr(call_hits,setunion(iter(lattr(%!/DATA`SWITCH`%0*),get(%!/%i0)),))),1),%q<call_hits>)))
+        flags: [funsyntax]
       # %0 a character, %1 TO or FROM: those of the people kept there who still exist.
       FUN`PEOPLE:
         value: |-
