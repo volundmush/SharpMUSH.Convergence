@@ -1,0 +1,1365 @@
+format: "1.34"
+package: grand-convergence-rooms
+title: "Grand Convergence rooms"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Copies of the 70 rooms of Convergence MUSH that stand on the Grand Convergence map, with their descriptions and the exits between them. For a server that is not the game, to try the map on. Install it before the map."
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [world, rooms, convergence]
+category: Worlds
+requires_server: ">=1.3.1"
+
+objects:
+  - ref: spireways
+    type: room
+    name: "The Spireways"
+    attributes:
+      DESCRIBE: |-
+        The Spireways are glowing roads of energy that carve a path through Gapspace. The barrier between reality and nonreality appears as a paper-thin shimmer at the edges of the road, and it is inadvisable to test what occurs on the other side of that shimmer. Gravity appears to be oriented towards the road itself. The nondescript flat non-light of Gapspace is broken up by the sparks of light of other Worlds some incomprehensible distance away.%r%rTravel on, wanderer, and may you find your destination.
+
+  - ref: bin_spire
+    type: room
+    name: "Bin Agal Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+
+  - ref: upper_district
+    type: room
+    name: "Bin Agal - Upper District"
+    attributes:
+      DESCRIBE: |-
+        Location of the new spire that Bin Agal's government and biggest businesses congregated towards. More business than government here, the bureaucracy prefers to keep a little distance but not too much.
+
+  - ref: precinct
+    type: room
+    name: "Bin Agal - Central Precinct"
+    attributes:
+      DESCRIBE: |-
+        A squat, square, utilitarian box of a building, the Central Precinct was built for efficiency rather than beauty, but some architectural flourishes managed to find their way into the design so it doesn't look too out of place among the classical architecture that dominates Bin Agal.%r%rWhile every Borough maintains its own police force, Central Precinct acts as the hub of coordination for them to smooth over rivalries and resolve jurisdictional clashes. It maintains the central database of known criminals in Grand Convergence, acts as a headquarters for the few investigators approved to work across multiple boroughs, and runs training programs for standard and special units used across the city.
+
+  - ref: council
+    type: room
+    name: "Bin Agal - Council Building"
+    attributes:
+      DESCRIBE: |-
+        The largest government building in Grand Convergence, the Council Building is a stunning combination of towering glass and steel, with two sweeping arms extending in arcs towards the broad double-laned highway that handles most of the road traffic bound for the Council.%r%rThe building is new by Bin Agal's standards, constructed to centralise the bureaucracy, and most of the roads and rails leading to it were constructed or upgraded at the same time to handle the demands such a bureaucracy and its contact with the public would create. Police presence is high, and weapons are strictly prohibited - those who are unable to easily disarm must present themselves via remote office telepresence or obtain special dispensation to enter.
+
+  - ref: stage
+    type: room
+    name: "Bin Agal - Grand Stage"
+    attributes:
+      DESCRIBE: |-
+        Built from a particularly ornate ruin left in Anos, the Grand Stage is the centerpiece of cultural life in Grand Convergence, an open amphitheatre of generous proportions and ample seating. Plays and productions are frequent, as is the showcasing of individual talents and designs. Due to long-standing tradition, there are no restrictions on who can put on a production, as long as it won't harm anyone. A condition quite liberally defined to include any effect that might 'change' others, even temporarily.%r%rThe duration of any performance is restricted by a timer, a format that some bemoan as restricting their vision, but the proprietors remain unswayed by their arguments to alter it. Merely getting in to see certain performances on the schedule is an artform in itself, with those jockeying for places often turning spots in the queue into favours or funding.
+
+  - ref: old_town
+    type: room
+    name: "Anos - Old Town"
+    attributes:
+      DESCRIBE: |-
+        The Old Town is not an exaggeration, and Anos has the documentation to prove it. This region of Grand Convergence is the oldest continuously populated zone and it shows not in the styles, as many of them have been in and out of fashion many times over the millenia, but the age of the stone, the stains that have become integral parts of them. Frescoes and fountains that have stood for so long that their fine details have worn away under even delicate cleaning. More than a few tour guides will openly dismiss two thousand year old towers and refurbishments as mere 'additions' to the main building they're attached to.%r%rHistorical repositories naturally gravitate to stability, and Anos is lousy with libraries and museums of all sorts, historical archives and galleries that can claim truly ancient status. The dimming of the Anos Spire and subsequent shift of focus to Bin Agal is an epochal change in Anos's fortunes that the borough will probably take centuries to fully notice. While the day-to-day functions of government shifted in the relative blink of an eye, the courts and temples will remain here for several lifetimes before they consider uprooting from their comfortable seats, if the Anos Spire's deactivation isn't just a momentary blip.
+
+  - ref: lantern
+    type: room
+    name: "The Lantern Stage"
+    attributes:
+      DESCRIBE: |-
+        The Lantern Stage is an old theatre that has been restored to a degree. Warm lantern light fills the corridors from old fashioned flame lanterns, kept alight through some unseen means. The front lobby has a feeling of dark wood, polished brass, and just barely faded crimson velvet. A quiet scent of dust and timber fills it with faint music coming from the doors to the auditorium.%r%rBeyond that lobby, the auditorium rises beneath a broad balcony, its rows of seats facing a deep stage framed by heavy red curtains. Small lanterns line the walls and balconies, their flames steady and warm. One occasionally seems to brighten when someone speaks or laughs.%r%rThough it is old, the Lantern Stage has that peculiar feeling of a place that has been waiting a very long time to welcome its guests home. Some of the staff tend to flicker as if they were projected by a lantern themselves on occasion.%r%rBesides some slightly refitted lighting and sound equipment, the only other modern item is a cash register in the ticket booth.
+
+  - ref: temple_circle
+    type: room
+    name: "Anos - Temple Circle"
+    attributes:
+      DESCRIBE: |-
+        At the base of the defunct spire of Anos, the Circle houses many of the city's major temples. Clustered around the Spire, the first row of ornate houses of worship crowded the lifeline that connected it to the rest of Grand Convergence, forcing the next ring to build higher, in order to be seen from the Spire's exits. Then the next row had to be built higher again, turning Temple Circle into something more resembling a bowl, where different faiths jockey for attention with brightly coloured banners, holy symbols, and wildly disparate styles of construction.%r%rWhile greatly respected and revered, the gods and their priests hold no official power within the city. Unofficially, the various faiths make their wills known through their followers, and have occasionally exercised that power to great effect... when enough of the priests of Grand Convergence can agree on a topic of contention. Smaller temples might establish themselves in any given borough, but the faithful make frequent pilgrimages here for larger services or observations, a task somewhat complicated by the loss of the Anos Spire.
+
+  - ref: defunct_spire
+    type: room
+    name: "Anos - Defunct Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside.%r%r...but not this one. While the architecture is still dimensionally transcendant, Anos Spire is famously inactive, a hollow shell that shut itself off decades ago and prompted the central government to move offices to Bin Agal. Today, the Spireguard maintains a detachment here to stop idle curiosity or malicious intentions regarding the Spire, but it has become part of the background, a curiosity instead of a focal point of Grand Convergence's day-to-day life.
+
+  - ref: oubliette
+    type: room
+    name: "Anos - The Oubliette"
+    attributes:
+      DESCRIBE: |-
+        When the central government migrated to Bin Agal, it left behind a shockingly staid building that was both sprawling and incredibly well-fortified. It was eventually converted into the Oubliette, a supermax prison for the most notorious and dangerous criminals in Grand Convergence. Relatively few prisoners are housed here, each one considered too dangerous to be allowed to work off their debts under the eyes of the Apiax.%r%rWhere it was staid before, the Oubliette is outright hostile now. The building is surrounded by wrought-iron fences, harsh lighting that leaves no shadows to hide in during Bin Agal's nights, and for those that can hear or otherwise sense it, bursting with sensor sweeps and surveillance systems of all kinds. The whole building says 'go away'.%r%rThe inside is as unfriendly as the outside, with sterile metal corridors, cold lights and unfriendly expressions everywhere. Each cell is designed to counter the skills and abilities of the specific prisoner it was made to hold, and the guards are some of the most loyal, well-trained and committed people in the city. That so many of them are stationed here speaks to how serious the Council is about keeping these prisoners contained.
+
+  - ref: courthouse
+    type: room
+    name: "Anos - Grand Courthouse"
+    attributes:
+      DESCRIBE: |-
+        Violations of the Grand Laws are tried here at the Grand Courthouse, a looming, cathedral-like structure built during one of Convergence's gothic periods and since adapted for its current purpose. Perched in an isolated court of the district, and purpose-built for the task of housing the highest court in the city, the Courthouse's light caseload means its official purpose takes up relatively little of the building. Thus, legal offices were permitted some space, and the primary law library was relocated here as well.%r%rThe decor of the Courthouse trends towards bare stone, clearly not built for the comfort of clerks and bureaucrats. Banners, wall scrolls and tapestries are quite popular in the building's offices as a way of covering up all the bare, dark stone, but the public galleries and court rooms themselves remain spartan and forbidding.
+
+  - ref: gallows
+    type: room
+    name: "Anos - Gallows Row"
+    attributes:
+      DESCRIBE: |-
+        Originally a site for public executions in earlier times, this locale has been converted to a solemn site of remembrance for the people killed in Grand Convergence's darker history. Perpetually lit flames illuminate the largest park in the borough, lighting up the trees with a reflected glow that bathes the park in a golden light.%r%rThe central feature of the park is the Pillar of Freedom: A large cenotaph of polished granite, inscribed with the names of every person who has given their life protecting Grand Convergence and its people.
+
+  - ref: vales_cafe
+    type: room
+    name: "Vale's Cafe"
+    attributes:
+      DESCRIBE: |-
+        Vale's Cafe sits within a covered shopping arcade, opening directly onto a broad pedestrian passage lined with small, independent businesses. The cafe's front windows face the arcade, where several round tables for four are arranged each morning for customers who want to sit beneath the covered walkway and watch people pass. Across the fifteen-foot-wide arcade pathway is a welcoming bookshop, its windows crowded with stacked novels, handwritten recommendations, and changing seasonal displays. Customers often drift between the two shops, carrying coffee toward the bookshop or arriving at the cafe with a newly chosen book beneath one arm.%r%rInside, Vale's Cafe is built around a broad bar area connected to the main service counter. Behind it are the familiar tools of a busy cafe: espresso machines, grinders, kettles, blenders, refrigerators, cups, syrups, and the supplies needed to keep the morning rush moving. A glass display case near the register is filled with cakes and pies, while a second case holds pastries, quiches, sandwiches, and other foods ready to be warmed. The air smells most strongly of fresh coffee, softened by the buttery sweetness of baked goods and the warmer notes of cinnamon, vanilla, fruit, and other spices.%r%rSquare tables for four fill the interior, spaced to leave room for customers and staff to move comfortably between them. They can be pushed together for families, study groups, friends, or anyone arriving with more people than a single table can hold. A phonograph occupies a place of pride along one wall, surrounded by a carefully displayed collection of vinyl records. Between the music, the hiss of steaming milk, the clink of cups, the low murmur of conversation, and the familiar aromas of coffee and baking, Vale's Cafe feels less like a business than a neighborhood refuge where people can linger, talk, read, or simply be welcomed.
+
+  - ref: wildrose
+    type: room
+    name: "Wildrose Lodge"
+    attributes:
+      DESCRIBE: |-
+        The Exploration Club's home is a redbrick terrace house in a quiet Bin Agal street, earning its name from the rose bushes that have sent canes up the waterspouts and across its window ledges, wreathing windows and the solid oak door in pink blooms. Only constant trimming keeps them from engulfing the wrought iron fence and stairs leading up to the front door.%r%rThe first room past the heavy door is a spacious vestibule. The Lodge's occupants can usually be tallied just by looking at the variety of coats, cloaks and other outerwear hung on the pegs in this room, and shoes sitting on the racks by the seats. Two more doors lead to the rest of the house - straight ahead, a hallway with a staircase going up and access to the kitchen and workshops\; to the right, a wood-panelled sitting room with a large fireplace, dominated by a long table with high-backed chairs. It also has numerous armchairs and tables scattered around to accomodate guests and Club members when they're socialising. An upright piano and an orchestrion are placed opposite the fireplace, while the trophy cabinet at the far end of the room houses an assortment of curios and mementos from the Club's past expeditions.%r%rAt night, the lamp by the door and light spilling from the windows casts a warm glow onto the street, promising comfort, rest and a save point to weary travelers.
+
+  - ref: duchess
+    type: room
+    name: "The Duchess' Arms"
+    attributes:
+      DESCRIBE: |-
+        This is the bar next to the main check-in desk. There are some stools, a few seats, and a TV that gets tuned to the best sports out of Charnel, but the commentary is usually drowned out by the lounge music.
+
+  - ref: drasin_spire
+    type: room
+    name: "Drasin Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+
+  - ref: enhasa
+    type: room
+    name: "Drakkenweald - Enhasa"
+    attributes:
+      DESCRIBE: |-
+        Carved from the rock of Grand Convergence's outer Shell, and raised into the skies as a safety measure... or a statement, depending on who you talk to, Drakkenweald's greatest concentration of islands is a lavish momument to the Titans of Commerce's success and power. Much of Drakkenweald is designed for the use of people who are much larger than the average native, constructed with classical styles and patience by exceedingly well-paid artisans as the embodiment of the phrase 'spared no expense'.%r%rThe streets are wide, uncluttered and uncrowded. Though the banks are built into the mountains themselves to be protected as a dragon's hoard (which they literally are, in many cases), the buildings atop them and built elsewhere would be accurately described as 'palaces'. The kind of business deals done here involve the prosperity of nations, can shift economic tides across the other boroughs and make or break individual fortunes as a side effect.%r%rNeedless to say, Drakkenweald businessmen act slowly and with considerable care for the second- and third-order effects of their dealings. No-one wants to make the first bad decision that culminates in recession and be summoned to answer for their misstep by Clan Zahhak. When you stand in the highest room at the top of the tallest tower, it is a mighty long fall from that gilded monument to the ground.
+
+  - ref: space
+    type: room
+    name: "Grand Convergence - Space"
+    attributes:
+      DESCRIBE: |-
+        Above the outermost of Grand Convergence's Shells, the planetoid floats in the midst of the Gap like a speck in its eye, an aberration against the Gap's nonexistence that it cannot snuff out.%r%rThe inhabitants of Drakkenweald float their islands as high as deemed safe, but this judgement leaves a vast amount of clearance between their lofty seats and the actual hazards of the Gap. Near the edge of reality's sway, flocks of Stirge Shards and other flying Unmade can be encountered regularly, a sure sign that you are perilously close to the Gap.%r%rThe grating of Nothingness against Somethingness generates the Gaplight that illuminates the outer Shell with unnerving uniformity, among other things. Spireway paths manifesting in the upper atmosphere can trigger storm formation or auroras, and the gapfoam that Prospectors collect at the risk of exposure to the Gap underpins Grand Convergence's economy and its unique technologies.
+
+  - ref: mint
+    type: room
+    name: "Drakkenweald - The Mint"
+    attributes:
+      DESCRIBE: |-
+        A specially marked and armored floating island containing the technology required to condense the quantum foam harvested from the borders of Gapspace. Not much of the natural structure is visible beneath the bunker-like structure of the Mint or the numerous turrets festooning the island, tracking any object that approaches the island regardless of whether it has authorisation or not.%r%rProspectors dock here to turn in their findings and gain their share of the haul. As one might expect of the local currency printer, security is extremely high and only a very select few are allowed to disembark, even among the patrols assigned to protect the island. Regular exports of processed Gapcrystal Prisms are shipped under similarly heavy guard to the local banks of Drakkenweald to ensure that their vaults remain liquid.
+
+  - ref: nomanisan_island
+    type: room
+    name: "Drakkenweald - Nomanisan Island"
+    attributes:
+      DESCRIBE: |-
+        This distant island is a rather modest affair by Drakkenweald standards, but nonetheless is still an unfathomably lavish display of wealth by the standards of most of Grand Convergence. About a hundred yards across, the heavily warded island is bordered by a ring of precisely-cut stones. The grounds have been patiently formed into an idyllic, if eccentric, garden with some interesting features, such as the unsettlingly lifelike topiary statues of people and animals, a hedge maze whose walls are barely a foot tall, what looks like a squirrel-sized obstacle course, and a pond partly obscured by tall rushes. A sign near the water's edge says: 'Beware Of Goose'.%r%rThe garden in turn surrounds a wizard's tower that resembles a squat lighthouse more than an observatory, or the crown of some vast arcane working. The light operates at regular intervals out of some spiteful desire to annoy the neighbours, perhaps, pointless in a world that is perpetually lit by the void of Gapspace. Presuming you can get close enough to see, the coat of white paint has started flecking off again, revealing patches of an even older coat underneath. The door, flanked by two lanterns, has another sign hanging from it.%r%r'Go Away'
+
+  - ref: gapspace_observatory
+    type: room
+    name: "Drakkenweald - Gapspace Observatory"
+    attributes:
+      DESCRIBE: |-
+        Set upon the highest peak of Drakkenweald is not a palace, but an observatory dome. The Gapspace Observatory is a centerpoint for Gapspace study and a central clearinghouse for the monitoring gear that take readings of space all around Grand Convergence, staffed by an eclectic mixture of people from all walks of life on Grand Convergence who have committed themselves wholeheartedly to the Observatory's role in its defence. They are often the first to be aware of any Unmade attack, and play a vital role in the alert system that runs through every populated Spire. The Spireguard headquarters is also present here, an adjunct of the Observatory and a base of operations to deploy rapidly from, whether through the air to surrounding areas or through the Spire to elsewhere in Grand Convergence.
+
+  - ref: grand_market_initiative_hq
+    type: room
+    name: "Drasin - Grand Market Initiative HQ"
+    attributes:
+      DESCRIBE: |-
+        Built in a large ring around the Spire, the Grand Market Initiative is the organizer of a number of hopeful interdimensional trading groups vying for control and prosperity within the booming interdimensional swap meet that is Grand Convergence. The headquarters itself is not an unbroken ring, but the buildings are all built in an identical, Art Deco style that flaunts the wealth of the Initiative, and reminds everyone who passes between them on the arterial roads leading to and from the Spire who holds the leash on these markets.%r%rIn the innumerable offices of these buildings deals are struck, hands shook, and goods are exchanged every second. The Initiative also assists with the logistics of this grand commerce, as well as security in trying to verify that the goods being sold in Drasin are (mostly) legitimate.
+
+  - ref: grand_bazaar
+    type: room
+    name: "Drasin - Grand Bazaar"
+    attributes:
+      DESCRIBE: |-
+        A street market that consumed an entire section of the district, the Grand Bazaar runs in a thick seam through the main thoroughfare of Drasin, from the Spire out to the very edge of the Plate. Customs are lax but rules strictly enforced, with GMI passing through on regular intervals checking for illegitimate shops. The entire area is a chaotic whirlwind of a place, with shops appearing or disappearing depending on the day. Vicious if non-violent competition breaks out over primary locations, with bright signs and sounds and smells melding into a thick stew that can be difficult to navigate within. The center of the street is relegated to vehicles, but every inch of space is otherwise accounted for.%r%rMore reliable shopping can be found indoors, where the prices are a good deal higher, but so are the sellers' reliability. Merchandise is traded from other worlds or delivered on contract from Delerath or Everendel to stock their shelves, the exotic and novel favoured over the plain and dependable. Fads bloom and fade constantly, a state of affairs mirrored by Drasin itself.%r%rThe fortunes of different parts of Drasin and the Bazaar can be tracked by how well the roads, pathways and infrastructure are kept, since the government here never has enough resources to maintain everything and the maintenance crews are exceedingly corrupt when it comes to prioritising work. Those with less deep pockets are forced to rely on private contractors of less reliable skill, but the baleful eyes of the borough's street clocks are never neglected, providing a basic service anywhere you go in Drasin.
+
+  - ref: interplanetary_ballroom
+    type: room
+    name: "Drasin - Interplanetary Ballroom"
+    attributes:
+      DESCRIBE: |-
+        Supposedly based on the true Interplanetary Ballroom, Convergence's Interplanetary Ballroom has been around longer than anyone can remember. Run by an enigmatic extra-dimensional being known only as The DJ, the Ballroom is the premiere spot in Convergence for music and dance.%r%rThe actual interior of the Interplanetary is frequently redesigned, and you can never be quite sure what you'll find when you walk in, whether a trendy nightclub, an elegant ballroom or a refined concert hall. Whatever the design, the club is always huge, always open and always features exceptional music\; packed with beings from all different worlds and with a bar that can serve whatever you want, the Interplanetary Ballroom is THE place to be in Convergence.
+
+  - ref: golden_road
+    type: room
+    name: "Drasin - The Golden Road"
+    attributes:
+      DESCRIBE: |-
+        A high-speed expanse of reinforced concrete and bitumen, the Golden Road is Grand Convergence's premiere race track, where skill, speed and sheer audacity determine who crosses the finish line first. Built for technology-agnostic competition to the best of the designers' abilities, the Golden Road accomodates everything from street racers to certain mecha, allowing competitors to push their machines to the limit.%r%rTowering stands line the circuit, draped in neon-lit advertisements, sponsorship banners and racing syndicate insignias. The spectacular views are augmented by colossal projection screens with live feeds from cameras throughout the course where the stands can't see the action directly. The circuit itself is composed of numerous sections that can be opened or blocked off to offer a twisting blend of long straights and tight turns, a more forgiving (and sturdy) track for massive machines to clash on, and a long straight that can be converted into a dragstrip.%r%rBut for the nigh-suicidal adrenaline junkies willing to risk everything, the configuration they consider the true Golden Road is a death-defying sequence of sweeping curves, dips and hills, hairpins and chicanes that looks like it belongs in an anime, requiring breakneck speeds and masterful control simply to stay on the track, and not even a Kwik-Save device is guaranteed to save their lives in the quite likely event of a crash.
+
+  - ref: nameless_city
+    type: room
+    name: "Charnel - The Nameless City"
+    attributes:
+      DESCRIBE: |-
+        A mere 'wretched hive of scum and villainy' only starts to describe the unnamed metropolis that sits at the heart of Charnel, a distinct section of the city with gothic iron and black stone architecture that has been deliberately preserved since time immemorial, much like its masters.%r%rThe streets here are often slick from rainfall, but that's far from the only reason to watch your step. The lighting tends to be sickly, and for whatever reason the illumination arrays on the underside of the Second Shell rarely cast their light on Charnel, revealing the borough's decay in full. Most of the time neon signs drench surfaces in pale green or hot pink, emphasising the long shadows between storefronts and making the silent buildings that don't attempt to advertise their presence even more imposing by contrast.%r%rDrawing attention to oneself on the streets is not a good idea, but don't TRY to look like you're not drawing attention to yourself. Walk casual. But briskly.
+
+  - ref: four_winds
+    type: room
+    name: "Charnel - Four Winds"
+    attributes:
+      DESCRIBE: |-
+        The largest clearing house for Fixers - free agents, mercenaries and people who solve problems - in Grand Convergence, the Four Winds is a club situated on the border of the Nameless City and the less hostile outer reaches of the borough. The Four Winds is where anyone who wants to be in Fixer society or to be SEEN in that society gathers, new blood mingles with legends while the drinks and meals are served by Carrie and Susie, a pair of winsome waitresses who handle the floor.%r%rThe Four Winds' decor is more modern than much of Charnel, its current incarnation using industrial decor like grates, sheet metal panelling and chromed accents everywhere the designers could get away with. The booths and bar are lit by cool blue fluorescent lighting, while yellowish-green LED strips are stuck just about everwhere else to banish any shadows.%r%rPrivate rooms for clientele are plentiful and secure. Just don't make a mess of the place or anyone in them.
+
+  - ref: hellpit
+    type: room
+    name: "Charnel - The Hellpit"
+    attributes:
+      DESCRIBE: |-
+        A roughly round stadium of stone and steel, studded with looming towers inscribed with horned skulls. Decorated with actual skulls of many different species, the menacing face of the building leaves no question about what they deal in here.%r%rAside from the open air arena that is its namesake, the Hellpit has many different rings and stages of varying decor. Even small, panelled rooms that allow contests to feel almost intimate, draping a silk-thin veneer of civility over what is at its heart, an affirmation of the oldest principle.%r%rThe Arenamaster's endless stamina for announcing the matches in the main arena is only matched by the crowd themselves. Whispered chants of 'Kar En Tuk' will set the contestants' blood pumping, but the chants never stay whispered, reaching a fever pitch of 'RIP AND TEAR' as blood waters the sands yet again, sanctifying the Hellpit as a haven for unfathomable violence.
+
+  - ref: neutral_ground
+    type: room
+    name: "Charnel - Neutral Ground"
+    attributes:
+      DESCRIBE: |-
+        Built into and atop a hill, the massive structure called Neutral Ground began life as a cathedral, but whatever god or gods were worshipped there have long since withdrawn their blessing. The structure is large enough and riddles the hill it stands atop thoroughly enough that multiple nightclubs and bars have been permitted to operate within it, handling a similar purpose for less exclusive clientele. Neutral Ground itself hosts a near-perpetual rave or less frenzied concerts, but the upper levels are much more heavily guarded, reserved for much more exclusive patrons. With the right connections or an invitation, one can have a (hopefully) brief glance into the world of the Architects.%r%rThe true Neutral Ground is a much quieter place of deliberate contrasts, some as subtle as a brick to the face. Vapourwave pink and blue neon lighting. Monsters profaning a vast, holy sanctuary converted into a restaurant. White and black marble tiling. A strictly enforced neutral territory where the Architects can have a sit-down, so the important work of murder and extortion can continue. As the Architects are slowly ground down by the Titans - the one group they hate more than each other - the margin of patience and tolerance for each other grows razor-thin, but Neutral Ground's sanctity remains absolute. To violate it would be to invite one's destruction at the hands of every other player at the table, without hesitation or mercy.
+
+  - ref: vados_garden
+    type: room
+    name: "Vados' Garden"
+    attributes:
+      DESCRIBE: |-
+        A planetoid floating in space that appears to be an upside down purple pyramid with two segments. A miniature sun, and two mini-moons orbit it to approximate a day-night cycle. They move on the standard 24 hour period. One moon is red, the other is a lunar white. And those affected by such lunar bodies will experience the normal reaction. The flat upper portion of the world is surrounded in a lush forest. Upon it, a giant leafless tree bigger than most mortal cities, centers the platform. Buildings are built into it, including a dojo, many many homes, and other structures. Most of which are vacant unless a visiting Kaio or other Deity is staying over.%r%rThe middle platform, between the upper and lower sections has many bushy plants growing around its parameter but within is a dedicated training arena with fluctuating gravity, temperatures, and alternating magnetic waves. It is here the blood sweat and tears of warriors stain the ground as they strive to achieve perfection. Pushing their limits in the mystic light of the celestial body.
+
+  - ref: dele_spire
+    type: room
+    name: "Delerath Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+
+  - ref: forgeworks
+    type: room
+    name: "Delerath - Forgeworks"
+    attributes:
+      DESCRIBE: |-
+        Several towers lit from within and without by harsh artificial lighting and the intense glow of smelters and forges are the iconic image of Delerath. The Forgeworks is the source of that imagery, as a massive complex of interconnected smelteries that take in raw materials - virgin ores and recycled scrap - to smelt them into usable billets, rods, ingots and many other kinds of stock materials for further work into useful items. The equipment here is loud, heavy, and very hazardous, attracting certain kinds of people like moths to the flame to work here.%r%rIn such a huge complex, there is plenty of room to diversify or specialise, and some operators will do just that, turning out mass-produced castings for weapons or armor, or pursuing niche applications like small runs of magical alloys on commission. If you have a special request, there's someone who can fulfil it here.
+
+  - ref: terrace
+    type: room
+    name: "Delerath - Craftsman's Terrace"
+    attributes:
+      DESCRIBE: |-
+        The local name for the highest point of Delerath, atop the huge towers that house the smelters and heavy industry Delerath is stereotypically known for, Craftsman's Terrace is dominated by those who produce the small goods used in everyday life, from factories to alchemy labs, chairs to basic healing potions.%r%rWhile most goods are imported from Neighbor Worlds, those with specialized skills have set up workshops in the uppermost levels to ply their trade, either creating trade goods or selling directly from storefronts attached to their workshops. "Boomtown" is also a part of the terrace, where the more volatile tinkers reside. The reason for the name becomes quickly apparent, though any intrepid souls who manage to survive detonating their workshop are expected to repair any damage they do.
+
+  - ref: chemworks
+    type: room
+    name: "Delerath - The Chemworks"
+    attributes:
+      DESCRIBE: |-
+        Due to the volatile nature of the products and processes, all bulk chemical producers are contained within a domed structure called the Chemworks. With the potential for one accident to cause problems for everyone who operates there, naturally a guild formed to regulate every facet of operations within the Chemworks.%r%rJust like the Forgeworks, mass production rules the roost, batch cycles or continuous production turning out vast amounts of the chemicals used in every aspect of life on Grand Convergence. The guild of the Chemworks demands every pipe be labeled, every delivery be rigorously inspected and verified, because the real ruler here is paranoia, and it is a demanding master. The layers of the Chemworks are divided like a cake, individual bays assigned as needed. The smell can be absolutely foul, and working here for any significant amount of time tends to have ill effects on people's health, even the Apiax drones.
+
+  - ref: sheffield
+    type: room
+    name: "Delerath - Sheffield"
+    attributes:
+      DESCRIBE: |-
+        Part canal, part natural waterway, the Sheaf winds its way across Delerath by covered channels, fed via storm drains, air filter stations and the numerous factories' wastewater lines. It becomes an open watercourse here, where the reeking effluent is usually downwind of the rest of Delerath. Named for the infamous sewer that the river has become, Sheffield houses a number of foundries specialised in recycling scrap material, flushing the dross and impurities directly into the watercourse.%r%rThe blue-skinned Iron Teeth beavers make their homes along the heavily-polluted river in close-built, utilitarian barracks complexes. They bridge the river at many points with sturdy wood and steel arches, massive waterwheels, and ceramic pumps to pull the 'badwater' through filters and centrifuges, isolating various extracts that they use and trade with other beaver clans. The Iron Teeth themselves are far from innocent when it comes to creating pollution, eschewing Grand Convergence's power grid to run their industrial workshops with steam and internal combustion engines.
+
+  - ref: goz
+    type: room
+    name: "Grid Occupation Zone"
+    attributes:
+      DESCRIBE: |-
+        The magical land of GOZ grows wild and unfettered like a strange cheerful kudzu vine from one of the central logistics hubs in the industrial zones, winding its creepers throughout the rest of Grand Convergence. A blaring storefront of neon and advertising that changes to suit the tastes of the viewer is one of its hallmarks, alongside an endless parade of faceless automated clerks and chipper vending machines.%r%rWhile its little arcades are manifesting all over Grand Convergence, THE Grid Occupation Zone is sandwiched between Delerath and Istamnir, inserting itself into the elevator stop list for your convenience, <CUSTOMER>! A brightly-lit, cheery paradise of booths, shops, malls, dealerships, front desks, back rooms, meeting rooms, appointment rooms, rest rooms and many more!%r%rSure, the location may leave a little to be desired, but who's going to make it and who's going to be stuck faking it with that kind of attitude? After all, when life gives you lemons, you <DATA REDACTED>!
+
+  - ref: siphon_complex
+    type: room
+    name: "Istamnir - Primary Power Siphon Complex"
+    attributes:
+      DESCRIBE: |-
+        The receptacle for the Midnight Sun's energy flows is a large, reinforced facility that looks quite boring, actually. Much of it is built downwards from the ceiling, a circular arrangement of vast wedge-shaped conductors that tame the energy flows from the Midnight Sun and turn them into something usable by the rest of Grand Convergence. The distribution infrastructure is buried behind many layers of systems and bulkheads to insulate it from harm and to protect you from it, should something go catastrophically wrong.%r%rUnfortunately, the original design of Istamnir was never intended to house anything but the Power Siphon, so as the city has grown and the need for vast amounts of energy that could only be safely delivered within Istamnir itself developed, Istamnir has slowly been expanded, new tunnels carved into the rock, and suspended gantries, bridges and other walkways built down into the open space. As long as one checks their tag and strictly limits their direct exposure to the Midnight Sun, everything will be fine.
+
+  - ref: research_centre
+    type: room
+    name: "Istamnir - High-Energy Research Centre"
+    attributes:
+      DESCRIBE: |-
+        Much of the research conducted into Grand Convergence's physics and the nature of its reality, Gapspace and other troubling topics is done here, where the deleterious effects of Gaplight and Gap energy exposure can be minimised.%r%rRobots make up the majority of the workforce here, though the ever-dependable Apiax are also a significant portion. While proposals are submitted through the bureaucracy, the actual work is largely done by these technicians, often involving reconfiguring accelerators and other exotic particle-smashing equipment into new and bizarre configurations.
+
+  - ref: fractal
+    type: room
+    name: "Istamnir - Fractal Exploration Foundation"
+    attributes:
+      DESCRIBE: |-
+        A bizarrely small building for what it contains, the FEF, or Fractal Exploration Foundation holds the secrets of a powerful technology that allows the scientists to create miniature slices of reality, testing all kinds of physical and magical facets within their confines. Access to the technology is always hotly contested as the local scientific community is constantly racing to test their latest theories.%r%rThe systems are hideously expensive in terms of energy, however, making these simulations strictly limited. There has been extensive care taken to upgrade and maintain the technology, especially after several accidents in the recent past resulted in one simulation escaping containment to insert itself into local spacetime.
+
+  - ref: midnight_sun
+    type: room
+    name: "Istamnir - Midnight Sun"
+    attributes:
+      DESCRIBE: |-
+        At the bottom of the large basin Istamnir is built into and across, the Istamnir Spire glows with a steady halo of Gaplight as the most advanced technology in Grand Convergence extracts a steady flow of energy from the Spire directly. Floating panels orbit the Midnight Sun endlessly, maintaining the nanoscale Dyson Sphere's integrity. All craftsdwarfship is of the highest quality.%r%rThe bottom half of Istamnir is a vast open space entirely set aside for the Midnight Sun and its 'minimum safe distance'. Most of the infrastructure down here is built a healthy distance from the Spire to avoid interference anyway, so the only reason to get closer would be to sightsee, and while the coruscating patterns are quite pretty, they tend to have the same effect on one's psyche as a crackling geiger meter.
+
+  - ref: steelsilk
+    type: room
+    name: "Steelsilk Enterprises"
+    attributes:
+      DESCRIBE: |-
+        Steelsilk's primary hangar is the main component of a huge building located in the rear and center of the building. The bay is long and tall enough to take large vehicles or even mecha. Above the whole thing is a crane system that can traverse the entire depth of the bay. Either side is fitting with machinery, tools, diagnostic system and spare parts along with several craft and armours often in various states of repair. the harsh artificial lighting make it easy to see ones work but makes the feeling of one may being inside a giant machine, near the doors at the rear are several hologram units used for design work and other tasks.%r%rTowards the front of the building are the rather mundane-looking offices, which have some promotional material on display. Above on the second floor is the commons living area, along with private rooms for those either living or spending long periods on site.
+
+  - ref: ever_spire
+    type: room
+    name: "Everendel Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside. Signage and Spireguard have been posted to help direct people either towards the Spireways or through the Spire Transport Network to get to their destination, the area holding the same restlessness one might find in an airport.
+
+  - ref: laketown
+    type: room
+    name: "Aurborea - Laketown"
+    attributes:
+      DESCRIBE: |-
+        The largest body of fresh water on Grand Convergence is fed by many rivers, and is a natural location for people to congregate on the First Shell. Laketown itself is built under a large geodesic dome, but only contains a few densely packed buildings. The majority of Laketown's inhabitants are spread out among the densest cluster of dome Farms on the Shell, making the most of the easy access to water and the established foothold against the jungle. Spontaneous predation by wild vegetation isn't /too/ bad here, and the maintenance can be handled between other farming duties.%r%rUnlike the quiet desperation or mistrustful determination of the Red Marsh's inhabitants, the people here are generally cheerful and gregarious. Just don't abuse their good nature and generosity. Everyone is expected to help out in some way, if they're taking advantage of the homesteaders' hospitality.%r%rThe majority of Grand Convergence's food is grown here, whether in Laketown or farther afield. Fruits, vegetables, and grains are all grown inside the dome farms. Animals can also be ranched, though predators are a constant problem for anyone daring enough to let their flocks or herds graze outside. Sometimes they're daring or powerful enough to break in anyway. Still, it proves there's more than one meat source available in Aurborea, if you're feeling up to it.
+
+  - ref: hotline
+    type: room
+    name: "Aurborea - The Hotline"
+    attributes:
+      DESCRIBE: |-
+        Spare a thought for the ranger who has to manage Aurborea's lively, occasionally murderous, and exceedingly fast-growing forests. Beyond the reach of Laketown and the borderstones that mark the edges of its civilising influence on the landscape, a buffer zone must be ruthlessly maintained against the encroachment of plantlife. The Hotline is that zone, constantly patrolled and maintained by the foresters' guild.%r%rDespite their efforts, patches of bracken, kudzu and other fast-growing weeds regularly establish footholds in the repeatedly burned and hard-packed dirt. Larger burnbacks are used sparingly within the Hotline for fear of the wind turning, but the incorrigible Emberpelts will happily venture past the border to pacify the jungle directly.%r%rThe Emberpelts are some of the more 'enthusiastic' members of the guild, dark red and sooty-coated beavers who channel their obsession with the flame into beating back the jungle with equal violence. They build with more adobe and metal than wood, and only grudgingly maintain the flood control structures built by their Folktail cousins to prevent flash floods sweeping the broad plains of Laketown. Their true passion is and always will be putting the Aurborean jungle to the torch. Praise zOrg and pass the flamethrowers.
+
+  - ref: snarl
+    type: room
+    name: "Aurborea - The Snarl"
+    attributes:
+      DESCRIBE: |-
+        Past Laketown's borders, past the Hotline, even past the outer marches of Aurborea's untamed jungle lies a region where the atmosphere takes a shift for the more nakedly savage. The Snarl is a particularly dense tangle of growth deep in Aurborea that has become a twisting, labyrinthine warren of life.%r%rThis interconnected mass of root, bramble, branch and vine is particularly resistant to damage, growing back all too quickly after each attempt to cut it back or burn it out (much to the Emberpelts' annoyance) and with unpredictable results, forming new and esoteric pathways each time someone attempts to damage it. The place boils and teems with life, dozens of species jostling for space and all too willing to supplement their diet with whatever happens to disturb them. Several attempts have already been made to clean the Snarl, but it always returns in a matter of days. The growth cannot be said to be malignant in nature, even after multiple cleansings, and its consistent size and changing panoply of creatures make it a common testing ground for hunters and other travelers.%r%rAurborea provides a constant influx of food and organic resources for Grand Convergence, often bringing life to places that could otherwise not sustain it. Harvesting those resources tends to be a constant and ever-shifting challenge however, as many of the plants let alone the animals are perfectly happy to use any available resource, including blood, to supplement their diet. Wild mutations are commonplace under the ceaseless glare of Gapspace, ensuring that the creatures that evolve to flourish here continue to advance in ways that keep hunters on their toes, with their weapons sharp and guns warm.
+
+  - ref: recovery
+    type: room
+    name: "Everendel - The Roads Of Recovery"
+    attributes:
+      DESCRIBE: |-
+        A long, sprawling complex dedicated towards the healing of any disease or biological malady one can imagine and many that openly defy description. The Road of Recovery also refers to the many individual hospitals and clinics placed within it.%r%rThe entire area is part of the 'front' side of the Everendel plate, carefully shaped to provide as much of a universally pleasant experience as possible. The Everen seek to take in anyone who wishes assistance in their recovery, though their methodologies are sometimes strange to those who receive them. The Everen do not coerce. That would be against the health of the patient. They do not even insist. They simply offer.
+
+  - ref: academy
+    type: room
+    name: "Everendel - Academy Of Domestic Arts"
+    attributes:
+      DESCRIBE: |-
+        The Academy is the center of Everen dedication to their craft. It is where they develop new treatment protocols and apply the most complex of their alterations, endlessly striving to advance the depth and complexity of their knowledge of life itself. The ADA is considered the crown jewel of Everen culture, showing much of the true Everen aesthetic and displaying many of their finest achievements.%r%rThe location is, to put it mildly, exceptionally alien to most Travelers. The entire building is alive, crafted from products sourced by the different disciplines of their craft. Gold and ivory feature prominently in sweeping, organic arcs, many ridges built up over decades of careful husbandry. The strange and valued creations of the Everen are commonplace here, and those who are greatly trusted and show an aptitude may, in time, even be able to secure an invitation to begin learning alongside them, though such things are extremely rare.
+
+  - ref: tears_lake
+    type: room
+    name: "Apiaxtlan - Thousand Tears Lake"
+    attributes:
+      DESCRIBE: |-
+        One of the greatest engineering feats of the Apiax at large was to design a method to capture freshwater throughout the surrounding Plates and collect it in a central reservoir. This large artificial lake is the result, connected directly to the Spire to allow aquatic beings and ships to travel as they please. A wide circle of different ports allow ships of different sizes and styles to dock. The collection system above results in what appears to be eternal rain falling into the reservoir, lending itself to the name.%r%rThe lower levels of Apiaxtlan form the support structures for the docking area, lending a much more open feel thanks to the inevitable mingling of cultures and maritime traditions. Aquatic races are allowed to build homes in the lake if they wish, though bureaucratic measures are heavy and residents are monitored quite carefully to make sure they do not contaminate the waters.
+
+  - ref: shore
+    type: room
+    name: "Apiaxtlan - Shore"
+    attributes:
+      DESCRIBE: |-
+        Lower Apiaxtlan, abutting Thousand Tears Lake, is a melting pot of cultures like any seaport of significant size. The nature of the Apiaxtlan Spire and the cross-dimensional traffic it brings inevitably guarantees that this port is even livelier than most. It also means it is /livelier/ than most, with pirates making port next to merchants or a privateer, fights are inevitable even under the strict neutrality policy practiced at port, leading to plenty of volunteers for the Apiax General Corrections program.%r%rA large part of the trade to and from Grand Convergence comes through this port, entailing plenty of dock work and logistics management, most of it occurring within squat, functional buildings built, again, by the Apiax. Some trade goes to Delerath via rail, some of it heads back out to the lake, destined for the First, or more usually, Second Shell, entailing a longer path to get the goods where they need to go.
+
+  - ref: plaza
+    type: room
+    name: "Apiaxtlan - The Plaza"
+    attributes:
+      DESCRIBE: |-
+        Upper Apiaxtlan is dominated by the Apiax heirarchy, dictating everything about this section of Apiaxtlan without compromises over certain issues such as the street layout and the function of certain areas. Small ball courts and general training areas regularly dot the district, free for anyone's use, including the Apiax themselves. Friendly competition is welcome, even encouraged in these cross-caste locales. Signs are hung on certain walls next to small holes, attended by workers who provide trade or assistance when called upon.%r%rThe streets are kept scrupulously clean by the workers, and water features are very prominent in the architecture, emphasising the Apiax's connection with water and making artwork out of simple functional installations. Bright decoration adorns many of these spaces and tools, giving them a flair and cheerful colour that the much more sedate Everen wouldn't, and probably can't match.
+
+  - ref: city_hive
+    type: room
+    name: "Apiaxtlan - City-Hive Entrance"
+    attributes:
+      DESCRIBE: |-
+        While Apiax follow their interests and can be found everywhere in GC, they are most strongly associated with their nexus in Apiaxtlan. While friendly and welcoming, few outsiders ever visit the inner reaches of the city, considered very unpleasant for anyone who isn't an Apiax. The tunnels are disorienting, pitch black and terribly hot. They are extremely wide but a little too short for a normal human to travel, following a logic only the Apiax can understand.
+
+  - ref: corrections
+    type: room
+    name: "Apiaxtlan - General Corrections"
+    attributes:
+      DESCRIBE: |-
+        While the Oubliette in Bin Agal is reserved for dangerous prisoners, General Corrections handles sentences for most of the petty criminals and general population in Grand Convergence. Rather than concentrating them all in a single superblock, jails and prisons are spread out among the industrial districts and settling ponds to ease the risk of a jailbreak.%r%rThe Apiax rehabilitation program ensures prisoners are doing something useful for the city during their stay. While a variety of basic maintenance or recycling labours are carried out by prisoners in the long, high-roofed factories, the most notorious duty they handle is cleaning the sewer pipes and wastewater treatment systems alongside the drones. 'Down the Pipes' is common slang for this unpleasant fate, but General Corrections has no shortage of street-sweepers either and is overall one of the better-kept districts of Grand Convergence.
+
+  - ref: pipeworks
+    type: room
+    name: "Apiaxtlan - Water Treatment And Pipeworks"
+    attributes:
+      DESCRIBE: |-
+        A twisty maze of pipes and aqueducts built into and over the stonework of Apiaxtlan. This sprawling second stage of water treatment systems after General Corrections started out as an orderly series of channels and floodgates cut with painstaking precision into the terraces, but has since grown to have more than a passing resemblance to the Snarl.%r%rThe Folktails, a cheerful clan of earthy-skinned beavers, build their homes, windmills and waterwheels into the landscape, creaking wooden axles transmitting power to their workshops. Most of the floodgates and other water management tools are made of treated wood brought down from Aurborea, per their preferences, and they are constantly producing replacement components for the Apiax-designed systems.
+
+  - ref: lost_spire
+    type: room
+    name: "Lost Spire"
+    attributes:
+      DESCRIBE: |-
+        The interior of each Spire is strange and somewhat abstract. Glowing conduits run through walkways and pillars of alien material, the internal space of the Spire much larger than the outside.%r%rThe Lost Spire is different from the others. Few people travel through this Spire and the ones who do, often do so quickly. There is a sense of disrepair and age here that is approaching, but not quite abandonment. The seemingly eternal nature of the Spire seems to endure, but the lack of bustling crowds and freight tends to lend itself to emphasize the immense emptiness within.%r%r... But are you really alone?
+
+  - ref: red_marsh
+    type: room
+    name: "The Quiet - Red Marsh"
+    attributes:
+      DESCRIBE: |-
+        Where Aurborea is a vicious struggle for primacy between macrofauna, the jungle and the hunters who keep civilisation's foothold firmly established on the First Shell, the Red Marsh is a much more patient field of battle. Indeed, the literal marsh itself has been slowly overrunning old ruins, swallowing the buildings and trappings of civilisations long passed from memory.%r%rMost of the grass and other plants have at least a tinge of red, but red or not, many plants have at least some interesting uses, and very potent reagents can be found easily, obtained from the flesh of beasts and rarest of all, scavenged from the ruins that are occasionally released from the boggy ground for a time before sinking again.%r%rThe homesteads of the living tend to be insular, very tight-knit communities who are not precisely hostile to outsiders, but always wary of them. Trust is precious, and not easily earned.
+
+  - ref: aithreachas
+    type: room
+    name: "The Quiet - Aithreachas"
+    attributes:
+      DESCRIBE: |-
+        One of the largest and most well-known tethers to stability in the Red Marsh, Aithreachas is a silver mangrove tree the size of a mansion, bearing many scars of violence and runes carved into its wood.%r%rPredators avoid the area around the tree, making it a safe haven from the natural hazards of the borough. Like any haven in a dangerous land, it has become venerated by the locals, who have built shrines around the base of Aithreachas and hold ceremonies and festivals under its branches, reinforcing wild animals' preference to keep their distance from the tree.
+
+  - ref: grendith_cross
+    type: room
+    name: "The Quiet - Grendith Cross"
+    attributes:
+      DESCRIBE: |-
+        The largest settlement in the Red Marsh, where bounties are plentiful and trade is second only to the Farmer's Market one shell below. The present version of Grendith Cross is built on the bones of an earlier settlement that collapsed after the Spire connection failed. Today, the partially flooded buildings are used as foundations, build upon and reworked into livable structures.%r%rThe city has been divided into rings, and only the outermost one, the Travelers' Ward, is accessible to outsiders. The greater safety of Grendith Cross, compared to smaller homesteads out in the wilderness, only extends so far before the natives revert to old habits. Still, as tight-lipped as they can be, rumours have gradually slipped out that fear and paranoia are slowly strangling the city, whispers that the town's warding silverwood tree has died and it is only a matter of time before cataclysm claims the settlement again.
+
+  - ref: visitors_center
+    type: room
+    name: "The Desolation - Visitor's Center"
+    attributes:
+      DESCRIBE: |-
+        A long abandoned complex made from the shells of giant beasts, the bones of factories and the wreckage of train stations, military outposts, barricades and other detritus that have accumulated around the Spire. Old quarantine banners still hang on some of the buildings. Graffiti, half finished wards of protection and gang symbols layer the walls.%r%rAs do clawmarks and scorching from plasma fire. This is not just a decaying urban skeleton, and like any untamed land, signs of life bring predators. Over time the complex has been turned into a maze of barricades, staircases and boarded up doors that has no particular rhyme or reason. Some of these doors open onto nooks of relative safety, some of them open to blank walls. It is all too easy to find one that leads /elsewhere/, though, and you may spend a minute or two walking down a weirdly long corridor before you realise you're in the Backrooms.%r%rOutside the Center, the Desolation is a more typical vision of post-apocalyptic urban decay. Ruined and collapsing buildings, cracked roads, abandoned vehicles. Arid scrubland is gradually reclaiming the city, in bitter conflict with the creeping patches of cracked soil that gleam with a bluish glow at night, trying to push in towards the Spire.
+
+  - ref: broken_highway
+    type: room
+    name: "The Desolation - Broken Highway"
+    attributes:
+      DESCRIBE: |-
+        The buildings quickly thin out the further you get from the Visitor's Center, collapsed piles of rubble and cracked foundations growing weeds. There are more fences still standing than buildings as you reach the outskirts of 'town' and get to see what the Desolation really looks like.%r%rWhile the highway is dilapidated, broken up and full of potholes, it is at least a normal kind of decay. Rotted-out husks of cars have been pushed aside to clear the road, allowing for a clear path to the Visitors' Center. The metal stalks of the Withering encroach on the highway, but have not choked off this last lifeline for Cerise, the last living town still standing in the Desolation. Travellers and the town inhabitants are very vigilant about beating the relentless growth back. Doing this makes no headway, but doing nothing would guarantee Cerise's isolation. Even as lacking as their trust is in the rest of Grand Convergence, they are not willing to let go of the rope.
+
+  - ref: cerise
+    type: room
+    name: "The Desolation - Cerise"
+    attributes:
+      DESCRIBE: |-
+        Close to the edge of the Borough, the last sign of any kind of civilisation is Cerise, the most populous, and dangerous, settlement on the plate. On the outskirts is a big friendly sign built from hammered-out scrap taken from some ancient war machine. Great corroded gashes have weathered the surface, making the words illegible. Little is known about how Cerise came to be. It has all the comforts and amenties of civilisation, but everything, from buildings and signs to neatly manicured trees, grass and shrubs, is a careful facsimile made in glass and scrap metal. It has a peculiar Art Deco aesthetic, but dissonant in certain factors.%r%rThere are no reflective surfaces. Every statue, book, picture and street sign has been mutiliated into faceless oblivion by scratch marks. The town has a washed out quality to it, muted colors and cracked pavement blending into a muddy sameness save for garish red highlights.%r%rDespite the Withering's best efforts, Cerise is one of the few remaining shelters from its encroachment, bustling with activity, though violence is always simmering shallowly beneath the surface. It's a crowded camp of scavenger gangs, fanatics, smugglers, mages, necromancers and the insane. It's also the location of the Farmer's Market, the largest black market in all of Grand Convergence and a powerful dimensionally transcendant realm accessed from a cul-de-sac called Harvest Circle. Not that any signs could tell you that.
+
+  - ref: withering
+    type: room
+    name: "The Desolation - The Withering"
+    attributes:
+      DESCRIBE: |-
+        Away from the greatest redoubts of life in the borough, a palpable malice begins to take hold in the atmosphere. Moving through the wilderness from the Visitors' Center past abandoned farms still crewed by dutiful automata, life begins to feel /unwelcome/, especially in areas where the withered soil cracks, an unhealthy blue glow rising from the cursed earth. Razor sharp stalks of metal vaguely resembling corn grow throughout and around these areas. Whether they are a cause or an effect is hard to say.%r%rIn some places, aspects of physics have broken down entirely. The most obvious of these are grisly tableaus of stranded Travellers and frozen moments of rain, or collapsing rockslides, slices of time that could be plucked out of the air and put in a painting. Something is killing the Desolation, and the death is being drawn out in an agonisingly painful process.
+
+  - ref: backrooms
+    type: room
+    name: "The Desolation - Backrooms"
+    attributes:
+      DESCRIBE: |-
+        The Backrooms stretch like an intricate web from the Visitor Center to ruined complexes and doors outside of what should be 'normal' spacetime in the Visitors' Center. Most of it has been destroyed, but pieces of the area can still be accessed accidentally, or with special keys left behind by the previous tenants.%r%rThe rules of reality are stretched thin in these liminal spaces, endless twisting, turning hallways, inflicting damage on gravity, space and time. You do not belong here. No-one belongs here, not even the things that call it home, but there are still opportunities to be found, if one dares to remove secret texts, weapons or artifacts they are fortunate enough to find. If you trust them.%r%rPaths that are sufficiently mapped to be reliable routes can be as precious as any tangible thing, providing secret ways between many places on Grand Convergence, regardless of the dangers inherent in relying on this weird space.
+
+  - ref: oasis
+    type: room
+    name: "The Skorch - Oasis"
+    attributes:
+      DESCRIBE: |-
+        A small locus of respite from the chaotic nature of the Skorch, possibly protected by the Spire's power, this mesa is not especially large, having a roughly circular shape and being circled at the edges by sandstone walls engraved with runes and symbols in various languages, most of them lost to time. Compacted clay and dirt covers most of the rocky outcropping, but a few familiar-looking stalks of metal are clustered around the few ruins up here.%r%rCaution is advised when approaching the gaps between the engraved walls, as the ground rapidly gives way to a long drop to the floor of the desert on three sides, and a steep, broken path on the fourth to get down by more survivable means.%r%rA paraglider would come in handy here. Or wings. Or a jetpack. Or...
+
+  - ref: shifting_sands
+    type: room
+    name: "The Skorch - Shifting Sands"
+    attributes:
+      DESCRIBE: |-
+        The largest distinct region of the Skorch is the Shifting Sands, named for the rolling dunes that...well, sometimes roll like ocean waves. When the stormsurges overtake this region, the sand can become a roiling ocean. Surviving a stormsurge unprepared is a lifetime experience. The sane, the greedy and the prepared will hunker down at Oasis, inside exposed Vault chambers or at the borders of this zone, waiting for the surge to run out of power and die down.%r%rThese are the times when a different kind of chaos erupts, as the nomadic natives and harvesters from other boroughs of Grand Convergence race inwards in skiffs, hovercraft and other vehicles to scoop up and filter the rare, potential dangerous grains of materials spontaneously generated by the stormsurge. They will compete with each other, and the gigapedes and other lifeforms hungry to devour what Prospectors see as their payday.%r%rOne could try hunting a gigapede instead, of course. One might also search for an unearthed entrance to Gobos, the fabled dead technocity said to lie beneath the Godgraves. Both likely have about the same risk/reward ratio.
+
+  - ref: great_sandy_waste
+    type: room
+    name: "The Skorch - Great Sandy Waste"
+    attributes:
+      DESCRIBE: |-
+        To the north of the Shifting Sands there are the Wastes, a dramatically different terrain of rising hills and falling valleys. Hardy vegetation can be found here, but not much of it, certainly not enough to sustain most of the creatures that live in the Skorch, who prefer feasting on the exotic metals and other matter created by the stormsurges. A clear hint to their origins.%r%rThe valleys barely provide a respite from the stagnant heat of the Skorch, yet the Chorus always lingers in the northern zone of the borough.
+
+  - ref: chorus
+    type: room
+    name: "The Skorch - The Chorus"
+    attributes:
+      DESCRIBE: |-
+        The largest nomad community takes their oasis with them as they travel, using a limited terraforming technology combined with storm conduits that seem more resilient to the storm's predations. They claim a significant portion of the Great Sandy Wastes as their territory, but will mostly tolerate incursions from outsiders, so long as they don't overstay their welcome at their campsites.%r%rWhen they aren't out scouring the surface for resources, the Chorus will travel between the handful of subterranean refuges they've dug out, taken over or pacified themselves where they store precious water and use it to grow edible crops. These places are precious for their survival, and being permitted inside one is a great privilege indeed.
+
+  - ref: godgraves
+    type: room
+    name: "The Skorch - Godgraves"
+    attributes:
+      DESCRIBE: |-
+        The center of the Skorch is the 'eye of the storm'. Abnormally calm just feet from the border of the vortex, the Godgraves are a massive monument carved with vibrant images and text, possibly out of a single titanic chunk of stone. The stories and living sagas of many Worlds and cultures have somehow been recorded here, and the images can spring to life at the slightest touch, manifesting wonders or monsters in equal measure.%r%rAt the heart of the Godgraves is the font of creation that has locked the borough into its current state - a storm of boundless energy flowing up and out from an artifact warped by time and damage, constantly animating and forming new life like an immune system reaction gone out of control. Mercifully, most of these forms are short-lived. The ones that were not... well, you probably had to deal with them on the way in.
+
+  - ref: blank_memorial
+    type: room
+    name: "The Skorch - Blank Memorial"
+    attributes:
+      DESCRIBE: |-
+        Embedded in the wall of sandstone on the south-western edge of the borough is a rectangular block of corroded scrap metal, an obelisk of interlock pieces of scrap metal that seem to have just...flowed through each other. A flimsy-looking blue tag that will not come off reads 'Hi! My name is ___' in a jaunty, eye-wateringly white font.%r%rThe Blank Memorial has not yielded up its secrets to anyone that has tried to discover them, and the obelisk is mainly a landmark now, for those coming from or heading to the Skorch via the accessible pass cut through the range that separates it from Delerath, the borough that so generously donates most of its waste heat to the desert.
+
+  - ref: medjai_base
+    type: room
+    name: "MEDJAI Base"
+    attributes:
+      DESCRIBE: |-
+        Descending down from the surface on a massive inclined elevator designed for moving heavy equipment the view opens up into a truly cavernous hangar. At the bottom of the elevator was a number of tracks that led to various paddocks aligned on either side of the hangar. They allowed for equipment to be moved to deployment without the need for tugs and the like. Instead the entire floor that the machine was on would simply be moved and positioned on the elevator to be brought up to the surface.%r%rThe walls and ceilings had a vaguely crystalline appearance to them, but cut and polished to an almost metallic finish. Several of the paddocks were already occupied with mecha and transport craft, the whole area abuzz with activity as maintenance work was carried out around the clock. Several gantries and walk-ways extended along the upper levels of the hangars, letting people move through the facility wihout getting caught in the way of any machine that was about to be sent out on deployment.%r%rNear the back of the hangar was another elevator that led into the rest of the facility proper.
+
+  - ref: spireways_binagal
+    type: exit
+    name: "Bin Agal;B"
+    location: "{{spireways}}"
+    destination: "{{bin_spire}}"
+
+  - ref: spireways_drasin
+    type: exit
+    name: "Drasin;D1"
+    location: "{{spireways}}"
+    destination: "{{drasin_spire}}"
+
+  - ref: spireways_delerath
+    type: exit
+    name: "Delerath;D2"
+    location: "{{spireways}}"
+    destination: "{{dele_spire}}"
+
+  - ref: spireways_everendel
+    type: exit
+    name: "Everendel;E"
+    location: "{{spireways}}"
+    destination: "{{ever_spire}}"
+
+  - ref: spireways_lost
+    type: exit
+    name: "Lost;LS"
+    location: "{{spireways}}"
+    destination: "{{lost_spire}}"
+
+  - ref: bin_spire_spireway
+    type: exit
+    name: "Spireway;S"
+    location: "{{bin_spire}}"
+    destination: "{{spireways}}"
+
+  - ref: bin_spire_secondshell
+    type: exit
+    name: "Second Shell;2"
+    location: "{{bin_spire}}"
+    destination: "{{upper_district}}"
+
+  - ref: upper_district_vc
+    type: exit
+    name: "VC;V"
+    location: "{{upper_district}}"
+    destination: "{{vales_cafe}}"
+
+  - ref: upper_district_exp
+    type: exit
+    name: "EXP;EX"
+    location: "{{upper_district}}"
+    destination: "{{wildrose}}"
+
+  - ref: upper_district_ascap
+    type: exit
+    name: "ASCAP;AS"
+    location: "{{upper_district}}"
+    destination: "{{duchess}}"
+
+  - ref: upper_district_south
+    type: exit
+    name: "South;S"
+    location: "{{upper_district}}"
+    destination: "{{council}}"
+
+  - ref: upper_district_west
+    type: exit
+    name: "West;W"
+    location: "{{upper_district}}"
+    destination: "{{precinct}}"
+
+  - ref: upper_district_north
+    type: exit
+    name: "North;N"
+    location: "{{upper_district}}"
+    destination: "{{old_town}}"
+
+  - ref: upper_district_inwards
+    type: exit
+    name: "Inwards;I"
+    location: "{{upper_district}}"
+    destination: "{{bin_spire}}"
+
+  - ref: precinct_east
+    type: exit
+    name: "East;E"
+    location: "{{precinct}}"
+    destination: "{{upper_district}}"
+
+  - ref: council_east
+    type: exit
+    name: "East;E"
+    location: "{{council}}"
+    destination: "{{stage}}"
+
+  - ref: council_north
+    type: exit
+    name: "North;N"
+    location: "{{council}}"
+    destination: "{{upper_district}}"
+
+  - ref: stage_west
+    type: exit
+    name: "West;W"
+    location: "{{stage}}"
+    destination: "{{council}}"
+
+  - ref: old_town_theatre
+    type: exit
+    name: "Theatre;LS"
+    location: "{{old_town}}"
+    destination: "{{lantern}}"
+
+  - ref: old_town_north
+    type: exit
+    name: "North;N"
+    location: "{{old_town}}"
+    destination: "{{temple_circle}}"
+
+  - ref: old_town_east
+    type: exit
+    name: "East;E"
+    location: "{{old_town}}"
+    destination: "{{gallows}}"
+
+  - ref: old_town_south
+    type: exit
+    name: "South;S"
+    location: "{{old_town}}"
+    destination: "{{upper_district}}"
+
+  - ref: old_town_oubliette
+    type: exit
+    name: "Oubliette;O"
+    location: "{{old_town}}"
+    destination: "{{oubliette}}"
+
+  - ref: old_town_court
+    type: exit
+    name: "Court;GC"
+    location: "{{old_town}}"
+    destination: "{{courthouse}}"
+
+  - ref: lantern_out
+    type: exit
+    name: "Out;O"
+    location: "{{lantern}}"
+    destination: "{{old_town}}"
+
+  - ref: temple_circle_south
+    type: exit
+    name: "South;S"
+    location: "{{temple_circle}}"
+    destination: "{{old_town}}"
+
+  - ref: temple_circle_inwards
+    type: exit
+    name: "Inwards;I"
+    location: "{{temple_circle}}"
+    destination: "{{defunct_spire}}"
+
+  - ref: defunct_spire_out
+    type: exit
+    name: "Out;O"
+    location: "{{defunct_spire}}"
+    destination: "{{temple_circle}}"
+
+  - ref: oubliette_out
+    type: exit
+    name: "Out;O"
+    location: "{{oubliette}}"
+    destination: "{{old_town}}"
+
+  - ref: courthouse_out
+    type: exit
+    name: "Out;O"
+    location: "{{courthouse}}"
+    destination: "{{old_town}}"
+
+  - ref: gallows_leave
+    type: exit
+    name: "Leave"
+    location: "{{gallows}}"
+    destination: "{{bin_spire}}"
+
+  - ref: gallows_west
+    type: exit
+    name: "West;W"
+    location: "{{gallows}}"
+    destination: "{{old_town}}"
+
+  - ref: vales_cafe_out
+    type: exit
+    name: "Out;O"
+    location: "{{vales_cafe}}"
+    destination: "{{upper_district}}"
+
+  - ref: wildrose_out
+    type: exit
+    name: "Out;O"
+    location: "{{wildrose}}"
+    destination: "{{upper_district}}"
+
+  - ref: duchess_out
+    type: exit
+    name: "Out;O"
+    location: "{{duchess}}"
+    destination: "{{upper_district}}"
+
+  - ref: drasin_spire_firstshell
+    type: exit
+    name: "First Shell;1"
+    location: "{{drasin_spire}}"
+    destination: "{{enhasa}}"
+
+  - ref: drasin_spire_secondshell
+    type: exit
+    name: "Second Shell;2"
+    location: "{{drasin_spire}}"
+    destination: "{{grand_market_initiative_hq}}"
+
+  - ref: drasin_spire_thirdshell
+    type: exit
+    name: "Third Shell;3"
+    location: "{{drasin_spire}}"
+    destination: "{{nameless_city}}"
+
+  - ref: drasin_spire_spireway
+    type: exit
+    name: "Spireway;S"
+    location: "{{drasin_spire}}"
+    destination: "{{spireways}}"
+
+  - ref: enhasa_up
+    type: exit
+    name: "Up;U"
+    location: "{{enhasa}}"
+    destination: "{{space}}"
+
+  - ref: enhasa_north
+    type: exit
+    name: "North;N"
+    location: "{{enhasa}}"
+    destination: "{{mint}}"
+
+  - ref: enhasa_southwest
+    type: exit
+    name: "Southwest;SW"
+    location: "{{enhasa}}"
+    destination: "{{nomanisan_island}}"
+
+  - ref: enhasa_down
+    type: exit
+    name: "Down;D"
+    location: "{{enhasa}}"
+    destination: "{{gapspace_observatory}}"
+
+  - ref: enhasa_in
+    type: exit
+    name: "In;I"
+    location: "{{enhasa}}"
+    destination: "{{drasin_spire}}"
+
+  - ref: space_garden
+    type: exit
+    name: "Garden;VG"
+    location: "{{space}}"
+    destination: "{{vados_garden}}"
+
+  - ref: space_down
+    type: exit
+    name: "Down;D"
+    location: "{{space}}"
+    destination: "{{enhasa}}"
+
+  - ref: mint_south
+    type: exit
+    name: "South;S"
+    location: "{{mint}}"
+    destination: "{{enhasa}}"
+
+  - ref: nomanisan_island_northeast
+    type: exit
+    name: "Northeast;NE"
+    location: "{{nomanisan_island}}"
+    destination: "{{enhasa}}"
+
+  - ref: gapspace_observatory_up
+    type: exit
+    name: "Up;U"
+    location: "{{gapspace_observatory}}"
+    destination: "{{enhasa}}"
+
+  - ref: grand_market_initiative_hq_north
+    type: exit
+    name: "North;N"
+    location: "{{grand_market_initiative_hq}}"
+    destination: "{{grand_bazaar}}"
+
+  - ref: grand_market_initiative_hq_in
+    type: exit
+    name: "In;I"
+    location: "{{grand_market_initiative_hq}}"
+    destination: "{{drasin_spire}}"
+
+  - ref: grand_bazaar_ballroom
+    type: exit
+    name: "Ballroom;B"
+    location: "{{grand_bazaar}}"
+    destination: "{{interplanetary_ballroom}}"
+
+  - ref: grand_bazaar_east
+    type: exit
+    name: "East;E"
+    location: "{{grand_bazaar}}"
+    destination: "{{golden_road}}"
+
+  - ref: grand_bazaar_south
+    type: exit
+    name: "South;S"
+    location: "{{grand_bazaar}}"
+    destination: "{{grand_market_initiative_hq}}"
+
+  - ref: interplanetary_ballroom_out
+    type: exit
+    name: "Out;O"
+    location: "{{interplanetary_ballroom}}"
+    destination: "{{grand_bazaar}}"
+
+  - ref: golden_road_out
+    type: exit
+    name: "Out;O"
+    location: "{{golden_road}}"
+    destination: "{{grand_bazaar}}"
+
+  - ref: nameless_city_bar
+    type: exit
+    name: "Bar;FW"
+    location: "{{nameless_city}}"
+    destination: "{{four_winds}}"
+
+  - ref: nameless_city_arena
+    type: exit
+    name: "Arena;A"
+    location: "{{nameless_city}}"
+    destination: "{{hellpit}}"
+
+  - ref: nameless_city_west
+    type: exit
+    name: "West;W"
+    location: "{{nameless_city}}"
+    destination: "{{neutral_ground}}"
+
+  - ref: nameless_city_in
+    type: exit
+    name: "In;I"
+    location: "{{nameless_city}}"
+    destination: "{{drasin_spire}}"
+
+  - ref: four_winds_out
+    type: exit
+    name: "Out;O"
+    location: "{{four_winds}}"
+    destination: "{{nameless_city}}"
+
+  - ref: hellpit_out
+    type: exit
+    name: "Out;O"
+    location: "{{hellpit}}"
+    destination: "{{nameless_city}}"
+
+  - ref: neutral_ground_east
+    type: exit
+    name: "East;E"
+    location: "{{neutral_ground}}"
+    destination: "{{nameless_city}}"
+
+  - ref: vados_garden_space
+    type: exit
+    name: "Space;S"
+    location: "{{vados_garden}}"
+    destination: "{{space}}"
+
+  - ref: dele_spire_spireway
+    type: exit
+    name: "Spireway;S"
+    location: "{{dele_spire}}"
+    destination: "{{spireways}}"
+
+  - ref: dele_spire_thirdshell
+    type: exit
+    name: "Third Shell;FW"
+    location: "{{dele_spire}}"
+    destination: "{{forgeworks}}"
+
+  - ref: dele_spire_thirdshell_ms
+    type: exit
+    name: "Third Shell;MS"
+    location: "{{dele_spire}}"
+    destination: "{{midnight_sun}}"
+
+  - ref: forgeworks_steelsilk
+    type: exit
+    name: "Steelsilk;ST"
+    location: "{{forgeworks}}"
+    destination: "{{steelsilk}}"
+
+  - ref: forgeworks_up
+    type: exit
+    name: "Up;U"
+    location: "{{forgeworks}}"
+    destination: "{{terrace}}"
+
+  - ref: forgeworks_west
+    type: exit
+    name: "West;W"
+    location: "{{forgeworks}}"
+    destination: "{{chemworks}}"
+
+  - ref: forgeworks_down
+    type: exit
+    name: "Down;D"
+    location: "{{forgeworks}}"
+    destination: "{{goz}}"
+
+  - ref: forgeworks_in
+    type: exit
+    name: "In;I"
+    location: "{{forgeworks}}"
+    destination: "{{dele_spire}}"
+
+  - ref: terrace_down
+    type: exit
+    name: "Down;D"
+    location: "{{terrace}}"
+    destination: "{{forgeworks}}"
+
+  - ref: chemworks_south
+    type: exit
+    name: "South;S"
+    location: "{{chemworks}}"
+    destination: "{{sheffield}}"
+
+  - ref: chemworks_east
+    type: exit
+    name: "East;E"
+    location: "{{chemworks}}"
+    destination: "{{forgeworks}}"
+
+  - ref: sheffield_north
+    type: exit
+    name: "North;N"
+    location: "{{sheffield}}"
+    destination: "{{chemworks}}"
+
+  - ref: goz_up
+    type: exit
+    name: "Up;U"
+    location: "{{goz}}"
+    destination: "{{forgeworks}}"
+
+  - ref: goz_down
+    type: exit
+    name: "Down;D"
+    location: "{{goz}}"
+    destination: "{{siphon_complex}}"
+
+  - ref: siphon_complex_up
+    type: exit
+    name: "Up;U"
+    location: "{{siphon_complex}}"
+    destination: "{{goz}}"
+
+  - ref: siphon_complex_west
+    type: exit
+    name: "West;W"
+    location: "{{siphon_complex}}"
+    destination: "{{research_centre}}"
+
+  - ref: siphon_complex_down
+    type: exit
+    name: "Down;D"
+    location: "{{siphon_complex}}"
+    destination: "{{midnight_sun}}"
+
+  - ref: research_centre_entrance
+    type: exit
+    name: "Entrance;FSF"
+    location: "{{research_centre}}"
+    destination: "{{fractal}}"
+
+  - ref: research_centre_west
+    type: exit
+    name: "West;W"
+    location: "{{research_centre}}"
+    destination: "{{siphon_complex}}"
+
+  - ref: fractal_out
+    type: exit
+    name: "Out;O"
+    location: "{{fractal}}"
+    destination: "{{research_centre}}"
+
+  - ref: midnight_sun_leave
+    type: exit
+    name: "Leave"
+    location: "{{midnight_sun}}"
+    destination: "{{dele_spire}}"
+
+  - ref: midnight_sun_up
+    type: exit
+    name: "Up;U"
+    location: "{{midnight_sun}}"
+    destination: "{{siphon_complex}}"
+
+  - ref: steelsilk_leave
+    type: exit
+    name: "Leave"
+    location: "{{steelsilk}}"
+    destination: "{{dele_spire}}"
+
+  - ref: steelsilk_out
+    type: exit
+    name: "Out;O"
+    location: "{{steelsilk}}"
+    destination: "{{forgeworks}}"
+
+  - ref: ever_spire_firstshell
+    type: exit
+    name: "First Shell;1"
+    location: "{{ever_spire}}"
+    destination: "{{laketown}}"
+
+  - ref: ever_spire_secondshell
+    type: exit
+    name: "Second Shell;2"
+    location: "{{ever_spire}}"
+    destination: "{{recovery}}"
+
+  - ref: ever_spire_thirdshell
+    type: exit
+    name: "Third Shell;3"
+    location: "{{ever_spire}}"
+    destination: "{{tears_lake}}"
+
+  - ref: ever_spire_spireway
+    type: exit
+    name: "Spireway;S"
+    location: "{{ever_spire}}"
+    destination: "{{spireways}}"
+
+  - ref: laketown_out
+    type: exit
+    name: "Out;O"
+    location: "{{laketown}}"
+    destination: "{{hotline}}"
+
+  - ref: laketown_inwards
+    type: exit
+    name: "Inwards;In"
+    location: "{{laketown}}"
+    destination: "{{ever_spire}}"
+
+  - ref: hotline_deeper
+    type: exit
+    name: "Deeper;D"
+    location: "{{hotline}}"
+    destination: "{{snarl}}"
+
+  - ref: hotline_town
+    type: exit
+    name: "Town;T"
+    location: "{{hotline}}"
+    destination: "{{laketown}}"
+
+  - ref: snarl_retreat
+    type: exit
+    name: "Retreat;R"
+    location: "{{snarl}}"
+    destination: "{{hotline}}"
+
+  - ref: recovery_east
+    type: exit
+    name: "East;E"
+    location: "{{recovery}}"
+    destination: "{{academy}}"
+
+  - ref: recovery_in
+    type: exit
+    name: "In;I"
+    location: "{{recovery}}"
+    destination: "{{ever_spire}}"
+
+  - ref: academy_west
+    type: exit
+    name: "West;W"
+    location: "{{academy}}"
+    destination: "{{recovery}}"
+
+  - ref: tears_lake_bridge
+    type: exit
+    name: "Bridge;B"
+    location: "{{tears_lake}}"
+    destination: "{{shore}}"
+
+  - ref: tears_lake_spire
+    type: exit
+    name: "Spire;S"
+    location: "{{tears_lake}}"
+    destination: "{{ever_spire}}"
+
+  - ref: shore_uphill
+    type: exit
+    name: "Uphill;N"
+    location: "{{shore}}"
+    destination: "{{plaza}}"
+
+  - ref: shore_east
+    type: exit
+    name: "East;E"
+    location: "{{shore}}"
+    destination: "{{pipeworks}}"
+
+  - ref: shore_bridge
+    type: exit
+    name: "Bridge;B"
+    location: "{{shore}}"
+    destination: "{{tears_lake}}"
+
+  - ref: plaza_north
+    type: exit
+    name: "North;N"
+    location: "{{plaza}}"
+    destination: "{{city_hive}}"
+
+  - ref: plaza_east
+    type: exit
+    name: "East;E"
+    location: "{{plaza}}"
+    destination: "{{corrections}}"
+
+  - ref: plaza_downhill
+    type: exit
+    name: "Downhill;S"
+    location: "{{plaza}}"
+    destination: "{{shore}}"
+
+  - ref: city_hive_south
+    type: exit
+    name: "South;S"
+    location: "{{city_hive}}"
+    destination: "{{plaza}}"
+
+  - ref: corrections_west
+    type: exit
+    name: "West;W"
+    location: "{{corrections}}"
+    destination: "{{plaza}}"
+
+  - ref: corrections_south
+    type: exit
+    name: "South;S"
+    location: "{{corrections}}"
+    destination: "{{pipeworks}}"
+
+  - ref: pipeworks_west
+    type: exit
+    name: "West;W"
+    location: "{{pipeworks}}"
+    destination: "{{shore}}"
+
+  - ref: pipeworks_north
+    type: exit
+    name: "North;N"
+    location: "{{pipeworks}}"
+    destination: "{{corrections}}"
+
+  - ref: lost_spire_firstshell
+    type: exit
+    name: "First Shell;1"
+    location: "{{lost_spire}}"
+    destination: "{{red_marsh}}"
+
+  - ref: lost_spire_secondshell
+    type: exit
+    name: "Second Shell;2"
+    location: "{{lost_spire}}"
+    destination: "{{visitors_center}}"
+
+  - ref: lost_spire_thirdshell
+    type: exit
+    name: "Third Shell;3"
+    location: "{{lost_spire}}"
+    destination: "{{oasis}}"
+
+  - ref: lost_spire_spireway
+    type: exit
+    name: "Spireway;S"
+    location: "{{lost_spire}}"
+    destination: "{{spireways}}"
+
+  - ref: red_marsh_medjai
+    type: exit
+    name: "MEDJAI;M"
+    location: "{{red_marsh}}"
+    destination: "{{medjai_base}}"
+
+  - ref: red_marsh_grove
+    type: exit
+    name: "Grove;G"
+    location: "{{red_marsh}}"
+    destination: "{{aithreachas}}"
+
+  - ref: red_marsh_town
+    type: exit
+    name: "Town;T"
+    location: "{{red_marsh}}"
+    destination: "{{grendith_cross}}"
+
+  - ref: red_marsh_in
+    type: exit
+    name: "In;I"
+    location: "{{red_marsh}}"
+    destination: "{{lost_spire}}"
+
+  - ref: aithreachas_away
+    type: exit
+    name: "Away;A"
+    location: "{{aithreachas}}"
+    destination: "{{red_marsh}}"
+
+  - ref: grendith_cross_out
+    type: exit
+    name: "Out;O"
+    location: "{{grendith_cross}}"
+    destination: "{{red_marsh}}"
+
+  - ref: visitors_center_road
+    type: exit
+    name: "Road;R"
+    location: "{{visitors_center}}"
+    destination: "{{broken_highway}}"
+
+  - ref: visitors_center_backdoor
+    type: exit
+    name: "Backdoor;B"
+    location: "{{visitors_center}}"
+    destination: "{{backrooms}}"
+
+  - ref: visitors_center_in
+    type: exit
+    name: "In;I"
+    location: "{{visitors_center}}"
+    destination: "{{lost_spire}}"
+
+  - ref: broken_highway_cerise
+    type: exit
+    name: "Cerise;C"
+    location: "{{broken_highway}}"
+    destination: "{{cerise}}"
+
+  - ref: broken_highway_offtheroad
+    type: exit
+    name: "Off The Road;O"
+    location: "{{broken_highway}}"
+    destination: "{{withering}}"
+
+  - ref: broken_highway_safety
+    type: exit
+    name: "Safety;S"
+    location: "{{broken_highway}}"
+    destination: "{{visitors_center}}"
+
+  - ref: cerise_road
+    type: exit
+    name: "Road;R"
+    location: "{{cerise}}"
+    destination: "{{broken_highway}}"
+
+  - ref: withering_road
+    type: exit
+    name: "Road;R"
+    location: "{{withering}}"
+    destination: "{{broken_highway}}"
+
+  - ref: backrooms_escape
+    type: exit
+    name: "Escape;E"
+    location: "{{backrooms}}"
+    destination: "{{visitors_center}}"
+
+  - ref: oasis_out
+    type: exit
+    name: "Out;O"
+    location: "{{oasis}}"
+    destination: "{{shifting_sands}}"
+
+  - ref: oasis_in
+    type: exit
+    name: "In;I"
+    location: "{{oasis}}"
+    destination: "{{lost_spire}}"
+
+  - ref: shifting_sands_north
+    type: exit
+    name: "North;N"
+    location: "{{shifting_sands}}"
+    destination: "{{great_sandy_waste}}"
+
+  - ref: shifting_sands_center
+    type: exit
+    name: "Center;C"
+    location: "{{shifting_sands}}"
+    destination: "{{godgraves}}"
+
+  - ref: shifting_sands_southwest
+    type: exit
+    name: "Southwest;SW"
+    location: "{{shifting_sands}}"
+    destination: "{{blank_memorial}}"
+
+  - ref: shifting_sands_redmesa
+    type: exit
+    name: "Red Mesa;R"
+    location: "{{shifting_sands}}"
+    destination: "{{oasis}}"
+
+  - ref: great_sandy_waste_camp
+    type: exit
+    name: "Camp;C"
+    location: "{{great_sandy_waste}}"
+    destination: "{{chorus}}"
+
+  - ref: great_sandy_waste_south
+    type: exit
+    name: "South;S"
+    location: "{{great_sandy_waste}}"
+    destination: "{{shifting_sands}}"
+
+  - ref: chorus_out
+    type: exit
+    name: "Out;O"
+    location: "{{chorus}}"
+    destination: "{{great_sandy_waste}}"
+
+  - ref: godgraves_out
+    type: exit
+    name: "Out;O"
+    location: "{{godgraves}}"
+    destination: "{{shifting_sands}}"
+
+  - ref: blank_memorial_northeast
+    type: exit
+    name: "Northeast;NE"
+    location: "{{blank_memorial}}"
+    destination: "{{shifting_sands}}"
+
+  - ref: medjai_base_out
+    type: exit
+    name: "Out;O"
+    location: "{{medjai_base}}"
+    destination: "{{red_marsh}}"

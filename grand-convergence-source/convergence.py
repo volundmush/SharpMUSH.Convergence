@@ -1,8 +1,8 @@
-"""Writes the grand-convergence package: the layered map, the game's own rooms on it and the game's own exits between them.
-python3 convergence.py <folder with the rooms' yaml files> <folder of the package>"""
+"""Writes two packages: grand-convergence, the layered map that puts the game's rooms on their places by name, and
+grand-convergence-rooms, copies of those rooms and the exits between them for a server that isn't the game.
+python3 convergence.py <folder with the rooms' yaml files> <folder of the map> <folder of the rooms>"""
 import json, sys, re, yaml
-from regions import REGION
-ROOMS, OUT = sys.argv[1:3]; land = json.load(open('land.json')); W, LOW = 128, land[0]['bottom']
+ROOMS, OUT, COPIES = sys.argv[1:4]; land = json.load(open('land.json')); LOW = land[0]['bottom']
 J = lambda **k: json.dumps(k, separators=(',', ':'))
 def block(s, n): return '|-\n' + '\n'.join((' ' * n + l) if l else '' for l in s.split('\n'))
 class Obj:
@@ -23,7 +23,7 @@ at = {k: (x, y, o['z']) for o in land for x, y, k in o['sites'] if k in room}; a
 def plain(s): return re.sub(r'([\\%\[\]{};])', r'\\\1', re.sub(r'[ \t]+', ' ', s.strip())).replace('\n\n', '%r%r').replace('\n', '%r')
 short = lambda n: n.split(' - ', 1)[-1]
 LEVEL = ['Under the Third Shell', 'Third Shell', 'Second Shell', 'First Shell', 'Gapspace']; SET = ['depths', 'third-shell', 'second-shell', 'outer-shell', 'outer-shell']
-world = Obj('world', 'room', 'Grand Convergence', "The map. Nobody enters it: it is a room so that World grid can give it the exits people walk by.", flags='[floating]')
+world = Obj('map', 'thing', 'Grand Convergence', "The map. It has no exits and is not a room, so nobody can walk on the painted land: people go from room to room by the rooms' own exits. No painted place has a name, because the portal makes a button of every named place. It needs staff reach to put the game's rooms on itself.", flags='[no_command]', privilege='admin')
 world.set('DESCRIBE', 'A map of Grand Convergence, from the ground under the Third Shell up to Gapspace.').set('MAP`KIND', 'coordinates').set('MAP`TILES', 'tiles-grand-convergence/second-shell').set('MAP`SEED', '17', comment='Where single trees and houses stand. Another number moves them; the land stays.')
 world.set('MAP`LEVEL', '2', comment='The level the map opens at, then the name and the tile set of each level.')
 for z in range(5): world.set(f'MAP`LEVEL`{z}', LEVEL[z]); world.set(f'MAP`LEVEL`{z}`TILES', 'tiles-grand-convergence/' + SET[z])
@@ -38,50 +38,26 @@ LABEL = {'=': 0, 'anos': '', 'badwater': 'The Sheaf', 'badwater-falls': 'Falls o
 KIND = [('blue', '~', 'lake pool spirit-river falls boat dock-house jetty boardwalk'), ('brown', '~', 'badwater badwater-falls waterwheel'), ('red', '~', 'molten molten-falls'), ('violet', "'", 'haze black-pool spireway'), ('green', 'f', 'forest jungle orchard'), ('red', 'f', 'red-forest'), ('grey', 'f', 'silverwood metal-corn'), ('green', ',', 'grass meadow park terrace-garden hills'), ('red', ',', 'red-grass mire'), ('yellow', '=', 'farm'), ('yellow', '.', 'desert godgrave-field track sandstone'), ('yellow', 'n', 'dune-hills'), ('grey', '^', 'mountain rock shards'), ('brown', '.', 'burnt-ground blight wasteland husk'),
  ('grey', '+', 'road path rail span gantry arch-bridge catwalk'), ('grey', '_', 'plaza white-court old-street old-town neon-street gloom-street terrace-stone foundry-floor lab-floor plating dead-street dead-sector'), ('grey', '!', 'lamp lamp-street red-lamp borderstone')]
 look = {t: (tone, ch) for tone, ch, ts in KIND for t in ts.split()}
-SHUT = {'lake': 'The water is too deep to wade.', 'boat': 'The water is too deep to wade.', 'pool': 'The water is too deep to wade.', 'spirit-river': 'The river is too strong to cross here.', 'badwater': 'You would not want that on your skin.', 'molten': 'The metal there is white hot.', 'black-pool': 'The black water eats whatever touches it.', 'haze': 'There is nothing there to stand on.', 'mountain': 'The rock is too steep to climb.', 'falls': 'The water goes over the edge there.', 'molten-falls': 'The metal goes over the edge there.', 'badwater-falls': 'The river goes over the edge there.'}
+SHUT = 'You cannot walk across this map. The rooms on it have exits of their own.'
 for i, t in enumerate(types):
     tone, ch = look.get(t, ('orange', '#' if len({k for o in land for *_, k in o['sites']}) and t in ('spire', 'dormant-spire', 'ring-spire', 'spire-foot') else 'h')); u = f'MAP`LEGEND`{t.upper()}`'
-    world.set(u + 'LABEL', LABEL.get(t) or t.replace('-', ' ').capitalize(), comment='The legend: what each kind of land is called, its colour and letter for text clients, and what stops a walker.' if not i else None); world.set(u + 'TONE', tone); world.set(u + 'CHAR', ch)
-    if t in SHUT: world.set(u + 'LOCK', '#FALSE'); world.set(u + 'FAILURE', SHUT[t])
-for k, (x, y, z) in at.items(): t = land[z]['grid'][y + x // 2][x]; assert t not in SHUT, (k, t)
-world.set('LORE', "What the land between the game's rooms is like: one branch per level, one letter per region, as REGION spells them.")
-for o in land:
-    keys = sorted({t for r in o['region'] for t in r if t}); let = dict(zip(keys, 'abcdefghijklmnopqrstuvwxyz')); world.set(f'LORE`{o["z"]}', LEVEL[o['z']])
-    for k in keys: world.set(f'LORE`{o["z"]}`{let[k].upper()}', '\n\n'.join(REGION[k][1:]))
-    g = o['region']; o['letters'] = ''.join(let.get(g[y + x // 2][x], '.') if 0 <= y + x // 2 < len(g) else '.' for y in range(LOW, LOW + 128) for x in range(W))
-world.set('REGION', 'Which region each place is in: a letter for each, from the south-west corner, row by row.')
-for o in land: world.set(f'REGION`{o["z"]}', o['letters'])
-lift = [f'{x}_{y}_{z}' for k in ('ever_spire', 'drasin_spire', 'lost_spire') for x, y, _ in [at[k]] for z in (1, 2, 3) if (x, y, z) not in at.values()]
-world.set('LIFT', ' '.join(lift), comment="Where people ride a Spire but the Spire's own room is on another level.")
-world.set('LIFT`TEXT', room['ever_spire']['desc'].strip() + '\n\nUp and down lead along the Spire to the other Shells.')
+    world.set(u + 'LABEL', LABEL.get(t) or t.replace('-', ' ').capitalize(), comment='The legend: what each kind of land is called, its colour and letter for text clients, and why nobody can enter it. CLOSED also keeps the portal from offering staff a Go there button.' if not i else None); world.set(u + 'TONE', tone); world.set(u + 'CHAR', ch); world.set(u + 'CLOSED', SHUT)
 world.set('LAND', 'The land as it was drawn, one leaf per level, as @world/paint/rows takes it.')
 for o in land: world.set(f'LAND`{o["z"]}', o['rows'])
-name = {}
-for (x, y), n in {(at[k][0], at[k][1]): room[k]['name'] for k in ('bin_spire', 'ever_spire', 'drasin_spire', 'dele_spire', 'lost_spire')}.items():
-    for z in range(4): name.setdefault((x, y, z), n if z else 'Foot of the ' + n)
-for o in land:
-    for x, y, n in o['names']: name.setdefault((x, y, o['z']), n)
-dx, dy, _ = at['dele_spire']; name[(dx, dy, 0)] = 'Midnight Sun'
-world.set('NAMES', '|'.join(f'{x},{y},{z}={n}' for (x, y, z), n in name.items() if (x, y, z) not in at.values()), comment='Named places: <x>,<y>,<level>=<name>, with | between.')
-world.set('PLACED', '|'.join(f'{x},{y},{z}={{{{{k}}}}}' for k, (x, y, z) in at.items()), comment="Where the game's rooms stand: <x>,<y>,<level>=<room>, with | between.")
-wall = {o['z']: o['over'] for o in land if o['over']}
-world.set('OVER', 'Places with a Shell right over them, one leaf per level: nobody climbs from one to the next without a Spire.')
-for z, runs in wall.items():
-    out = []
-    for r in runs: a, b = r.split(':'); out.append(f'{a},{z}:{b}')
-    world.set(f'OVER`{z}', ' '.join(out))
-world.set('AINSTALL', f"@world/create me=hex; &MAP`CELLPARENT me={{{{ground}}}}; @dolist/inline lnum(0,4)=@world/paint/rows me/0,{LOW + 127},##=v(LAND`##); @dolist/inline [v(OVER`0)] [v(OVER`1)] [v(OVER`2)] [v(OVER`3)]=@world/wall me/##/u=wall,Only the Spires lead from one Shell to the next.; @dolist/inline/delimit | [v(NAMES)]=@world/place me/[first(##,=)]=[rest(##,=)]; @dolist/inline/delimit | [u(PLACED)]=@world/room me/[first(##,=)]=[rest(##,=)]; @force me=+map/exits [num(me)]", 'cmdsyntax', 'Once, after the install. An update leaves the land alone, because a game may have painted over it.')
-ground = Obj('ground', 'thing', 'Grand Convergence Ground', "The parent of every room the map lends: World grid's, with a description for the region and the land.", parent='"{{world-grid/cell_parent}}"', location='"{{world}}"', flags='[no_command]')
-ground.set('DESCRIBE', '[setq(map,zone(me),x,worldplace(me,x),y,worldplace(me,y),z,worldplace(me,z))][if(member(get(%q<map>/LIFT),%q<x>_%q<y>_%q<z>),get(%q<map>/LIFT`TEXT),u(me/LORE)%r%r[worldcell(%q<map>,%q<x>,%q<y>,%q<z>,label)].)]')
-ground.set('LORE', f'[setq(at,add(mul(sub(%q<y>,{LOW}),128),%q<x>))][get(%q<map>/LORE`%q<z>`[mid(get(%q<map>/REGION`%q<z>),%q<at>,1)])]', comment='The words for the region this place is in.')
+assert not [v['name'] for v in room.values() if re.search(r'[|=,\[\]{};%\\]', v['name'])]
+world.set('ROOMS', '|'.join(f'{x},{y},{z}={room[k]["name"]}' for k, (x, y, z) in at.items()), comment="Where the game's rooms stand: <x>,<y>,<level>=<name of the room>, with | between.")
+world.set('ROOMS`FIND', '[setq(gc_found,matchall(%q<gc_names>,%0,|))][if(eq(words(%q<gc_found>),1),elements(%q<gc_refs>,%q<gc_found>))]', comment='%0 a name: the one room called that, or nothing when no room or more than one is.')
+world.set('ROOMS`PLACE', 'think setqm(gc_missing,,gc_refs,squish(iter(lsearch(all,type,room),if(strmatch(worldplace(%i0,permanent),0),,num(%i0))))); think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|)); @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##; @pemit %#=if(strlen(%q<gc_missing>),notice(MAP,These are not on the map%, because no room or more than one has the name: [edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),notice(MAP,Every room of the game is on the map.,ok))', 'cmdsyntax', "Puts each room on its place, and tells you which it could not. Run it again for rooms made or renamed later: @trigger/inline <map>/ROOMS`PLACE")
+world.set('ROOMS`PUT', "think setqm(gc_at,first(%0,=),gc_room,u(me/ROOMS`FIND,rest(%0,=))); think setq(gc_zones,lzone(%q<gc_room>)); @if strlen(%q<gc_room>)={@world/room me/%q<gc_at>=%q<gc_room>; @dolist/inline remove(%q<gc_zones>,num(me))=@chzone/add/preserve %q<gc_room>=##},{think setq(gc_missing,trim(%q<gc_missing>|[rest(%0,=)],|))}", 'cmdsyntax', "%0 one entry of ROOMS. The map becomes the room's first zone, and the zones it was in follow.")
+world.set('AINSTALL', f"@world/create me=hex; @dolist/inline lnum(0,4)=@world/paint/rows me/0,{LOW + 127},##=v(LAND`##); @include me/ROOMS`PLACE", 'cmdsyntax', 'Once, after the install. An update leaves the land alone, because a game may have painted over it.')
 rooms, exits = [], []; byname = {v['name']: k for k, v in room.items()}; left = []
 for k, v in room.items():
-    rooms.append(Obj(k, 'room', v['name'], parent='"{{home}}"').set('DESCRIBE', plain(v['desc'])))
+    rooms.append(Obj(k, 'room', v['name']).set('DESCRIBE', plain(v['desc'])))
     for i, (alias, n, to) in enumerate(v['exits']):
         if to not in byname: left.append((v['name'], n, to)); continue
         ref = f'{k}_{re.sub("[^a-z0-9]", "", n.lower())}'; exits.append(Obj(ref + ('_' + alias.lower() if any(e.ref == ref for e in exits) else ''), 'exit', ';'.join(dict.fromkeys([n] + ([alias] if alias.lower() != n.lower() else []))), location=f'"{{{{{k}}}}}"', destination=f'"{{{{{byname[to]}}}}}"'))
-home = Obj('home', 'thing', 'Grand Convergence Room', "The parent of the game's own rooms. They are city streets to a tile set.", location='"{{world}}"', flags='[no_command]').set('ENVIRONMENT', 'city')
 seen = [e.ref for e in exits]; assert len(seen) == len(set(seen)), [s for s in seen if seen.count(s) > 1]
-s = open('head.yaml').read() + 'objects:\n' + '\n'.join(o.yaml() for o in [world, ground, home, *rooms, *exits]); open(f'{OUT}/package.yaml', 'w').write(s); yaml.safe_load(s)
+def write(head, folder, objects): s = open(head).read() + 'objects:\n' + '\n'.join(o.yaml() for o in objects); open(f'{folder}/package.yaml', 'w').write(s); yaml.safe_load(s); return s
+s = write('head.yaml', OUT, [world]); write('rooms-head.yaml', COPIES, [*rooms, *exits])
 print(len(rooms), 'rooms', len(exits), 'exits', len(s), 'bytes; types', len(types)); print('left out:', *(' > '.join(l) for l in left if not re.search(' - |Bleach|Shattered', l[2]) or l[2].startswith(('Anos', 'Bin', 'Istamnir'))), sep='\n  ')
 print('largest', sorted(((len(v), n) for n, v, *_ in world.a), reverse=True)[:4])

@@ -1,10 +1,25 @@
-# A player rides the Spires, takes the game's own exits, and walks the land between the rooms.
-install: [world-map, world-grid, tiles-grand-convergence, grand-convergence]
+# The map takes the game's own rooms, and people go only from room to room.
+install: [world-map, world-grid, tiles-grand-convergence, grand-convergence-rooms]
 players:
   ann:
+  wiz: { roles: [wizard] }
+unique: [oldzone]
 steps:
-  # The Spireways join the five Spires, and a Spire leads to each Shell it serves.
-  - god: "@tel ${ann}=${object:grand-convergence/spireways}"
+  # The map finds the game's rooms by name. A room keeps the zones it was in, after the map.
+  - god: "@create ${oldzone}"
+  - god: "@chzone ${object:grand-convergence-rooms/shore}=${oldzone}"
+  - install: grand-convergence
+  - eval: iter(lzone(${object:grand-convergence-rooms/shore}),name(%i0),,|)
+    is: "Grand Convergence|${oldzone}"
+  - eval: words(iter(lsearch(all,type,room),if(cand(strmatch(worldplace(%i0,permanent),1),strmatch(num(worldplace(%i0,map)),num(${object:grand-convergence/map}))),1)))
+    is: "70"
+  - eval: worldplace(${object:grand-convergence-rooms/siphon_complex},z)
+    is: "0"
+  - eval: worldplace(${object:grand-convergence-rooms/spireways},z)
+    is: "4"
+
+  # The rooms' own exits work as before.
+  - god: "@tel ${ann}=${object:grand-convergence-rooms/spireways}"
   - as: ann
     run: everendel
     sees: ["Everendel Spire", "First Shell", "Second Shell", "Third Shell", "Spireway"]
@@ -17,57 +32,60 @@ steps:
   - as: ann
     run: uphill
     sees: "Apiaxtlan - The Plaza"
-
-  # A room's own exit comes before the map's exit of the same name.
-  - god: "@tel ${ann}=${object:grand-convergence/upper_district}"
-  - as: ann
-    run: north
-    sees: "Anos - Old Town"
-  - as: ann
-    run: north
-    sees: "Anos - Temple Circle"
-
-  - god: "@tel ${ann}=${object:grand-convergence/red_marsh}"
+  - god: "@tel ${ann}=${object:grand-convergence-rooms/red_marsh}"
   - as: ann
     run: medjai
     sees: "MEDJAI Base"
-  - god: "@tel ${ann}=${object:grand-convergence/space}"
-  - as: ann
-    run: garden
-    sees: "Vados' Garden"
-  - as: ann
-    run: space
-    sees: "Grand Convergence - Space"
 
-  # The land between the rooms has descriptions of its own.
-  - god: "@tel ${ann}=${object:grand-convergence/laketown}"
+  # +map draws the land round the room.
+  - as: ann
+    run: "+map"
+    sees: ["Grand Convergence", "First Shell", "@"]
+
+  # A room lists only its own exits, and no direction leads onto the painted land.
+  - god: "@tel ${ann}=${object:grand-convergence-rooms/laketown}"
+  - as: ann
+    run: look
+    sees: "Inwards and Out"
+  - as: ann
+    run: north
   - as: ann
     run: southeast
   - as: ann
-    run: look
-    sees: "inside the line of the borderstones"
-  - eval: zone(loc(${ann}))
-    sees: "${object:grand-convergence/world}"
-
-  # Only a Spire leads from Shell to Shell.
-  - god: "@tel ${ann}=${object:grand-convergence/hotline}"
-  - as: ann
     run: down
   - eval: loc(${ann})
-    sees: "${object:grand-convergence/hotline}"
-  - god: "@tel ${ann}=${object:grand-convergence/ever_spire}"
-  - as: ann
-    run: up
-    sees: "Up and down lead along the Spire to the other Shells."
-  - as: ann
-    run: down
-  - eval: loc(${ann})
-    sees: "${object:grand-convergence/ever_spire}"
+    sees: "${object:grand-convergence-rooms/laketown}"
 
-  # Every room of the game stands on the map.
-  - eval: words(iter(get(${object:grand-convergence/world}/PLACED),1,|))
-    is: "70"
-  - eval: worldplace(${object:grand-convergence/siphon_complex},z)
+  # Only rooms have names on the map. A painted place with a name would be a button in the portal.
+  - eval: worldplace(${object:grand-convergence-rooms/laketown})
+    is: "13,89,3"
+  - eval: strlen(worldcell(${object:grand-convergence/map},66,29,1,name))
     is: "0"
-  - eval: worldplace(${object:grand-convergence/spireways},z)
-    is: "4"
+
+  # Every kind of land is closed, and a player can't have a room made on a painted place.
+  - eval: worldcell(${object:grand-convergence/map},16,89,3,closed)
+    is: "1"
+  - eval: words(iter(lattr(${object:grand-convergence/map}/MAP`LEGEND`*),if(hasattr(${object:grand-convergence/map},%i0`CLOSED),,x)))
+    is: "0"
+  - eval: objeval(${ann},worldroom(${object:grand-convergence/map},16,89,3))
+    sees: "#-1"
+
+  # World grid can't open direction exits on this map, because the map is not a room.
+  - as: wiz
+    run: "+map/exits ${object:grand-convergence/map}"
+    sees: "must be a room"
+  - eval: type(${object:grand-convergence/map})
+    is: THING
+
+  # Putting the rooms on the map again changes nothing.
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: "Every room of the game is on the map."
+  - eval: iter(lzone(${object:grand-convergence-rooms/shore}),name(%i0),,|)
+    is: "Grand Convergence|${oldzone}"
+
+  # A name that two rooms have is left for staff.
+  - god: "@name ${object:grand-convergence-rooms/vales_cafe}=Drasin - The Golden Road"
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: ["Vale's Cafe", "Drasin - The Golden Road", "@world/room"]
