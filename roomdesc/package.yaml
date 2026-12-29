@@ -1,12 +1,12 @@
 format: "1.25"
 package: roomdesc
 title: "Room descriptions"
-version: 1.0.0
+version: 1.1.0
 authors: [SharpMUSH]
-description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
+description: "+rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
-keywords: [desc, description, room, building, scene]
+keywords: [desc, description, room, building, scene, picture]
 category: Building
 requires_server: ">=1.1.2"
 
@@ -29,6 +29,13 @@ objects:
   # runs it a second time. A text saved from the room's own description keeps its code as written.
   # DESCRIBE is a copy of that TEXT, so a room keeps its description when the package is removed. With the setting
   # SHOW-NAME on it is code that reads the name and the text from the room itself.
+  #
+  #
+  # Pictures. look and the portal read a room's picture from IMAGE, IMAGE`ALT, IMAGE`BANNER and IMAGE`FOCAL (help IMAGE).
+  #   ROOMDESC`ENTRY`<id>`IMAGE, IMAGE`ALT   the picture of a saved description and the words that describe it
+  #   ROOMDESC`IMAGE and the same leaves     the room's own picture, for a description that has none
+  # The package copies one of the two to the room whenever the room shows another description. A picture set on the room
+  # by hand is taken as the room's own.
   #
   # Who may change them: whoever controls the room, and whoever passes its user lock RDESC, if it has one.
   #
@@ -138,6 +145,18 @@ objects:
         CHANGE`RENAME
       DATA`ROUTE`DELETE: |-
         CHANGE`DELETE
+      DATA`ROUTE`IMAGE: |-
+        CHANGE`IMAGE
+      DATA`ROUTE`ALT: |-
+        CHANGE`ALT
+      # The leaves a picture is made of, on the room and in what the package saves: the room's IMAGE is the first.
+      DATA`PICTURE`LEAVES: |-
+        IMAGE IMAGE`ALT IMAGE`BANNER IMAGE`FOCAL
+      # The addresses the portal shows a picture from: a path on the game's own site, or https.
+      DATA`PICTURE`ADDRESS: |-
+        ^(?:https://[^\s\\"<>]+|/(?!/)[^\s\\"<>]+)$
+      DATA`PICTURE`WORDS-LENGTH: |-
+        500
       PALETTE`RDESC: |-
         {"label":"This room's descriptions","line":"+rdesc","icon":"Landscape","keywords":"room desc description switch"}
 
@@ -151,7 +170,7 @@ objects:
       # and runs the routine.
       INC`COMMAND`RUN:
         value: |-
-          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /switch%, /noisy%, /rename or /delete.,warn); @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=@pemit %#=notice(RDESC,/noisy goes with /switch.,warn); @assert hastype(%q<rd_room>,room)=@pemit %#=notice(RDESC,Stand in the room whose descriptions you want.,warn); @assert cor(%q<rd_may_change>,not(strmatch(%q<cmd_route>,CHANGE`*)))=@pemit %#=notice(RDESC,You may not change this room's descriptions.,error); @assert cor(%q<rd_may_change>,get(%!/DATA`CONFIG`PUBLIC))=@pemit %#=notice(RDESC,You may not read this room's saved descriptions.,error); @include %!/INC`%q<cmd_route>
+          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /switch%, /noisy%, /image%, /alt%, /rename or /delete.,warn); @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=@pemit %#=notice(RDESC,/noisy goes with /switch.,warn); @assert hastype(%q<rd_room>,room)=@pemit %#=notice(RDESC,Stand in the room whose descriptions you want.,warn); @assert cor(%q<rd_may_change>,not(strmatch(%q<cmd_route>,CHANGE`*)))=@pemit %#=notice(RDESC,You may not change this room's descriptions.,error); @assert cor(%q<rd_may_change>,get(%!/DATA`CONFIG`PUBLIC))=@pemit %#=notice(RDESC,You may not read this room's saved descriptions.,error); @include %!/INC`%q<cmd_route>
         flags: [cmdsyntax]
       # %0 the switches and %1 the argument, as typed. Sets cmd_switch_list, cmd_noisy (1 when /noisy was given, which
       # is then left out of the list and means /switch when alone), cmd_switch, cmd_argument, cmd_has_equals, cmd_name
@@ -234,10 +253,25 @@ objects:
         value: |-
           firstof(u(%!/FUN`ENTRY`EXACT,%0),if(cand(strlen(%0),eq(words(setr(entry_prefixed,filterbool(%!/FUN`ENTRY`STARTS,u(%!/FUN`ENTRY`IDS),,,lcstr(%0)))),1)),%q<entry_prefixed>))
         flags: [funsyntax]
+      # 1 when the picture on the room is the one of the description it last showed. Any other is the room's own.
+      FUN`PICTURE`FROMENTRY:
+        value: |-
+          cand(strlen(setr(picture_entry,get(%q<rd_room>/ROOMDESC`SHOWN))),strlen(setr(picture_address,get(%q<rd_room>/ROOMDESC`ENTRY`%q<picture_entry>`IMAGE))),not(comp(%q<picture_address>,get(%q<rd_room>/IMAGE))))
+        flags: [funsyntax]
+      # The leaves of a picture whose attributes under %0 on the room are filled.
+      FUN`PICTURE`FILLED:
+        value: |-
+          squish(iter(v(DATA`PICTURE`LEAVES),if(strlen(get(%q<rd_room>/%0%i0)),%i0)))
+        flags: [funsyntax]
+      # %0 an address: why it cannot be a picture's, or nothing.
+      FUN`PICTURE`PROBLEM:
+        value: |-
+          cond(not(strlen(%0)),Give the picture's address%, or none to take the picture away.,regmatchi(%0,v(DATA`PICTURE`ADDRESS)),,A picture's address starts with https:// or /%, and has no spaces.)
+        flags: [funsyntax]
       # %0 a name as typed: why it cannot name a description, or nothing.
       FUN`NAME`PROBLEM:
         value: |-
-          cond(not(strlen(%0)),Give it a name.,gt(strlen(%0),get(%!/DATA`CONFIG`NAME-LENGTH)),Keep a name to [get(%!/DATA`CONFIG`NAME-LENGTH)] characters.,not(regmatch(%0,^%[A-Za-z0-9%]%[A-Za-z0-9 _'.%,&!-%]*$)),A name is letters%, digits%, spaces and _ ' . %, & ! -%, and starts with a letter or digit.,)
+          cond(not(strlen(%0)),Give it a name.,gt(strlen(%0),get(%!/DATA`CONFIG`NAME-LENGTH)),Keep a name to [get(%!/DATA`CONFIG`NAME-LENGTH)] characters.,not(regmatch(%0,^%[A-Za-z0-9%]%[A-Za-z0-9 _'.%,&!-%]*$)),A name is letters%, digits%, spaces and _ ' . %, & ! -%, and starts with a letter or digit.,strmatch(%0,here),'here' stands for the room itself. Pick another name.,)
         flags: [funsyntax]
       # The longest text allowed: the setting, and no more than an attribute holds.
       FUN`TEXT`MAX:
@@ -257,12 +291,12 @@ objects:
       # spare width.
       FUN`LIST`OPTIONS:
         value: |-
-          json_fill(v(DATA`TEMPLATE`TABLE),/delim,%r,/nowrap,2%r3,/priority,1%r2%r3%r4,/grow,1%r%r%r1)
+          json_fill(v(DATA`TEMPLATE`TABLE),/delim,%r,/nowrap,2%r3%r4,/priority,1%r2%r4%r5%r3,/grow,1%r%r%r%r1)
         flags: [funsyntax]
       INC`READ`LIST:
         value: |-
           think setqm(list_ids,u(%!/FUN`ENTRY`IDS),
-          list_shown,u(%!/FUN`ROOM`SHOWN)); @assert words(%q<list_ids>)=@pemit %#=notice(RDESC,This room has no saved descriptions.[if(%q<rd_may_change>,%b+rdesc <name>=<text> saves one.)]); @pemit %#=rule(Descriptions of [name(%q<rd_room>)])%r[datacolumns(u(%!/FUN`LIST`OPTIONS),tone(strong,Name)%r[iter(%q<list_ids>,u(%!/FUN`LIST`NAME,%i0),%b,%r)],tone(strong,Shown)%r[iter(%q<list_ids>,if(comp(%i0,%q<list_shown>),-,tone(success,shown)),%b,%r)],tone(strong,Changed)%r[iter(%q<list_ids>,u(%!/FUN`LIST`WHEN,%i0),%b,%r)],tone(strong,By)%r[iter(%q<list_ids>,u(%!/FUN`LIST`BY,%i0),%b,%r)])]%r[rule(if(%q<rd_may_change>,+rdesc/switch <name> shows another,+rdesc <name> reads one))][if(controls(%#,%q<rd_room>),%r[tone(muted,@lock/user:rdesc here=<key> lets others change these.)])]
+          list_shown,u(%!/FUN`ROOM`SHOWN)); @assert words(%q<list_ids>)=@pemit %#=notice(RDESC,This room has no saved descriptions.[if(%q<rd_may_change>,%b+rdesc <name>=<text> saves one.)]); @pemit %#=rule(Descriptions of [name(%q<rd_room>)])%r[datacolumns(u(%!/FUN`LIST`OPTIONS),tone(strong,Name)%r[iter(%q<list_ids>,u(%!/FUN`LIST`NAME,%i0),%b,%r)],tone(strong,Shown)%r[iter(%q<list_ids>,if(comp(%i0,%q<list_shown>),-,tone(success,shown)),%b,%r)],tone(strong,Picture)%r[iter(%q<list_ids>,if(strlen(get(%q<rd_room>/ROOMDESC`ENTRY`%i0`IMAGE)),yes,-),%b,%r)],tone(strong,Changed)%r[iter(%q<list_ids>,u(%!/FUN`LIST`WHEN,%i0),%b,%r)],tone(strong,By)%r[iter(%q<list_ids>,u(%!/FUN`LIST`BY,%i0),%b,%r)])]%r[rule(if(%q<rd_may_change>,+rdesc/switch <name> shows another,+rdesc <name> reads one))][if(controls(%#,%q<rd_room>),%r[tone(muted,@lock/user:rdesc here=<key> lets others change these.)])]
         flags: [cmdsyntax]
       FUN`LIST`NAME:
         value: |-
@@ -278,10 +312,15 @@ objects:
         value: |-
           if(isdbref(setr(list_by,get(%q<rd_room>/ROOMDESC`ENTRY`%0`BY))),name(%q<list_by>),-)
         flags: [funsyntax]
-      # +rdesc <name>: the text, evaluated as look would, as the room.
+      # %0 an id: the text, evaluated as look would, as the room, beside the description's picture when it has one.
+      FUN`ENTRY`PICTURED:
+        value: |-
+          if(strlen(setr(picture_address,get(%q<rd_room>/ROOMDESC`ENTRY`%0`IMAGE))),figure(%q<picture_address>,get(%q<rd_room>/ROOMDESC`ENTRY`%0`IMAGE`ALT),,left,u(%q<rd_room>/ROOMDESC`ENTRY`%0`TEXT)),u(%q<rd_room>/ROOMDESC`ENTRY`%0`TEXT))
+        flags: [funsyntax]
+      # +rdesc <name>
       INC`READ`ONE:
         value: |-
-          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @pemit %#=rule(%q<rd_name>)%r[u(%q<rd_room>/ROOMDESC`ENTRY`%q<rd_id>`TEXT)]%r[rule(if(comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN)),if(%q<rd_may_change>,+rdesc/switch %q<rd_name> shows it),The room shows this one))]
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @pemit %#=rule(%q<rd_name>)%r[u(%!/FUN`ENTRY`PICTURED,%q<rd_id>)]%r[rule(if(comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN)),if(%q<rd_may_change>,+rdesc/switch %q<rd_name> shows it),The room shows this one))]
         flags: [cmdsyntax]
 
       # ---- writing a room -----------------------------------------------------------
@@ -289,7 +328,7 @@ objects:
       # from then on.
       INC`ROOM`PROTECT:
         value: |-
-          @assert u(%!/FUN`ROOM`FITS,12)=@pemit %#=notice(RDESC,This room holds as many attributes as the game allows%, so nothing was changed.,error); @if not(hasflag(%q<rd_room>/ROOMDESC,wizard))={&ROOMDESC %q<rd_room>=v(DATA`ROOT); @set %q<rd_room>/ROOMDESC=wizard; @set %q<rd_room>/ROOMDESC=no_command}; @assert hasflag(%q<rd_room>/ROOMDESC,wizard)=@pemit %#=notice(RDESC,This room's descriptions could not be protected%, so nothing was changed.,error)
+          @assert u(%!/FUN`ROOM`FITS,24)=@pemit %#=notice(RDESC,This room holds as many attributes as the game allows%, so nothing was changed.,error); @if not(hasflag(%q<rd_room>/ROOMDESC,wizard))={&ROOMDESC %q<rd_room>=v(DATA`ROOT); @set %q<rd_room>/ROOMDESC=wizard; @set %q<rd_room>/ROOMDESC=no_command}; @assert hasflag(%q<rd_room>/ROOMDESC,wizard)=@pemit %#=notice(RDESC,This room's descriptions could not be protected%, so nothing was changed.,error)
         flags: [cmdsyntax]
       # Writes %q<save_text> to description %<id>, checks it was kept, and records who wrote it and when.
       INC`ENTRY`WRITE:
@@ -299,7 +338,33 @@ objects:
       # Makes description %<id> the one the room shows.
       INC`ROOM`WRITE:
         value: |-
-          think setq(write_code,u(%!/FUN`ROOM`CODE,%<id>,get(%!/DATA`CONFIG`SHOW-NAME))); &DESCRIBE %q<rd_room>=%q<write_code>; @assert not(comp(get(%q<rd_room>/DESCRIBE),%q<write_code>))=@pemit %#=notice(RDESC,The room's description could not be written%, so it is as it was.,error); &ROOMDESC`SHOWN %q<rd_room>=%<id>
+          think setq(write_code,u(%!/FUN`ROOM`CODE,%<id>,get(%!/DATA`CONFIG`SHOW-NAME))); &DESCRIBE %q<rd_room>=%q<write_code>; @assert not(comp(get(%q<rd_room>/DESCRIBE),%q<write_code>))=@pemit %#=notice(RDESC,The room's description could not be written%, so it is as it was.,error); @include %!/INC`PICTURE`KEEP; &ROOMDESC`SHOWN %q<rd_room>=%<id>; @include %!/INC`PICTURE`SHOW; @include %!/INC`ROOM`REFRESH
+        flags: [cmdsyntax]
+      # Copies a picture between two places on the room: %<from> and %<to> are what comes before its leaves, nothing for
+      # the room's own attributes. Leaves come off from the last, because IMAGE holds the others.
+      INC`PICTURE`COPY:
+        value: |-
+          think setqm(copy_from,%<from>,
+          copy_to,%<to>,
+          copy_filled,u(%!/FUN`PICTURE`FILLED,%q<copy_from>)); @dolist/inline setdiff(revwords(v(DATA`PICTURE`LEAVES)),%q<copy_filled>,,n)={@if hasattr(%q<rd_room>,%q<copy_to>##)={&%q<copy_to>## %q<rd_room>}}; @dolist/inline %q<copy_filled>={&%q<copy_to>## %q<rd_room>=get(%q<rd_room>/%q<copy_from>##)}
+        flags: [cmdsyntax]
+      # Before the room's picture is written: one the package did not put there is saved as the room's own.
+      INC`PICTURE`KEEP:
+        value: |-
+          @if not(u(%!/FUN`PICTURE`FROMENTRY))={@include/args %!/INC`PICTURE`COPY=from,,to,ROOMDESC`}
+        flags: [cmdsyntax]
+      # Puts the picture of the description last shown on the room, or the room's own when that has none. A room shows
+      # a picture to people who look only when it holds Send_Image.
+      INC`PICTURE`SHOW:
+        value: |-
+          think setqm(show_id,get(%q<rd_room>/ROOMDESC`SHOWN),
+          show_root,if(cand(strlen(%q<show_id>),strlen(get(%q<rd_room>/ROOMDESC`ENTRY`%q<show_id>`IMAGE))),ROOMDESC`ENTRY`%q<show_id>`,ROOMDESC`)); @include/args %!/INC`PICTURE`COPY=from,%q<show_root>,to,; @if cand(strlen(get(%q<rd_room>/IMAGE)),not(haspower(%q<rd_room>,Send_Image)))={@power %q<rd_room>=Send_Image}
+        flags: [cmdsyntax]
+      # Tells the Play page of everyone in the room. What answers the event ROOM`CONTENTS sends the room again for the
+      # cause scene.
+      INC`ROOM`REFRESH:
+        value: |-
+          think setq(refresh_handler,config(event_handler)); @dolist/inline lattr(%q<refresh_handler>/ROOM`CONTENTS`*)={@trigger/args/spoof/quiet/clearregs %q<refresh_handler>/##=room,%q<rd_room>,cause,scene}
         flags: [cmdsyntax]
       # Before DESCRIBE is written: a description the package did not write is saved first, so nothing is lost. The first
       # is called original, later ones kept-<id>.
@@ -328,6 +393,38 @@ objects:
         value: |-
           @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @assert comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))=@pemit %#=notice(RDESC,The room shows '%q<rd_name>' already.,warn); @include %!/INC`ROOM`PROTECT; @include %!/INC`ROOM`KEEP; @include/args %!/INC`ROOM`WRITE=id,%q<rd_id>; @break %q<cmd_noisy>={@remit/spoof/silent %q<rd_room>=notice(RDESC,name(%#) changes this room's description to '%q<rd_name>'.)}; @pemit %#=notice(RDESC,The room shows '%q<rd_name>' now.,ok)
         flags: [cmdsyntax]
+      # What /image and /alt share. Sets picture_here (1 when %q<cmd_name> is here, the room itself), rd_id and rd_name
+      # when it is a description, and picture_root, where that picture is saved.
+      INC`PICTURE`NEED:
+        value: |-
+          think setqm(picture_here,strmatch(%q<cmd_name>,here),
+          rd_id,if(not(%q<picture_here>),u(%!/FUN`ENTRY`FIND,%q<cmd_name>)),
+          rd_name,if(strlen(%q<rd_id>),u(%!/FUN`ENTRY`NAME,%q<rd_id>)),
+          picture_root,if(%q<picture_here>,ROOMDESC`,ROOMDESC`ENTRY`%q<rd_id>`),
+          picture_whose,if(%q<picture_here>,This room,'%q<rd_name>')); @assert cor(%q<picture_here>,strlen(%q<cmd_name>))=@pemit %#=notice(RDESC,Whose picture? Name a description%, or here for the room itself.,warn); @assert cor(%q<picture_here>,strlen(%q<rd_id>))=@pemit %#=notice(RDESC,This room has no description called '%q<cmd_name>'. +rdesc lists them.,warn)
+        flags: [cmdsyntax]
+      # Alone, says which picture the room shows. /image here=<address> is the room's own, /image <name>=<address> a
+      # description's, and none takes either away.
+      INC`CHANGE`IMAGE:
+        value: |-
+          @break not(strlen(%q<cmd_argument>))={@include %!/INC`PICTURE`REPORT}; @assert %q<cmd_has_equals>=@pemit %#=notice(RDESC,+rdesc/image here=<address> sets the room's picture. +rdesc/image <name>=<address> sets that description's.,warn); @include %!/INC`PICTURE`NEED; think setqm(picture_new,if(strmatch(%q<cmd_text>,none),,%q<cmd_text>),
+          picture_problem,if(not(strmatch(%q<cmd_text>,none)),u(%!/FUN`PICTURE`PROBLEM,%q<cmd_text>))); @assert not(strlen(%q<picture_problem>))=@pemit %#=notice(RDESC,%q<picture_problem>,warn); @include %!/INC`ROOM`PROTECT; @include %!/INC`PICTURE`KEEP; @assert cor(strlen(%q<picture_new>),strlen(u(%!/FUN`PICTURE`FILLED,%q<picture_root>)))=@pemit %#=notice(RDESC,%q<picture_whose> has no picture.,warn); @dolist/inline revwords(rest(v(DATA`PICTURE`LEAVES)))={@if hasattr(%q<rd_room>,%q<picture_root>##)={&%q<picture_root>## %q<rd_room>}}; @if strlen(%q<picture_new>)={&%q<picture_root>IMAGE %q<rd_room>=%q<picture_new>},{&%q<picture_root>IMAGE %q<rd_room>}; @include %!/INC`PICTURE`SHOW; @include %!/INC`ROOM`REFRESH; @pemit %#=notice(RDESC,if(strlen(%q<picture_new>),%q<picture_whose> has a new picture. +rdesc/alt [if(%q<picture_here>,here,%q<rd_name>)]=<words> says what it shows.,%q<picture_whose> has no picture of its own now.)[u(%!/FUN`PICTURE`WHEN)],ok)
+        flags: [cmdsyntax]
+      # What to add to an answer when the picture changed is not the one on the room.
+      FUN`PICTURE`WHEN:
+        value: |-
+          cond(not(strlen(%q<picture_new>)),,cand(%q<picture_here>,u(%!/FUN`PICTURE`FROMENTRY)),%bThe room shows the picture of '[u(%!/FUN`ENTRY`NAME,%q<picture_entry>)]' until it shows a description without one.,cand(not(%q<picture_here>),comp(%q<rd_id>,get(%q<rd_room>/ROOMDESC`SHOWN))),%bThe room shows it with that description.,)
+        flags: [funsyntax]
+      INC`PICTURE`REPORT:
+        value: |-
+          think setqm(report_address,get(%q<rd_room>/IMAGE),
+          report_words,get(%q<rd_room>/IMAGE`ALT)); @assert strlen(%q<report_address>)=@pemit %#=notice(RDESC,This room shows no picture. +rdesc/image here=<address> sets one.); @pemit %#=notice(RDESC,The room shows [if(u(%!/FUN`PICTURE`FROMENTRY),the picture of '[u(%!/FUN`ENTRY`NAME,%q<picture_entry>)]',its own picture)]: %q<report_address>%r[if(strlen(%q<report_words>),Its words: %q<report_words>,It has no words yet. +rdesc/alt sets them.)])
+        flags: [cmdsyntax]
+      # /alt here=<words> or /alt <name>=<words>: what a picture shows, for people who do not see it.
+      INC`CHANGE`ALT:
+        value: |-
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_name>),strlen(%q<cmd_text>))=@pemit %#=notice(RDESC,+rdesc/alt here=<words> says what the room's picture shows. +rdesc/alt <name>=<words> does it for a description's.,warn); @include %!/INC`PICTURE`NEED; @assert lte(strlen(%q<cmd_text>),v(DATA`PICTURE`WORDS-LENGTH))=@pemit %#=notice(RDESC,Keep the words to [v(DATA`PICTURE`WORDS-LENGTH)] characters.,warn); @include %!/INC`ROOM`PROTECT; @include %!/INC`PICTURE`KEEP; @assert strlen(get(%q<rd_room>/%q<picture_root>IMAGE))=@pemit %#=notice(RDESC,%q<picture_whose> has no picture to describe. +rdesc/image sets one.,warn); &%q<picture_root>IMAGE`ALT %q<rd_room>=%q<cmd_text>; @include %!/INC`PICTURE`SHOW; @include %!/INC`ROOM`REFRESH; @pemit %#=notice(RDESC,The words for [if(%q<picture_here>,this room's picture,the picture of '%q<rd_name>')] are saved.,ok)
+        flags: [cmdsyntax]
       # +rdesc/rename <name>=<new name>
       INC`CHANGE`RENAME:
         value: |-
@@ -337,7 +434,7 @@ objects:
       # +rdesc/delete <name>, the whole name. The one the room shows stays until the room shows another.
       INC`CHANGE`DELETE:
         value: |-
-          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,1; @assert comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))=@pemit %#=notice(RDESC,The room shows '%q<rd_name>'. +rdesc/switch to another one first.,warn); @dolist/inline NAME TEXT BY AT={&ROOMDESC`ENTRY`%q<rd_id>`## %q<rd_room>}; &ROOMDESC`ENTRY`%q<rd_id> %q<rd_room>; &ROOMDESC`TOP %q<rd_room>=max(%q<rd_id>,firstof(get(%q<rd_room>/ROOMDESC`TOP),0)); @pemit %#=notice(RDESC,Deleted '%q<rd_name>'.,ok)
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,1; @assert comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))=@pemit %#=notice(RDESC,The room shows '%q<rd_name>'. +rdesc/switch to another one first.,warn); @dolist/inline IMAGE`ALT IMAGE NAME TEXT BY AT={&ROOMDESC`ENTRY`%q<rd_id>`## %q<rd_room>}; &ROOMDESC`ENTRY`%q<rd_id> %q<rd_room>; &ROOMDESC`TOP %q<rd_room>=max(%q<rd_id>,firstof(get(%q<rd_room>/ROOMDESC`TOP),0)); @pemit %#=notice(RDESC,Deleted '%q<rd_name>'.,ok)
         flags: [cmdsyntax]
 
   - ref: roomdesc_help
@@ -346,12 +443,12 @@ objects:
     location: "{{roomdesc}}"
     attributes:
       HELP: |-
-        Several descriptions for one room: +rdesc.
+        Several descriptions and pictures for one room: +rdesc.
       HELP`RDESC: |-
         `+rdesc` keeps more than one description for a room and changes between them. One room can then stand for several places, or change with the season or the scene. Stand in the room to use it.
 
         - `+rdesc` lists the room's saved descriptions and marks the one it shows.
-        - `+rdesc <name>` reads one without changing the room. The start of the name is enough when only one matches.
+        - `+rdesc <name>` reads one, with its picture, without changing the room. The start of the name is enough when only one matches.
         - `+rdesc/switch <name>` makes the room show it. `+rdesc/noisy <name>` does the same and tells everyone in the room.
 
         Example:
@@ -383,13 +480,64 @@ objects:
 
         Output: one line that says what was saved.
 
+        ## Pictures
+
+        - `+rdesc/image here=<address>` gives the room a picture. It shows on the portal's Play page and beside the description when people `look`.
+        - `+rdesc/image <name>=<address>` gives one saved description a picture of its own, which the room shows with that description.
+
+        `+help rdesc pictures` goes through it step by step.
+
         ## Who may change them
 
-        Whoever controls the room may save, switch, rename and delete. To let others, set the room's `rdesc` lock:
+        Whoever controls the room may save, switch, rename and delete, and set pictures. To let others, set the room's `rdesc` lock:
 
         - `@lock/user:rdesc here==Ann` lets Ann.
         - `@lock/user:rdesc here==Ann|=Bo` lets Ann and Bo.
         - `@lock/user:rdesc here=role^stagehand` lets everyone who has the role `stagehand`.
         - `@unlock/user:rdesc here` takes it away again.
 
-        Those people can change the room's saved descriptions and nothing else about the room. Everyone in the room can read them, unless the game has turned that off.
+        Those people can change the room's saved descriptions and pictures, and nothing else about the room. Everyone in the room can read them, unless the game has turned that off.
+      HELP`RDESC`PICTURES: |-
+        A room can have a picture. The portal shows it at the top of the Play page and on exits that lead to the room, and `look` shows it beside the description. A client that can't draw pictures shows the words you give it instead.
+
+        ## Setting a room's picture
+
+        1. Put the picture on the web. Staff can upload it in the portal: open Admin, then Image library, choose the file, and press Copy URL on its card. A picture on another website works too, if its address starts with `https://`.
+        2. Stand in the room and type `+rdesc/image here=<address>`.
+        3. Say what the picture shows, for people who can't see it: `+rdesc/alt here=<words>`.
+        4. Type `+rdesc/image` to check. It tells you which picture the room shows, and its words.
+
+        Example:
+
+        ```
+        > +rdesc/image here=/api/wiki-assets/3f2a/laketown.webp
+        \[RDESC\] Done: This room has a new picture. +rdesc/alt here=<words> says what it shows.
+        > +rdesc/alt here=Houses on stilts over a green lake
+        \[RDESC\] Done: The words for this room's picture are saved.
+        ```
+
+        Everyone in the room sees the new picture on the Play page at once.
+
+        ## A picture for each description
+
+        A room with several saved descriptions can have a different picture for each. Use the description's name in place of `here`:
+
+        - `+rdesc/image <name>=<address>` sets the picture of that description.
+        - `+rdesc/alt <name>=<words>` says what it shows.
+        - `+rdesc/switch <name>` shows the description and its picture together.
+
+        A description without a picture shows the room's own, the one set with `here`. The Picture column of `+rdesc` says which descriptions have one.
+
+        ## Changing and removing
+
+        - Set a picture again to replace it. The old words go with the old picture.
+        - `+rdesc/image here=none` takes the room's own picture away.
+        - `+rdesc/image <name>=none` takes a description's picture away.
+
+        ## When a picture does not show
+
+        - The address must start with `https://`, or with `/` for a picture on this game's own site. `http://` does not work.
+        - Open the address in a browser. If it shows a web page and not the picture alone, copy the address of the picture itself.
+        - If the address has a `%%` in it, type `\\%%` in its place.
+        - `+rdesc/image` says whose picture the room shows. While it shows the picture of a saved description, the room's own waits.
+        - On the Play page, press the arrow by the room's name if the picture is folded away.

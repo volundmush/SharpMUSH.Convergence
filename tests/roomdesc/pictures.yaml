@@ -1,0 +1,112 @@
+# A room has a picture of its own, and a saved description can bring another. Both land where look and the portal read them.
+install: [roomdesc]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - god: "@chown [loc(${ann})]=${ann}"
+  - god: "@set [loc(${ann})]=!halt"
+  - as: ann
+    run: +rdesc/image
+    sees: This room shows no picture.
+  - as: ann
+    run: +rdesc/image here=http://example.com/hall.webp
+    sees: A picture's address starts with https:// or /, and has no spaces.
+  - as: ann
+    run: +rdesc/image here=//example.com/hall.webp
+    sees: A picture's address starts with
+  - as: ann
+    run: +rdesc/image ballroom=/hall.webp
+    sees: This room has no description called 'ballroom'.
+    not_sees: new picture
+  - as: ann
+    run: +rdesc/image /hall.webp
+    sees: +rdesc/image here=<address> sets the room's picture.
+  - as: ann
+    run: +rdesc/image here=/api/wiki-assets/a1/hall.webp
+    sees: This room has a new picture.
+  - as: ann
+    run: +rdesc/alt here=A bare hall, with one torch
+    sees: The words for this room's picture are saved.
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`ALT)]|[haspower(loc(${ann}),Send_Image)]"
+    is: "/api/wiki-assets/a1/hall.webp|A bare hall, with one torch|1"
+  - god: "think hasflag(loc(${ann})/IMAGE,visual)"
+    is: "1"
+  - as: bo
+    run: look
+    sees: A bare hall, with one torch
+  - as: ann
+    run: +rdesc Ballroom=Candles light a hall of mirrors.
+  - as: ann
+    run: +rdesc Garden=Roses climb the wall.
+  - as: ann
+    run: +rdesc/image ball=https://example.com/ball.webp?size=2
+    sees: ["'Ballroom' has a new picture.", "The room shows it with that description."]
+  - as: ann
+    run: +rdesc/alt Ballroom=Dancers under candles
+    sees: The words for the picture of 'Ballroom' are saved.
+  - god: "think get(loc(${ann})/IMAGE)"
+    is: /api/wiki-assets/a1/hall.webp
+  - as: bo
+    run: +rdesc ballroom
+    sees: [Dancers under candles, Candles light a hall of mirrors.]
+  - as: ann
+    run: +rdesc/switch ballroom
+    sees: The room shows 'Ballroom' now.
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`ALT)]"
+    is: "https://example.com/ball.webp?size=2|Dancers under candles"
+  - as: ann
+    run: +rdesc/image
+    sees: "The room shows the picture of 'Ballroom': https://example.com/ball.webp?size=2"
+  - as: ann
+    run: +rdesc/switch garden
+    because: a description without a picture shows the room's own
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`ALT)]"
+    is: "/api/wiki-assets/a1/hall.webp|A bare hall, with one torch"
+  # A picture set by hand is the room's own from then on, its banner with it.
+  - as: ann
+    run: "&IMAGE here=/api/wiki-assets/b2/torch.webp"
+  - as: ann
+    run: "&IMAGE`BANNER here=/api/wiki-assets/b2/wide.webp"
+  - as: ann
+    run: +rdesc/switch ballroom
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`BANNER)]"
+    is: "https://example.com/ball.webp?size=2|"
+  - as: ann
+    run: +rdesc/switch garden
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`BANNER)]"
+    is: "/api/wiki-assets/b2/torch.webp|/api/wiki-assets/b2/wide.webp"
+  - as: ann
+    run: +rdesc/switch ballroom
+  - as: ann
+    run: +rdesc/image here=/new.webp
+    sees: "The room shows the picture of 'Ballroom' until it shows a description without one."
+  - as: ann
+    run: +rdesc/image ballroom=none
+    sees: "'Ballroom' has no picture of its own now."
+  - god: "think get(loc(${ann})/IMAGE)|[get(loc(${ann})/IMAGE`BANNER)]|[get(loc(${ann})/IMAGE`ALT)]"
+    is: "/new.webp||"
+  - as: ann
+    run: +rdesc/image ballroom=none
+    sees: "'Ballroom' has no picture."
+  - as: ann
+    run: +rdesc/alt ballroom=Nothing
+    sees: "'Ballroom' has no picture to describe."
+  - as: ann
+    run: +rdesc/image here=none
+    sees: This room has no picture of its own now.
+  - god: "think strlen(get(loc(${ann})/IMAGE))"
+    is: "0"
+  - as: ann
+    run: +rdesc/image garden=/garden.webp
+  - as: ann
+    run: +rdesc/delete garden
+    sees: Deleted 'Garden'.
+  - god: "think lattr(loc(${ann})/ROOMDESC`ENTRY`**`IMAGE)"
+    is: ""
+  - as: ann
+    run: +rdesc here=Words
+    sees: "'here' stands for the room itself."
+  - as: bo
+    run: +rdesc/image here=/mine.webp
+    sees: You may not change this room's descriptions.
