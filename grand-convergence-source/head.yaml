@@ -1,11 +1,11 @@
 format: "1.34"
 package: grand-convergence
 title: "Grand Convergence"
-version: 1.0.0
+version: 2.0.0
 authors: [SharpMUSH]
-description: "The layered world of Convergence MUSH as one hex map to walk: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. The game's own rooms stand on it with their own names, descriptions and exits, and each level has its own tile set."
+description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
-keywords: [map, world, grid, tiles, convergence]
+keywords: [map, world, tiles, convergence]
 category: Worlds
 requires_server: ">=1.3.1"
 
@@ -24,11 +24,5 @@ depends:
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/world-map/
-      branch: main
-  - package: world-grid
-    version: ">=1.6"
-    source:
-      repo: https://github.com/SharpMUSH/SharpMUSH
-      path: examples/packages/world-grid/
       branch: main
 

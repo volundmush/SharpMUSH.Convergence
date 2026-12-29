@@ -32,7 +32,7 @@ The game's places as maps to walk.
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 1.0.0 | The layered world of Convergence MUSH as one hex map to walk: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. The game's own rooms stand on it with their own names, descriptions and exits, and each level has its own tile set. |
+| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 2.0.0 | The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set. |
 
 ### Building
 
