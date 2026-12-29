@@ -18,6 +18,10 @@ commands:
   - name: "+inf"
     object: old
     attribute: CMD`WORD
+  # Without a line of its own, +l would be short for +log.
+  - name: "+l"
+    object: old
+    attribute: CMD`WORD
   - name: "+log"
     object: old
     attribute: CMD`LOG
@@ -120,6 +124,16 @@ objects:
         +help
       DATA`WORD`IDLESWEEP: |-
         +travel/sweep
+      DATA`WORD`LOOK: |-
+        look
+      DATA`WORD`L: |-
+        look
+      DATA`WORD`GET: |-
+        get
+      DATA`WORD`GIVE: |-
+        give
+      DATA`WORD`DROP: |-
+        drop
       # A name whose switches belong to another command than the bare name has that command in SWITCHED.
       DATA`WORD`CALENDAR`SWITCHED: |-
         +scene
@@ -304,7 +318,7 @@ objects:
       # A name that is also the new one, such as finger, is listed without its +.
       CMD`WORD:
         value: |-
-          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|calendar|schedule|upcoming|fac|faction|chan|channel|rad|alt|globalconfig|shelp|plots?|id|finfo))(/\S*)?(?\: +(.*))?$:@include/args %!/INC`OLD=word,%1,switches,%2,argument,%3
+          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:look|l|get|give|drop|inf|mdesc|calendar|schedule|upcoming|fac|faction|chan|channel|rad|alt|globalconfig|shelp|plots?|id|finfo))(/\S*)?(?\: +(.*))?$:@include/args %!/INC`OLD=word,%1,switches,%2,argument,%3
         flags: [regexp, cmdsyntax]
       # The old switches of a command that kept its name, where its own package has no switch of that name.
       CMD`SWITCH:

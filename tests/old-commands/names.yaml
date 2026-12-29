@@ -4,7 +4,29 @@ players:
   ann: { room: inn }
   bo: { room: inn }
   staff: { room: inn, roles: [wizard] }
+unique: [cup]
 steps:
+  - as: staff
+    run: "@create ${cup}"
+  - as: staff
+    run: "@desc ${cup}=A chipped cup."
+  - as: staff
+    run: +drop ${cup}
+  - eval: "strmatch(loc(locate(${staff},${cup},*)),loc(${staff}))"
+    is: "1"
+  - as: ann
+    run: +look ${cup}
+    sees: A chipped cup.
+  - as: ann
+    run: +l ${cup}
+    sees: A chipped cup.
+  - as: staff
+    run: +get ${cup}
+  - eval: "loc(locate(${staff},${cup},*))"
+    is: "${staff}"
+  - as: staff
+    run: +give 5 to ${bo.name}
+    not_sees: "Huh?"
   - as: ann
     run: +desc Coat=A %b[red] coat, 50% wool.
     sees: Coat
