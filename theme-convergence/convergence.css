@@ -1,0 +1,251 @@
+/* Convergence: a dark red banner over cream blocks.
+   The portal's own choices give the condensed titles, the square corners and the plain frame; this sheet adds the
+   blocks behind the page, the banner on the rail, top bar and Home, the dotted edge of the cards, the buttons and
+   the pictures of Grand Convergence. All pictures are this package's own. */
+
+:root {
+	--conv-banner: linear-gradient(120deg, #400101, #730202);
+	--conv-banner-ink: #f2e2c4;
+	--conv-banner-ink-dim: #e3c9a4;
+	--conv-fill: #590202;
+	--conv-fill-hover: #7a0a0a;
+	--conv-planet: url(images/planet-day.svg);
+	--conv-stack: url(images/stack-day.svg);
+	--conv-logo: url(images/umiwa-logo.svg);
+	--conv-singer: url(images/umiwa.svg);
+	/* The page: rows of blocks, which are hexagons split into three faces. */
+	--page-backdrop: url(images/blocks-day.svg) 50% 0 / 96px auto;
+	/* The rail and the phone's top bar are the banner. */
+	--rail-fill: linear-gradient(180deg, #400101, #730202);
+	--rail-edge: 0 solid;
+	--topbar-fill: var(--conv-banner);
+	--topbar-edge: 0 solid;
+	--sidebar-edge: 1px dotted var(--accent);
+	/* Cards: a flat sheet with a dotted edge, and a thin rule under the heading. */
+	--card-border-style: dotted;
+	--card-border-width: 1px;
+	--radius-card: 0;
+	--card-shadow: 0 6px 16px -10px rgba(64, 1, 1, 0.45);
+	--card-head-rule: 1px solid var(--conv-rule);
+	--conv-rule: #b99a78;
+	/* Page titles stand on a rule that runs out to nothing. */
+	--title-underline: linear-gradient(90deg, var(--accent), transparent);
+	--title-underline-height: 2px;
+	--title-underline-pad: 6px;
+	--kicker-ink: #6b2a20;
+	/* Buttons are flat; they lift under the pointer and sink when pressed. */
+	--button-fill: var(--conv-fill);
+	--button-press-fill: var(--conv-fill-hover);
+	--button-ink: var(--conv-banner-ink);
+	--button-radius: 0;
+	--button-shadow: none;
+	--button-press-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	--rail-ink: #e3c9a4;
+	/* The current line in a menu is a piece of the banner. */
+	--select-fill: var(--conv-fill);
+	--select-ink: var(--conv-banner-ink);
+	--select-ink-dim: var(--conv-banner-ink-dim);
+	--select-shadow: none;
+	/* The planet at the right of every page title. */
+	--page-emblem: var(--conv-planet) right center / 76px auto no-repeat;
+	--page-emblem-room: 92px;
+}
+
+/* Cards carry the theme's edge in its accent. */
+.kit-card.kit-card,
+.kit-link-card.kit-link-card {
+	border-color: var(--conv-edge, #8a3b2f);
+}
+
+.kit-card-title.kit-card-title {
+	letter-spacing: 0.02em;
+}
+
+/* The page's colour shifts: a wash of rose from one corner and one of gold from the other come and go over the blocks,
+   each at its own pace, so the mix keeps changing. Only their opacity changes. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	opacity: 0.2;
+	will-change: opacity;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before {
+	background: linear-gradient(125deg, #eb9f8c 10%, color-mix(in srgb, #eb9f8c 35%, transparent));
+	animation: convergence-wash-a 13s ease-in-out infinite alternate;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after {
+	background: linear-gradient(305deg, #f0c45c 10%, color-mix(in srgb, #f0c45c 35%, transparent));
+	animation: convergence-wash-b 17s ease-in-out -28s infinite alternate;
+}
+
+@keyframes convergence-wash-a {
+	from { opacity: 0; }
+	to { opacity: 0.42; }
+}
+
+@keyframes convergence-wash-b {
+	from { opacity: 0; }
+	to { opacity: 0.46; }
+}
+
+/* They hold still where the theme or the player asks for stillness. After the loops above, whose shorthand would
+   otherwise set them running. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after {
+	animation-play-state: var(--ambient-play, running);
+}
+
+/* The top bar's words and icons are in the banner's ink. */
+.phosphor-topbar.phosphor-topbar {
+	--text: var(--conv-banner-ink);
+	--text-dim: var(--conv-banner-ink-dim);
+	--text-faint: var(--conv-banner-ink-dim);
+	--accent: var(--conv-banner-ink);
+	color: var(--conv-banner-ink);
+}
+
+/* Umiwa in place of the SharpMUSH logo. The portal draws its own logo as an svg whose inner strokes are filled with
+   --logo-inner. A game that has chosen a logo gets an img, which this rule doesn't match, so its logo stays. */
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) {
+	background: var(--conv-logo) center / contain no-repeat;
+}
+
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) > * {
+	display: none;
+}
+
+/* The starter wiki pages show the SharpMUSH logo as a picture. */
+img[src$="/assets/Logo.svg"] {
+	content: var(--conv-logo);
+}
+
+/* The wiki's wide banner takes its picture from a page. The logo there is drawn whole, small, above the search box. */
+:is(.kit-banner, .kit-banner-strip) img[src$="/assets/Logo.svg"] {
+	object-fit: contain;
+	object-position: right center;
+	box-sizing: border-box;
+	padding: 12px 24px 84px;
+	background: var(--conv-banner);
+}
+
+/* The logo is round, so it has no tile on the rail. */
+.phosphor-rail-logo:has(> svg) {
+	border-color: transparent;
+	background: none;
+}
+
+.phosphor-rail-logo > svg {
+	width: 42px;
+	height: 42px;
+}
+
+/* The rail's own corners, square as everything else is. */
+.phosphor-rail :is(.phosphor-rail-logo, .phosphor-rail-item) {
+	border-radius: 0;
+}
+
+/* Home without a picture of the game's own: the banner, with Grand Convergence at its right. */
+.game-hero.game-hero:not(.game-hero--image) {
+	--text: var(--conv-banner-ink);
+	--text-dim: var(--conv-banner-ink-dim);
+	--accent: var(--conv-banner-ink);
+	background: var(--conv-planet) right 2rem center / auto 128% no-repeat, var(--conv-banner);
+	border: 0;
+	color: var(--conv-banner-ink);
+	min-height: 200px;
+	align-items: center;
+}
+
+/* The game's side picture stands left of the planet. */
+.game-hero.game-hero:not(.game-hero--image) .game-hero-art {
+	margin-inline-end: 15rem;
+}
+
+.game-hero.game-hero .game-hero-name {
+	font-size: var(--text-3xl);
+	color: inherit;
+	text-shadow: none;
+}
+
+/* On a wide screen Umiwa stands on the lower edge of the banner. Phones show the round logo. */
+@media (min-width: 641px) {
+	.game-hero.game-hero:not(.game-hero--image) .game-hero-body:has(.game-hero-logo > svg) {
+		align-items: center;
+		align-self: stretch;
+		padding-block: 0;
+	}
+
+	.game-hero.game-hero:not(.game-hero--image) .game-hero-logo:has(> svg) {
+		align-self: flex-end;
+		padding: 0;
+	}
+
+	.game-hero.game-hero:not(.game-hero--image) .game-hero-logo > svg {
+		width: 200px;
+		height: 178px;
+		background: var(--conv-singer) center bottom / contain no-repeat;
+	}
+}
+
+/* Blocks at the foot of the section sidebar, faded so that a long menu stays readable over it. */
+.phosphor-pagebar.phosphor-pagebar {
+	border-right: 1px dotted var(--conv-edge, #8a3b2f);
+	background: linear-gradient(color-mix(in srgb, var(--surface-3) 45%, transparent) 0 0), var(--conv-stack) 50% 100% / 240px auto no-repeat, var(--surface-3);
+}
+
+/* Primary buttons lift under the pointer. */
+@media (prefers-reduced-motion: no-preference) {
+	:root:not([data-reduce-motion="on"]) .mud-button-filled-primary:not(:disabled, .mud-icon-button):hover {
+		transform: translateY(-2px);
+	}
+}
+
+.mud-button-root.mud-button-filled.mud-button-filled-primary:not(.mud-icon-button, :disabled, .mud-disabled):hover {
+	background: var(--conv-fill-hover);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Wiki and help headings, with a rule under the larger ones. */
+.wiki-content :is(h1, h2, h3),
+.WikiContent .mud-card-content :is(h1, h2, h3),
+.wiki-article-body :is(h1, h2, h3),
+.mush-help-md :is(h1, h2, h3) {
+	font-family: var(--font-display);
+	font-weight: var(--font-title-weight);
+	color: var(--text);
+}
+
+.wiki-content :is(h1, h2),
+.WikiContent .mud-card-content :is(h1, h2),
+.wiki-article-body :is(h1, h2),
+.mush-help-md :is(h1, h2) {
+	border-bottom: 1px solid var(--conv-rule);
+	padding-bottom: 4px;
+}
+
+/* Links in text are underlined. */
+:is(.wiki-content, .WikiContent .mud-card-content, .wiki-article-body, .mush-help-md) a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+/* Phones: the planet sits half out of the banner, so the name keeps the width. */
+@media (max-width: 640px) {
+	.game-hero.game-hero:not(.game-hero--image) {
+		background: linear-gradient(90deg, #400101 40%, color-mix(in srgb, #400101 76%, transparent)), var(--conv-planet) right -80px center / auto 125% no-repeat, var(--conv-banner);
+		min-height: 150px;
+	}
+
+	.game-hero.game-hero:not(.game-hero--image) .game-hero-art {
+		margin-inline-end: 0;
+	}
+
+	.game-hero.game-hero .game-hero-name {
+		font-size: var(--text-2xl);
+	}
+}
