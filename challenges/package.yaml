@@ -258,7 +258,7 @@ objects:
       # What the dice came to: one try's total, or every try's.
       FUN`ROLL`DICE:
         value: |-
-          if(eq(%q<roll_tries>,1),sub(%q<roll_total>,%q<roll_value>,%q<roll_modifier>),best of [itemize(json_map(%!/FUN`ROLL`TRY,json_query(%q<roll_record>,get,/dice/0/results),|),|)])
+          if(eq(%q<roll_tries>,1),sub(%q<roll_total>,%q<roll_value>,%q<roll_modifier>),best of [itemize(json_map(%!/FUN`ROLL`TRY,json_query(%q<roll_record>,extract,$.dice%[0%].results),|),|)])
         flags: [funsyntax]
       FUN`ROLL`TRY:
         value: |-

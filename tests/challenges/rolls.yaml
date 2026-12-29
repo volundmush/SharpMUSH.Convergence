@@ -13,6 +13,7 @@ steps:
   - { as: ann, run: +challenge archer, sees: ["rolls Archery: ", " + 4 = "] }
   - { as: ann, run: +challenge 3x Archery/+2, sees: ["rolls 3x Archery/+2: best of ", " + 4 + 2 = "] }
   - { as: ann, run: +challenge 2 x Archery / -1, sees: ["rolls 2x Archery/-1: best of ", " + 4 - 1 = "] }
+  - { as: ann, run: +challenge 2x Archery, sees: ["best of ", " and "], not_sees: "#-1" }
   - { as: ann, run: +challenge 5, sees: ["rolls a flat 5: ", " + 5 = ", "(roll "] }
   - { as: ann, run: +challenge Archaeology, sees: "rolls Archaeology: " }
   - { as: ann, run: +challenge arch, sees: You have no ability called 'arch' }
