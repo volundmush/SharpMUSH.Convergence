@@ -16,3 +16,8 @@ packages:
     package: theme-convergence
     version: 1.0.0
     description: "Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo."
+  - path: theme-convergence/
+    name: Convergence
+    package: theme-convergence
+    version: 1.0.0
+    description: "Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo."
