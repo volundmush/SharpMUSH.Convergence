@@ -1,7 +1,7 @@
 format: "1.28"
 package: ic-calls
 title: "Calls"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "+call, or +text: in-character messages to one person or several, wherever they are, by phone, comlink or magic. +rcall answers everyone on the last call."
 license: MIT
@@ -93,87 +93,187 @@ objects:
         REPLY
 
       # ---- the commands ---------------------------------------------------------------
-      # +call and +text are one command.
       CMD`CALL:
         value: |-
-          $(?is)^\+(calls?|texts?)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3)); think setq(call_route,if(strlen(%q<call_switch>),u(%!/FUN`SWITCH,%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))); @assert strlen(%q<call_route>)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn); @include %!/INC`CALL`%q<call_route>
+          $(?is)^\+(calls?|texts?)(/\S*)?(?\: +(.*))?$:
+          @@ +call and +text, one command under two names. Runs INC`CALL`<what the switch does>. With no
+             switch, text starts a call and nothing typed lists who the player would reach.
+             %1 the command as typed, call or text, which the refusal repeats
+             %2 the switch
+             %3 the rest, such as Ann=Are you there?;
+          think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3));
+          think setq(call_route,if(strlen(%q<call_switch>),
+              u(%!/FUN`SWITCH,%q<call_switch>),
+              if(strlen(%q<call_typed>),START,LIST)));
+          @assert strlen(%q<call_route>)=
+            @pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn);
+          @include %!/INC`CALL`%q<call_route>
         flags: [regexp, cmdsyntax]
       CMD`RCALL:
         value: |-
-          $(?is)^\+rcalls?(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CALL,+rcall has no switches.,warn); think setq(call_typed,trim(%2)); @include %!/INC`CALL`REPLY
+          $(?is)^\+rcalls?(/\S*)?(?\: +(.*))?$:
+          @@ +rcall <message>: answers everyone on the last call the player got.
+             %1 the switch, which +rcall does not have
+             %2 the message;
+          @assert not(strlen(%1))=@pemit %#=notice(CALL,+rcall has no switches.,warn);
+          think setq(call_typed,trim(%2));
+          @include %!/INC`CALL`REPLY
         flags: [regexp, cmdsyntax]
 
       # ---- the switches -----------------------------------------------------------------
-      # Each reads %q<call_typed>, what was typed after the command.
-      # Who the player would reach.
       INC`CALL`LIST:
         value: |-
+          @@ +call/list: shows who the player's next call and next answer would reach.;
           @pemit %#=u(%!/FUN`SCREEN)
         flags: [cmdsyntax]
-      # <names>=<message>. Without names, or without an =, it goes to those called last.
       INC`CALL`START:
         value: |-
-          think setqm(call_names,if(pos(=,%q<call_typed>),trim(before(%q<call_typed>,=))),call_bare,not(strlen(%q<call_names>)),call_text,if(pos(=,%q<call_typed>),trim(after(%q<call_typed>,=)),%q<call_typed>),call_people,if(%q<call_bare>,u(%!/FUN`PEOPLE,%#,TO))); @assert cor(not(%q<call_bare>),strlen(%q<call_people>))=@pemit %#=notice(CALL,You have called nobody yet. +call <name>=<message> starts a call.,warn); @include %!/INC`CALL`NAMED; @include %!/INC`CALL`SEND
+          @@ +call <names>=<message>. Without names, or without an =, it goes to the people called last.
+             %q<call_typed> what was typed after the command;
+          @@ call_bare is 1 when no names were typed.;
+          think setqm(
+            call_names,if(pos(=,%q<call_typed>),trim(before(%q<call_typed>,=))),
+            call_bare,not(strlen(%q<call_names>)),
+            call_text,if(pos(=,%q<call_typed>),trim(after(%q<call_typed>,=)),%q<call_typed>),
+            call_people,if(%q<call_bare>,u(%!/FUN`PEOPLE,%#,TO)));
+          @assert cor(not(%q<call_bare>),strlen(%q<call_people>))=
+            @pemit %#=notice(CALL,You have called nobody yet. +call <name>=<message> starts a call.,warn);
+          @include %!/INC`CALL`NAMED;
+          @include %!/INC`CALL`SEND
         flags: [cmdsyntax]
       INC`CALL`REPLY:
         value: |-
-          think setqm(call_text,%q<call_typed>,call_people,u(%!/FUN`PEOPLE,%#,FROM)); @assert strlen(%q<call_people>)=@pemit %#=notice(CALL,Nobody has called you yet.,warn); @include %!/INC`CALL`SEND
+          @@ +call/reply and +rcall: calls everyone who was on the last call the player got.
+             %q<call_typed> the message;
+          think setqm(call_text,%q<call_typed>,call_people,u(%!/FUN`PEOPLE,%#,FROM));
+          @assert strlen(%q<call_people>)=@pemit %#=notice(CALL,Nobody has called you yet.,warn);
+          @include %!/INC`CALL`SEND
         flags: [cmdsyntax]
 
       # ---- a call -----------------------------------------------------------------------
-      # Sets call_people to those %q<call_names> lists, and says which names nobody has.
       INC`CALL`NAMED:
         value: |-
-          @if strlen(%q<call_names>)={think setqm(call_names,u(%!/FUN`NAMES,%q<call_names>),call_unknown,squish(iter(%q<call_names>,if(not(isdbref(pmatch(%i0))),%i0),|,|),|),call_people,squish(iter(%q<call_names>,if(isdbref(pmatch(%i0)),objid(pmatch(%i0))),|))); @if strlen(%q<call_unknown>)={@pemit %#=notice(CALL,There is no character called [itemize(%q<call_unknown>,|,or)].,warn)}}
+          @@ Turns the typed names into characters, in %q<call_people>, and says which names nobody has. Does
+             nothing when no names were typed.
+             %q<call_names> the names as typed;
+          @if strlen(%q<call_names>)={
+            think setqm(
+              call_names,u(%!/FUN`NAMES,%q<call_names>),
+              call_unknown,squish(iter(%q<call_names>,if(not(isdbref(pmatch(%i0))),%i0),|,|),|),
+              call_people,squish(iter(%q<call_names>,if(isdbref(pmatch(%i0)),objid(pmatch(%i0))),|)));
+            @if strlen(%q<call_unknown>)={
+              @pemit %#=notice(CALL,There is no character called [itemize(%q<call_unknown>,|,or)].,warn)}}
         flags: [cmdsyntax]
-      # %0 names as typed: split by |. A comma splits them. Without one, the whole text is one name when a character has
-      # it, and otherwise a name to each word, with quotes around a name that has spaces, as page reads them.
       FUN`NAMES:
         value: |-
-          if(pos(chr(44),%0),squish(iter(%0,trim(edit(%i0,chr(34),)),chr(44),|),|),if(isdbref(pmatch(%0)),%0,squish(iter(%0,if(mod(inum(0),2),edit(squish(%i0),%b,|),trim(%i0)),chr(34),|),|)))
+          @@(Splits typed names into a list with a | between names. Commas split them. Without a comma, the
+             whole text is one name when a character has it. Otherwise each word is a name, and quotes keep a
+             name with spaces together.
+             %0 the names as typed)[
+          if(pos(chr(44),%0),
+            squish(iter(%0,trim(edit(%i0,chr(34),)),chr(44),|),|),
+            if(isdbref(pmatch(%0)),
+              %0,
+              squish(iter(%0,if(mod(inum(0),2),edit(squish(%i0),%b,|),trim(%i0)),chr(34),|),|)))]
         flags: [funsyntax]
-      # Sends %q<call_text> from %# to those of %q<call_people> who can take it, and says who can't.
       INC`CALL`SEND:
         value: |-
-          think setq(call_people,setdiff(%q<call_people>,%:)); @assert strlen(%q<call_people>)=@if not(strlen(%q<call_unknown>))={@pemit %#=notice(CALL,A call needs somebody other than you.,warn)}; @assert strlen(%q<call_text>)=@pemit %#=notice(CALL,Say something%, such as +call Ann=Are you there?,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(CALL,You cannot speak while gagged.,error); @assert lte(words(%q<call_people>),v(DATA`CONFIG`MAX-PEOPLE))=@pemit %#=notice(CALL,A call reaches up to [v(DATA`CONFIG`MAX-PEOPLE)] people.,warn); think setqm(call_offline,squish(iter(%q<call_people>,if(not(u(%!/FUN`ONLINE,%i0)),%i0))),call_closed,squish(iter(setdiff(%q<call_people>,%q<call_offline>),if(not(u(%!/FUN`TAKES,%i0)),%i0))),call_heard,setdiff(setdiff(%q<call_people>,%q<call_offline>),%q<call_closed>)); @if strlen(%q<call_offline>)={@pemit %#=notice(CALL,Not connected: [u(%!/FUN`NAMED,%q<call_offline>)].,warn)}; @if strlen(%q<call_closed>)={@pemit %#=notice(CALL,Not taking your calls: [u(%!/FUN`NAMED,%q<call_closed>)].,warn)}; @assert strlen(%q<call_heard>); think setq(call_party,setunion(%:,%q<call_heard>)); @pemit/list %q<call_party>=u(%!/FUN`LINE,%q<call_heard>,%q<call_text>); &CALLS`TO %#=%q<call_heard>; @dolist/inline %q<call_heard>={&CALLS`FROM ##=setdiff(%q<call_party>,##)}
+          @@ Sends a call from the player to those who can take it, and says who can't.
+             %q<call_text> the message
+             %q<call_people> the characters called;
+          @include %!/INC`CALL`SEND`CHECK;
+          @include %!/INC`CALL`SEND`SORT;
+          @@ The player sees the same line as everyone else on the call.;
+          think setq(call_party,setunion(%:,%q<call_heard>));
+          @pemit/list %q<call_party>=u(%!/FUN`LINE,%q<call_heard>,%q<call_text>);
+          @@ Kept for the next +call without names, and for +rcall.;
+          &CALLS`TO %#=%q<call_heard>;
+          @dolist/inline %q<call_heard>={&CALLS`FROM ##=setdiff(%q<call_party>,##)}
         flags: [cmdsyntax]
-      # %0 the people a call goes to, %1 what was said: the line everyone on the call sees. A leading : or %; poses.
+      INC`CALL`SEND`CHECK:
+        value: |-
+          @@ Takes the player out of %q<call_people>, and stops a call with nobody on it, no message, a gagged
+             caller or too many people.;
+          think setq(call_people,setdiff(%q<call_people>,%:));
+          @assert strlen(%q<call_people>)=
+            @if not(strlen(%q<call_unknown>))={
+              @pemit %#=notice(CALL,A call needs somebody other than you.,warn)};
+          @assert strlen(%q<call_text>)=
+            @pemit %#=notice(CALL,{Say something, such as +call Ann=Are you there?},warn);
+          @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(CALL,You cannot speak while gagged.,error);
+          @assert lte(words(%q<call_people>),v(DATA`CONFIG`MAX-PEOPLE))=
+            @pemit %#=notice(CALL,A call reaches up to [v(DATA`CONFIG`MAX-PEOPLE)] people.,warn)
+        flags: [cmdsyntax]
+      INC`CALL`SEND`SORT:
+        value: |-
+          @@ Puts those who can take the call in %q<call_heard>, and says who is not connected and who takes
+             no calls from the player. Stops when nobody is left.;
+          think setqm(
+            call_offline,squish(iter(%q<call_people>,if(not(u(%!/FUN`ONLINE,%i0)),%i0))),
+            call_closed,squish(iter(setdiff(%q<call_people>,%q<call_offline>),
+              if(not(u(%!/FUN`TAKES,%i0)),%i0))),
+            call_heard,setdiff(setdiff(%q<call_people>,%q<call_offline>),%q<call_closed>));
+          @if strlen(%q<call_offline>)={
+            @pemit %#=notice(CALL,Not connected: [u(%!/FUN`NAMED,%q<call_offline>)].,warn)};
+          @if strlen(%q<call_closed>)={
+            @pemit %#=notice(CALL,Not taking your calls: [u(%!/FUN`NAMED,%q<call_closed>)].,warn)};
+          @assert strlen(%q<call_heard>)
+        flags: [cmdsyntax]
       FUN`LINE:
         value: |-
-          [tone(info,v(DATA`CONFIG`WORD))] [tone(muted,%([name(%#)] to [u(%!/FUN`NAMED,%0)]%))] [speak(%#,%1)]
+          @@(The line everyone on the call sees. A message that starts with a colon or a semicolon is a pose.
+             %0 the people the call goes to
+             %1 the message
+          )[tone(info,v(DATA`CONFIG`WORD))] [tone(muted,%([name(%#)] to [u(%!/FUN`NAMED,%0)]%))] [
+          speak(%#,%1)]
         flags: [funsyntax]
 
       # ---- reads ------------------------------------------------------------------------
-      # %0 a switch as typed: what it does. Empty when no switch starts so.
       FUN`SWITCH:
         value: |-
-          if(regmatch(%0,^%[a-z%]+$),firstof(get(%!/DATA`SWITCH`%0),if(eq(words(setr(call_hits,setunion(iter(lattr(%!/DATA`SWITCH`%0*),get(%!/%i0)),))),1),%q<call_hits>)))
+          @@(What a switch of +call does, from DATA`SWITCH`<SWITCH>. The start of a switch is enough while it
+             can mean only one thing. Empty when no switch starts so.
+             %0 the switch as typed)[
+          if(regmatch(%0,^%[a-z%]+$),
+            firstof(get(%!/DATA`SWITCH`%0),
+              if(eq(words(setr(call_hits,setunion(iter(lattr(%!/DATA`SWITCH`%0*),get(%!/%i0)),))),1),
+                %q<call_hits>)))]
         flags: [funsyntax]
-      # %0 a character, %1 TO or FROM: those of the people kept there who still exist.
       FUN`PEOPLE:
         value: |-
-          squish(iter(get(%0/CALLS`%1),if(isobjid(%i0),%i0)))
+          @@(The people kept on a character who still exist.
+             %0 the character
+             %1 TO for the people they called last, FROM for the people on the last call they got)[
+          squish(iter(get(%0/CALLS`%1),if(isobjid(%i0),%i0)))]
         flags: [funsyntax]
-      # %0 a character: 1 while connected. A character the caller can't see on WHO counts as not connected.
       FUN`ONLINE:
         value: |-
-          t(member(lwhoid(%#),%0))
+          @@(1 while a character is connected. One the player can't see on WHO counts as not connected.
+             %0 the character)[
+          t(member(lwhoid(%#),%0))]
         flags: [funsyntax]
-      # %0 a character: 1 when they take pages from the caller, which is what decides their calls too.
       FUN`TAKES:
         value: |-
-          cand(not(hasflag(%0,HAVEN)),elock(%0/page,%#))
+          @@(1 when a character takes pages from the player, which decides their calls too.
+             %0 the character)[
+          cand(not(hasflag(%0,HAVEN)),elock(%0/page,%#))]
         flags: [funsyntax]
-      # %0 characters: their names in a sentence.
       FUN`NAMED:
         value: |-
-          itemize(iter(%0,name(%i0),%b,|),|)
+          @@(The names of characters as a sentence reads them, such as Ann, Bo and Cy.
+             %0 the characters)[
+          itemize(iter(%0,name(%i0),%b,|),|)]
         flags: [funsyntax]
 
       # ---- screens ----------------------------------------------------------------------
       FUN`SCREEN:
         value: |-
-          card(fields(,+call <message>,firstof(u(%!/FUN`NAMED,u(%!/FUN`PEOPLE,%#,TO)),tone(muted,nobody yet)),+rcall <message>,firstof(u(%!/FUN`NAMED,u(%!/FUN`PEOPLE,%#,FROM)),tone(muted,nobody yet))),Your calls go to,tone(muted,+call <name>=<message> starts a call))
+          @@(The screen of +call/list: who the next +call without names reaches, and who +rcall answers.)[
+          card(fields(,
+              +call <message>,firstof(u(%!/FUN`NAMED,u(%!/FUN`PEOPLE,%#,TO)),tone(muted,nobody yet)),
+              +rcall <message>,firstof(u(%!/FUN`NAMED,u(%!/FUN`PEOPLE,%#,FROM)),tone(muted,nobody yet))),
+            Your calls go to,
+            tone(muted,+call <name>=<message> starts a call))]
         flags: [funsyntax]
 
   # The topics, in the format +help reads. ic-calls-help registers them.

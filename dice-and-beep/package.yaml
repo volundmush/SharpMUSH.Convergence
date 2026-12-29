@@ -1,7 +1,7 @@
 format: "1.28"
 package: dice-and-beep
 title: "Dice, coins and beeps"
-version: 1.0.1
+version: 1.0.2
 authors: [SharpMUSH]
 description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for somebody who isn't looking at the game."
 license: MIT
@@ -59,45 +59,115 @@ objects:
       # ---- the commands ---------------------------------------------------------------
       CMD`DICE:
         value: |-
-          $(?is)^\+dice(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(DICE,+dice has no switches.,warn); think setq(dice_formula,trim(%2)); @assert strlen(%q<dice_formula>)=@pemit %#=notice(DICE,Say what to roll%, such as +dice 3d6.,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(DICE,You cannot roll while gagged.,error); think setq(dice_roll,roll(%q<dice_formula>,,record)); @assert not(strmatch(%q<dice_roll>,#-*))=@pemit %#=notice(DICE,%q<dice_formula> is not a roll. Try +dice 3d6 or +dice 1d20+5.,warn); @remit/spoof/silent %L=notice(DICE,u(%!/FUN`DICE`LINE,%q<dice_formula>,%q<dice_roll>))
+          $(?is)^\+dice(/\S*)?(?\: +(.*))?$:
+          @@ +dice <roll>: rolls dice in front of the room.
+             %1 the switch, which +dice does not have
+             %2 the roll, such as 3d6 or 1d20+5;
+          @include %!/INC`DICE`READ;
+          @include %!/INC`DICE`ROLL;
+          @@ Everyone in the room sees the result.;
+          @remit/spoof/silent %L=notice(DICE,u(%!/FUN`DICE`LINE,%q<dice_formula>,%q<dice_roll>))
         flags: [regexp, cmdsyntax]
+      INC`DICE`READ:
+        value: |-
+          @@ Reads the roll into %q<dice_formula>. Stops when there is a switch, no roll, or the player is
+             gagged.
+             %1 the switch
+             %2 the roll;
+          @assert not(strlen(%1))=@pemit %#=notice(DICE,+dice has no switches.,warn);
+          think setq(dice_formula,trim(%2));
+          @assert strlen(%q<dice_formula>)=@pemit %#=notice(DICE,{Say what to roll, such as +dice 3d6.},warn);
+          @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(DICE,You cannot roll while gagged.,error)
+        flags: [cmdsyntax]
+      INC`DICE`ROLL:
+        value: |-
+          @@ Rolls %q<dice_formula> and puts the recorded roll in %q<dice_roll>. Stops when it is not a roll.;
+          think setq(dice_roll,roll(%q<dice_formula>,,record));
+          @assert not(strmatch(%q<dice_roll>,#-*))=
+            @pemit %#=notice(DICE,%q<dice_formula> is not a roll. Try +dice 3d6 or +dice 1d20+5.,warn)
+        flags: [cmdsyntax]
       CMD`FLIP:
         value: |-
-          $(?is)^\+flip\s*$:@assert not(hasflag(%#,GAGGED))=@pemit %#=notice(FLIP,You cannot flip a coin while gagged.,error); @remit/spoof/silent %L=notice(FLIP,u(%!/FUN`FLIP`LINE))
+          $(?is)^\+flip\s*$:
+          @@ +flip. Everyone in the room sees how the coin falls.;
+          @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(FLIP,You cannot flip a coin while gagged.,error);
+          @remit/spoof/silent %L=notice(FLIP,u(%!/FUN`FLIP`LINE))
         flags: [regexp, cmdsyntax]
       CMD`BEEP:
         value: |-
-          $(?is)^\+beep(/\S*)?(?\: +(.*))?$:think setqm(beep_switch,lcstr(after(%1,/)),beep_name,trim(%2)); @assert match(|on|off,%q<beep_switch>,|)=@pemit %#=notice(BEEP,+beep has no /%q<beep_switch> switch. Its switches are /on and /off.,warn); @include %!/INC`BEEP`[firstof(ucstr(%q<beep_switch>),SEND)]
+          $(?is)^\+beep(/\S*)?(?\: +(.*))?$:
+          @@ +beep <name>, +beep/on and +beep/off. Runs INC`BEEP`<SWITCH>, or INC`BEEP`SEND with no switch.
+             %1 the switch
+             %2 the name;
+          think setqm(beep_switch,lcstr(after(%1,/)),beep_name,trim(%2));
+          @assert match(|on|off,%q<beep_switch>,|)=
+            @pemit %#=notice(BEEP,+beep has no /%q<beep_switch> switch. Its switches are /on and /off.,warn);
+          @include %!/INC`BEEP`[firstof(ucstr(%q<beep_switch>),SEND)]
         flags: [regexp, cmdsyntax]
 
       # ---- +beep ------------------------------------------------------------------------
       INC`BEEP`SEND:
         value: |-
-          @assert strlen(%q<beep_name>)=@pemit %#=notice(BEEP,Say who to beep%, such as +beep Ann.,warn); @assert isdbref(setr(beep_who,pmatch(%q<beep_name>)))=@pemit %#=notice(BEEP,There is no character called %q<beep_name>.,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(BEEP,You cannot beep anybody while gagged.,error); @assert member(lwhoid(%#),objid(%q<beep_who>))=@pemit %#=notice(BEEP,[name(%q<beep_who>)] is not connected.,warn); @assert u(%!/FUN`BEEP`TAKES,%q<beep_who>)=@pemit %#=notice(BEEP,[name(%q<beep_who>)] is not taking beeps from you.,warn); @pemit %q<beep_who>=[notice(BEEP,[name(%#)] wants your attention.)][beep()]; @if not(strmatch(%q<beep_who>,%#))={@pemit %#=notice(BEEP,You beep [name(%q<beep_who>)].)}
+          @@ Beeps the character called %q<beep_name>.;
+          @include %!/INC`BEEP`SEND`FIND;
+          @include %!/INC`BEEP`SEND`CHECK;
+          @@ A player who beeps themselves gets the beep and no second line.;
+          @pemit %q<beep_who>=[notice(BEEP,[name(%#)] wants your attention.)][beep()];
+          @if not(strmatch(%q<beep_who>,%#))={@pemit %#=notice(BEEP,You beep [name(%q<beep_who>)].)}
+        flags: [cmdsyntax]
+      INC`BEEP`SEND`FIND:
+        value: |-
+          @@ Finds the character called %q<beep_name> and puts them in %q<beep_who>.;
+          @assert strlen(%q<beep_name>)=@pemit %#=notice(BEEP,{Say who to beep, such as +beep Ann.},warn);
+          @assert isdbref(setr(beep_who,pmatch(%q<beep_name>)))=
+            @pemit %#=notice(BEEP,There is no character called %q<beep_name>.,warn)
+        flags: [cmdsyntax]
+      INC`BEEP`SEND`CHECK:
+        value: |-
+          @@ Stops unless the player may beep %q<beep_who> right now.;
+          @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(BEEP,You cannot beep anybody while gagged.,error);
+          @assert member(lwhoid(%#),objid(%q<beep_who>))=
+            @pemit %#=notice(BEEP,[name(%q<beep_who>)] is not connected.,warn);
+          @assert u(%!/FUN`BEEP`TAKES,%q<beep_who>)=
+            @pemit %#=notice(BEEP,[name(%q<beep_who>)] is not taking beeps from you.,warn)
         flags: [cmdsyntax]
       INC`BEEP`OFF:
         value: |-
-          &BEEP`OFF %#=1; @pemit %#=notice(BEEP,Nobody can beep you now. +beep/on allows it again.)
+          @@ +beep/off. Stores that nobody can beep the player.;
+          &BEEP`OFF %#=1;
+          @pemit %#=notice(BEEP,Nobody can beep you now. +beep/on allows it again.)
         flags: [cmdsyntax]
       INC`BEEP`ON:
         value: |-
-          &BEEP`OFF %#; @pemit %#=notice(BEEP,People can beep you now.)
+          @@ +beep/on. Lets people beep the player again.;
+          &BEEP`OFF %#;
+          @pemit %#=notice(BEEP,People can beep you now.)
         flags: [cmdsyntax]
-      # %0 a character: 1 when they take beeps from the caller. HAVEN and a page lock keep beeps out as they do pages.
       FUN`BEEP`TAKES:
         value: |-
-          cand(not(get(%0/BEEP`OFF)),not(hasflag(%0,HAVEN)),elock(%0/page,%#))
+          @@(1 when a character takes beeps from the player. HAVEN and a page lock keep beeps out as they do
+             pages.
+             %0 the character)[
+          cand(not(get(%0/BEEP`OFF)),not(hasflag(%0,HAVEN)),elock(%0/page,%#))]
         flags: [funsyntax]
 
       # ---- lines ------------------------------------------------------------------------
-      # %0 the formula, %1 the roll as roll() records it. A roll whose dice take more than 400 characters gives its total.
       FUN`DICE`LINE:
         value: |-
-          [name(%#)] rolls [if(lte(strlen(json_query(%1,extract,$.text)),400),json_query(%1,extract,$.text),%0 = [json_query(%1,extract,$.total)])] [tone(muted,%(roll [json_query(%1,extract,$.id)]%))]
+          @@(What the room reads after a roll. A roll whose dice take more than 400 characters gives its total
+             only.
+             %0 the formula
+             %1 the roll as the roll function records it
+          )[name(%#)] rolls [if(lte(strlen(json_query(%1,extract,$.text)),400),
+            json_query(%1,extract,$.text),
+            %0 = [json_query(%1,extract,$.total)])] [tone(muted,%(roll [json_query(%1,extract,$.id)]%))]
         flags: [funsyntax]
       FUN`FLIP`LINE:
         value: |-
-          [name(%#)] flips a coin[if(cand(words(lattr(%!/DATA`ODD`*)),not(rand(100))),%b[get(%!/[pickrand(lattr(%!/DATA`ODD`*))])],: [tone(strong,first(shuffle(heads tails)))])]
+          @@(What the room reads after a flip. One flip in 100 gives a random line from DATA`ODD.
+          )[name(%#)] flips a coin[if(cand(words(lattr(%!/DATA`ODD`*)),not(rand(100))),
+            %b[get(%!/[pickrand(lattr(%!/DATA`ODD`*))])],
+            : [tone(strong,first(shuffle(heads tails)))])]
         flags: [funsyntax]
 
   # The topics, in the format +help reads. dice-and-beep-help registers them.

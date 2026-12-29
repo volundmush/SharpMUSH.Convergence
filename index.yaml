@@ -9,7 +9,7 @@ packages:
   - path: grand-convergence/
     name: Grand Convergence
     package: grand-convergence
-    version: 2.0.0
+    version: 2.1.1
     description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
   - path: theme-umiwa/
     name: Umiwa
@@ -24,7 +24,7 @@ packages:
   - path: roomdesc/
     name: "Room descriptions"
     package: roomdesc
-    version: 1.2.0
+    version: 1.2.1
     description: "+rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may."
   - path: roomdesc-help/
     name: "Room descriptions: +help topic"
@@ -39,7 +39,7 @@ packages:
   - path: sheet-files/
     name: "Character sheet files"
     package: sheet-files
-    version: 1.0.0
+    version: 1.0.1
     description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
   - path: sheet-files-help/
     name: "Character sheet files: +help topics"
@@ -49,7 +49,7 @@ packages:
   - path: themes/
     name: "Themes"
     package: themes
-    version: 1.0.0
+    version: 1.0.1
     description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
   - path: themes-help/
     name: "Themes: +help topics"
@@ -64,7 +64,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.1.0
+    version: 1.1.1
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
@@ -79,7 +79,7 @@ packages:
   - path: ic-calls/
     name: "In-character calls"
     package: ic-calls
-    version: 1.0.0
+    version: 1.0.1
     description: "+call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call."
   - path: ic-calls-help/
     name: "In-character calls: +help topic"
@@ -94,7 +94,7 @@ packages:
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep
-    version: 1.0.1
+    version: 1.0.2
     description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person."
   - path: dice-and-beep-help/
     name: "Dice, coins and beeps: +help topics"
@@ -104,7 +104,7 @@ packages:
   - path: zone-building/
     name: "Building in a zone"
     package: zone-building
-    version: 1.0.0
+    version: 1.0.1
     description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each."
   - path: zone-building-help/
     name: "Building in a zone: +help topics"
@@ -114,7 +114,7 @@ packages:
   - path: old-commands/
     name: "Old command names"
     package: old-commands
-    version: 1.0.0
+    version: 1.0.1
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
   - path: old-commands-radio/
     name: "Old command names: radio"
@@ -129,7 +129,7 @@ packages:
   - path: shortdescs/
     name: "Short descriptions"
     package: shortdescs
-    version: 1.0.0
+    version: 1.0.1
     description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
   - path: shortdescs-help/
     name: "Short descriptions: +help topic"

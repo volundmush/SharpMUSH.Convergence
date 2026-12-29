@@ -24,7 +24,7 @@ People go from room to room by the exits the rooms have, as they do without the 
 
 `+map` draws the land around your room, with `@` where you stand.
 
-![Bin Agal and its Council Building, with Anos to the north.](shots/bin-agal.webp)
+![Bin Agal and its Council Building, with Anos to the north and Delerath below.](shots/bin-agal.webp)
 
 ![Thousand Tears Lake in the rain, below the terraces of Apiaxtlan.](shots/apiaxtlan.webp)
 
@@ -37,6 +37,17 @@ People go from room to room by the exits the rooms have, as they do without the 
 ![The Spireways in Gapspace, over the First Shell.](shots/spireways.webp)
 
 ## Where things stand
+
+Boroughs that share a Spire stand one above another:
+
+| | Everendel Spire | Bin Agal and Delerath Spire | Drasin Spire | Lost Spire |
+|---|---|---|---|---|
+| **First Shell** | Aurborea | more of Aurborea's jungle | Drakkenweald | The Quiet, with the Red Marsh |
+| **Second Shell** | Everendel | Bin Agal and Anos | Drasin | The Desolation |
+| **Third Shell** | Apiaxtlan | Delerath | Charnel | The Skorch |
+| **Under the Third Shell** | | Istamnir | | |
+
+The Bin Agal Spire and the Delerath Spire are one Spire. Its name depends on the Shell you are on, and each name has its own room.
 
 Rooms follow the directions of the game's exits. Anos is north of Bin Agal, for example, and the Blank Memorial is south-west of the Shifting Sands. The game does not say how far apart the boroughs are, so those distances were chosen for this map.
 
@@ -62,4 +73,4 @@ The map becomes the first zone of each room. The zones a room was in come after 
 - To put a room on the map, give its place as column, row and level: `@world/room <map>/10,12,2=<room>`. This makes the map the room's only zone. Put the others back with `@chzone/add <room>=<zone>`.
 - A new kind of land needs ``&MAP`LEGEND`<type>`CLOSED <map>=<reason>``. Without it, the portal offers staff a **Go there** button on that land.
 - The map has the same light at every hour. To have day and night, remove that setting: ``&MAP`EFFECT`WORLD-MAP <map>=``
-- An update of this package leaves the painted land as it is.
+- An update of this package leaves the painted land and the placed rooms as they are. To get the land of a newer version, uninstall the package and install it again.

@@ -41,7 +41,7 @@ The game's places as maps to walk.
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 2.0.0 | The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set. |
+| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 2.1.1 | The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set. |
 
 ### Characters
 
@@ -49,9 +49,9 @@ What players keep about their characters.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.0.0 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
-| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.0.0 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say. | [+help](sheet-files-help/) |
-| <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.0.0 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
+| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.0.1 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
+| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.0.1 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say. | [+help](sheet-files-help/) |
+| <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.0.1 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
 
 ### Roleplay
 
@@ -59,9 +59,9 @@ What players roll and keep track of in a scene.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.1.0 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
-| <img src="ic-calls/logo.svg" alt="" width="20" /> [Calls](ic-calls/)<br><sub>`ic-calls`</sub> | 1.0.0 | +call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call. | [+config](ic-calls-config/) · [+help](ic-calls-help/) |
-| <img src="dice-and-beep/logo.svg" alt="" width="20" /> [Dice, coins and beeps](dice-and-beep/)<br><sub>`dice-and-beep`</sub> | 1.0.1 | +dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person. | [+help](dice-and-beep-help/) |
+| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.1.1 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
+| <img src="ic-calls/logo.svg" alt="" width="20" /> [Calls](ic-calls/)<br><sub>`ic-calls`</sub> | 1.0.1 | +call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call. | [+config](ic-calls-config/) · [+help](ic-calls-help/) |
+| <img src="dice-and-beep/logo.svg" alt="" width="20" /> [Dice, coins and beeps](dice-and-beep/)<br><sub>`dice-and-beep`</sub> | 1.0.2 | +dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person. | [+help](dice-and-beep-help/) |
 
 ### Wiki
 
@@ -77,8 +77,8 @@ Commands for the people who describe and build rooms.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.0 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
-| <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.0 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
+| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
+| <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.1 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
 
 ### Tile Maps
 
@@ -101,7 +101,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.0.0 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
+| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.0.1 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
 | [Convergence help](convergence-help/)<br><sub>`convergence-help`</sub> | 1.0.0 | The +help topic for +channel, the one Convergence command that no shared package explains. |  |
 <!-- packages-table:end -->
 

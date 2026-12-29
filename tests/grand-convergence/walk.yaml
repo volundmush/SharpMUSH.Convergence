@@ -43,6 +43,10 @@ steps:
   - eval: words(iter(lsearch(all,type,room),if(cand(strmatch(worldplace(%i0,permanent),1),strmatch(num(worldplace(%i0,map)),num(${object:grand-convergence/map}))),1)))
     is: "70"
 
+  # Bin Agal and Delerath share one Spire: Istamnir is under Delerath, and Delerath under Bin Agal.
+  - eval: iter(Istamnir - Midnight Sun|Delerath Spire|Bin Agal Spire|The Spireways,worldplace(first(iter(lsearch(all,elock,GCTEST:1),if(strmatch(name(%i0),%i1),%i0))),coords),|,|)
+    is: "66,29,0|66,29,1|66,29,2|66,29,4"
+
   # The rooms' own exits work as before.
   - god: "@tel ${ann}=${lake}"
   - as: ann
@@ -69,7 +73,7 @@ steps:
     sees: "${laketown}"
 
   # Only rooms have names on the map. A painted place with a name would be a button in the portal.
-  - eval: strlen(worldcell(${object:grand-convergence/map},66,29,1,name))
+  - eval: strlen(worldcell(${object:grand-convergence/map},22,45,0,name))
     is: "0"
 
   # Every kind of land is closed, and a player can't have a room made on a painted place.
