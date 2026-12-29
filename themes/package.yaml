@@ -601,13 +601,20 @@ objects:
           think setqm(list_status,get(%!/DATA`LIST`%q<cmd_switch>),
           list_group,get(%!/DATA`LIST`%q<cmd_switch>`GROUP),
           list_none,get(%!/DATA`LIST`%q<cmd_switch>`NONE),
-          list_title,get(%!/DATA`LIST`%q<cmd_switch>`TITLE))[setq(list_ids,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`LIST`WANTED,u(%!/FUN`THEME`KNOWN)),i))]; @assert words(%q<list_ids>)=@pemit %#=notice(THEME,switch(%q<list_status>,approved,There are no themes yet.,retired,No theme is retired.,No theme you may see waits for approval.)); think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER))); @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`GRID,%q<list_ids>)),%q<list_title>,tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] and how many characters each has · +theme <name> shows one))
+          list_title,get(%!/DATA`LIST`%q<cmd_switch>`TITLE))[setq(list_ids,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`LIST`WANTED,u(%!/FUN`THEME`KNOWN)),i))]; @assert words(%q<list_ids>)=@pemit %#=notice(THEME,switch(%q<list_status>,approved,There are no themes yet.,retired,No theme is retired.,No theme you may see waits for approval.)); think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER))); @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`TABLE,%q<list_ids>)),%q<list_title>,tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] · +theme <name> shows one))
         flags: [cmdsyntax]
       # %0 an id.
       FUN`LIST`WANTED:
         value: |-
           strmatch(u(%!/FUN`THEME`LEAF,%0,STATUS),%q<list_status>)
         flags: [funsyntax]
+      # %0 ids: a table of the themes and the size of each one's cast, in as many sets side by side as fit.
+      FUN`LIST`TABLE:
+        value: |-
+          datacolumns(json_fill(v(DATA`TEMPLATE`LIST),/delim,%r,/max,32%r4),tone(strong,Theme)%r[iter(%0,u(%!/FUN`LIST`LINK,%i0),%b,%r)],>[tone(strong,Cast)]%r[iter(%0,u(%!/FUN`LIST`SIZE,%i0),%b,%r)])
+        flags: [funsyntax]
+      DATA`TEMPLATE`LIST: |-
+        {"rule":"","delim":"","max":"","sets":3}
       # %0 ids: their names in columns, each a link to the theme, with the size of its cast.
       FUN`LIST`GRID:
         value: |-
@@ -615,7 +622,15 @@ objects:
         flags: [funsyntax]
       FUN`LIST`ITEM:
         value: |-
-          cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%0)),+theme %q<list_name>,Show the theme) [tone(muted,words(matchall(%q<list_members>,%0)))]
+          u(%!/FUN`LIST`LINK,%0) [tone(muted,u(%!/FUN`LIST`SIZE,%0))]
+        flags: [funsyntax]
+      FUN`LIST`LINK:
+        value: |-
+          cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%0)),+theme %q<list_name>,Show the theme)
+        flags: [funsyntax]
+      FUN`LIST`SIZE:
+        value: |-
+          words(matchall(%q<list_members>,%0))
         flags: [funsyntax]
       # Each value of list_group under a rule, by name, then the themes without one.
       FUN`LIST`GROUPS:
@@ -640,7 +655,7 @@ objects:
       # The cast of every theme %# may know of with %<words> in its name.
       INC`SHOW`CASTS:
         value: |-
-          think setq(cast_themes,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`NAMED`HOLDING,u(%!/FUN`THEME`KNOWN),,,lcstr(%<words>)),i)); @assert words(%q<cast_themes>)=@pemit %#=notice(THEME,There is no theme with '%<words>' in its name. +theme lists them.,warn); @pemit %#=card(iter(%q<cast_themes>,rule(cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%i0)),+theme %q<list_name>,Show the theme))%r[u(%!/FUN`SHOW`CAST,%i0)],%b,%r),Cast)
+          think setq(cast_themes,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`NAMED`HOLDING,u(%!/FUN`THEME`KNOWN),,,lcstr(%<words>)),i)); @assert words(%q<cast_themes>)=@pemit %#=notice(THEME,There is no theme with '%<words>' in its name. +theme lists them.,warn); @pemit %#=card(iter(%q<cast_themes>,rule(u(%!/FUN`LIST`LINK,%i0))%r[u(%!/FUN`SHOW`CAST,%i0)],%b,%r),Cast)
         flags: [cmdsyntax]
       # %0 a character, %1 a +finger field: as +finger shows it to %#, on one line.
       FUN`SHOW`FIELD:

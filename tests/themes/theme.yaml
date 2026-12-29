@@ -28,14 +28,14 @@ steps:
   - { as: bo, run: "+theme Glass", sees: "green glass" }
   - { as: bo, run: "+theme Glass", sees: "North Spire" }
   - { as: bo, run: "+census theme", sees: "Glass Harbour" }
-  - { as: bo, run: "+theme", sees: "Glass Harbour 1" }
+  - { as: bo, run: "+theme", sees: "Glass Harbour" }
   - { as: bo, run: "+theme/categories", sees: "Original" }
   - { as: bo, run: "+theme/categories", sees: "Glass Harbour 1" }
   - { as: bo, run: "+theme/links", sees: "North Spire" }
   - { as: bo, run: "+theme/links glass", sees: "+theme/links takes no name." }
   - { as: bo, run: "+theme/unapproved", sees: "No theme you may see waits for approval." }
   - { as: bo, run: "+theme/retired", sees: "No theme is retired." }
-  - { as: bo, run: "+world", sees: "1 theme and how many characters each has" }
+  - { as: bo, run: "+world", sees: "1 theme · +theme <name> shows one" }
   - { as: bo, run: "+cast harb", sees: "${ann.name}" }
   - { as: bo, run: "+cast nowhere", sees: "There is no theme with 'nowhere' in its name." }
   - { as: bo, run: "+theme/cast Glass", sees: "${ann.name}" }
