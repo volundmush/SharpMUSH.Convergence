@@ -3,7 +3,7 @@
 # themes
 
 Convergence's themes: the worlds its characters come from. `+theme` shows a theme's wiki page, its files and its cast,
-and `+theme` alone lists them all. `+census` counts them.
+and `+theme` alone lists them all with the size of each cast. `+census theme` counts them too.
 
 ![The list of themes, with `+theme`](shots/list.webp)
 
