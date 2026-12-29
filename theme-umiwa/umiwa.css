@@ -1,0 +1,132 @@
+/* Umiwa: a light theme in peach, plum and sage green. The rail and the card headings are knitted, stars twinkle
+   behind the page, and rolling waves run along the bottom. All pictures are this package's own. */
+
+:root {
+	--page-backdrop: url(images/backdrop-day.svg) center bottom / cover no-repeat fixed;
+	/* The rail is knitted, with a ribbed green cuff down its right edge. */
+	--rail-fill:
+		repeating-linear-gradient(180deg, #a9cc9f 0 5px, #7fae7c 5px 7px) right top / 7px 100% no-repeat,
+		url(images/knit-plum.svg) 0 0 / 16px 12px repeat;
+	--sidebar-fill: linear-gradient(rgba(250, 228, 216, 0.88), rgba(250, 228, 216, 0.88));
+	/* Cards: a dark outline, round corners, and a knitted heading that starts with a star. */
+	--card-border-width: 2px;
+	--radius-card: 18px;
+	--card-shadow: 4px 5px 0 rgba(74, 34, 57, 0.16);
+	--card-head-bg:
+		url(images/star.svg) 13px 50% / 22px no-repeat,
+		url(images/knit-day.svg) 0 0 / 16px 12px repeat;
+	--card-head-inset: 18px;
+	--card-head-radius: 16px 16px 0 0;
+	--card-head-rule: 2px solid #4a2239;
+	--card-head-bleed: 12px;
+	/* The main button has a thick lower edge and flattens when pressed. */
+	--button-fill: #863a62;
+	--button-ink: #fff6ef;
+	--button-shadow: 0 0 0 2px #2a1322, 0 5px 0 0 #4a2239, 0 5px 0 2px #2a1322;
+	/* Page titles have a wavy line under them and a group of stars at the right. */
+	--page-emblem: url(images/stars.svg) right 4px center / 68px auto no-repeat;
+	--page-emblem-room: calc(76px + var(--space-4));
+	--title-underline: url(images/wave.svg);
+	--title-underline-height: 10px;
+	--title-underline-pad: 8px;
+	--kicker-ink: var(--accent);
+	--divider: url(images/wave.svg) 100% 0 0 round;
+	--divider-width: 10px;
+	/* The current line in a menu: a green knitted-look pill with a star for its mark. */
+	--select-fill: color-mix(in srgb, var(--card-head) 70%, var(--surface));
+	--select-radius: 999px;
+}
+
+.kit-card.kit-card,
+.game-hero.game-hero {
+	border-color: #4a2239;
+}
+
+/* An aside card has less padding, so its star sits closer in. */
+.kit-card--aside.kit-card--aside {
+	--card-head-inset: 22px;
+}
+
+.kit-card--aside.kit-card--aside > .kit-card-head {
+	background-position: 10px 50%, 0 0;
+	border-bottom: var(--card-head-rule);
+}
+
+/* The banner on Home. When the game has no picture of its own beside its name, the singer stands there. */
+.game-hero-art.game-hero-art:not(.game-hero-art--own) {
+	content: url(images/singer.svg);
+	width: 11rem;
+	filter: none;
+}
+
+.game-hero.game-hero:not(.game-hero--image):not(:has(.game-hero-art)) .game-hero-body::after {
+	content: '';
+	order: 1;
+	flex: none;
+	align-self: center;
+	margin-inline-start: auto;
+	width: 9.5rem;
+	height: 11.5rem;
+	background: url(images/singer.svg) center / contain no-repeat;
+	filter: none;
+}
+
+@container page (max-width: 30rem) {
+	.game-hero.game-hero:not(.game-hero--image):not(:has(.game-hero-art)) .game-hero-body::after {
+		width: 6rem;
+		height: 7.5rem;
+	}
+}
+
+/* Umiwa in place of the SharpMUSH logo: the mark in the menu bar, the Home banner, the footer and the sign-in page,
+   and the logo picture wherever a page shows it, such as the top of the starter Home page. A logo the game sets for
+   itself stays. */
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) {
+	background: url(images/umiwa-logo.svg) center / contain no-repeat;
+}
+
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) > * {
+	display: none;
+}
+
+img[src$="/assets/Logo.svg"] {
+	content: url(images/umiwa-logo.svg);
+}
+
+/* A wide banner would cut the logo down to a strip of the face, so it shows the theme's background. */
+.kit-banner-img.kit-banner-img[src$="/assets/Logo.svg"] {
+	content: url(images/backdrop-day.svg);
+	object-position: 50% 100%;
+}
+
+.game-hero-name.game-hero-name {
+	color: var(--accent);
+}
+
+/* Two sets of stars that brighten and fade in turn. They stop when motion is reduced (--ambient-play). */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: url(images/twinkle-a.svg) 0 0 / 900px 600px repeat;
+	opacity: 0.55;
+	animation: umiwa-twinkle 7s ease-in-out infinite alternate;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::after {
+	background: url(images/twinkle-b.svg) 340px 180px / 900px 600px repeat;
+	animation-duration: 9s;
+	animation-direction: alternate-reverse;
+}
+
+/* After the loops above, whose shorthand would otherwise set them running again. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::after {
+	animation-play-state: var(--ambient-play, running);
+}
+
+@keyframes umiwa-twinkle {
+	from { opacity: 0.15; }
+	to { opacity: 0.7; }
+}
