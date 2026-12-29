@@ -219,6 +219,14 @@ objects:
         describe
       DATA`SWITCH`CHANNEL`CONFIG: |-
         options
+      DATA`SWITCH`CHANNEL`COLORS: |-
+        color
+      DATA`SWITCH`CHANNEL`COLOUR: |-
+        color
+      DATA`SWITCH`CHANNEL`COLOURS: |-
+        color
+      DATA`SWITCH`CHANNEL`ALTEREGOS: |-
+        alterego
       DATA`SWITCH`CHANNEL`STOPLOG: |-
         log
       # Per new command: what the game says for an old switch that has no match, or for an old command with none.
@@ -238,10 +246,6 @@ objects:
         Channels have privileges instead of options now. @channel/what <channel> shows them, and @channel/privs <channel>=<privilege> sets one.
       DATA`NOTE`CHANNEL`CATEGORY: |-
         Channels have no categories now. @channel/list lists them all.
-      DATA`NOTE`CHANNEL`COLOR: |-
-        You can't choose a colour for a channel's name now. Staff can colour it for everyone with @channel/rename.
-      DATA`NOTE`CHANNEL`ALTEREGO: |-
-        Channels show your own name now. @channel/title <channel>=<title> puts a title before it.
       DATA`NOTE`CHANNEL`LOG: |-
         Channels are not recorded in scenes now. @channel/recall <channel> shows what was said.
       DATA`NOTE`PLOT: |-
@@ -278,6 +282,10 @@ objects:
         CHANNEL`GAG
       DATA`DO`CHANNEL`DELETE: |-
         CHANNEL`DELETE
+      DATA`DO`CHANNEL`COLOR: |-
+        CHANNEL`COLOR
+      DATA`DO`CHANNEL`ALTEREGO: |-
+        CHANNEL`ALTEREGO
       DATA`DO`CHANNEL`ALIAS: |-
         CHANNEL`ALIAS
       DATA`DO`CHANNEL`LOCK: |-
@@ -471,6 +479,53 @@ objects:
         value: |-
           @assert cand(strlen(%<left>),strlen(%<right>))=@pemit %#=notice(CHANNEL,Name the channel and the alias%, such as +channel/alias Public=gen. Then gen <message> speaks there.,warn); think setq(old_alias,comalias(%#,%<left>)); @break comp(lcstr(%<right>),none)={@include/args %!/INC`RUN=command,addcom,argument,%<right>=%<left>}; @assert cand(strlen(%q<old_alias>),not(strmatch(%q<old_alias>,#-*)))=@pemit %#=notice(CHANNEL,You have no alias for that channel.,warn); @include/args %!/INC`RUN=command,delcom,argument,%q<old_alias>
         flags: [cmdsyntax]
+      # A player's own colour for a channel and the name they speak under there. Each is an attribute on the player,
+      # CHANCOLOR`<CHANNEL> and CHANALTEREGO`<CHANNEL>, which the game's channel formatting reads.
+      INC`CHANNEL`SEEN:
+        value: |-
+          @@ Finds a channel the player can see, or stops.
+             %<left> the channel
+             %<argument> all of what was typed
+             %<example> what to show a player who typed no channel or no =
+             %q<old_channel> its full name;
+          @assert cand(strlen(%<left>),strmatch(%<argument>,*=*))=
+            @pemit %#=notice(CHANNEL,{Name the channel, such as %<example>. Nothing after the = clears it.},warn);
+          think setq(old_channel,cinfo(%<left>,name));
+          @assert cand(not(strmatch(%q<old_channel>,#-*)),member(objeval(%#,lcstr(channels())),lcstr(%q<old_channel>)))=
+            @pemit %#=notice(CHANNEL,There is no channel called %<left>.,warn)
+        flags: [cmdsyntax]
+      INC`CHANNEL`COLOR:
+        value: |-
+          @@ /color <channel>=<colour>: how the player sees the channel's name.
+             %<left> the channel
+             %<right> the colour, or nothing for the channel's own;
+          @include/args %!/INC`CHANNEL`SEEN=left,%<left>,argument,%<argument>,example,+channel/color Public=+gold;
+          @assert cor(not(strlen(%<right>)),u(%!/FUN`IS`COLOR,%<right>))=
+            @pemit %#=notice(CHANNEL,{'%<right>' is not a colour. Use a name such as +gold, a number such as #5e4dff, or letters such as hg.},warn);
+          @ifelse strlen(%<right>)={
+            &CHANCOLOR`[ucstr(%q<old_channel>)] %#=%<right>},{
+            &CHANCOLOR`[ucstr(%q<old_channel>)] %#};
+          @pemit %#=notice(CHANNEL,if(strlen(%<right>),You see [ansi(%<right>,%q<old_channel>)] in this colour now.,You see %q<old_channel> in its own colour now.),ok)
+        flags: [cmdsyntax]
+      INC`CHANNEL`ALTEREGO:
+        value: |-
+          @@ /alterego <channel>=<name>: the name the player speaks under there.
+             %<left> the channel
+             %<right> the name, or nothing for the player's own;
+          @include/args %!/INC`CHANNEL`SEEN=left,%<left>,argument,%<argument>,example,+channel/alterego Public=Nightingale;
+          @assert lte(strlen(%<right>),40)=@pemit %#=notice(CHANNEL,An alterego is up to 40 characters.,warn);
+          @ifelse strlen(%<right>)={
+            &CHANALTEREGO`[ucstr(%q<old_channel>)] %#=%<right>},{
+            &CHANALTEREGO`[ucstr(%q<old_channel>)] %#};
+          @pemit %#=notice(CHANNEL,if(strlen(%<right>),You speak on %q<old_channel> as %<right> now.,You speak on %q<old_channel> under your own name now.),ok)
+        flags: [cmdsyntax]
+      # %0 a colour as typed: 1 when ansi() knows it, as a name (+gold), a number (#5e4dff) or letters (hg).
+      FUN`IS`COLOR:
+        value: |-
+          cor(
+            cand(regmatch(%0,^%[+#%]%[A-Za-z0-9 _-%]+$),not(strmatch(colors(%0,hex),#-*))),
+            regmatch(%0,^%[fhiunxXrRgGyYbBmMcCwW%]+$))
+        flags: [funsyntax]
       # /lock <channel>/<lock>=<key> and /unlock <channel>/<lock>.
       INC`CHANNEL`LOCK:
         value: |-
