@@ -601,7 +601,7 @@ objects:
           think setqm(list_status,get(%!/DATA`LIST`%q<cmd_switch>),
           list_group,get(%!/DATA`LIST`%q<cmd_switch>`GROUP),
           list_none,get(%!/DATA`LIST`%q<cmd_switch>`NONE),
-          list_title,get(%!/DATA`LIST`%q<cmd_switch>`TITLE))[setq(list_ids,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`LIST`WANTED,u(%!/FUN`THEME`KNOWN)),i))]; @assert words(%q<list_ids>)=@pemit %#=notice(THEME,switch(%q<list_status>,approved,There are no themes yet.,retired,No theme is retired.,No theme you may see waits for approval.)); think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER))); @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`GRID,%q<list_ids>)),%q<list_title>,tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)]%, each with how many characters come from it · +theme <name> shows one))
+          list_title,get(%!/DATA`LIST`%q<cmd_switch>`TITLE))[setq(list_ids,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`LIST`WANTED,u(%!/FUN`THEME`KNOWN)),i))]; @assert words(%q<list_ids>)=@pemit %#=notice(THEME,switch(%q<list_status>,approved,There are no themes yet.,retired,No theme is retired.,No theme you may see waits for approval.)); think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER))); @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`GRID,%q<list_ids>)),%q<list_title>,tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] and how many characters each has · +theme <name> shows one))
         flags: [cmdsyntax]
       # %0 an id.
       FUN`LIST`WANTED:
