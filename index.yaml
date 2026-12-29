@@ -61,3 +61,18 @@ packages:
     package: themes-config
     version: 1.0.0
     description: "Puts the themes settings into +config, so staff see and change them with +config themes."
+  - path: challenges/
+    name: "Challenges and meters"
+    package: challenges
+    version: 1.0.0
+    description: "+challenge rolls dice with an ability, +meter keeps a scene's progress meters that rolls fill or empty, and +tchallenge puts a roll on a job."
+  - path: challenges-help/
+    name: "Challenges and meters: +help topics"
+    package: challenges-help
+    version: 1.0.0
+    description: "Puts the +challenge and +meter topics into +help: registers the challenges package's help with the +help librarian."
+  - path: challenges-config/
+    name: "Challenges and meters: +config settings"
+    package: challenges-config
+    version: 1.0.0
+    description: "Puts the challenge and meter settings into +config, so staff see and change them with +config challenges."

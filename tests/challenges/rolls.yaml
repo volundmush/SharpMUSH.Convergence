@@ -1,0 +1,25 @@
+# +challenge rolls with an ability or a number, and says what is wrong with a roll it can't read.
+install: [info, sheet-files, scene, jobs, challenges]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - as: ann
+    run: +abi Archery=Hits what others cannot see.
+  - god: +abi/value ${ann.name}/Archery=4
+  - as: ann
+    run: +abi Archaeology=Reads old stones.
+  - { as: ann, run: +challenge Archery, sees: "${ann.name} rolls Archery: " }
+  - { as: ann, run: +challenge archer, sees: ["rolls Archery: ", " + 4 = "] }
+  - { as: ann, run: +challenge 3x Archery/+2, sees: ["rolls 3x Archery/+2: best of ", " + 4 + 2 = "] }
+  - { as: ann, run: +challenge 2 x Archery / -1, sees: ["rolls 2x Archery/-1: best of ", " + 4 - 1 = "] }
+  - { as: ann, run: +challenge 5, sees: ["rolls a flat 5: ", " + 5 = ", "(roll "] }
+  - { as: ann, run: +challenge Archaeology, sees: "rolls Archaeology: " }
+  - { as: ann, run: +challenge arch, sees: You have no ability called 'arch' }
+  - { as: ann, run: +challenge 11x Archery, sees: A roll takes the best of 1 to 10 tries. }
+  - { as: ann, run: +challenge 0x Archery, sees: A roll takes the best of 1 to 10 tries. }
+  - { as: ann, run: +challenge Archery/lots, sees: A roll is an ability or a number }
+  - { as: ann, run: +challenge, sees: A roll is an ability or a number }
+  - { as: bo, run: +challenge Archery, sees: You have no ability called 'Archery' }
+  - { as: ann, run: +meter, sees: No scene is running in this room. }
+  - { as: ann, run: +meter/create Door=15/Positive/8, sees: No scene is running in this room. }

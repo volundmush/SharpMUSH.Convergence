@@ -1,0 +1,20 @@
+# +tchallenge puts a roll on a job the player can see, and the settings and help are in +config and +help.
+install: [info, sheet-files, scene, jobs, challenges, plus-config, plus-help, challenges-config, challenges-help]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+unique: [title]
+steps:
+  - as: ann
+    run: +request ${title}=Can I shoot the lock?
+  - eval: "first(jobs())"
+    capture: job
+  - { as: ann, run: "+tchallenge ${job}=5", sees: ["On job ${job}: ${ann.name} rolls a flat 5: "] }
+  - { as: ann, run: "+job ${job}", sees: "rolls a flat 5: " }
+  - { as: bo, run: "+tchallenge ${job}=5", sees: "You have no job ${job}." }
+  - { as: ann, run: "+tchallenge ${job}", sees: "+tchallenge <job>=<roll>" }
+  - { as: ann, run: "+tchallenge ${job}=nothing", sees: You have no ability called 'nothing' }
+  - god: +config challenges/max-tries=2
+  - { as: ann, run: +challenge 3x 5, sees: A roll takes the best of 1 to 2 tries. }
+  - { as: ann, run: +help challenge, sees: "best of 11, 8," }
+  - { as: ann, run: +help meter, sees: Whoever runs the scene makes and changes its meters }
