@@ -611,19 +611,10 @@ objects:
       # %0 ids: a table of the themes and the size of each one's cast, in as many sets side by side as fit.
       FUN`LIST`TABLE:
         value: |-
-          datacolumns(json_fill(v(DATA`TEMPLATE`LIST),/delim,%r,/max,32%r4),tone(strong,Theme)%r[iter(%0,u(%!/FUN`LIST`LINK,%i0),%b,%r)],>[tone(strong,Cast)]%r[iter(%0,u(%!/FUN`LIST`SIZE,%i0),%b,%r)])
+          datacolumns(json_fill(v(DATA`TEMPLATE`LIST),/delim,%r,/max,29%r4),tone(strong,Theme)%r[iter(%0,u(%!/FUN`LIST`LINK,%i0),%b,%r)],>[tone(strong,Cast)]%r[iter(%0,u(%!/FUN`LIST`SIZE,%i0),%b,%r)])
         flags: [funsyntax]
       DATA`TEMPLATE`LIST: |-
         {"rule":"","delim":"","max":"","sets":3}
-      # %0 ids: their names in columns, each a link to the theme, with the size of its cast.
-      FUN`LIST`GRID:
-        value: |-
-          grid(iter(%0,u(%!/FUN`LIST`ITEM,%i0),%b,%*<^>),%*<^>)
-        flags: [funsyntax]
-      FUN`LIST`ITEM:
-        value: |-
-          u(%!/FUN`LIST`LINK,%0) [tone(muted,u(%!/FUN`LIST`SIZE,%0))]
-        flags: [funsyntax]
       FUN`LIST`LINK:
         value: |-
           cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%0)),+theme %q<list_name>,Show the theme)
@@ -635,7 +626,7 @@ objects:
       # Each value of list_group under a rule, by name, then the themes without one.
       FUN`LIST`GROUPS:
         value: |-
-          setq(list_values,setunion(squish(iter(%q<list_ids>,u(%!/FUN`THEME`LEAF,%i0,%q<list_group>),%b,|),|),,|,i))[squish([iter(%q<list_values>,rule(%i0)%r[u(%!/FUN`LIST`GRID,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,%i0))],|,%r)]%r[if(words(setr(list_rest,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,))),rule(%q<list_none>)%r[u(%!/FUN`LIST`GRID,%q<list_rest>)])],%r)]
+          setq(list_values,setunion(squish(iter(%q<list_ids>,u(%!/FUN`THEME`LEAF,%i0,%q<list_group>),%b,|),|),,|,i))[squish([iter(%q<list_values>,rule(%i0)%r[u(%!/FUN`LIST`TABLE,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,%i0))],|,%r)]%r[if(words(setr(list_rest,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,))),rule(%q<list_none>)%r[u(%!/FUN`LIST`TABLE,%q<list_rest>)])],%r)]
         flags: [funsyntax]
       # %0 an id, %1 a value of list_group.
       FUN`LIST`IN:

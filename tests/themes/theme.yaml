@@ -30,7 +30,7 @@ steps:
   - { as: bo, run: "+census theme", sees: "Glass Harbour" }
   - { as: bo, run: "+theme", sees: "Glass Harbour" }
   - { as: bo, run: "+theme/categories", sees: "Original" }
-  - { as: bo, run: "+theme/categories", sees: "Glass Harbour 1" }
+  - { as: bo, run: "+theme/categories", sees: "Glass Harbour" }
   - { as: bo, run: "+theme/links", sees: "North Spire" }
   - { as: bo, run: "+theme/links glass", sees: "+theme/links takes no name." }
   - { as: bo, run: "+theme/unapproved", sees: "No theme you may see waits for approval." }
