@@ -1,0 +1,81 @@
+# Each kind of sheet file has its own command, and takes every +info switch.
+install: [info, sheet-files]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+  staff: { room: hall }
+steps:
+  - god: "@permission/allow ${staff}=softcode.info.staff"
+  - as: ann
+    run: +abi Archery=Hits what others cannot see.
+    sees: Your ability Archery is saved.
+  - as: ann
+    run: +ability Swimming=Crosses the bay before breakfast.
+    sees: Your ability Swimming is saved.
+  - as: ann
+    run: +abi/summary Archery=Never misses.
+    sees: The summary of your ability Archery is saved.
+  - as: ann
+    run: +npcs Old Tom=Her boatman.
+    sees: Your NPC Old Tom is saved.
+  - as: ann
+    run: +abi
+    sees: Never misses.
+  - as: bo
+    run: +abi ${ann.name}/arch
+    sees: Hits what others cannot see.
+  - as: ann
+    run: +abi/value Archery=2
+    sees: Only staff set the modifier of an ability.
+  - as: staff
+    run: +abi/value ${ann.name}/Archery|Swimming=2
+    sees: Swimming has modifier +2 now.
+  - as: staff
+    run: +res/value ${ann.name}/Boat=2
+    sees: +res has no /value switch.
+  - as: ann
+    run: +abi/order Swimming=1
+    sees: Your ability Swimming has place 1 in the list now.
+  - as: ann
+    run: +abi/order Archery=1
+    sees: Swimming has place 1 already.
+  - as: ann
+    run: +abi 1
+    sees: Crosses the bay
+  - as: ann
+    run: +abi/reorder Archery|Swimming
+    sees: "Your Abilities are listed in this order now: Archery and Swimming."
+  - as: ann
+    run: +abi/reorder Archery|Nothing
+    sees: There is no ability called 'Nothing', so the order is as it was.
+  - as: bo
+    run: +abi/all ${ann.name}
+    sees: Crosses the bay
+  - as: ann
+    run: +abi/get Archery
+    sees: +abi/summary Archery=Never misses.
+  - as: staff
+    run: +abi/lockall ${ann.name}
+    sees: "2 of ${ann.name}'s Abilities are locked: only staff change them now."
+  - as: ann
+    run: +abi Archery=Changed.
+    sees: Staff locked Archery, so only staff change it.
+  - as: staff
+    run: +abi/unlockall ${ann.name}
+    sees: "2 of ${ann.name}'s Abilities are unlocked."
+  - god: "@role/assign ${ann}=approved"
+  - as: ann
+    run: +abi Archery=Changed.
+    sees: Staff keep your Abilities now you are approved.
+  - as: ann
+    run: +abi/summary Archery=Changed.
+    sees: Staff keep your Abilities now you are approved.
+  - as: ann
+    run: +abi/order Archery=5
+    sees: has place 5 in the list now.
+  - as: ann
+    run: +copy Mirror=Borrowed for a day.
+    sees: Your copied power Mirror is saved.
+  - as: ann
+    run: +info Look=Tall.
+    sees: Your info file Look is saved.

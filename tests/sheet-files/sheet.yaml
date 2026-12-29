@@ -1,0 +1,45 @@
+# +sheet lists the files of every kind, and +list shows what they say.
+install: [info, sheet-files]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - as: ann
+    run: +sheet
+    sees: "${ann.name} has no sheet files yet."
+  - as: ann
+    run: +abi Archery=Hits what others cannot see.
+  - as: ann
+    run: +abi/summary Archery=Never misses.
+  - as: ann
+    run: +res Boat=A [add(1,2)] foot skiff, \[add(1,2)\].
+  - as: bo
+    run: +sheet ${ann.name}
+    sees: Archery
+  - as: bo
+    run: +sheet ${ann.name}
+    sees: Boat
+  - as: bo
+    run: +sheet ${ann.name}/res
+    not_sees: Archery
+  - as: bo
+    run: +sheet ${ann.name}/Abil
+    not_sees: Boat
+  - as: bo
+    run: +sheet ${ann.name}/spells
+    sees: There is no category 'spells'.
+  - as: bo
+    run: +list ${ann.name}
+    sees: Never misses.
+  - as: bo
+    run: +list ${ann.name}
+    sees: "A 3 foot skiff, [add(1,2)]."
+  - as: bo
+    run: +list ${ann.name}
+    not_sees: Hits what others
+  - as: bo
+    run: +list/full ${ann.name}/abi
+    sees: Hits what others cannot see.
+  - as: bo
+    run: +list/short me
+    sees: +list has no /short switch.

@@ -41,3 +41,8 @@ packages:
     package: sheet-files
     version: 1.0.0
     description: "+abi, +res, +npc, +com, +ext, +app and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
+  - path: sheet-files-help/
+    name: "Character sheet files: +help topics"
+    package: sheet-files-help
+    version: 1.0.0
+    description: "Puts the +sheet and +list topics into +help: registers the character sheet package's help with the +help librarian."
