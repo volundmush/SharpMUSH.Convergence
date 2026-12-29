@@ -1,3 +1,5 @@
+![A green planetoid covered in hexagonal plates, seen from space](images/grand-convergence.webp)
+
 Grand Convergence is an artificial world of Plates, Shells and Spires that draws other Worlds to it.
 
 - [[Grand Convergence|main:grand_convergence]]: What it is, its Plates, its weather, and travel between Plates.

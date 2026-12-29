@@ -29,6 +29,12 @@ Once you have created the character object and selected to play it, you will be 
 
 ## The Room
 
+::: center
+![A room as a player sees it, with its name, description, characters and exits marked](images/room-example.webp){width=480}
+
+*A labeled example of what a room typically looks like on a MUSH.*
+:::
+
 Rooms are virtual spaces that you move between in order to navigate the MUSH. A room is generally separated into 4 notable sections:
 
 - Name - The name of the room. Straightforward.

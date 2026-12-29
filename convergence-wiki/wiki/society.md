@@ -1,5 +1,11 @@
 As one might expect from a place like [[Grand Convergence|main:grand_convergence]], the social requirements and structures can be complex and detailed, with many nuances borne from an endless flow of culture and tradition impacting one another.
 
+::: center
+![A smiling man in a suit holding out his hands, over the word Society](images/society.webp){width=480}
+
+*WE LIVE IN A SOCIETY*
+:::
+
 ## Economy and Trade
 
 Grand Convergence survives on trade. There is a relentless import/export process between what can be created locally and what must be traded or harvested from other Worlds. Industrial inputs in particular are of high value, making metals and inorganic materials in constant demand. [[Everendel|main:everendel]] produces most organics that people need, though some have exotic preferences that create a constant luxury market as well.
@@ -9,6 +15,12 @@ Art and knowledge from other Worlds are highly valued, though it tends to be a d
 ## Gapcrystal
 
 ### Or: "What is money, precious?"
+
+::: center
+![A pile of gold coins set with coloured crystal](images/gapcrystal-prisms.webp){width=480}
+
+*A small pile of GP, ready for use in trade or Spiretech.*
+:::
 
 When you have access to potentially any material in existence, the question of what you base your local currency on tends to be an issue. It must hold some intrinsic value as well as rarity, with an ability to be harvested but not endlessly duplicated. A solution to the problem was hit upon at the borders of [[Gapspace|main:gapspace]], in a quantum foam which can be harvested with specialized equipment. The people who work to harvest this material are called [[Prospectors|main:core_factions#the-prospectors-guild]] and lead a dangerous but profitable life, usually with a cut of anything they bring in. This material can be brought to the local mints of [[Drasin|main:drasin]] and converted into a stable crystalline form. This form, called 'Gapcrystal' is then processed into 'Gapcrystal Prisms' or 'Prisms' for short.
 

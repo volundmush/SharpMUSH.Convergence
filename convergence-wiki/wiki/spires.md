@@ -2,11 +2,23 @@
 
 Unusual structures dot the landscape of [[Grand Convergence|main:grand_convergence]]'s Plates. Most reach for the heavens in solitude, head and shoulders above their surroundings, and for that they are known as Spires. Ancient and mysterious, found in many forms, they were once the pillars of an ancient civilization.
 
+::: center
+![A dark stone tower seen from below, with a line of pink light up its side](images/spire-outside.webp){width=480}
+
+*The exterior of a typical Spire. There are many others.*
+:::
+
 The Spires are multi-sectional vertical towers that spike through the sphere of Grand Convergence like toothpicks through an olive. They have a variety of external decorations but internally, they are uniform. As the Plates rotate, the Spire sections align in different ways, connecting to each other in a fluid way. It is very obvious to see where one is connecting from the trail that runs from the top of a Spire to the bottom section of another Spire, a miniature-scale version of a Spireway, surrounded by faint aurora patterns from the attendant energy transfer. Those who attempt to enter these miniature Spireways have generally regretted it, as outlined why below.
 
 Spires also appear to generate power from [[Gapspace|main:gapspace]] through an unknown means. The energy travels down through the Spires and radiates outwards through Grand Convergence. The amount available is prodigious but not unlimited, and the unwise have caused brownouts or blackouts before. If someone attempts to fly into one of the Spire links within the Shells, they will find themselves subjected to a tremendous amount of energy. Not something insurmountable but more than a few have found themselves harmed or killed by it. If they pass through the beam they will be whisked away up or down to the natural terminus point of the path within or to another Spire as they wish, just as if they used the Spire Transfer Network. You cannot cross Worlds in this method.
 
 ## Spire Travel
+
+::: center
+![A road made of streaks of coloured light, twisting through the stars](images/spireway.webp){width=480}
+
+*What a Spireway might look like as it twists towards a World.*
+:::
 
 The primary function of a Spire as far as most are concerned is to travel from one place to another. Spires are the main method to travel up and down Spires through the Spire Transfer Network, using them much as one would use an interstellar elevator. Once one reaches the top, however, one can access the Spireways that lead to other Worlds. Descending a Spire beyond the Third Shell is rare. Paths open and close occasionally, but few delve down there for long due to the potential of being stranded and the lower Shells being far less habitable for life... As well as the potential of running into a [[Dead Sector|main:the_unmade#dead-sectors]].
 
@@ -17,6 +29,12 @@ There is a distorting, protective effect around the Spireway that keeps the haza
 Once one reaches the other end of a Spireway, one can see through it into the location that one will end up on. Communications can pass through the terminus (or Beacon, as they are called) and wise explorers will make sure to use spells or technology to probe an unknown area before passing through.
 
 ## Beacons
+
+::: center
+![A paved road leading to a round gate of coloured light](images/beacon-exit.webp){width=480}
+
+*What a Beacon exit might look like from the Spireway side. Think the other end is breathable?*
+:::
 
 Beacons are the term people used for the terminal points of a Spireway on the other side, the side connecting to a World. Beacons can appear more or less anywhere on another World, but tend to be drawn towards inhabited places and especially locations that see heavy travel. Beacons do not have a defined physical appearance but usually require someone to step into or through a defined space in some manner. The thematics of a Beacon can vary widely based on the location but almost always require passing through a doorway or portal. Given this situation, It is generally only a matter of time until someone stumbles onto it and finds themselves on a Spireway... And then to a [[Waystation|main:gapspace#waystations]] or Grand Convergence itself. Beacons can be detected by anyone who has the ability to sense spatial distortions or has equipment to do the same job.
 

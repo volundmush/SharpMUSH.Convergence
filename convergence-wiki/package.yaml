@@ -8,12 +8,12 @@ homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [wiki, setting, policies, newbie, convergence]
 kind: wiki
 category: Wiki
-requires_server: ">=1.2.0"
-verified_server: "1.3.1"
+requires_server: ">=1.4.0"
 
 settings:
   wiki_home_title: Convergence MUSH
   wiki_home_tagline: "A text-based roleplaying environment centered around a bizarre, multi-layered planetoid named Grand Convergence."
+  wiki_home_image: images/outermost-shell.webp
 
 wiki:
   - page: main:faq
@@ -149,3 +149,67 @@ wiki:
     file: wiki/category/systems.md
 
 pin_order: [getting_started, setting, boroughs, policies, systems]
+
+images:
+  - images/aurborea-wilds.webp
+  - images/backrooms-corridor.webp
+  - images/backrooms-ruin.webp
+  - images/beacon-exit.webp
+  - images/bin-agal.webp
+  - images/charnel-street.webp
+  - images/chorus-hideout.webp
+  - images/dead-sector.webp
+  - images/defaced-hall.webp
+  - images/delerath-foundry.webp
+  - images/delerath-smith.webp
+  - images/delerath-stacks.webp
+  - images/delerath-tavern.webp
+  - images/desolation-city.webp
+  - images/desolation-diner.webp
+  - images/desolation-farm.webp
+  - images/dome-farm.webp
+  - images/drakkenweald.webp
+  - images/drasin-deal.webp
+  - images/drasin-street.webp
+  - images/everendel-back-paths.webp
+  - images/everendel-hospital.webp
+  - images/fractal-exploration-foundation.webp
+  - images/gallows-row.webp
+  - images/gapcrystal-prisms.webp
+  - images/gapspace-observatory.webp
+  - images/gapspace.webp
+  - images/gigapede.webp
+  - images/gmi-insignia.webp
+  - images/gobos-entrance.webp
+  - images/godgraves.webp
+  - images/grand-convergence.webp
+  - images/grand-courthouse.webp
+  - images/grendith-cross.webp
+  - images/grid-occupation-zone.webp
+  - images/istamnir-laboratory.webp
+  - images/lower-apiaxtlan.webp
+  - images/meter-example.webp
+  - images/midnight-sun.webp
+  - images/neutral-ground.webp
+  - images/outer-plate.webp
+  - images/outermost-shell.webp
+  - images/prospectors-insignia.webp
+  - images/recovery-park.webp
+  - images/red-marsh-homestead.webp
+  - images/red-marsh-sunset.webp
+  - images/red-marsh-tree.webp
+  - images/room-example.webp
+  - images/silhouette.webp
+  - images/society.webp
+  - images/spire-outside.webp
+  - images/spireguard-insignia.webp
+  - images/spireway.webp
+  - images/stirge-shards.webp
+  - images/stormsurge.webp
+  - images/temple-plaza.webp
+  - images/the-skorch.webp
+  - images/the-snarl.webp
+  - images/thousand-tears-lake.webp
+  - images/titans-insignia.webp
+  - images/upper-apiaxtlan.webp
+  - images/waystation.webp

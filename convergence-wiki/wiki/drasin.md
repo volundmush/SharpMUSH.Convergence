@@ -2,6 +2,12 @@ The [[Spire|main:spires]] of Drasin, the wellspring of this good fortune, is not
 
 ## Drakkenweald
 
+::: center
+![Golden palaces on floating islands](images/drakkenweald.webp){width=480}
+
+*Glorious Drakkenweald, a testament to the new and bright future.*
+:::
+
 Luminescent spires and ornate carvings mark the bright streets of Drakkenweald. Carved from the mountain regions of the outermost Shell, the soaring heights and floating islands remain out of the hunting range of most aggressive types of flora and fauna of [[Aurborea|main:everendel#aurborea]].
 
 Much of Drakkenweald, carved from rock, technology and magic to the needs of the inhabitants, is designed for the use of people who are much larger than the average native. Classical architecture and intricate designs abound, though some accommodations have been made for those of smaller stature who visit. Everything from the design of the streets, the shape of the buildings and the plants flanking the pathways have been crafted with an eye towards the extremely rich who desire privacy over all. There are even a few wizard towers present, with general purpose wards posted as a universal 'Keep Out' or 'Beware of Unruly Multi-dimensional Goose' sign. The banks are built into the mountains themselves, in great vaults that the dragon clans protect as their own hoards. Only a fool attempts to breach or defraud one (without a plan, a patron or a sacrifice to their escape).
@@ -24,9 +30,21 @@ Suffice it to say, in a multi-layered and byzantine struggle for the soul and fu
 
 **The Mint**: A specially marked and armored floating island containing the technology required to condense the quantum foam harvested from the borders of [[Gapspace|main:gapspace]]. The [[Prospectors|main:core_factions#the-prospectors-guild]] dock here to turn in their findings and gain their share of the haul. As one might expect of the local currency printer, security is extremely high and no one is allowed to disembark. Regular exports of processed GP are shipped under similarly heavy guard to the local banks of Drakkenweald to ensure that their vaults remain liquid.
 
+::: center
+![An observatory on a floating island at sunset](images/gapspace-observatory.webp){width=480}
+
+*The Gapspace Observatory, watching the edges of existence for ponderance, profit and problems.|*
+:::
+
 **The Gapspace Observatory**: Set upon the highest peak of Drakkenweald is not a palace, but an observatory dome. The Gapspace Observatory is a centerpoint for Gapspace study and a central clearinghouse for the monitoring gear that take readings of space all around [[Grand Convergence|main:grand_convergence]]. They are often the first to be aware of any [[Unmade|main:the_unmade]] attack, and play a vital role in the alert system that runs through every populated Spire. The [[Spireguard|main:core_factions#the-spireguard]] maintain a detachment here, as their proximity to Gapspace makes the location a frequent target of attacks.
 
 ## Drasin
+
+::: center
+![A crowded market street at night with neon signs](images/drasin-street.webp){width=480}
+
+*A busy street in Drasin. Enjoy the local goods!*
+:::
 
 Drasin proper is a bustling metropolitan melange of style, blinding lights and magitech. The streets are crammed with artisans, merchants, craftsmen and con artists all shouting over each other. Vehicles of all shapes and styles trundle through the wide streets, many laden with wares destined for other Plates. Food and music sizzle through the air as the aroma of cooking food meshes with the constant cross chatter of over a dozen dialects. Street food is an art as well as a science here, with tastes ranging from the bland to the truly bizarre. All one needs to be adventurous is just a GP or two.
 
@@ -45,6 +63,12 @@ Survival means not just making a fortune here, but keeping it. Many go from rags
 **The Grand Market Initiative HQ**: Built in a large ring around the Spire on the second Shell, the GMI is the organizer of a number of hopeful interdimensional trading groups vying for control and prosperity within the booming interdimensional swap meet that is GC. Deals are struck here, hands shook, and goods are exchanged every second. GMI also assists with the logistics of this grand commerce, as well as security in trying to verify that the goods being sold in Drasin are (mostly) legitimate.
 
 ## Charnel
+
+::: center
+![A dark street with green light and red neon signs](images/charnel-street.webp){width=480}
+
+*A common sight and street in Charnel, where the shadows lie.*
+:::
 
 Charnel is a city of eternal night. A claustrophobic, technogothic sprawl cut from another era. The gloom is cut by neon while people in hoods walk the streets and bolt into alleyways. The city is ancient and has been preserved in all it's decrepit glory by the people who run it. While there are very few rules in Charnel, there are also very few protections. Few guards. Few guide rails at the edge of the abyss.
 
@@ -69,6 +93,12 @@ But make no mistake. Charnel is a seething cauldron of resentments and embittere
 **The Four Winds**: Considered the major clearinghouse for Fixers in GC, the Four Winds is where anyone who wants to be in Fixer society or SEEN in that society gathers. New blood and hopeful up and comers mingle with legends while the drinks and meals are served by Carrie and Susie, a pair of winsome waitresses who handle the floor.
 
 There is a permanent connection to the contract boards here, allowing others to track what job opportunities are available in real time while chatting and relaxing. While the pair are not fighters themselves, troublemakers hassling the staff will be quickly ejected by the bouncers, or draw the attention of the owner herself. Nina von Ondine, an old and storied Fixer who chose to retire and run the Four Winds instead of flame out. The fact that she's still running the bar in present day Charnel speaks to her skill and connections, and she has more than enough money in the till to post contracts of her own.
+
+::: center
+![People at tables in a hall lit pink and blue](images/neutral-ground.webp){width=480}
+
+*Neutral Ground, where deals are done between light and shadow.*
+:::
 
 **Neutral Ground**: The aptly named location serves as the battleground for the byplay of the Architects. Neutral Ground exists to serve the need for the powerful elements of Charnel to discuss business, placed in a nightclub built into an ancient cathedral. There is a a rave almost certainly going on at all times, but more security in the upper levels than one might expect and if one has the connections or knowledge, you can be admitted to the backrooms.
 

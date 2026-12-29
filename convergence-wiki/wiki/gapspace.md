@@ -1,5 +1,11 @@
 ## On the Nature of Gapspace
 
+::: center
+![A sky of green and yellow light with stars](images/gapspace.webp){width=480}
+
+*A possible view of Gapspace as seen from the surface of Grand Convergence. Do not touch.*
+:::
+
 Despite the menace of entities spawning from the interaction of Gapspace with the reality of [[Grand Convergence|main:grand_convergence]], there is no eldritch horror behind the curtain. There simply isn't any room. Gapspace contains nothing. No concepts of space or time function within it's boundaries.
 
 Gapspace is extremely difficult to study because it actively rejects attempts to provide data. Readings rapidly begin to dissolve into unintelligible strands of nonsense, while attempts to measure physics or energy phenomena collapse on themselves. It is whispered that the very act of research is tainted, and those who delve too deeply into the study of Gapspace are consumed by it.
@@ -15,6 +21,12 @@ Yet exposure to Gapspace is not instantly lethal. A few minutes is not crippling
 Who knows what happened to these doomed expeditions. After all.. Gapspace is not the only danger.
 
 ## Waystations
+
+::: center
+![A lit roadside diner at night beside a road streaked with light](images/waystation.webp){width=480}
+
+*One of many possible Waystations along a Spireway. Don't stray too far from the road.*
+:::
 
 These are stable locations created as a natural side effect of the Spireways stretching through Gapspace, especially if they branch to connect through multiple worlds along the same line. These locations are often where enterprising inhabitants will set up what amounts to a 'Tourism bureau' or a 'Tourist trap' with all the same services of a rest stop, restaurant, general store and hotel. They can often be used as a somewhat secure home base for those intending to explore uninhabited worlds or a [[Beacon|main:spires#beacons]] that has landed in a dangerous location.
 

@@ -1,8 +1,20 @@
 ## What Is Grand Convergence?
 
+::: center
+![A green planetoid covered in hexagonal plates, seen from space](images/grand-convergence.webp){width=480}
+
+*An approximate view of what Grand Convergence might look like from a sufficient distance. If you are this far away, though, you are probably in Gapspace. You will be missed.*
+:::
+
 Grand Convergence is the official and historical name of a large artificial construct that has been measured to be about 1500 square miles of surface area on the outermost layer. This construct consists of an unknown number of layers of 'plates' that rotate at a regular and consistent speed. Each plate layer rotates on a different axis, but has been recorded to have stable alignment times. The most notable feature of these plates are the large [[Spires|main:spires]] that run up and down through the construct. Grand Convergence is also notable for existing within a small but stable pocket of space within what has been called 'The Gap' or '[[Gapspace|main:gapspace]]'.
 
 ## The Plates
+
+::: center
+![A floating plate of land with trees and a ruined tower, above the clouds](images/outer-plate.webp){width=480}
+
+*A view of what one of the Outer Shell Plates might look like from above.*
+:::
 
 Each Plate consists of compressed stone attached to a metal conglomerate frame in a series of hexagonal sections that are attached to each other. The Higher Plates tend to have soil, clays and other softer materials while the frames of Lower Plates rapidly become so compressed as to be nigh impenetrable.
 
@@ -13,6 +25,12 @@ The space between the First and Second shell provides roughly two thousand five 
 Civilization of Grand Convergence always revolves around the Spires, the Plates around an active Spire being centers of culture and trade, often spreading to adjacent plates. As one gets farther, however, one might find ruins and strangeness in between. Most people use the Spire network to move from place to place, or airships if unable to do so for some reason (Like smuggling, clandestine activity, or the destination Plate having no other transit option).
 
 ## Time and Weather of the Plates
+
+::: center
+![Green land and tall rock towers under a green sky with a huge planet](images/outermost-shell.webp){width=480}
+
+*A view of the outermost Shell.*
+:::
 
 The Plates move in a regular, predictable pattern, so the inhabitants of Grand Convergence have developed a day/night cycle commensurately with the automated systems. While the outermost Shell is endlessly bathed in the non-light of Gapspace, most of the inhabitants live on the next two shells down. This means most 'natural' light tends to come from Gapspace shining down between gaps between the Shells. Whoever had created this place had also installed lighting into the underside of the Plates. These lights brighten and dim at regular intervals, so they have featured heavily into what the community considers 'day' and 'night'.
 

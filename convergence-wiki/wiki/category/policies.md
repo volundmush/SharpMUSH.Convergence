@@ -1,3 +1,5 @@
+![A gothic courthouse with a statue holding scales](images/grand-courthouse.webp)
+
 The rules everyone on Convergence MUSH plays by.
 
 - [[Game Rules|main:game_rules]]: Conduct between players, and what staff may do.

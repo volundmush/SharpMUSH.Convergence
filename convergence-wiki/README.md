@@ -34,7 +34,7 @@ The setup wizard offers starter pages, and three of them are the category pages 
 Policies. Leave the starter pages out in the wizard. If they are already there, the review shows the three as
 conflicts: choose **Take theirs** for each.
 
-A game has one wiki package at a time. Needs SharpMUSH 1.2 or later.
+A game has one wiki package at a time. Needs SharpMUSH 1.4 or later.
 
 ## Changing a page
 
@@ -50,14 +50,14 @@ text to keep.
 - The Sex field is set with `@sex me=<text>`, because `+finger` has no field for it.
 - The `+scene` lines say what the `scene` package does.
 - The game's address is the one on the website's front page.
-- There are no pictures. [pictures.md](../convergence-wiki-source/pictures.md) lists each picture on the website with its
-  page, heading and caption.
+- Each category opens with a picture from the website, which is also its cover on the wiki's front page.
 - The Power Copying section is left out: it only links to a page the website does not have.
 - Character Rules gives the spoiler period as two months throughout. The website also says two weeks.
 - Apostrophes missing from Game Rules and Roleplay Rules are put back.
 
-Everything else is worded as on the website.
+Everything else is worded as on the website, and its pictures are where the website has them.
 
 ## Licence
 
-The text belongs to its authors at Convergence MUSH. It is not under the MIT licence of the other packages here.
+The text belongs to its authors at Convergence MUSH, and the pictures are the ones their website shows. Neither is under the MIT
+licence of the other packages here.

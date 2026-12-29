@@ -64,6 +64,12 @@ Meters can track many different facets of a situation as shown below:
 
 ### Meter Example
 
+::: center
+![Three meters with their target numbers and progress bars](images/meter-example.webp){width=480}
+
+*A sample image of several meter displays akin to those in the example.*
+:::
+
 There is a situation where a reactor is overloading and threatening to melt down.
 
 - The main meter would be one involving suppressing the overload. Completing this meter would successfully resolve the threat. (TN 12)

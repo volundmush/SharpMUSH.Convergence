@@ -46,6 +46,12 @@ The Council does not have a separate police force, with each Plate shouldering t
 
 ## The Spireguard
 
+::: center
+![A red shield with a white sword and gold trim](images/spireguard-insignia.webp){width=480}
+
+*The insignia of the Spireguard, defenders of the connections between Worlds.*
+:::
+
 - Leader: Commander Cho-has Merrick
 - Home Location: Spireguard Central Command, Drakkenweald [[Spire|main:spires]]
 - Size: Medium
@@ -59,6 +65,12 @@ The Spireguard have legal authority and jurisdiction only as far as their immedi
 
 ## The Grand Market Initiative
 
+::: center
+![A pair of brass scales over the letters GMI](images/gmi-insignia.webp){width=480}
+
+*The Insignia of the Grand Market Initiative.*
+:::
+
 - Leader: Aureus Tau-9
 - Home Location: GMI Headquarters, Drasin
 - Size: Large
@@ -71,6 +83,12 @@ Everything passing through GC must be inspected. They are checked for biological
 Contract law is extremely common in GC. The GMI usually have contracts open for various requests, with anyone able to post an official contract with the stipulation that the reward be held in escrow at a GMI-approved facility. Contracts also require a method of verification (Such as a notarized cargo manifest) with the reward transferred to the one who completed it. People caught falsifying these contracts for any reason find themselves banned from the system and blacklisted from fixer networks. Fixers being the general name for the people in GC who make a living performing the tasks on these contract boards.
 
 ## The Prospectors Guild
+
+::: center
+![A pickaxe across an orange star](images/prospectors-insignia.webp){width=480}
+
+*The insignia of the Prospectors, the explorers and seekers of Grand Convergence.*
+:::
 
 - Leader: Gerun Blackstone
 - Home Location: Delerath
@@ -103,6 +121,12 @@ They also have a long ongoing rivalry with the trading hubs and corporations of 
 2. If you mess up and report that it's a Dead World and you find out it isn't, you're responsible for fixing anything you broke. Don't mess up, that's coming out of /your/ pocket.
 
 ## The Titans of Commerce
+
+::: center
+![A gold triangle of mountain peaks and folded bars](images/titans-insignia.webp){width=480}
+
+*The insignia of the Titans of Commerce, those who stand atop the mountain of gold.*
+:::
 
 - Leader: Zahhak Zataxus
 - Home Location: Drakkenweald

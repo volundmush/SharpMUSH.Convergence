@@ -1,3 +1,5 @@
+![A crowded plaza of domed temples lit with gold](images/temple-plaza.webp)
+
 Grand Convergence is divided into several regions called Boroughs.
 
 - [[Boroughs Overview|main:boroughs_overview]]: A short look at each Borough.
