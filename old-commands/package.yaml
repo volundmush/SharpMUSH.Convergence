@@ -122,10 +122,6 @@ objects:
         +timezone
       DATA`WORD`ALT: |-
         +alts
-      DATA`WORD`WORLD: |-
-        +theme
-      DATA`WORD`ORIGIN: |-
-        +theme
       DATA`WORD`GLOBALCONFIG: |-
         +config
       DATA`WORD`SHELP: |-
@@ -178,7 +174,7 @@ objects:
       # A name that is also the new one, such as finger, is listed without its +.
       CMD`WORD:
         value: |-
-          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|logs?|rplogs?|calendar|schedule|upcoming|fac|faction|chan|channel|rad|tz|alt|world|origin|globalconfig|shelp))(/\S*)?(?\: +(.*))?$:think setq(old_new,get(%!/DATA`WORD`[ucstr(edit(%1,+,,@,))])); think setq(old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%2)); @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%3
+          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|logs?|rplogs?|calendar|schedule|upcoming|fac|faction|chan|channel|rad|tz|alt|globalconfig|shelp))(/\S*)?(?\: +(.*))?$:think setq(old_new,get(%!/DATA`WORD`[ucstr(edit(%1,+,,@,))])); think setq(old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%2)); @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%3
         flags: [regexp, cmdsyntax]
       # Old switches of +scene. The scene package has no switch of these names.
       CMD`SCENE:
@@ -200,10 +196,10 @@ objects:
           $(?is)^\+acc(?\:ount)?(?\:/\S*)?(?\: +.*)?$:@pemit %#=notice(ACCOUNT,Your account is on the website now. Sign in there to change your password%, add a character or make a new one.,info)
         flags: [regexp, cmdsyntax]
 
-      # %<command> with its switches, %<argument>: types it as the player. decompose() keeps the argument as it was typed.
+      # %<command> with its switches, %<argument>: types it as the player, which @force can't do for #1. decompose() keeps the argument as it was typed.
       INC`RUN:
         value: |-
-          @force/inline %#=%<command>[if(strlen(%<argument>),%b[decompose(%<argument>)])]
+          @break strmatch(%#,#1)=@pemit %#=notice(COMMAND,#1 can't use the old names. Type %<command> instead.,warn); @force/inline %#=%<command>[if(strlen(%<argument>),%b[decompose(%<argument>)])]
         flags: [cmdsyntax]
       # %0 the new command, %1 the switches typed, such as /kick: the switches to run it with. One with no new name stays.
       FUN`SWITCHES:
@@ -238,7 +234,6 @@ objects:
         | `where` | `+where` |
         | `+tz` | `+timezone` |
         | `+alt` | `+alts` |
-        | `+world`, `+origin` | `+theme` |
         | `osay <text>`, `'<text>` | `ooc <text>` |
 
         Some switches have a new name too. The old ones work on the old command names, such as `+faction/kick`, and `+scene` takes `/role`, `/capacity` and `/outcome`.
