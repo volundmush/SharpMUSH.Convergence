@@ -1,49 +1,61 @@
 # The map takes the game's own rooms, and people go only from room to room.
-install: [world-map, world-grid, tiles-grand-convergence, grand-convergence-rooms]
+install: [world-map, world-grid, tiles-grand-convergence]
+cleanup: ["@dolist/inline lsearch(all,elock,GCTEST:1)=@nuke ##"]
 players:
   ann:
   wiz: { roles: [wizard] }
 unique: [oldzone]
 steps:
-  # The map finds the game's rooms by name. A room keeps the zones it was in, after the map.
-  - god: "@create ${oldzone}"
-  - god: "@chzone ${object:grand-convergence-rooms/shore}=${oldzone}"
+  # Four of the game's rooms, with an exit of their own and a zone.
+  - eval: create(${oldzone})
+    capture: zone
+  - eval: dig(Apiaxtlan - Shore)
+    capture: shore
+  - eval: dig(Apiaxtlan - Thousand Tears Lake)
+    capture: lake
+  - eval: dig(Aurborea - Laketown)
+    capture: laketown
+  - eval: dig(The Spireways)
+    capture: spireways
+  - god: "@dolist/inline ${zone} ${shore} ${lake} ${laketown} ${spireways}=&GCTEST ##=1"
+  - eval: open(Bridge;bridge,${shore},${lake})
+  - eval: open(Inwards and Out;in and out,${spireways},${laketown})
+  - god: "@chzone ${shore}=${zone}"
+
+  # The map finds the rooms by name. A room keeps the zones it was in, after the map.
   - install: grand-convergence
-  - eval: iter(lzone(${object:grand-convergence-rooms/shore}),name(%i0),,|)
+  - eval: iter(lzone(${shore}),name(%i0),,|)
     is: "Grand Convergence|${oldzone}"
-  - eval: words(iter(lsearch(all,type,room),if(cand(strmatch(worldplace(%i0,permanent),1),strmatch(num(worldplace(%i0,map)),num(${object:grand-convergence/map}))),1)))
-    is: "70"
-  - eval: worldplace(${object:grand-convergence-rooms/siphon_complex},z)
-    is: "0"
-  - eval: worldplace(${object:grand-convergence-rooms/spireways},z)
+  - eval: worldplace(${laketown})
+    is: "13,89,3"
+  - eval: worldplace(${spireways},z)
     is: "4"
 
+  # It lists the rooms it did not find. Once they are there, it places them too.
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: ["Drasin Spire", "@world/room"]
+    not_sees: "Apiaxtlan - Shore"
+  - eval: squish(iter(get(${object:grand-convergence/map}/ROOMS),if(match(Apiaxtlan - Shore|Apiaxtlan - Thousand Tears Lake|Aurborea - Laketown|The Spireways,rest(%i0,=),|),,set(dig(rest(%i0,=)),GCTEST:1)),|))
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: "Every room of the game is on the map."
+  - eval: words(iter(lsearch(all,type,room),if(cand(strmatch(worldplace(%i0,permanent),1),strmatch(num(worldplace(%i0,map)),num(${object:grand-convergence/map}))),1)))
+    is: "70"
+
   # The rooms' own exits work as before.
-  - god: "@tel ${ann}=${object:grand-convergence-rooms/spireways}"
-  - as: ann
-    run: everendel
-    sees: ["Everendel Spire", "First Shell", "Second Shell", "Third Shell", "Spireway"]
-  - as: ann
-    run: third shell
-    sees: "Apiaxtlan - Thousand Tears Lake"
+  - god: "@tel ${ann}=${lake}"
   - as: ann
     run: bridge
     sees: "Apiaxtlan - Shore"
-  - as: ann
-    run: uphill
-    sees: "Apiaxtlan - The Plaza"
-  - god: "@tel ${ann}=${object:grand-convergence-rooms/red_marsh}"
-  - as: ann
-    run: medjai
-    sees: "MEDJAI Base"
 
   # +map draws the land round the room.
   - as: ann
     run: "+map"
-    sees: ["Grand Convergence", "First Shell", "@"]
+    sees: ["Grand Convergence", "Third Shell", "@"]
 
   # A room lists only its own exits, and no direction leads onto the painted land.
-  - god: "@tel ${ann}=${object:grand-convergence-rooms/laketown}"
+  - god: "@tel ${ann}=${laketown}"
   - as: ann
     run: look
     sees: "Inwards and Out"
@@ -53,12 +65,10 @@ steps:
     run: southeast
   - as: ann
     run: down
-  - eval: loc(${ann})
-    sees: "${object:grand-convergence-rooms/laketown}"
+  - eval: objid(loc(${ann}))
+    sees: "${laketown}"
 
   # Only rooms have names on the map. A painted place with a name would be a button in the portal.
-  - eval: worldplace(${object:grand-convergence-rooms/laketown})
-    is: "13,89,3"
   - eval: strlen(worldcell(${object:grand-convergence/map},66,29,1,name))
     is: "0"
 
@@ -81,11 +91,11 @@ steps:
   - as: wiz
     run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
     sees: "Every room of the game is on the map."
-  - eval: iter(lzone(${object:grand-convergence-rooms/shore}),name(%i0),,|)
+  - eval: iter(lzone(${shore}),name(%i0),,|)
     is: "Grand Convergence|${oldzone}"
 
   # A name that two rooms have is left for staff.
-  - god: "@name ${object:grand-convergence-rooms/vales_cafe}=Drasin - The Golden Road"
+  - god: "@name ${shore}=Drasin - The Golden Road"
   - as: wiz
     run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
-    sees: ["Vale's Cafe", "Drasin - The Golden Road", "@world/room"]
+    sees: ["Apiaxtlan - Shore", "Drasin - The Golden Road", "@world/room"]

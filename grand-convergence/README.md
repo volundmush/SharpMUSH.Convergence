@@ -44,10 +44,7 @@ Rooms of other themes are not on the map. The exits to them still work.
 
 ## Install it
 
-The map finds the 70 rooms by their names, so install it on a server that has them.
-
-- On the game: import the game first.
-- On any other server: install [Grand Convergence rooms](../grand-convergence-rooms/) first. It makes copies of the 70 rooms.
+The map finds the 70 rooms by their names, so import the game first. The package makes no rooms.
 
 Then check that every room is on the map:
 

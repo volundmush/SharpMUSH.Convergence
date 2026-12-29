@@ -1,8 +1,7 @@
-"""Writes two packages: grand-convergence, the layered map that puts the game's rooms on their places by name, and
-grand-convergence-rooms, copies of those rooms and the exits between them for a server that isn't the game.
-python3 convergence.py <folder with the rooms' yaml files> <folder of the map> <folder of the rooms>"""
+"""Writes the grand-convergence package: the layered map, which puts the game's own rooms on their places by name.
+python3 convergence.py <folder with the rooms' yaml files> <folder of the package>"""
 import json, sys, re, yaml
-ROOMS, OUT, COPIES = sys.argv[1:4]; land = json.load(open('land.json')); LOW = land[0]['bottom']
+ROOMS, OUT = sys.argv[1:3]; land = json.load(open('land.json')); LOW = land[0]['bottom']
 J = lambda **k: json.dumps(k, separators=(',', ':'))
 def block(s, n): return '|-\n' + '\n'.join((' ' * n + l) if l else '' for l in s.split('\n'))
 class Obj:
@@ -20,7 +19,6 @@ for f in ('bin-agal', 'drasin', 'delerath', 'everendel', 'lost'):
     for k, v in yaml.safe_load(open(f'{ROOMS}/{f}.yaml')).items(): assert k not in room, k; room[k] = v
 room = {k: v for k, v in room.items() if v.get('desc')}
 at = {k: (x, y, o['z']) for o in land for x, y, k in o['sites'] if k in room}; assert set(at) == set(room), set(room) ^ set(at)
-def plain(s): return re.sub(r'([\\%\[\]{};])', r'\\\1', re.sub(r'[ \t]+', ' ', s.strip())).replace('\n\n', '%r%r').replace('\n', '%r')
 short = lambda n: n.split(' - ', 1)[-1]
 LEVEL = ['Under the Third Shell', 'Third Shell', 'Second Shell', 'First Shell', 'Gapspace']; SET = ['depths', 'third-shell', 'second-shell', 'outer-shell', 'outer-shell']
 world = Obj('map', 'thing', 'Grand Convergence', "The map. It has no exits and is not a room, so nobody can walk on the painted land: people go from room to room by the rooms' own exits. No painted place has a name, because the portal makes a button of every named place. It needs staff reach to put the game's rooms on itself.", flags='[no_command]', privilege='admin')
@@ -50,14 +48,5 @@ world.set('ROOMS`FIND', '[setq(gc_found,matchall(%q<gc_names>,%0,|))][if(eq(word
 world.set('ROOMS`PLACE', 'think setqm(gc_missing,,gc_refs,squish(iter(lsearch(all,type,room),if(strmatch(worldplace(%i0,permanent),0),,num(%i0))))); think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|)); @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##; @pemit %#=if(strlen(%q<gc_missing>),notice(MAP,These are not on the map%, because no room or more than one has the name: [edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),notice(MAP,Every room of the game is on the map.,ok))', 'cmdsyntax', "Puts each room on its place, and tells you which it could not. Run it again for rooms made or renamed later: @trigger/inline <map>/ROOMS`PLACE")
 world.set('ROOMS`PUT', "think setqm(gc_at,first(%0,=),gc_room,u(me/ROOMS`FIND,rest(%0,=))); think setq(gc_zones,lzone(%q<gc_room>)); @if strlen(%q<gc_room>)={@world/room me/%q<gc_at>=%q<gc_room>; @dolist/inline remove(%q<gc_zones>,num(me))=@chzone/add/preserve %q<gc_room>=##},{think setq(gc_missing,trim(%q<gc_missing>|[rest(%0,=)],|))}", 'cmdsyntax', "%0 one entry of ROOMS. The map becomes the room's first zone, and the zones it was in follow.")
 world.set('AINSTALL', f"@world/create me=hex; @dolist/inline lnum(0,4)=@world/paint/rows me/0,{LOW + 127},##=v(LAND`##); @include me/ROOMS`PLACE", 'cmdsyntax', 'Once, after the install. An update leaves the land alone, because a game may have painted over it.')
-rooms, exits = [], []; byname = {v['name']: k for k, v in room.items()}; left = []
-for k, v in room.items():
-    rooms.append(Obj(k, 'room', v['name']).set('DESCRIBE', plain(v['desc'])))
-    for i, (alias, n, to) in enumerate(v['exits']):
-        if to not in byname: left.append((v['name'], n, to)); continue
-        ref = f'{k}_{re.sub("[^a-z0-9]", "", n.lower())}'; exits.append(Obj(ref + ('_' + alias.lower() if any(e.ref == ref for e in exits) else ''), 'exit', ';'.join(dict.fromkeys([n] + ([alias] if alias.lower() != n.lower() else []))), location=f'"{{{{{k}}}}}"', destination=f'"{{{{{byname[to]}}}}}"'))
-seen = [e.ref for e in exits]; assert len(seen) == len(set(seen)), [s for s in seen if seen.count(s) > 1]
-def write(head, folder, objects): s = open(head).read() + 'objects:\n' + '\n'.join(o.yaml() for o in objects); open(f'{folder}/package.yaml', 'w').write(s); yaml.safe_load(s); return s
-s = write('head.yaml', OUT, [world]); write('rooms-head.yaml', COPIES, [*rooms, *exits])
-print(len(rooms), 'rooms', len(exits), 'exits', len(s), 'bytes; types', len(types)); print('left out:', *(' > '.join(l) for l in left if not re.search(' - |Bleach|Shattered', l[2]) or l[2].startswith(('Anos', 'Bin', 'Istamnir'))), sep='\n  ')
-print('largest', sorted(((len(v), n) for n, v, *_ in world.a), reverse=True)[:4])
+s = open('head.yaml').read() + 'objects:\n' + world.yaml(); yaml.safe_load(s); open(f'{OUT}/package.yaml', 'w').write(s)
+print(len(at), 'rooms', len(s), 'bytes; types', len(types))

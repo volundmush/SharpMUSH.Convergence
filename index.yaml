@@ -11,11 +11,6 @@ packages:
     package: grand-convergence
     version: 2.0.0
     description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
-  - path: grand-convergence-rooms/
-    name: Grand Convergence rooms
-    package: grand-convergence-rooms
-    version: 1.0.0
-    description: "Copies of the 70 rooms of Convergence MUSH that stand on the Grand Convergence map, with their descriptions and the exits between them. For a server that is not the game, to try the map on. Install it before the map."
   - path: theme-umiwa/
     name: Umiwa
     package: theme-umiwa
