@@ -102,7 +102,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
 | <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.0.0 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
-| [Convergence help](convergence-help/)<br><sub>`convergence-help`</sub> | 1.0.0 | The +help topics of the shared commands, each with the names Convergence used before SharpMUSH, and topics on channels and accounts. |  |
+| [Convergence help](convergence-help/)<br><sub>`convergence-help`</sub> | 1.0.0 | The +help topic for +channel, the one Convergence command that no shared package explains. |  |
 <!-- packages-table:end -->
 
 ## Install a package

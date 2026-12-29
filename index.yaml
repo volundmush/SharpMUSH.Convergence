@@ -125,7 +125,7 @@ packages:
     name: "Convergence help"
     package: convergence-help
     version: 1.0.0
-    description: "The +help topics of the shared commands, each with the names Convergence used before SharpMUSH, and topics on channels and accounts."
+    description: "The +help topic for +channel, the one Convergence command that no shared package explains."
   - path: shortdescs/
     name: "Short descriptions"
     package: shortdescs

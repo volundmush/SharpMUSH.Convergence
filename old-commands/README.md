@@ -11,6 +11,6 @@ The command names Convergence used before SharpMUSH. Each runs the command that 
 - What the game says for an old command or switch that nothing replaces is a line under ``DATA`NOTE``.
 - ``DATA`DO`` names the routine for an old switch whose text has to change, such as `+channel/lock`.
 
-[`old-commands-radio`](../old-commands-radio/) adds two switches to `+radio`, and [`convergence-help`](../convergence-help/) puts the old names in `+help`.
+[`old-commands-radio`](../old-commands-radio/) adds a switch to `+radio`.
 
 The server log keeps the text of a command run this way. Don't add a name for a command that takes a password.
