@@ -3,7 +3,7 @@ package: convergence-help
 title: "Convergence help"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "The +help topic for +channel, the one Convergence command that no shared package explains."
+description: "The +help topic for the switches +channel has besides those of @channel."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [help, channel]
@@ -26,28 +26,20 @@ objects:
   - ref: game_help
     target: "{{plus-help/game_help}}"
     attributes:
-      # +channel and +chan are Convergence's names for @channel, with switches of their own.
+      # Only what `help @channel` doesn't have.
       HELP`CHANNELS: |-
-        `+channel` and `+chan` run `@channel`, the command for public chat channels. `help @channel` explains it in full.
+        `+channel` runs `@channel`, which `help @channel` explains, and has these switches as well.
 
-        - `+channel` lists the channels you can see, and `+channel/examine <channel>` shows one.
-        - `+channel/join <channel>` and `+channel/leave <channel>` do what they say.
-        - `+<channel> <text>` speaks on it. The start of its name is enough.
-        - `+channel/alias <channel>=<word>` lets you speak with `<word> <text>`, and `=none` takes the word away.
-        - `+channel/gag <channel>` stops what you hear on it, `+channel/ungag <channel>` starts it again, and `all` means every channel.
-        - `+channel/title <channel>=<title>` puts a title before your name.
-        - `+channel/alterego <channel>=<name>` lets you speak there under another name, and `+channel/color <channel>=<colour>` colours the channel's name for you. Nothing after the `=` clears it.
+        - `+channel/alterego <channel>=<name>` lets you speak there under another name.
+        - `+channel/color <channel>=<colour>` colours the channel's name on your screen.
+
+        Nothing after the `=` clears either one.
 
         ## For moderators
 
         - `+channel/restrict <channel>=<player>/<time>` stops a player speaking there, for a time such as `1h 30m`. `+channel/unrestrict <channel>=<player>` lifts it.
         - `+channel/memadd` and `/memrem <channel>=<player>` put a player in the channel's join and speak locks, or take them out.
-
-        ## For staff
-
-        - `+channel/create <channel>`, `+channel/rename <channel>=<name>` and `+channel/desc <channel>=<text>` make and change one. `+channel/delete <channel>=<its name>` deletes it.
-        - `+channel/modadd` and `/admadd <channel>=<player>` make a player one of those who run the channel, and `/modrem` and `/admrem` end that.
-        - `+channel/lock <channel>/<lock>=<key>` sets a lock: `speak`, `join`, `mod`, `see` or `hide`. `+channel/unlock <channel>/<lock>` takes it off. The old names `TalkLock`, `ModerateLock` and `AdminLock` work too.
+        - `+channel/modadd` and `/modrem <channel>=<player>` do the same with its moderate lock.
 
         Example:
 

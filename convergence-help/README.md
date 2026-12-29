@@ -1,6 +1,6 @@
 # Convergence help
 
-One `+help` topic, `+help channels`: what `+channel` takes, for players, moderators and staff. No shared package explains that command.
+One `+help` topic, `+help channels`: the switches `+channel` has besides those of `@channel`. `help @channel` explains the rest.
 
 The older command names, such as `+alt` or `+mdesc`, have no topics. They run the shared commands, and `+help alts` or `+help desc` explains those.
 

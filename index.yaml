@@ -125,7 +125,7 @@ packages:
     name: "Convergence help"
     package: convergence-help
     version: 1.0.0
-    description: "The +help topic for +channel, the one Convergence command that no shared package explains."
+    description: "The +help topic for the switches +channel has besides those of @channel."
   - path: shortdescs/
     name: "Short descriptions"
     package: shortdescs
