@@ -53,6 +53,7 @@ text to keep.
 - There are no pictures. [pictures.md](../convergence-wiki-source/pictures.md) lists each picture on the website with its
   page, heading and caption.
 - The Power Copying section is left out: it only links to a page the website does not have.
+- Character Rules gives the spoiler period as two months throughout. The website also says two weeks.
 - Apostrophes missing from Game Rules and Roleplay Rules are put back.
 
 Everything else is worded as on the website.

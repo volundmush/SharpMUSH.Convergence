@@ -2,7 +2,7 @@
 
 New material has a two month spoiler period, during which it cannot be applied for or used.
 
-For two weeks from the initial appearance of a canon series, that material cannot be used for characters and settings in the game. This gives players a chance to avoid spoilers and enjoy the content. If multiple versions of the same story exist (e.g., light novel, manga, anime), the countdown starts from the earliest release, but be considerate of those who may not be familiar with it yet. If there is no official release, fan translations are the next best thing.
+For two months from the initial appearance of a canon series, that material cannot be used for characters and settings in the game. This gives players a chance to avoid spoilers and enjoy the content. If multiple versions of the same story exist (e.g., light novel, manga, anime), the countdown starts from the earliest release, but be considerate of those who may not be familiar with it yet. If there is no official release, fan translations are the next best thing.
 
 ## Unique Instances
 
