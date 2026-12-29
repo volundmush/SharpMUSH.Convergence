@@ -43,7 +43,7 @@ What players keep about their characters.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.0.0 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts and lists them. | [+config](themes-config/) · [+help](themes-help/) |
+| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.0.0 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
 | <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.0.0 | +abi, +res, +npc, +com, +ext, +app and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say. | [+help](sheet-files-help/) |
 
 ### Building
