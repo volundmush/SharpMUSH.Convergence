@@ -1,0 +1,109 @@
+# Each old name runs the new command, with its switches renamed and its text as it was typed.
+install: [old-commands, old-commands-help, multidescer, finger, scene, groups, info, who-where, staff, time, alts, bboards]
+players:
+  ann: { room: inn }
+  bo: { room: inn }
+  staff: { room: inn, roles: [wizard] }
+steps:
+  - as: ann
+    run: +desc Coat=A %b[red] coat, 50% wool.
+    sees: Coat
+  - as: ann
+    run: +mdesc/switch Coat
+    not_sees: ["no /", "#-1", "Huh?"]
+  - as: ann
+    run: +mdesc
+    sees: Coat
+  - as: ann
+    run: +mdesc Scarf=A [blue] scarf, 50% wool; warm.
+    sees: Scarf
+  - as: ann
+    run: +mdesc/get Scarf
+    sees: "scarf, 50% wool; warm."
+  - as: ann
+    run: finger ${bo.name}
+    sees: ${bo.name}
+    not_sees: "Huh?"
+  - as: ann
+    run: "@finger ${bo.name}"
+    sees: ${bo.name}
+  - as: ann
+    run: profile ${bo.name}
+    sees: ${bo.name}
+  - as: ann
+    run: ofinger ${bo.name}
+    sees: ${bo.name}
+  - as: ann
+    run: where
+    sees: "< Where >"
+  - as: ann
+    run: immlist
+    not_sees: "Huh?"
+  - as: ann
+    run: +tz Europe/Paris
+    sees: Europe/Paris
+  - as: ann
+    run: bread
+    not_sees: ["Huh?", "There is no"]
+  - as: ann
+    run: +alt
+    not_sees: "Huh?"
+  - as: staff
+    run: +scene/create A quiet night
+    sees: created and focused
+  - as: staff
+    run: +scene/role Night Watch
+    sees: Night Watch
+    not_sees: "+scene/help"
+  - as: staff
+    run: 'ooc one [add(1,1)], \[x\] 100%% ; end'
+    sees: "one 2, [x] 100% ; end"
+  - as: staff
+    run: "'two [add(1,1)], \\[x\\] 100%% ; end"
+    sees: "two 2, [x] 100% ; end"
+    because: the text is evaluated once, as the ooc command itself does
+  - as: staff
+    run: 'osay three [add(1,1)], \[x\] 100%% ; end'
+    sees: "three 2, [x] 100% ; end"
+  - as: staff
+    run: +log
+    sees: A quiet night
+  - eval: scenefocus(${staff})
+    capture: scene
+  - as: staff
+    run: +scene/capacity ${scene}=4
+    sees: Player cap set to 4.
+  - as: staff
+    run: +scene/outcome ${scene}=Everyone got home, 100% safe.
+    sees: "[SCENE] Done"
+  - as: staff
+    run: +scene ${scene}
+    sees: Everyone got home, 100% safe.
+  - as: staff
+    run: +calendar
+    not_sees: ["no /", "Huh?"]
+  - as: staff
+    run: +channel/list
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +inf
+    not_sees: "Huh?"
+  - as: ann
+    run: pinfo
+    not_sees: "Huh?"
+  - as: staff
+    run: +log/finish
+    not_sees: "Huh?"
+  - as: staff
+    run: +fac
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +faction/kick Nobody=${bo.name}
+    sees: +group
+    not_sees: "/kick"
+  - as: ann
+    run: +account/password old=new
+    sees: Your account is on the website now.
+  - as: ann
+    run: +help old commands
+    sees: +mdesc

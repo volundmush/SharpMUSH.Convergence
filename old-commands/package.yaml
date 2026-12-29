@@ -1,0 +1,254 @@
+format: "1.28"
+package: old-commands
+title: "Old command names"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "The command names Convergence used before SharpMUSH, such as +mdesc, +faction and bread. Each runs the command that does that work now."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [alias, command, move]
+category: Administration
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+commands:
+  - name: "+mdesc"
+    object: old
+    attribute: CMD`WORD
+  - name: "+inf"
+    object: old
+    attribute: CMD`WORD
+  - name: "+log"
+    object: old
+    attribute: CMD`WORD
+  - name: "+calendar"
+    object: old
+    attribute: CMD`WORD
+  - name: "+faction"
+    object: old
+    attribute: CMD`WORD
+  - name: "+channel"
+    object: old
+    attribute: CMD`WORD
+  - name: "+rad"
+    object: old
+    attribute: CMD`WORD
+  - name: "+tz"
+    object: old
+    attribute: CMD`WORD
+  - name: "profile"
+    object: old
+    attribute: CMD`WORD
+  - name: "bread"
+    object: old
+    attribute: CMD`WORD
+  - name: "wizlist"
+    object: old
+    attribute: CMD`WORD
+  - name: "osay"
+    object: old
+    attribute: CMD`OSAY
+  - name: "+account"
+    object: old
+    attribute: CMD`ACCOUNT
+
+objects:
+  # The command object, in the master room. It needs staff reach because it types the new command as the player.
+  #
+  # The server log keeps the text of a command run this way, so nothing that takes a password belongs here.
+  # Trees: CMD` the old names, DATA`WORD` what each name runs, DATA`SWITCH` the old switches with a new name.
+  - ref: old
+    type: thing
+    name: Old Command Names
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      # An old name to the command it runs. A new one here also goes in the list in CMD`WORD.
+      DATA`WORD: |-
+        What each old command name runs now, one leaf to a name.
+      DATA`WORD`INF: |-
+        +info
+      DATA`WORD`PINFO: |-
+        +pinfo
+      DATA`WORD`PINF: |-
+        +pinfo
+      DATA`WORD`MDESC: |-
+        +desc
+      DATA`WORD`FINGER: |-
+        +finger
+      DATA`WORD`PROFILE: |-
+        +finger
+      DATA`WORD`OOCFINGER: |-
+        +oocfinger
+      DATA`WORD`OFINGER: |-
+        +oocfinger
+      DATA`WORD`LOG: |-
+        +scene
+      DATA`WORD`LOGS: |-
+        +scene
+      DATA`WORD`RPLOG: |-
+        +scene
+      DATA`WORD`RPLOGS: |-
+        +scene
+      DATA`WORD`CALENDAR: |-
+        +scene/upcoming
+      DATA`WORD`SCHEDULE: |-
+        +scene/upcoming
+      DATA`WORD`UPCOMING: |-
+        +scene/upcoming
+      DATA`WORD`FACTION: |-
+        +group
+      DATA`WORD`FAC: |-
+        +group
+      DATA`WORD`CHAN: |-
+        @channel
+      DATA`WORD`CHANNEL: |-
+        @channel
+      DATA`WORD`RAD: |-
+        +radio
+      DATA`WORD`B: |-
+        +bbread
+      DATA`WORD`BREAD: |-
+        +bbread
+      DATA`WORD`STAFF: |-
+        +staff
+      DATA`WORD`WIZLIST: |-
+        +staff
+      DATA`WORD`IMMLIST: |-
+        +staff
+      DATA`WORD`WHERE: |-
+        +where
+      DATA`WORD`TZ: |-
+        +timezone
+      DATA`WORD`ALT: |-
+        +alts
+      DATA`WORD`WORLD: |-
+        +theme
+      DATA`WORD`ORIGIN: |-
+        +theme
+      DATA`WORD`GLOBALCONFIG: |-
+        +config
+      DATA`WORD`SHELP: |-
+        +help
+      DATA`WORD`IDLESWEEP: |-
+        +travel/sweep
+      # Per new command: an old switch to the new one, or none where the command needs no switch.
+      DATA`SWITCH: |-
+        The old switches that have another name now, by command.
+      DATA`SWITCH`GROUP`KICK: |-
+        remove
+      DATA`SWITCH`GROUP`ASSIGN: |-
+        rank
+      DATA`SWITCH`GROUP`MKRANK: |-
+        addrank
+      DATA`SWITCH`GROUP`RNRANK: |-
+        namerank
+      DATA`SWITCH`GROUP`RMRANK: |-
+        delrank
+      DATA`SWITCH`GROUP`ACCEPTINVITE: |-
+        accept
+      DATA`SWITCH`GROUP`REJECTINVITE: |-
+        decline
+      DATA`SWITCH`GROUP`ACCEPTAPP: |-
+        admit
+      DATA`SWITCH`GROUP`REJECTAPP: |-
+        refuse
+      DATA`SWITCH`GROUP`CANCEL: |-
+        withdraw
+      DATA`SWITCH`GROUP`ADDMEMBER: |-
+        add
+      DATA`SWITCH`GROUP`OPTIONS: |-
+        settings
+      DATA`SWITCH`GROUP`CONFIG: |-
+        settings
+      DATA`SWITCH`DESC`SWITCH: |-
+        none
+      DATA`SWITCH`DESC`NOISY: |-
+        none
+      DATA`SWITCH`DESC`SILENT: |-
+        none
+      DATA`SWITCH`DESC`GET: |-
+        view
+      DATA`SWITCH`SCENE`ROLE: |-
+        as
+      DATA`SWITCH`SCENE`CAPACITY: |-
+        limit
+
+      # ---- the old names --------------------------------------------------------------
+      # A name that is also the new one, such as finger, is listed without its +.
+      CMD`WORD:
+        value: |-
+          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|logs?|rplogs?|calendar|schedule|upcoming|fac|faction|chan|channel|rad|tz|alt|world|origin|globalconfig|shelp))(/\S*)?(?\: +(.*))?$:think setq(old_new,get(%!/DATA`WORD`[ucstr(edit(%1,+,,@,))])); think setq(old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%2)); @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%3
+        flags: [regexp, cmdsyntax]
+      # Old switches of +scene. The scene package has no switch of these names.
+      CMD`SCENE:
+        value: |-
+          $(?is)^\+scene/(role|capacity)(?\: +(.*))?$:@include/args %!/INC`RUN=command,+scene[u(%!/FUN`SWITCHES,+scene,/%1)],argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`OUTCOME:
+        value: |-
+          $(?is)^\+(?\:scene|(?\:rp)?logs?)/outcome +(\d+) *=(.*)$:@include/args %!/INC`RUN=command,+scene/set,argument,%1/outcome=%2
+        flags: [regexp, cmdsyntax]
+      # 'text and osay text: out-of-character talk to the room, as the ooc command does it.
+      CMD`OSAY:
+        value: |-
+          $(?is)^(?\:'|[+@]?osay +|@ooc +)(.*)$:@include/args %!/INC`RUN=command,ooc,argument,%1
+        flags: [regexp, cmdsyntax]
+      # A password may follow this one, so it runs nothing.
+      CMD`ACCOUNT:
+        value: |-
+          $(?is)^\+acc(?\:ount)?(?\:/\S*)?(?\: +.*)?$:@pemit %#=notice(ACCOUNT,Your account is on the website now. Sign in there to change your password%, add a character or make a new one.,info)
+        flags: [regexp, cmdsyntax]
+
+      # %<command> with its switches, %<argument>: types it as the player. decompose() keeps the argument as it was typed.
+      INC`RUN:
+        value: |-
+          @force/inline %#=%<command>[if(strlen(%<argument>),%b[decompose(%<argument>)])]
+        flags: [cmdsyntax]
+      # %0 the new command, %1 the switches typed, such as /kick: the switches to run it with. One with no new name stays.
+      FUN`SWITCHES:
+        value: |-
+          edit(squish(iter(edit(trim(%1,/),/,%b),if(strmatch(setr(old_switch,firstof(get(%!/DATA`SWITCH`[ucstr(edit(first(%0,/),+,,@,))]`[ucstr(%i0)]),%i0)),none),,/%q<old_switch>))),%b,)
+        flags: [funsyntax]
+
+  # The topic, in the format +help reads. old-commands-help registers it.
+  - ref: old_help
+    type: thing
+    name: Old Command Names Help
+    location: "{{old}}"
+    attributes:
+      HELP: |-
+        The command names from before the move to SharpMUSH, and what each runs now.
+      HELP`OLD`COMMANDS: |-
+        The command names from before the move to SharpMUSH still work. Type an old name, and the game runs the new command with what you typed after it.
+
+        | Old name | Runs |
+        |---|---|
+        | `+mdesc` | `+desc` |
+        | `finger`, `profile` | `+finger` |
+        | `ofinger`, `oocfinger` | `+oocfinger` |
+        | `+inf`, `+pinf`, `pinfo` | `+info`, `+pinfo` |
+        | `+log`, `+rplog` | `+scene` |
+        | `+calendar`, `+schedule`, `+upcoming` | `+scene/upcoming` |
+        | `+faction`, `+fac` | `+group` |
+        | `+channel`, `+chan` | `@channel` |
+        | `+rad` | `+radio` |
+        | `bread`, `b` | `+bbread` |
+        | `staff`, `wizlist`, `immlist` | `+staff` |
+        | `where` | `+where` |
+        | `+tz` | `+timezone` |
+        | `+alt` | `+alts` |
+        | `+world`, `+origin` | `+theme` |
+        | `osay <text>`, `'<text>` | `ooc <text>` |
+
+        Some switches have a new name too. The old ones work on the old command names, such as `+faction/kick`, and `+scene` takes `/role`, `/capacity` and `/outcome`.
+
+        Example:
+
+        ```
+        > +mdesc/switch Winter coat
+        ```
+
+        Output: the same as `+desc Winter coat`.
+
+        `+account` tells you to use the website, where your account is now.

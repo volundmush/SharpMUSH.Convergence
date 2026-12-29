@@ -111,3 +111,13 @@ packages:
     package: zone-building-help
     version: 1.0.0
     description: "Puts the +zdig and +zopen topics into +help."
+  - path: old-commands/
+    name: "Old command names"
+    package: old-commands
+    version: 1.0.0
+    description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
+  - path: old-commands-help/
+    name: "Old command names: +help topic"
+    package: old-commands-help
+    version: 1.0.0
+    description: "Puts the topic on old command names into +help."
