@@ -6,7 +6,7 @@ authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter keeps a scene's progress meters that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
-keywords: [dice, roll, challenge, meter, scene, ability]
+keywords: [dice, roll, challenge, meter, ability]
 category: Roleplay
 requires_server: ">=1.1.2"
 
