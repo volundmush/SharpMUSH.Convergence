@@ -1,7 +1,7 @@
 format: "1.25"
 package: roomdesc
 title: "Room descriptions"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
 license: MIT
