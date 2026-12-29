@@ -76,3 +76,18 @@ packages:
     package: challenges-config
     version: 1.0.0
     description: "Puts the challenge and meter settings into +config, so staff see and change them with +config challenges."
+  - path: ic-calls/
+    name: "In-character calls"
+    package: ic-calls
+    version: 1.0.0
+    description: "+call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call."
+  - path: ic-calls-help/
+    name: "In-character calls: +help topic"
+    package: ic-calls-help
+    version: 1.0.0
+    description: "Puts the +call topics into +help."
+  - path: ic-calls-config/
+    name: "In-character calls: +config settings"
+    package: ic-calls-config
+    version: 1.0.0
+    description: "Puts the settings for calls into +config, so staff change them with +config calls."
