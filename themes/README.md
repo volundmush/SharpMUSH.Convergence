@@ -5,9 +5,9 @@
 Convergence's themes: the worlds its characters come from. `+theme` shows a theme's wiki page, its files and its cast,
 and `+census` counts and lists the themes.
 
-![A theme, with `+theme glass`](shots/page.webp)
+![The list of themes, with `+theme`](shots/list.webp)
 
-*A theme, with `+theme glass`: its wiki page, then its files and its cast.*
+*The list of themes, with `+theme`.*
 
 ## Reading themes
 
@@ -24,9 +24,9 @@ and `+census` counts and lists the themes.
 
 `+world` and `+origin` do the same as `+theme`.
 
-![The list of themes, with `+theme`](shots/list.webp)
+![A theme, with `+theme glass`](shots/page.webp)
 
-*The list of themes, with `+theme`.*
+*A theme, with `+theme glass`: its wiki page, then its files and its cast.*
 
 `+theme` is a `+census` of the dimension `theme`, so it lists the themes somebody comes from. The wiki category lists
 the others too.

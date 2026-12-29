@@ -10,7 +10,7 @@ Packages for Convergence MUSH on [SharpMUSH](https://github.com/SharpMUSH/SharpM
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><a href="grand-convergence/"><img src="grand-convergence/shots/levels.webp" alt="Grand Convergence" width="100%" /><br><img src="grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence</b></a></td>
-<td align="center" valign="top" width="33%"><a href="themes/"><img src="themes/shots/page.webp" alt="Themes" width="100%" /><br><img src="themes/logo.svg" alt="" width="24" /> <b>Themes</b></a></td>
+<td align="center" valign="top" width="33%"><a href="themes/"><img src="themes/shots/list.webp" alt="Themes" width="100%" /><br><img src="themes/logo.svg" alt="" width="24" /> <b>Themes</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sheet-files/"><img src="sheet-files/shots/sheet.webp" alt="Character sheet files" width="100%" /><br><img src="sheet-files/logo.svg" alt="" width="24" /> <b>Character sheet files</b></a></td>
 </tr>
 <tr>
