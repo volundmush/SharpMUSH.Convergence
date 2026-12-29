@@ -51,7 +51,7 @@ Commands for the people who describe and build rooms.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.0.0 | +rdesc: save several descriptions for one room, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
+| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.1.0 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 
 ### Tile Maps
 
