@@ -120,7 +120,7 @@ packages:
     name: "Old command names: radio"
     package: old-commands-radio
     version: 1.0.0
-    description: "+radio/chown and +radio/alias, two +radio switches from before SharpMUSH."
+    description: "+radio/chown, a +radio switch from before SharpMUSH."
   - path: convergence-help/
     name: "Convergence help"
     package: convergence-help
