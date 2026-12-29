@@ -6,7 +6,7 @@ authors: [SharpMUSH]
 description: "+rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
-keywords: [desc, description, room, building, scene, picture]
+keywords: [desc, room, building, scene, picture]
 category: Building
 requires_server: ">=1.1.2"
 
