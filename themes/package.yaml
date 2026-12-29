@@ -614,7 +614,7 @@ objects:
           datacolumns(json_fill(v(DATA`TEMPLATE`LIST),/delim,%r,/max,29%r4),tone(strong,Theme)%r[iter(%0,u(%!/FUN`LIST`LINK,%i0),%b,%r)],>[tone(strong,Cast)]%r[iter(%0,u(%!/FUN`LIST`SIZE,%i0),%b,%r)])
         flags: [funsyntax]
       DATA`TEMPLATE`LIST: |-
-        {"rule":"","delim":"","max":"","sets":3}
+        {"rule":"","delim":"","max":"","sets":2}
       FUN`LIST`LINK:
         value: |-
           cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%0)),+theme %q<list_name>,Show the theme)
