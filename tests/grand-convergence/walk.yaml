@@ -1,73 +1,101 @@
-# A player rides the Spires, takes the game's own exits, and walks the land between the rooms.
-install: [world-map, world-grid, tiles-grand-convergence, grand-convergence]
+# The map takes the game's own rooms, and people go only from room to room.
+install: [world-map, world-grid, tiles-grand-convergence]
+cleanup: ["@dolist/inline lsearch(all,elock,GCTEST:1)=@nuke ##"]
 players:
   ann:
+  wiz: { roles: [wizard] }
+unique: [oldzone]
 steps:
-  # The Spireways join the five Spires, and a Spire leads to each Shell it serves.
-  - god: "@tel ${ann}=${object:grand-convergence/spireways}"
-  - as: ann
-    run: everendel
-    sees: ["Everendel Spire", "First Shell", "Second Shell", "Third Shell", "Spireway"]
-  - as: ann
-    run: third shell
-    sees: "Apiaxtlan - Thousand Tears Lake"
+  # Four of the game's rooms, with an exit of their own and a zone.
+  - eval: create(${oldzone})
+    capture: zone
+  - eval: dig(Apiaxtlan - Shore)
+    capture: shore
+  - eval: dig(Apiaxtlan - Thousand Tears Lake)
+    capture: lake
+  - eval: dig(Aurborea - Laketown)
+    capture: laketown
+  - eval: dig(The Spireways)
+    capture: spireways
+  - god: "@dolist/inline ${zone} ${shore} ${lake} ${laketown} ${spireways}=&GCTEST ##=1"
+  - eval: open(Bridge;bridge,${shore},${lake})
+  - eval: open(Inwards and Out;in and out,${spireways},${laketown})
+  - god: "@chzone ${shore}=${zone}"
+
+  # The map finds the rooms by name. A room keeps the zones it was in, after the map.
+  - install: grand-convergence
+  - eval: iter(lzone(${shore}),name(%i0),,|)
+    is: "Grand Convergence|${oldzone}"
+  - eval: worldplace(${laketown})
+    is: "13,89,3"
+  - eval: worldplace(${spireways},z)
+    is: "4"
+
+  # It lists the rooms it did not find. Once they are there, it places them too.
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: ["Drasin Spire", "@world/room"]
+    not_sees: "Apiaxtlan - Shore"
+  - eval: squish(iter(get(${object:grand-convergence/map}/ROOMS),if(match(Apiaxtlan - Shore|Apiaxtlan - Thousand Tears Lake|Aurborea - Laketown|The Spireways,rest(%i0,=),|),,set(dig(rest(%i0,=)),GCTEST:1)),|))
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: "Every room of the game is on the map."
+  - eval: words(iter(lsearch(all,type,room),if(cand(strmatch(worldplace(%i0,permanent),1),strmatch(num(worldplace(%i0,map)),num(${object:grand-convergence/map}))),1)))
+    is: "70"
+
+  # The rooms' own exits work as before.
+  - god: "@tel ${ann}=${lake}"
   - as: ann
     run: bridge
     sees: "Apiaxtlan - Shore"
-  - as: ann
-    run: uphill
-    sees: "Apiaxtlan - The Plaza"
 
-  # A room's own exit comes before the map's exit of the same name.
-  - god: "@tel ${ann}=${object:grand-convergence/upper_district}"
+  # +map draws the land round the room.
+  - as: ann
+    run: "+map"
+    sees: ["Grand Convergence", "Third Shell", "@"]
+
+  # A room lists only its own exits, and no direction leads onto the painted land.
+  - god: "@tel ${ann}=${laketown}"
+  - as: ann
+    run: look
+    sees: "Inwards and Out"
   - as: ann
     run: north
-    sees: "Anos - Old Town"
-  - as: ann
-    run: north
-    sees: "Anos - Temple Circle"
-
-  - god: "@tel ${ann}=${object:grand-convergence/red_marsh}"
-  - as: ann
-    run: medjai
-    sees: "MEDJAI Base"
-  - god: "@tel ${ann}=${object:grand-convergence/space}"
-  - as: ann
-    run: garden
-    sees: "Vados' Garden"
-  - as: ann
-    run: space
-    sees: "Grand Convergence - Space"
-
-  # The land between the rooms has descriptions of its own.
-  - god: "@tel ${ann}=${object:grand-convergence/laketown}"
   - as: ann
     run: southeast
   - as: ann
-    run: look
-    sees: "inside the line of the borderstones"
-  - eval: zone(loc(${ann}))
-    sees: "${object:grand-convergence/world}"
-
-  # Only a Spire leads from Shell to Shell.
-  - god: "@tel ${ann}=${object:grand-convergence/hotline}"
-  - as: ann
     run: down
-  - eval: loc(${ann})
-    sees: "${object:grand-convergence/hotline}"
-  - god: "@tel ${ann}=${object:grand-convergence/ever_spire}"
-  - as: ann
-    run: up
-    sees: "Up and down lead along the Spire to the other Shells."
-  - as: ann
-    run: down
-  - eval: loc(${ann})
-    sees: "${object:grand-convergence/ever_spire}"
+  - eval: objid(loc(${ann}))
+    sees: "${laketown}"
 
-  # Every room of the game stands on the map.
-  - eval: words(iter(get(${object:grand-convergence/world}/PLACED),1,|))
-    is: "70"
-  - eval: worldplace(${object:grand-convergence/siphon_complex},z)
+  # Only rooms have names on the map. A painted place with a name would be a button in the portal.
+  - eval: strlen(worldcell(${object:grand-convergence/map},66,29,1,name))
     is: "0"
-  - eval: worldplace(${object:grand-convergence/spireways},z)
-    is: "4"
+
+  # Every kind of land is closed, and a player can't have a room made on a painted place.
+  - eval: worldcell(${object:grand-convergence/map},16,89,3,closed)
+    is: "1"
+  - eval: words(iter(lattr(${object:grand-convergence/map}/MAP`LEGEND`*),if(hasattr(${object:grand-convergence/map},%i0`CLOSED),,x)))
+    is: "0"
+  - eval: objeval(${ann},worldroom(${object:grand-convergence/map},16,89,3))
+    sees: "#-1"
+
+  # World grid can't open direction exits on this map, because the map is not a room.
+  - as: wiz
+    run: "+map/exits ${object:grand-convergence/map}"
+    sees: "must be a room"
+  - eval: type(${object:grand-convergence/map})
+    is: THING
+
+  # Putting the rooms on the map again changes nothing.
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: "Every room of the game is on the map."
+  - eval: iter(lzone(${shore}),name(%i0),,|)
+    is: "Grand Convergence|${oldzone}"
+
+  # A name that two rooms have is left for staff.
+  - god: "@name ${shore}=Drasin - The Golden Road"
+  - as: wiz
+    run: "@trigger/inline ${object:grand-convergence/map}/ROOMS`PLACE"
+    sees: ["Apiaxtlan - Shore", "Drasin - The Golden Road", "@world/room"]
