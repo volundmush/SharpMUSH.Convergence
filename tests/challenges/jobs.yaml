@@ -22,4 +22,4 @@ steps:
   - god: +config challenges/dice=nonsense
   - { as: ann, run: +challenge 5, sees: The dice setting can't be rolled. }
   - { as: ann, run: +help challenge, sees: "best of 11, 8," }
-  - { as: ann, run: +help meter, sees: Whoever runs the scene makes and changes its meters }
+  - { as: ann, run: +help meter running, sees: Whoever runs the scene makes and changes its meters }

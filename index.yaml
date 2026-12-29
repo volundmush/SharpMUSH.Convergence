@@ -65,7 +65,7 @@ packages:
     name: "Challenges and meters"
     package: challenges
     version: 1.0.0
-    description: "+challenge rolls dice with an ability, +meter keeps a scene's progress meters that rolls fill or empty, and +tchallenge puts a roll on a job."
+    description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
     package: challenges-help

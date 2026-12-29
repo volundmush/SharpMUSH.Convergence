@@ -54,7 +54,7 @@ What players roll and keep track of in a scene.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.0.0 | +challenge rolls dice with an ability, +meter keeps a scene's progress meters that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
+| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.0.0 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
 | <img src="ic-calls/logo.svg" alt="" width="20" /> [Calls](ic-calls/)<br><sub>`ic-calls`</sub> | 1.0.0 | +call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call. | [+config](ic-calls-config/) · [+help](ic-calls-help/) |
 
 ### Building

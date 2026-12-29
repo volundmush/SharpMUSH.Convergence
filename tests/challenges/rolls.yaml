@@ -23,4 +23,4 @@ steps:
   - { as: ann, run: +challenge, sees: A roll is an ability or a number }
   - { as: bo, run: +challenge Archery, sees: You have no ability called 'Archery' }
   - { as: ann, run: +meter, sees: No scene is running in this room. }
-  - { as: ann, run: +meter/create Door=15/Positive/8, sees: No scene is running in this room. }
+  - { as: ann, run: +meter/new Door, sees: No scene is running in this room. }
