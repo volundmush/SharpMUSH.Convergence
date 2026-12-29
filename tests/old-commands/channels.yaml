@@ -57,6 +57,35 @@ steps:
     run: +channel/alias ${chan}=none
     sees: deleted
   - as: ann
+    run: +channel/color ${chan}=#5e4dff
+    sees: "You see ${chan} in this colour now."
+  - eval: "get(${ann}/CHANCOLOR`${chan})"
+    is: "#5e4dff"
+  - as: ann
+    run: +channel/colour ${chan}=mauvish
+    sees: "'mauvish' is not a colour."
+  - as: ann
+    run: +channel/color ${chan}
+    sees: "Name the channel"
+  - as: ann
+    run: +channel/color Nowhere${chan}=hg
+    sees: There is no channel called
+  - as: ann
+    run: +channel/color ${chan}=
+    sees: in its own colour now
+  - eval: "hasattr(${ann},CHANCOLOR`${chan})"
+    is: "0"
+  - as: ann
+    run: +channel/alterego ${chan}=The Fox, 50% real
+    sees: "You speak on ${chan} as The Fox, 50% real now."
+  - eval: "get(${ann}/CHANALTEREGO`${chan})"
+    is: "The Fox, 50% real"
+  - as: ann
+    run: +channel/alterego ${chan}=
+    sees: under your own name now
+  - eval: "hasattr(${ann},CHANALTEREGO`${chan})"
+    is: "0"
+  - as: ann
     run: +channel/options ${chan}
     sees: "@channel/privs"
   - as: ann
@@ -88,3 +117,13 @@ steps:
     run: +channel/join ${chan} no such room
     because: a name that fits no channel is left as typed
     not_sees: ${chan}-no-such-room
+  - as: staff
+    run: +channel/create ${chan}-hidden
+    sees: created
+  - as: staff
+    run: +channel/lock ${chan}-hidden/join=flag^wizard
+  - as: staff
+    run: +channel/lock ${chan}-hidden/see=flag^wizard
+  - as: ann
+    run: +channel/color ${chan}-hidden=hg
+    sees: There is no channel called ${chan}-hidden.
