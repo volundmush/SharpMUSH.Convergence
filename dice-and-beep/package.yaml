@@ -1,7 +1,7 @@
 format: "1.28"
 package: dice-and-beep
 title: "Dice, coins and beeps"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for somebody who isn't looking at the game."
 license: MIT
@@ -97,7 +97,7 @@ objects:
         flags: [funsyntax]
       FUN`FLIP`LINE:
         value: |-
-          [name(%#)] flips a coin[if(cand(words(lattr(%!/DATA`ODD`*)),not(rand(100))),%b[get(%!/[pickrand(lattr(%!/DATA`ODD`*))])],: [tone(strong,if(rand(2),heads,tails))])]
+          [name(%#)] flips a coin[if(cand(words(lattr(%!/DATA`ODD`*)),not(rand(100))),%b[get(%!/[pickrand(lattr(%!/DATA`ODD`*))])],: [tone(strong,first(shuffle(heads tails)))])]
         flags: [funsyntax]
 
   # The topics, in the format +help reads. dice-and-beep-help registers them.

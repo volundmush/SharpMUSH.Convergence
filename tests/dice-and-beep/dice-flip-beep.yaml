@@ -44,6 +44,9 @@ steps:
   - god: "@dolist/inline lattr(${object:dice-and-beep/dice}/DATA`ODD`*)=@wipe ${object:dice-and-beep/dice}/##"
   - eval: "words(iter(lnum(1500),if(regmatch(u(${object:dice-and-beep/dice}/FUN`FLIP`LINE),coin: %(heads|tails%)$),,x)))"
     is: "0"
+  # Both sides come up.
+  - eval: "words(setunion(iter(lnum(200),last(u(${object:dice-and-beep/dice}/FUN`FLIP`LINE))),))"
+    is: "2"
 
   - as: ann
     run: +beep ${cy.name}
