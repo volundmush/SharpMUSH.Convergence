@@ -1,5 +1,5 @@
 # Each old name runs the new command, with its switches renamed and its text as it was typed.
-install: [old-commands, multidescer, finger, scene, groups, info, who-where, staff, time, alts, bboards]
+install: [old-commands, multidescer, shortdescs, finger, scene, groups, info, who-where, staff, time, alts, bboards]
 players:
   ann: { room: inn }
   bo: { room: inn }
@@ -34,6 +34,9 @@ steps:
   - heard: bo
     containing: "${ann.name} changes into Coat"
     count: 1
+  - as: ann
+    run: +mdesc/summary Coat=Red coat
+    sees: "While you wear 'Coat'"
   - as: ann
     run: +mdesc/get Scarf
     sees: "scarf, 50% wool; warm."

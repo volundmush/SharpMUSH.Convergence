@@ -21,7 +21,7 @@ steps:
     sees: +channel/restrict
   - as: ann
     run: +help scene
-    sees: "+event/tag 12"
+    sees: "+log/recall <id>"
   - as: ann
     run: +help account
     sees: Your account is on the website.

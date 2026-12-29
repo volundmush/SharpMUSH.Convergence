@@ -139,9 +139,12 @@ objects:
 
         ## Names from before
 
-        `+mdesc` is the same command. `+mdesc/get` is `+desc/view`, and `+mdesc/switch` and `+mdesc/noisy` wear a description, as `+desc <name>` does.
+        `+mdesc` is the same command, with one difference: `+mdesc <name>` shows a description, as `+desc/view <name>` does, and `+desc <name>` wears it.
 
-        `+mdesc/summary <name>=<text>` is `+shortdesc <name>=<text>`: the line beside your name in a room.
+        - `+mdesc/get <name>` is `+desc/view <name>`.
+        - `+mdesc/switch <name>` wears a description, as `+desc <name>` does. `+mdesc/noisy <name>` tells the room too.
+
+        `+mdesc/summary <name>=<text>` is `+outfitdesc <name>=<text>`: the line beside your name in a room while you wear it.
       HELP`FINGER: |-
         `+finger` shows a character's in-character profile, and `+oocfinger` the player's out-of-character one.
 
@@ -220,10 +223,17 @@ objects:
         is readable afterwards, in-game and in the portal. What you may do depends on the scene
         permissions you hold; see `+help scene permissions`.
 
+        `+event` is the same command as `+scene`, with the same switches: `+event/join` does what
+        `+scene/join` does. Both words can be plural, and so can a switch that names a thing, such as
+        `+scene/invites`. A plural with nothing after it lists what is scheduled.
+
         ## Getting in
 
         - `+scene` \(or `+scene/list`\) — the scenes running now
         - `+scene/old` — the finished ones; `+scene/mine` — yours
+        - `+scene/list <name>` — the unfinished scenes of a character; `+scene/old <name>` — their finished ones
+        - `+scene/with <name>` — the scenes you and they are both in; `+scene/with <name>=<name>` for two
+          other characters
         - `+scene <id>` \(or `+event <id>`\) — what a scene is, where it is, and who is in it. Its
           title, or the start of it, works as well as its number
         - `+scene/log \[<id>\]` — read a scene's log, your focused one or any you can see
@@ -272,9 +282,17 @@ objects:
 
         ## Names from before
 
-        `+log`, `+logs`, `+rplog` and `+rplogs` are `+scene`, with the same switches. `+event`, `+calendar`, `+schedule` and `+upcoming` list the scenes to come, and take the switches of `+scene` too, such as `+event/tag 12`.
+        `+log`, `+logs`, `+rplog` and `+rplogs` are `+scene`, with the same switches. Without one they start from your own scenes:
 
-        - `+scene/role <name>` is `+scene/as <name>`.
+        - `+log` is `+scene/mine`, and `+log/old` is `+scene/old me`.
+        - `+log <name>` is `+scene/list <name>`.
+        - `+log/recall <id>` shows the last poses of that scene. `+scene/recall <number>` is how many poses of the scene you are in.
+
+        `+calendar`, `+schedule` and `+upcoming` list the scenes to come, and take the switches of `+scene` too.
+
+        `+scene` alone lists everyone's running scenes, and `+scene/delete` takes out one of your poses, not a scene.
+
+        - `+scene/role <name>` is `+scene/as <name>`, and `+scene/role none` is `+scene/as`.
         - `+scene/capacity <id>=<number>` is `+scene/limit <id>=<number>`.
         - `+scene/outcome <id>=<text>` is `+scene/set <id>/outcome=<text>`.
       HELP`GROUPS: |-
@@ -300,8 +318,11 @@ objects:
         | `/acceptinvite`, `/rejectinvite` | `/accept`, `/decline` |
         | `/acceptapp`, `/rejectapp`, `/cancel` | `/admit`, `/refuse`, `/withdraw` |
         | `/assign` | `/rank` |
-        | `/mkrank`, `/rnrank`, `/rmrank` | `/addrank`, `/namerank`, `/delrank` |
+        | `/rnrank`, `/rmrank` | `/namerank`, `/delrank` |
         | `/options`, `/config` | `/settings` |
+        | `/title <title>` | `/title me=<title>` |
+        | `/mkrank <number>=<name>` | `/addrank <name>`: a new rank goes last |
+        | `/delete <faction>=<its name>` | `/delete <group>=confirm` |
         | `/rename <faction>=<name>` | `/set <group>/name=<name>` |
         | `/desc <faction>=<text>` | `/set <group>/description=<text>` |
       HELP`BBOARDS: |-
@@ -324,7 +345,7 @@ objects:
 
         ## Names from before
 
-        `bread` and `b` are `+bbread`.
+        `bread` and `b` are `+bbread`. `+bb <board>` reads a board, and `+bbwrite <text>` adds a line to your draft.
       SEE`STAFF: |-
         who
       HELP`STAFF: |-
@@ -398,7 +419,7 @@ objects:
 
         ## Names from before
 
-        `+tz` is the same command.
+        `+tz <text>` lists the time zones with that in their name, such as `+tz london`. Click one, or type `+timezone <zone>`, to make it yours.
       HELP`ALTS: |-
         `+alts` lists the characters on your account, and lets you choose whether anyone else may see them.
 
@@ -425,8 +446,21 @@ objects:
 
         - `+alts/hide <name>` keeps one of your characters off your public list.
         - `+alts/unhide <name>` puts it back.
+        - `+alts/hide <number>` and `+alts/unhide <number>` do the same for everyone in one of your groups.
 
-        Anyone asking about a hidden character is told its alts are private, so it is never linked to the others. A hidden character is forgotten when it leaves your account.
+        Anyone asking about a hidden character is told its alts are private, so it is never linked to the others. When a character leaves your account, its place in a group and whether it was hidden are forgotten.
+
+        ## Groups that are not linked to each other
+
+        You can let people know that two of your characters are both yours, without telling them about a third. Every character starts in group 1.
+
+        - `+alts/group <name>=<number>` puts one of your characters in another group, from 1 to 999999. `+alts/group <number>` does it for the character you are playing.
+        - `+alts/group <name>` says which group one is in.
+        - `+alts <number>` lists your characters in that group.
+
+        When someone uses `+alts <name>` on one of your characters, they see only the others in the same group. They are not told the number, or that you have other groups. `+alts` shows you the group of each.
+
+        For example, with Ariel and Brand in group 1 and Cass and Dov in group 2, `+alts Ariel` shows Brand, and `+alts Cass` shows Dov.
 
         Online shows only when the reader could already see that character connected in `WHO`.
 
@@ -479,6 +513,7 @@ objects:
         - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out. `/on` and `/off` do the same.
         - `+radio <frequency>=<message>` speaks. Start the message with `:` to pose or `;` to pose without a space.
         - `+radio/recall <frequency>\[=<lines>\]` shows what was said last, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
+        - `+radio/who <frequency>` names the players listening to it.
         - `+radio/examine <frequency>` shows a frequency, who is listening, and your settings on it.
 
         You only have to type enough of a frequency's name to tell it from the others you are tuned in to: `+radio pol=Unit 4, respond.`

@@ -8,9 +8,12 @@ shared:
     text: |-
       ## Names from before
 
-      `+mdesc` is the same command. `+mdesc/get` is `+desc/view`, and `+mdesc/switch` and `+mdesc/noisy` wear a description, as `+desc <name>` does.
+      `+mdesc` is the same command, with one difference: `+mdesc <name>` shows a description, as `+desc/view <name>` does, and `+desc <name>` wears it.
 
-      `+mdesc/summary <name>=<text>` is `+shortdesc <name>=<text>`: the line beside your name in a room.
+      - `+mdesc/get <name>` is `+desc/view <name>`.
+      - `+mdesc/switch <name>` wears a description, as `+desc <name>` does. `+mdesc/noisy <name>` tells the room too.
+
+      `+mdesc/summary <name>=<text>` is `+outfitdesc <name>=<text>`: the line beside your name in a room while you wear it.
   - topic: FINGER
     package: finger
     text: |-
@@ -28,9 +31,17 @@ shared:
     text: |-
       ## Names from before
 
-      `+log`, `+logs`, `+rplog` and `+rplogs` are `+scene`, with the same switches. `+event`, `+calendar`, `+schedule` and `+upcoming` list the scenes to come, and take the switches of `+scene` too, such as `+event/tag 12`.
+      `+log`, `+logs`, `+rplog` and `+rplogs` are `+scene`, with the same switches. Without one they start from your own scenes:
 
-      - `+scene/role <name>` is `+scene/as <name>`.
+      - `+log` is `+scene/mine`, and `+log/old` is `+scene/old me`.
+      - `+log <name>` is `+scene/list <name>`.
+      - `+log/recall <id>` shows the last poses of that scene. `+scene/recall <number>` is how many poses of the scene you are in.
+
+      `+calendar`, `+schedule` and `+upcoming` list the scenes to come, and take the switches of `+scene` too.
+
+      `+scene` alone lists everyone's running scenes, and `+scene/delete` takes out one of your poses, not a scene.
+
+      - `+scene/role <name>` is `+scene/as <name>`, and `+scene/role none` is `+scene/as`.
       - `+scene/capacity <id>=<number>` is `+scene/limit <id>=<number>`.
       - `+scene/outcome <id>=<text>` is `+scene/set <id>/outcome=<text>`.
   - topic: GROUPS
@@ -46,8 +57,11 @@ shared:
       | `/acceptinvite`, `/rejectinvite` | `/accept`, `/decline` |
       | `/acceptapp`, `/rejectapp`, `/cancel` | `/admit`, `/refuse`, `/withdraw` |
       | `/assign` | `/rank` |
-      | `/mkrank`, `/rnrank`, `/rmrank` | `/addrank`, `/namerank`, `/delrank` |
+      | `/rnrank`, `/rmrank` | `/namerank`, `/delrank` |
       | `/options`, `/config` | `/settings` |
+      | `/title <title>` | `/title me=<title>` |
+      | `/mkrank <number>=<name>` | `/addrank <name>`: a new rank goes last |
+      | `/delete <faction>=<its name>` | `/delete <group>=confirm` |
       | `/rename <faction>=<name>` | `/set <group>/name=<name>` |
       | `/desc <faction>=<text>` | `/set <group>/description=<text>` |
   - topic: BBOARDS
@@ -55,7 +69,7 @@ shared:
     text: |-
       ## Names from before
 
-      `bread` and `b` are `+bbread`.
+      `bread` and `b` are `+bbread`. `+bb <board>` reads a board, and `+bbwrite <text>` adds a line to your draft.
   - topic: STAFF
     package: staff
     text: |-
@@ -67,7 +81,7 @@ shared:
     text: |-
       ## Names from before
 
-      `+tz` is the same command.
+      `+tz <text>` lists the time zones with that in their name, such as `+tz london`. Click one, or type `+timezone <zone>`, to make it yours.
   - topic: ALTS
     package: alts
     text: |-

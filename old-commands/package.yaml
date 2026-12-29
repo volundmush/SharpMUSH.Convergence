@@ -416,7 +416,7 @@ objects:
         flags: [funsyntax]
       INC`DESC`SUMMARY:
         value: |-
-          @include/args %!/INC`RUN=command,+shortdesc,argument,%<argument>
+          @include/args %!/INC`RUN=command,if(strmatch(%<argument>,*=*),+outfitdesc,+shortdesc),argument,%<argument>
         flags: [cmdsyntax]
       # /gag all and /ungag all: @channel takes no name for all of them.
       INC`CHANNEL`GAG:
