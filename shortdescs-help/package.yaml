@@ -3,7 +3,7 @@ package: shortdescs-help
 title: "Short descriptions: +help topic"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "Puts the +shortdesc topic into +help: registers the short descriptions package's help with the +help librarian."
+description: "Puts the +outfitdesc topic into +help: registers the short descriptions package's help with the +help librarian."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [desc, short, help, bridge]

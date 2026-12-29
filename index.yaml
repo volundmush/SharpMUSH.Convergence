@@ -40,14 +40,9 @@ packages:
     name: "Short descriptions"
     package: shortdescs
     version: 1.0.0
-    description: "+shortdesc: one line about a character, shown beside their name when somebody looks at the room, and changed by the outfit they wear."
+    description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
   - path: shortdescs-help/
     name: "Short descriptions: +help topic"
     package: shortdescs-help
     version: 1.0.0
-    description: "Puts the +shortdesc topic into +help: registers the short descriptions package's help with the +help librarian."
-  - path: shortdescs-config/
-    name: "Short descriptions: +config settings"
-    package: shortdescs-config
-    version: 1.0.0
-    description: "Puts the short descriptions settings into +config, so staff see and change them with +config shortdescs."
+    description: "Puts the +outfitdesc topic into +help: registers the short descriptions package's help with the +help librarian."

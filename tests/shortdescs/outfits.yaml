@@ -20,10 +20,10 @@ steps:
     run: +desc/outfit suit
     sees: suit
   - as: ann
-    run: +shortdesc suit=${suit} suited.
+    run: +outfitdesc suit=${suit} suited.
     sees: "${suit} suited."
   - as: ann
-    run: +shortdesc shirt=${shirt} in white.
+    run: +outfitdesc shirt=${shirt} in white.
     sees: "${shirt} in white."
   - as: bo
     run: look

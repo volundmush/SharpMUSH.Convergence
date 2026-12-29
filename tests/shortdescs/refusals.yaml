@@ -1,4 +1,4 @@
-# What +shortdesc refuses, and a room that has a @conformat of its own.
+# What +outfitdesc refuses, and a room that has a @conformat of its own.
 install: [multidescer, shortdescs]
 cleanup: ["&CONFORMAT [config(ancestor_room)]"]
 players:
@@ -7,19 +7,24 @@ players:
 unique: [line, own]
 steps:
   - as: ann
-    run: +shortdesc
+    run: +outfitdesc
     sees: You have no short description.
   - as: ann
-    run: +shortdesc nothing=Text.
+    run: +outfitdesc nothing=Text.
     sees: You have no piece or outfit called 'nothing'.
   - as: ann
-    run: +shortdesc/wave
-    sees: "+shortdesc has no /wave switch."
+    run: +outfitdesc/wave
+    sees: "+outfitdesc has no switches."
   - as: ann
-    run: "+shortdesc [repeat(x,351)]"
-    sees: Keep a short description to 350 characters. That one is 351.
+    run: +outfitdesc hat
+    sees: Say which outfit and what others see
   - as: ann
-    run: +shortdesc
+    run: +desc/save hat=A tall hat.
+  - as: ann
+    run: "+outfitdesc hat=[repeat(x,101)]"
+    sees: Keep a short description to 100 characters. That one is 101.
+  - as: ann
+    run: +outfitdesc
     sees: You have no short description.
   - as: ann
     run: "+shortdesc [ansi(r,${line})] and more"

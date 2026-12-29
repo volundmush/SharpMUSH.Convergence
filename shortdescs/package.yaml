@@ -3,30 +3,30 @@ package: shortdescs
 title: "Short descriptions"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "+shortdesc: one line about a character, shown beside their name when somebody looks at the room, and changed by the outfit they wear."
+description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [desc, description, room, look, outfit]
 category: Characters
 requires_server: ">=1.1.6"
 
-# Outfits and pieces are multidescer's. This package only reads which are worn, from MULTIDESC on the character.
-# Versions of multidescer before 2.0 have a +shortdesc of their own.
+# +shortdesc, outfits and pieces are multidescer's. This package shows the SHORTDESC that +shortdesc sets, and reads what
+# is worn from MULTIDESC on the character.
 depends:
   - package: multidescer
-    version: ">=2.0"
+    version: ">=1.2"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/multidescer/
       branch: main
 
 commands:
-  - name: "+shortdesc"
+  - name: "+outfitdesc"
     object: shortdescs
-    attribute: CMD`SHORTDESC
+    attribute: CMD`OUTFITDESC
 
 # On a character:
-#   SHORTDESC                the usual line
+#   SHORTDESC                the usual line, which +shortdesc sets
 #   SHORTDESC`PIECE`<id>     the line shown while that +desc piece is worn
 #   SHORTDESC`OUTFIT`<id>    the line shown while all of that outfit is worn
 # The ids are multidescer's, which never gives one out twice. A SHORTDESC on a thing shows in the room too.
@@ -36,11 +36,11 @@ attributes:
     retroactive: true
 
 objects:
-  # The command object, in the master room. It needs staff reach because it writes SHORTDESC on characters and reads
-  # their MULTIDESC tree.
+  # The command object, in the master room. It needs staff reach because it writes below SHORTDESC on characters and
+  # reads their MULTIDESC tree.
   #
   # CMD` is the hooked command, INC` one routine per form of it, FUN`LINE` reads the lines, ROOMLIST draws the list of
-  # who is in a room, and DATA`CONFIG` holds the setting.
+  # who is in a room.
   - ref: shortdescs
     type: thing
     name: Short Descriptions
@@ -48,27 +48,7 @@ objects:
     privilege: admin
     attributes:
       DATA: |-
-        Settings and constants.
-      DATA`CONFIG:
-        value: |-
-          The line beside a character's name in a room.
-        flags: [no_command]
-      DATA`CONFIG`LABEL: |-
-        Short descriptions
-      DATA`CONFIG`LENGTH: |-
-        350
-      DATA`CONFIG`LENGTH`TYPE: |-
-        integer
-      DATA`CONFIG`LENGTH`DEFAULT: |-
-        350
-      DATA`CONFIG`LENGTH`MIN: |-
-        20
-      DATA`CONFIG`LENGTH`MAX: |-
-        1000
-      DATA`CONFIG`LENGTH`DESCRIPTION: |-
-        The longest short description, in characters.
-      DATA`CONFIG`LENGTH`LABEL: |-
-        Longest line
+        Constants.
       # The @conformat for the Ancestor Room, with this object's dbref in place of <object>. It asks this object for the
       # list. When this package has been removed, it lists the names itself.
       DATA`CONFORMAT: |-
@@ -81,47 +61,38 @@ objects:
       # wrote is kept; one from an earlier install of this package is replaced.
       AINSTALL: |-
         @if cor(not(hasattr(config(ancestor_room),CONFORMAT)),strmatch(get(config(ancestor_room)/CONFORMAT),*/ROOMLIST*))={&CONFORMAT [config(ancestor_room)]=[edit(get({{shortdescs}}/DATA`CONFORMAT),<object>,{{shortdescs}})]}
-      PALETTE`SHORTDESC: |-
-        {"label":"My short descriptions","line":"+shortdesc","icon":"ShortText","keywords":"shortdesc desc description line outfit"}
+      PALETTE`OUTFITDESC: |-
+        {"label":"My outfits' short descriptions","line":"+outfitdesc","icon":"ShortText","keywords":"outfitdesc shortdesc desc description line outfit"}
 
       # ---- the command ------------------------------------------------------------
       # Registers: sd_who the character, sd_name and sd_text around the first =, sd_ref a piece or outfit, PIECE`<id> or
       # OUTFIT`<id>, and sd_worn the ids of the pieces worn, in the order they were put on.
-      CMD`SHORTDESC:
+      CMD`OUTFITDESC:
         value: |-
-          $(?is)^\+shortdesc(/\S*)?(?\: +(.*))?$:@assert hastype(%#,player)=@pemit %#=notice(SHORTDESC,Only players have short descriptions.,warn); think setqm(sd_who,%#,sd_worn,get(%#/MULTIDESC`WORN),sd_switch,lcstr(after(%1,/)),sd_argument,trim(%2)); @assert match(|clear,%q<sd_switch>,|)=@pemit %#=notice(SHORTDESC,+shortdesc has no /%q<sd_switch> switch. Its only switch is /clear.,warn); @include %!/INC`[switch(1,t(strlen(%q<sd_switch>)),CLEAR,t(pos(=,%q<sd_argument>)),ENTRY,t(strlen(%q<sd_argument>)),USUAL,SHOW)]
+          $(?is)^\+outfitdesc(/\S*)?(?\: +(.*))?$:@assert hastype(%#,player)=@pemit %#=notice(OUTFITDESC,Only players have outfits.,warn); @assert not(strlen(%1))=@pemit %#=notice(OUTFITDESC,+outfitdesc has no switches.,warn); think setqm(sd_who,%#,sd_worn,get(%#/MULTIDESC`WORN),sd_argument,trim(%2)); @break not(strlen(%q<sd_argument>))=@include %!/INC`SHOW; @assert pos(=,%q<sd_argument>)=@pemit %#=notice(OUTFITDESC,Say which outfit and what others see%, such as +outfitdesc ballgown=A tall woman in a red ball gown.,warn); @include %!/INC`ENTRY
         flags: [regexp, cmdsyntax]
-      # +shortdesc <text>
-      INC`USUAL:
-        value: |-
-          think setq(sd_text,u(%!/FUN`LINE`CLEAN,%q<sd_argument>)); @include %!/INC`CHECK; &SHORTDESC %#=%q<sd_text>; @pemit %#=notice(SHORTDESC,Your usual short description is now: %q<sd_text>[if(u(%!/FUN`LINE`FROM),%rWhat you wear has its own%, so others see: [u(%!/FUN`LINE`SHOWN,%#)])],ok)
-        flags: [cmdsyntax]
-      # +shortdesc <name>=<text>, where no text clears the line.
+      # +outfitdesc <name>=<text>, where no text clears the line.
       INC`ENTRY:
         value: |-
           think setqm(sd_name,trim(before(%q<sd_argument>,=)),
-          sd_text,u(%!/FUN`LINE`CLEAN,after(%q<sd_argument>,=))); @include %!/INC`NEED; @include %!/INC`CHECK; &SHORTDESC`%q<sd_ref> %#=%q<sd_text>; @pemit %#=notice(SHORTDESC,if(strlen(%q<sd_text>),While you wear '%q<sd_name>'%, your short description is: %q<sd_text>,'%q<sd_name>' has no short description of its own now.),ok)
-        flags: [cmdsyntax]
-      # +shortdesc/clear and +shortdesc/clear <name>
-      INC`CLEAR:
-        value: |-
-          @break strlen(%q<sd_argument>)={think setqm(sd_name,%q<sd_argument>,sd_text,); @include %!/INC`NEED; &SHORTDESC`%q<sd_ref> %#; @pemit %#=notice(SHORTDESC,'%q<sd_name>' has no short description of its own now.,ok)}; &SHORTDESC %#; @pemit %#=notice(SHORTDESC,Your usual short description is cleared.,ok)
+          sd_text,u(%!/FUN`LINE`CLEAN,after(%q<sd_argument>,=))); @include %!/INC`NEED; @include %!/INC`CHECK; &SHORTDESC`%q<sd_ref> %#=%q<sd_text>; @pemit %#=notice(OUTFITDESC,if(strlen(%q<sd_text>),While you wear '%q<sd_name>'%, your short description is: %q<sd_text>,'%q<sd_name>' has no short description of its own now.),ok)
         flags: [cmdsyntax]
       # Finds the piece or outfit called %q<sd_name>, and stops the command when there is none.
       INC`NEED:
         value: |-
-          think setq(sd_ref,u(%!/FUN`ENTRY`FIND,%q<sd_name>)); @assert strlen(%q<sd_ref>)=@pemit %#=notice(SHORTDESC,You have no piece or outfit called '%q<sd_name>'. +desc lists yours.,warn); think setq(sd_name,u(%!/FUN`ENTRY`NAME,%q<sd_ref>))
+          think setq(sd_ref,u(%!/FUN`ENTRY`FIND,%q<sd_name>)); @assert strlen(%q<sd_ref>)=@pemit %#=notice(OUTFITDESC,You have no piece or outfit called '%q<sd_name>'. +desc lists yours.,warn); think setq(sd_name,u(%!/FUN`ENTRY`NAME,%q<sd_ref>))
         flags: [cmdsyntax]
+      # multidescer's setting for the longest short description holds here too.
       INC`CHECK:
         value: |-
-          @assert lte(strlen(%q<sd_text>),get(%!/DATA`CONFIG`LENGTH))=@pemit %#=notice(SHORTDESC,Keep a short description to [get(%!/DATA`CONFIG`LENGTH)] characters. That one is [strlen(%q<sd_text>)].,warn)
+          think setq(sd_max,get({{multidescer/multidescer}}/DATA`CONFIG`SHORT-LENGTH)); @assert lte(strlen(%q<sd_text>),%q<sd_max>)=@pemit %#=notice(OUTFITDESC,Keep a short description to %q<sd_max> characters. That one is [strlen(%q<sd_text>)].,warn)
         flags: [cmdsyntax]
-      # +shortdesc: the lines the player has, with the one others see marked.
+      # +outfitdesc: the lines the player has, with the one others see marked.
       INC`SHOW:
         value: |-
           think setqm(list_refs,u(%!/FUN`LINE`REFS),
           list_usual,u(%!/FUN`LINE`CLEAN,get(%#/SHORTDESC)),
-          list_from,u(%!/FUN`LINE`FROM)); @assert cor(strlen(%q<list_usual>),words(%q<list_refs>))=@pemit %#=notice(SHORTDESC,You have no short description. +shortdesc <text> sets one.); @pemit %#=box(u(%!/FUN`LIST`TABLE)%r[rule()]%r[tone(muted,+shortdesc <text> sets the usual one · +shortdesc <name>=<text> sets the one for a piece or outfit)],Your short descriptions)
+          list_from,u(%!/FUN`LINE`FROM)); @assert cor(strlen(%q<list_usual>),words(%q<list_refs>))=@pemit %#=notice(OUTFITDESC,You have no short description. +shortdesc <text> sets your usual one%, and +outfitdesc <name>=<text> one for an outfit.); @pemit %#=box(u(%!/FUN`LIST`TABLE)%r[rule()]%r[tone(muted,+shortdesc <text> sets the usual one · +outfitdesc <name>=<text> sets the one for a piece or outfit)],Your short descriptions)
         flags: [cmdsyntax]
       FUN`LIST`TABLE:
         value: |-
@@ -181,7 +152,7 @@ objects:
       # %0 a character or thing: the line others see beside its name.
       FUN`LINE`SHOWN:
         value: |-
-          setqm(sd_who,%0,sd_worn,get(%0/MULTIDESC`WORN))[left(firstof(if(strlen(setr(shown_ref,u(%!/FUN`LINE`FROM))),u(%!/FUN`LINE`OF,%q<shown_ref>)),u(%!/FUN`LINE`CLEAN,get(%0/SHORTDESC))),get(%!/DATA`CONFIG`LENGTH))]
+          setqm(sd_who,%0,sd_worn,get(%0/MULTIDESC`WORN))[left(firstof(if(strlen(setr(shown_ref,u(%!/FUN`LINE`FROM))),u(%!/FUN`LINE`OF,%q<shown_ref>)),u(%!/FUN`LINE`CLEAN,get(%0/SHORTDESC))),400)]
         flags: [funsyntax]
 
       # ---- look -------------------------------------------------------------------------
@@ -204,28 +175,24 @@ objects:
     location: "{{shortdescs}}"
     attributes:
       HELP: |-
-        The line beside your name in a room: +shortdesc.
-      SEE`SHORTDESC: |-
-        desc wear
-      HELP`SHORTDESC: |-
-        Your short description is one line about how you look. People see it beside your name when they look at the room. It can change with what you wear from `+desc`.
+        A line of its own for each outfit, shown beside your name in a room: +outfitdesc.
+      SEE`OUTFITDESC: |-
+        shortdesc desc wear
+      HELP`OUTFITDESC: |-
+        People see your short description beside your name when they look at the room. `+shortdesc <text>` sets your usual one. `+outfitdesc` sets one for an outfit or piece you saved with `+desc`, and people see it in place of your usual one while you wear that.
 
-        - `+shortdesc <text>` sets your usual one.
-        - `+shortdesc <name>=<text>` sets one for an outfit or piece you saved with `+desc`. People see it while you wear that.
-        - `+shortdesc` on its own lists them and marks the one people see.
-        - `+shortdesc/clear` clears your usual one.
-        - `+shortdesc/clear <name>` clears the one for an outfit or piece.
+        - `+outfitdesc <name>=<text>` sets the one for an outfit or piece.
+        - `+outfitdesc <name>=` with nothing after the `=` clears it.
+        - `+outfitdesc` on its own lists your short descriptions and marks the one people see.
 
         Example:
 
         ```
-        > +shortdesc A tall woman in grey wool.
-        \[SHORTDESC\] Done: Your usual short description is now: A tall woman in grey wool.
-        > +shortdesc ballgown=A tall woman in a red ball gown.
-        \[SHORTDESC\] Done: While you wear 'ballgown', your short description is: A tall woman in a red ball gown.
+        > +outfitdesc ballgown=A tall woman in a red ball gown.
+        \[OUTFITDESC\] Done: While you wear 'ballgown', your short description is: A tall woman in a red ball gown.
         ```
 
-        Output: one line for each. After `+desc ballgown`, `look` shows the second one.
+        Output: one line. After `+desc ballgown`, people who `look` see it beside your name.
 
         ## Which one people see
 
@@ -233,4 +200,4 @@ objects:
         - An outfit's is seen while you wear all of its pieces, even with something else added.
         - When nothing you wear has one, people see your usual one.
 
-        A short description is plain text on one line. Colours are taken out. It can be up to 350 characters, or as many as your game sets.
+        A short description is plain text on one line. Colours are taken out. It can be as long as your game lets `+shortdesc` be.

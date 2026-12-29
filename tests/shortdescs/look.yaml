@@ -1,18 +1,14 @@
 # look shows a short description beside a name, and the one it shows follows what the character wears.
-install: [multidescer, shortdescs, shortdescs-help, shortdescs-config]
+install: [multidescer, shortdescs, shortdescs-help]
 cleanup: ["&CONFORMAT [config(ancestor_room)]"]
 players:
   ann: { room: hall }
   bo: { room: hall }
-  sam: { roles: [wizard] }
 unique: [usual, gown, hat]
 steps:
   - as: ann
-    run: +help shortdesc
-    sees: Your short description is one line about how you look.
-  - as: sam
-    run: +config shortdescs/length
-    sees: "350"
+    run: +help outfitdesc
+    sees: sets the one for an outfit or piece.
   - as: bo
     run: look
     sees: ["Contents:", "${ann.name}"]
@@ -20,17 +16,17 @@ steps:
     because: nobody has a short description yet
   - as: ann
     run: +shortdesc ${usual} in grey wool.
-    sees: "Your usual short description is now: ${usual} in grey wool."
+    sees: "Your short description is now: ${usual} in grey wool."
   - as: ann
     run: +desc/save ballgown=A red gown.
     sees: ballgown
   - as: ann
-    run: +shortdesc ballgown=${gown} in red.
+    run: +outfitdesc ballgown=${gown} in red.
     sees: "While you wear 'ballgown', your short description is: ${gown} in red."
   - as: ann
     run: +desc/save hat=A tall hat.
   - as: ann
-    run: +shortdesc hat=${hat} in a hat.
+    run: +outfitdesc hat=${hat} in a hat.
   - as: ann
     run: +remove/all
   - as: bo
@@ -43,7 +39,7 @@ steps:
     sees: "${gown} in red."
     not_sees: "${usual}"
   - as: ann
-    run: +shortdesc
+    run: +outfitdesc
     sees: ["${usual}", "${gown}", "${hat}", shown]
   - as: ann
     run: +desc hat
@@ -52,14 +48,14 @@ steps:
     sees: "${hat} in a hat."
     not_sees: "${gown}"
   - as: ann
-    run: +shortdesc/clear hat
+    run: +outfitdesc hat=
     sees: "'hat' has no short description of its own now."
   - as: bo
     run: look
     sees: "${usual} in grey wool."
   - as: ann
     run: +shortdesc/clear
-    sees: Your usual short description is cleared.
+    sees: Your short description is cleared.
   - as: bo
     run: look
     sees: "${ann.name}"
