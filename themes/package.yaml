@@ -273,7 +273,7 @@ objects:
       # Sets theme_id to the theme cmd_name names, or stops. A waiting theme is known to its cast, its holders and staff.
       INC`NEED`THEME:
         value: |-
-          @assert strlen(%q<cmd_name>)=@pemit %#=notice(THEME,Which theme? +theme lists them.,warn); think setq(theme_id,u(%!/FUN`THEME`FIND,%q<cmd_name>)); @assert strlen(%q<theme_id>)=@pemit %#=notice(THEME,There is no theme called '%q<cmd_name>'. +theme lists them.,warn); think u(%!/FUN`THEME`LOAD,%q<theme_id>)
+          @assert strlen(%q<cmd_name>)=@pemit %#=notice(THEME,Which theme? +theme lists them.,warn); think setq(theme_id,u(%!/FUN`THEME`FIND,%q<cmd_name>)); @assert strlen(%q<theme_id>)=@pemit %#=notice(THEME,if(gt(words(%q<theme_matches>),1),More than one theme has '%q<cmd_name>' in its name: [itemize(iter(%q<theme_matches>,u(%!/FUN`THEME`NAME,%i0),,|),|)].,There is no theme called '%q<cmd_name>'. +theme lists them.),warn); think u(%!/FUN`THEME`LOAD,%q<theme_id>)
         flags: [cmdsyntax]
       # Sets theme_player to the character cmd_text names, or stops.
       INC`NEED`PLAYER:
@@ -359,7 +359,7 @@ objects:
         flags: [funsyntax]
       FUN`THEME`KNOWN:
         value: |-
-          iter(u(%!/FUN`THEME`IDS),if(u(%!/FUN`THEME`SEEN,%i0,%:,permission(%#,softcode.themes.staff)),%i0),,)
+          squish(iter(u(%!/FUN`THEME`IDS),if(u(%!/FUN`THEME`SEEN,%i0,%:,permission(%#,softcode.themes.staff)),%i0)))
         flags: [funsyntax]
       FUN`THEME`EXACT:
         value: |-

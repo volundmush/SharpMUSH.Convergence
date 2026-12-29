@@ -8,6 +8,10 @@ players:
 steps:
   - god: "@permission/allow ${staff}=softcode.themes.staff"
   - { as: ann, run: "+theme/create Glass Harbour=**A harbour** of blown glass.", sees: "Glass Harbour is made and waits for staff." }
+  - { as: staff, run: "+theme/create Glass Desert=Sand and mirrors.", sees: "Glass Desert is made and waits for staff." }
+  - { as: staff, run: "+theme glass", sees: "More than one theme has 'glass' in its name: Glass Harbour and Glass Desert." }
+  - { as: staff, run: "+theme/cast glass h", sees: "Glass Harbour" }
+  - { as: staff, run: "+theme/delete Glass Desert=Glass Desert", sees: "deleted" }
   - { as: ann, run: "+theme/create Second", sees: "You come from Glass Harbour already." }
   - { as: ann, run: "+theme glass", sees: "harbour" }
   - { as: ann, run: "+theme glass", sees: "waiting" }

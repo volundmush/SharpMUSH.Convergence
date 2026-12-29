@@ -10,12 +10,15 @@ Packages for Convergence MUSH on [SharpMUSH](https://github.com/SharpMUSH/SharpM
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><a href="grand-convergence/"><img src="grand-convergence/shots/levels.webp" alt="Grand Convergence" width="100%" /><br><img src="grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence</b></a></td>
+<td align="center" valign="top" width="33%"><a href="themes/"><img src="themes/shots/page.webp" alt="Themes" width="100%" /><br><img src="themes/logo.svg" alt="" width="24" /> <b>Themes</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sheet-files/"><img src="sheet-files/shots/sheet.webp" alt="Character sheet files" width="100%" /><br><img src="sheet-files/logo.svg" alt="" width="24" /> <b>Character sheet files</b></a></td>
-<td align="center" valign="top" width="33%"><a href="roomdesc/"><img src="roomdesc/shots/roomdesc.webp" alt="Room descriptions" width="100%" /><br><img src="roomdesc/logo.svg" alt="" width="24" /> <b>Room descriptions</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="roomdesc/"><img src="roomdesc/shots/roomdesc.webp" alt="Room descriptions" width="100%" /><br><img src="roomdesc/logo.svg" alt="" width="24" /> <b>Room descriptions</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-grand-convergence/"><img src="tiles-grand-convergence/shots/first-shell.webp" alt="Grand Convergence Tiles" width="100%" /><br><img src="tiles-grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-umiwa/"><img src="theme-umiwa/shots/home.webp" alt="Umiwa" width="100%" /><br><img src="theme-umiwa/logo.svg" alt="" width="24" /> <b>Umiwa</b></a></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="theme-convergence/"><img src="theme-convergence/shots/cover.webp" alt="Convergence" width="100%" /><br><img src="theme-convergence/logo.svg" alt="" width="24" /> <b>Convergence</b></a></td>
 </tr>
 </table>
