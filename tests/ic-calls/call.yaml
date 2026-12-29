@@ -23,6 +23,12 @@ steps:
     run: +call/shout Hi
     sees: +call has no /shout switch.
   - as: ann
+    run: +call/ans ${late}
+    sees: Nobody has called you yet.
+  - as: ann
+    run: +text/who
+    sees: Your calls go to
+  - as: ann
     run: +call ${bo.name} ${cy.name}=${hello}
     sees: ${hello}
   - heard: bo
