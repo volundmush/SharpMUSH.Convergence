@@ -1,0 +1,41 @@
+format: "1.28"
+package: roomdesc-config
+title: "Room descriptions: +config settings"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts the room descriptions settings into +config, so staff see and change them with +config roomdesc."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [desc, room, config, bridge]
+category: Building
+bridge: true
+requires_server: ">=0.1"
+
+# A bridge: it joins two packages that do not know about each other. roomdesc declares its settings as
+# DATA`CONFIG`<NAME>, with their types and limits, and reads them whether or not +config is installed. This package
+# tells the +config registry where they are.
+depends:
+  - package: roomdesc
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: roomdesc/
+      branch: main
+  - package: plus-config
+    version: ">=1.6"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-config/
+      branch: main
+
+contributes:
+  - slot: plus-config/systems
+    object: config_registration
+    attribute: SYSTEM`ROOMDESC
+
+objects:
+  - ref: config_registration
+    target: "{{plus-config/registry}}"
+    attributes:
+      SYSTEM`ROOMDESC: |-
+        {{roomdesc/roomdesc}}

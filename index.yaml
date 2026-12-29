@@ -21,3 +21,18 @@ packages:
     package: theme-convergence
     version: 1.0.0
     description: "Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo."
+  - path: roomdesc/
+    name: "Room descriptions"
+    package: roomdesc
+    version: 1.0.0
+    description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
+  - path: roomdesc-help/
+    name: "Room descriptions: +help topic"
+    package: roomdesc-help
+    version: 1.0.0
+    description: "Puts the +rdesc topic into +help: registers the room descriptions package's help with the +help librarian."
+  - path: roomdesc-config/
+    name: "Room descriptions: +config settings"
+    package: roomdesc-config
+    version: 1.0.0
+    description: "Puts the room descriptions settings into +config, so staff see and change them with +config roomdesc."

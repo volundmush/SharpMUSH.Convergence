@@ -1,0 +1,39 @@
+# Only the room's owner and whoever passes its rdesc lock may change its descriptions.
+install: [roomdesc]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - god: "@chown [loc(${ann})]=${ann}"
+  - god: "@set [loc(${ann})]=!halt"
+  - as: ann
+    run: +rdesc Dawn=Pale light.
+    sees: Saved 'Dawn'.
+  - as: ann
+    run: +rdesc Dusk=Long shadows.
+    sees: Saved 'Dusk'.
+  - as: bo
+    run: +rdesc Night=Dark.
+    sees: You may not change this room's descriptions.
+  - as: bo
+    run: +rdesc/switch Dawn
+    sees: You may not change this room's descriptions.
+  - as: bo
+    run: +rdesc/delete Dusk
+    sees: You may not change this room's descriptions.
+  - as: ann
+    run: "@lock/user:rdesc here==${bo}"
+  - as: bo
+    run: +rdesc/switch Dawn
+    sees: The room shows 'Dawn' now.
+  - as: bo
+    run: "@describe here=Mine now."
+    not_sees: Set.
+  - as: ann
+    run: "@unlock/user:rdesc here"
+  - as: bo
+    run: +rdesc/switch Dusk
+    sees: You may not change this room's descriptions.
+  - as: bo
+    run: look
+    sees: Pale light.
