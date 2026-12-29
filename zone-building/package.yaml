@@ -58,11 +58,12 @@ objects:
         value: |-
           think setq(build_loose,squish(iter(%q<build_made>,if(cand(hastype(%i0,EXIT),not(isdbref(loc(%i0)))),%i0)))); think setq(build_done,setdiff(%q<build_made>,%q<build_loose>)); @if strlen(%q<build_zone>)={@dolist/inline %q<build_done>={@chzone ##=%q<build_zone>; @chown/preserve ##=[owner(%q<build_zone>)]}}; @if strlen(%q<build_done>)={@pemit %#=notice(BUILD,u(%!/FUN`REPORT))}; @if strlen(%q<build_loose>)={@pemit %#=notice(BUILD,The exit [u(%!/FUN`NAMED,%q<build_loose>)] leads nowhere yet and is yours. Link it with @link or remove it with @destroy.,warn)}
         flags: [cmdsyntax]
-      # %0 a room: its zone when %# may put things in it, as @chzone decides: they control the zone or pass its Chzone
-      # lock. A zone without that lock takes nothing from other people.
+      # %0 a room: the first of its zones that is a region %# may put things in, else its first zone when they may put
+      # things in that. A room on a map is in the map's zone first and in its region after it. As @chzone decides, they
+      # may when they control the zone or pass its Chzone lock. A zone without that lock takes nothing from other people.
       FUN`ZONE:
         value: |-
-          if(isdbref(zone(%0)),if(u(%!/FUN`MAY,zone(%0)),zone(%0)))
+          strfirstof(first(squish(iter(lzone(%0),if(cand(u(%!/FUN`REGION`IS,%i0),u(%!/FUN`MAY,%i0)),%i0)))),if(isdbref(zone(%0)),if(u(%!/FUN`MAY,zone(%0)),zone(%0))))
         flags: [funsyntax]
       # %0 a zone: 1 when %# controls it or passes its Chzone lock.
       FUN`MAY:
@@ -106,7 +107,7 @@ objects:
       # %0 a region: the region it belongs to, or nothing.
       FUN`REGION`UP:
         value: |-
-          if(u(%!/FUN`REGION`IS,loc(%0)),loc(%0),if(cand(hastype(loc(%0),ROOM),u(%!/FUN`REGION`IS,zone(loc(%0))),comp(num(zone(loc(%0))),num(%0))),num(zone(loc(%0)))))
+          if(u(%!/FUN`REGION`IS,loc(%0)),loc(%0),if(hastype(loc(%0),ROOM),first(squish(iter(lzone(loc(%0)),if(cand(u(%!/FUN`REGION`IS,%i0),comp(num(%i0),num(%0))),num(%i0)))))))
         flags: [funsyntax]
       # %0 a region: the regions %# may see that belong to it.
       FUN`REGION`DOWN:

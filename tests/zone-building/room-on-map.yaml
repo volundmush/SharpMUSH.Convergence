@@ -1,0 +1,26 @@
+# A room on a map has the map's zone first and its region after it. +zdig builds in the region.
+install: [zone-building]
+players:
+  staff: { room: site, roles: [wizard] }
+  ann: { room: site }
+unique: [map, town, hall]
+steps:
+  - as: staff
+    run: "@create ${map}"
+  - as: staff
+    run: +region/create ${town}
+  - as: staff
+    run: +region/grant ${town}=${ann.name}
+  - eval: "loc(${ann})"
+    capture: here
+  - as: staff
+    run: "@chzone ${here}=${map}"
+  - eval: "first(iter(lsearch(all,type,thing),if(strmatch(name(%i0),${town}),%i0)))"
+    capture: region
+  - god: "@chzone/add ${here}=${region}"
+  - god: "@chown ${here}=*${ann.name}"
+  - eval: "iter(lzone(${here}),name(%i0),,|)"
+    is: "${map}|${town}"
+  - as: ann
+    run: +zdig ${hall}
+    sees: "Put ${hall} in the zone ${town}."
