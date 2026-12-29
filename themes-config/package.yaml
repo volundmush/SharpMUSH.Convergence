@@ -1,0 +1,41 @@
+format: "1.28"
+package: themes-config
+title: "Themes: +config settings"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts the themes settings into +config, so staff see and change them with +config themes."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [theme, config, bridge]
+category: Characters
+bridge: true
+requires_server: ">=0.1"
+
+# A bridge: it joins two packages that do not know about each other. themes declares its settings as
+# DATA`CONFIG`<NAME>, with their types and limits, and reads them whether or not +config is installed. This package
+# tells the +config registry where they are.
+depends:
+  - package: themes
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: themes/
+      branch: main
+  - package: plus-config
+    version: ">=1.6"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-config/
+      branch: main
+
+contributes:
+  - slot: plus-config/systems
+    object: config_registration
+    attribute: SYSTEM`THEMES
+
+objects:
+  - ref: config_registration
+    target: "{{plus-config/registry}}"
+    attributes:
+      SYSTEM`THEMES: |-
+        {{themes/themes}}

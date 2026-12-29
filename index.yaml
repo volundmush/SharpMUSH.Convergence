@@ -46,3 +46,18 @@ packages:
     package: sheet-files-help
     version: 1.0.0
     description: "Puts the +sheet and +list topics into +help: registers the character sheet package's help with the +help librarian."
+  - path: themes/
+    name: "Themes"
+    package: themes
+    version: 1.0.0
+    description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts and lists them."
+  - path: themes-help/
+    name: "Themes: +help topics"
+    package: themes-help
+    version: 1.0.0
+    description: "Puts the +theme, +cast and +tinfo topics into +help: registers the themes package's help with the +help librarian."
+  - path: themes-config/
+    name: "Themes: +config settings"
+    package: themes-config
+    version: 1.0.0
+    description: "Puts the themes settings into +config, so staff see and change them with +config themes."

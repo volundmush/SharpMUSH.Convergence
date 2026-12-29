@@ -1,0 +1,41 @@
+format: "1.28"
+package: themes-help
+title: "Themes: +help topics"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts the +theme, +cast and +tinfo topics into +help: registers the themes package's help with the +help librarian."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [theme, world, help, bridge]
+category: Characters
+bridge: true
+requires_server: ">=0.1"
+
+# A bridge: it joins two packages that do not know about each other. themes keeps its topics on its own help object,
+# and plus-help reads any object registered with its librarian. This package is that registration; uninstalling it
+# takes the topics out of +help, and neither package changes.
+depends:
+  - package: themes
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: themes/
+      branch: main
+  - package: plus-help
+    version: ">=1.10"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-help/
+      branch: main
+
+contributes:
+  - slot: plus-help/sources
+    object: help_registration
+    attribute: SRC`THEMES
+
+objects:
+  - ref: help_registration
+    target: "{{plus-help/librarian}}"
+    attributes:
+      SRC`THEMES: |-
+        {{themes/themes_help}}
