@@ -77,7 +77,7 @@ Commands for the people who describe and build rooms.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.1.0 | +rdesc: save several descriptions for one room, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
+| <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.0 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 | <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.0 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
 
 ### Tile Maps

@@ -24,8 +24,8 @@ packages:
   - path: roomdesc/
     name: "Room descriptions"
     package: roomdesc
-    version: 1.1.0
-    description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
+    version: 1.2.0
+    description: "+rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may."
   - path: roomdesc-help/
     name: "Room descriptions: +help topic"
     package: roomdesc-help
