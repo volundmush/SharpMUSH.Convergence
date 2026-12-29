@@ -1,0 +1,29 @@
+# The settings are in +config and the help is in +help.
+install: [plus-config, plus-help, roomdesc, roomdesc-config, roomdesc-help]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - god: "@chown [loc(${ann})]=${ann}"
+  - god: "@set [loc(${ann})]=!halt"
+  - as: ann
+    run: +rdesc Dawn=Pale light.
+    sees: Saved 'Dawn'.
+  - as: ann
+    run: +rdesc/switch Dawn
+    sees: The room shows 'Dawn' now.
+  - as: bo
+    run: look
+    sees: Pale light.
+    not_sees: Dawn
+  - god: +config roomdesc/show-name=yes
+  - as: bo
+    run: look
+    sees: [Dawn, Pale light.]
+  - god: +config roomdesc/public=no
+  - as: bo
+    run: +rdesc
+    sees: You may not read this room's saved descriptions.
+  - as: bo
+    run: +help rdesc
+    sees: Who may change them

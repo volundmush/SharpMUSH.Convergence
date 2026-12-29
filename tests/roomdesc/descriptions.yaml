@@ -1,0 +1,49 @@
+# A room keeps several descriptions. Its owner saves, shows, renames and deletes them, and everyone in it can read them.
+install: [roomdesc]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - god: "@chown [loc(${ann})]=${ann}"
+  - god: "@set [loc(${ann})]=!halt"
+  - as: ann
+    run: "@describe here=A bare hall, [add(2,3)] paces long."
+  - as: ann
+    run: +rdesc
+    sees: This room has no saved descriptions.
+  - as: ann
+    run: '+rdesc Ballroom=Candles light a hall of mirrors, 100%% bright; \[glass\].'
+    sees: Saved 'Ballroom'.
+  - as: bo
+    run: look
+    sees: A bare hall, 5 paces long.
+  - as: ann
+    run: +rdesc/switch ball
+    sees: ["The room's own description is saved as 'original'.", "The room shows 'Ballroom' now."]
+  - as: bo
+    run: look
+    sees: "Candles light a hall of mirrors, 100% bright; [glass]."
+  - as: bo
+    run: +rdesc
+    sees: [Ballroom, original, shown]
+  - as: bo
+    run: +rdesc original
+    sees: A bare hall, 5 paces long.
+  - as: ann
+    run: +rdesc/noisy original
+    sees: changes this room's description to 'original'.
+  - as: bo
+    run: look
+    sees: A bare hall, 5 paces long.
+  - as: ann
+    run: +rdesc/rename Ballroom=Winter, closed
+    sees: "'Ballroom' is now 'Winter, closed'."
+  - as: ann
+    run: +rdesc/delete original
+    sees: "The room shows 'original'."
+  - as: ann
+    run: +rdesc/delete winter, closed
+    sees: Deleted 'Winter, closed'.
+  - as: ann
+    run: +rdesc winter
+    sees: This room has no description called 'winter'.

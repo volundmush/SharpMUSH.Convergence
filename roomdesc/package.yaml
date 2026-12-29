@@ -1,0 +1,395 @@
+format: "1.25"
+package: roomdesc
+title: "Room descriptions"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [desc, description, room, building, scene]
+category: Building
+requires_server: ">=1.1.2"
+
+# The command the package adds, hooked with /override/inline/localize/clearregs to an attribute on its object, so
+# what a player types is evaluated as that player, as a built-in command's is. The server adds it again on every start.
+commands:
+  - name: "+rdesc"
+    object: roomdesc
+    attribute: CMD`RDESC
+
+objects:
+  # The command object, in the master room. It needs staff reach because it writes the ROOMDESC tree and DESCRIBE on
+  # rooms for people who do not own them.
+  #
+  # A room keeps its own descriptions, under a root flagged wizard and no_command the first time it is written:
+  #   ROOMDESC`ENTRY`<id>`NAME, TEXT, BY (objid), AT (seconds)   a saved description
+  #   ROOMDESC`SHOWN                                             the id of the one the room shows
+  #   ROOMDESC`TOP                                               the highest id deleted
+  # TEXT holds decompose() of what was typed, so DESCRIBE, which look evaluates, gives back what was typed and never
+  # runs it a second time. A text saved from the room's own description keeps its code as written.
+  # DESCRIBE is a copy of that TEXT, so a room keeps its description when the package is removed. With the setting
+  # SHOW-NAME on it is code that reads the name and the text from the room itself.
+  #
+  # Who may change them: whoever controls the room, and whoever passes its user lock RDESC, if it has one.
+  #
+  # Trees: CMD` the hooked command, INC`COMMAND` the parse and dispatch, INC`<section>` one routine per switch,
+  # FUN`ENTRY` and FUN`ROOM` read the data, DATA`CONFIG` the settings, DATA`ROUTE` the switches.
+  - ref: roomdesc
+    type: thing
+    name: Room Descriptions
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      DATA: |-
+        Settings and constants.
+      # ---- Settings: +config roomdesc -------------------------------------------
+      DATA`CONFIG:
+        value: |-
+          How many descriptions a room may keep, how long they may be, and who may read the ones it does not show.
+        flags: [no_command]
+      DATA`CONFIG`LABEL: |-
+        Room descriptions
+      DATA`CONFIG`NAME-LENGTH: |-
+        40
+      DATA`CONFIG`NAME-LENGTH`TYPE: |-
+        integer
+      DATA`CONFIG`NAME-LENGTH`DEFAULT: |-
+        40
+      DATA`CONFIG`NAME-LENGTH`MIN: |-
+        1
+      DATA`CONFIG`NAME-LENGTH`MAX: |-
+        60
+      DATA`CONFIG`NAME-LENGTH`DESCRIPTION: |-
+        The longest name of a description, in characters.
+      DATA`CONFIG`NAME-LENGTH`LABEL: |-
+        Longest name
+      DATA`CONFIG`LENGTH: |-
+        8000
+      DATA`CONFIG`LENGTH`TYPE: |-
+        integer
+      DATA`CONFIG`LENGTH`DEFAULT: |-
+        8000
+      DATA`CONFIG`LENGTH`MIN: |-
+        1
+      DATA`CONFIG`LENGTH`MAX: |-
+        1000000
+      DATA`CONFIG`LENGTH`DESCRIPTION: |-
+        The longest text of one description, in characters. The game's own limit on an attribute's length caps it too.
+      DATA`CONFIG`LENGTH`LABEL: |-
+        Longest description
+      DATA`CONFIG`MAX-ENTRIES: |-
+        50
+      DATA`CONFIG`MAX-ENTRIES`TYPE: |-
+        integer
+      DATA`CONFIG`MAX-ENTRIES`DEFAULT: |-
+        50
+      DATA`CONFIG`MAX-ENTRIES`MIN: |-
+        1
+      DATA`CONFIG`MAX-ENTRIES`MAX: |-
+        1000
+      DATA`CONFIG`MAX-ENTRIES`DESCRIPTION: |-
+        How many descriptions one room may keep.
+      DATA`CONFIG`MAX-ENTRIES`LABEL: |-
+        Descriptions per room
+      DATA`CONFIG`SHOW-NAME: |-
+        0
+      DATA`CONFIG`SHOW-NAME`TYPE: |-
+        boolean
+      DATA`CONFIG`SHOW-NAME`DEFAULT: |-
+        0
+      DATA`CONFIG`SHOW-NAME`DESCRIPTION: |-
+        Whether a room shows the name of its saved description on a line above it.
+      DATA`CONFIG`SHOW-NAME`LABEL: |-
+        Show the name
+      DATA`CONFIG`PUBLIC: |-
+        1
+      DATA`CONFIG`PUBLIC`TYPE: |-
+        boolean
+      DATA`CONFIG`PUBLIC`DEFAULT: |-
+        1
+      DATA`CONFIG`PUBLIC`DESCRIPTION: |-
+        Whether everyone in a room may list and read its saved descriptions. When it is off, only those who may change them can.
+      DATA`CONFIG`PUBLIC`LABEL: |-
+        Everyone may read
+      # Changing SHOW-NAME writes every room that shows a saved description again.
+      ACONFIG:
+        value: |-
+          @assert strmatch(%<setting>,show-name); @dolist/inline lsearch(all,type,room,elock,ROOMDESC`SHOWN:*)={think setq(rd_room,objid(##)); @if u(%!/FUN`ROOM`KEPT)={@include/args %!/INC`ROOM`WRITE=id,get(##/ROOMDESC`SHOWN)}}
+        flags: [cmdsyntax]
+      # The name a room's own description is saved under the first time.
+      DATA`ORIGINAL: |-
+        original
+      DATA`ROOT: |-
+        This room's saved descriptions: ENTRY`<id> (NAME, TEXT, BY, AT) and SHOWN. Written by +rdesc.
+      # Which INC` routine each switch runs. BARE is the command alone, ARG the command with a name, SET the same with an =.
+      DATA`ROUTE: |-
+        Which routine each switch runs. One leaf per switch.
+      DATA`ROUTE`BARE: |-
+        READ`LIST
+      DATA`ROUTE`ARG: |-
+        READ`ONE
+      DATA`ROUTE`SET: |-
+        CHANGE`SAVE
+      DATA`ROUTE`SAVE: |-
+        CHANGE`SAVE
+      DATA`ROUTE`SWITCH: |-
+        CHANGE`SWITCH
+      DATA`ROUTE`RENAME: |-
+        CHANGE`RENAME
+      DATA`ROUTE`DELETE: |-
+        CHANGE`DELETE
+      PALETTE`RDESC: |-
+        {"label":"This room's descriptions","line":"+rdesc","icon":"Landscape","keywords":"room desc description switch"}
+
+      # ---- the command ----------------------------------------------------------
+      # %1 the switches and %2 what follows, exactly as typed.
+      CMD`RDESC:
+        value: |-
+          $(?is)^\+rdesc(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      # Parses the command into registers every routine shares, checks the switch, the room and the right to change it,
+      # and runs the routine.
+      INC`COMMAND`RUN:
+        value: |-
+          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /switch%, /noisy%, /rename or /delete.,warn); @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=@pemit %#=notice(RDESC,/noisy goes with /switch.,warn); @assert hastype(%q<rd_room>,room)=@pemit %#=notice(RDESC,Stand in the room whose descriptions you want.,warn); @assert cor(%q<rd_may_change>,not(strmatch(%q<cmd_route>,CHANGE`*)))=@pemit %#=notice(RDESC,You may not change this room's descriptions.,error); @assert cor(%q<rd_may_change>,get(%!/DATA`CONFIG`PUBLIC))=@pemit %#=notice(RDESC,You may not read this room's saved descriptions.,error); @include %!/INC`%q<cmd_route>
+        flags: [cmdsyntax]
+      # %0 the switches and %1 the argument, as typed. Sets cmd_switch_list, cmd_noisy (1 when /noisy was given, which
+      # is then left out of the list and means /switch when alone), cmd_switch, cmd_argument, cmd_has_equals, cmd_name
+      # and cmd_text around the first =, cmd_route (the INC` routine to run), rd_room (the room's objid) and
+      # rd_may_change.
+      FUN`COMMAND`PARSE:
+        value: |-
+          setqm(cmd_switch_list,lcstr(trim(edit(%0,/,%b))),
+          cmd_noisy,t(member(%q<cmd_switch_list>,noisy)),
+          cmd_switch_list,squish(iter(%q<cmd_switch_list>,if(comp(%i0,noisy),%i0))),
+          cmd_switch_list,if(cand(%q<cmd_noisy>,not(words(%q<cmd_switch_list>))),switch,%q<cmd_switch_list>),
+          cmd_switch,first(%q<cmd_switch_list>),
+          cmd_argument,trim(%1),
+          cmd_has_equals,t(pos(=,%1)),
+          cmd_name,trim(before(%1,=)),
+          cmd_text,trim(after(%1,=)),
+          cmd_route,if(regmatch(%q<cmd_switch>,^%[a-z%]*$),get(%!/DATA`ROUTE`[if(strlen(%q<cmd_switch>),ucstr(%q<cmd_switch>),if(%q<cmd_has_equals>,SET,if(strlen(%q<cmd_argument>),ARG,BARE)))])),
+          rd_room,objid(loc(%#)),
+          rd_may_change,u(%!/FUN`ROOM`MAYCHANGE,%#))
+        flags: [funsyntax]
+
+      # ---- reading a room ---------------------------------------------------------
+      # All of these read the room %q<rd_room>.
+      # %0 who asks: 1 when they control the room, or pass its user lock RDESC. A room without that lock has only the first.
+      FUN`ROOM`MAYCHANGE:
+        value: |-
+          cor(controls(%0,%q<rd_room>),cand(member(lcstr(llocks(%q<rd_room>)),user:rdesc,%b),elock(%q<rd_room>/user:rdesc,%0)))
+        flags: [funsyntax]
+      # %0 an id, %1 whether the name goes above it: the DESCRIBE that shows that description.
+      FUN`ROOM`CODE:
+        value: |-
+          if(%1,%[tone%(strong%,get%(%%!/ROOMDESC`ENTRY`%0`NAME%)%)%]%%r%[u%(%%!/ROOMDESC`ENTRY`%0`TEXT%)%],get(%q<rd_room>/ROOMDESC`ENTRY`%0`TEXT))
+        flags: [funsyntax]
+      # 1 when the room's DESCRIBE is one the package wrote, with or without the name.
+      FUN`ROOM`KEPT:
+        value: |-
+          cand(strlen(setr(kept_id,get(%q<rd_room>/ROOMDESC`SHOWN))),cor(not(comp(setr(kept_code,get(%q<rd_room>/DESCRIBE)),u(%!/FUN`ROOM`CODE,%q<kept_id>,0))),not(comp(%q<kept_code>,u(%!/FUN`ROOM`CODE,%q<kept_id>,1)))))
+        flags: [funsyntax]
+      # The id of the description the room shows, or nothing when its DESCRIBE was written another way.
+      FUN`ROOM`SHOWN:
+        value: |-
+          if(u(%!/FUN`ROOM`KEPT),get(%q<rd_room>/ROOMDESC`SHOWN))
+        flags: [funsyntax]
+      # %0 how many attributes a write may add: 1 when they fit on the room.
+      FUN`ROOM`FITS:
+        value: |-
+          lte(add(nattr(%q<rd_room>/**),%0),config(max_attrs_per_obj))
+        flags: [funsyntax]
+      # The ids of the saved descriptions, in name order.
+      FUN`ENTRY`IDS:
+        value: |-
+          sortkey(%!/FUN`ENTRY`NAME,iter(lattr(%q<rd_room>/ROOMDESC`ENTRY`*`NAME),extract(%i0,3,1,`)),i)
+        flags: [funsyntax]
+      # The next free id. ROOMDESC`TOP holds the highest id deleted, so an id is never given out twice.
+      FUN`ENTRY`NEXT:
+        value: |-
+          inc(lmath(max,[firstof(get(%q<rd_room>/ROOMDESC`TOP),0)] [u(%!/FUN`ENTRY`IDS)]))
+        flags: [funsyntax]
+      # %0 an id: its name.
+      FUN`ENTRY`NAME:
+        value: |-
+          get(%q<rd_room>/ROOMDESC`ENTRY`%0`NAME)
+        flags: [funsyntax]
+      # %0 an id, %1 a name in lower case: 1 when the description has exactly that name, or starts with it.
+      FUN`ENTRY`NAMED:
+        value: |-
+          not(comp(lcstr(u(%!/FUN`ENTRY`NAME,%0)),%1))
+        flags: [funsyntax]
+      FUN`ENTRY`STARTS:
+        value: |-
+          not(comp(lcstr(left(u(%!/FUN`ENTRY`NAME,%0),strlen(%1))),%1))
+        flags: [funsyntax]
+      # %0 a typed name: the id with exactly that name, any case.
+      FUN`ENTRY`EXACT:
+        value: |-
+          first(filterbool(%!/FUN`ENTRY`NAMED,u(%!/FUN`ENTRY`IDS),,,lcstr(%0)))
+        flags: [funsyntax]
+      # %0 a typed name: the id with that name, or the only one whose name starts with it.
+      FUN`ENTRY`FIND:
+        value: |-
+          firstof(u(%!/FUN`ENTRY`EXACT,%0),if(cand(strlen(%0),eq(words(setr(entry_prefixed,filterbool(%!/FUN`ENTRY`STARTS,u(%!/FUN`ENTRY`IDS),,,lcstr(%0)))),1)),%q<entry_prefixed>))
+        flags: [funsyntax]
+      # %0 a name as typed: why it cannot name a description, or nothing.
+      FUN`NAME`PROBLEM:
+        value: |-
+          cond(not(strlen(%0)),Give it a name.,gt(strlen(%0),get(%!/DATA`CONFIG`NAME-LENGTH)),Keep a name to [get(%!/DATA`CONFIG`NAME-LENGTH)] characters.,not(regmatch(%0,^%[A-Za-z0-9%]%[A-Za-z0-9 _'.%,&!-%]*$)),A name is letters%, digits%, spaces and _ ' . %, & ! -%, and starts with a letter or digit.,)
+        flags: [funsyntax]
+      # The longest text allowed: the setting, and no more than an attribute holds.
+      FUN`TEXT`MAX:
+        value: |-
+          min(get(%!/DATA`CONFIG`LENGTH),config(max_attribute_value_length))
+        flags: [funsyntax]
+      # Sets rd_id and rd_name to the description %<name> names. %<whole> 1 takes the whole name only.
+      INC`ENTRY`NEED:
+        value: |-
+          @assert strlen(%<name>)=@pemit %#=notice(RDESC,Which description? +rdesc lists them.,warn); think setq(rd_id,if(%<whole>,u(%!/FUN`ENTRY`EXACT,%<name>),u(%!/FUN`ENTRY`FIND,%<name>))); @assert strlen(%q<rd_id>)=@pemit %#=notice(RDESC,This room has no description called '%<name>'. +rdesc lists them.,warn); think setq(rd_name,u(%!/FUN`ENTRY`NAME,%q<rd_id>))
+        flags: [cmdsyntax]
+
+      # ---- +rdesc, +rdesc <name> ----------------------------------------------------
+      DATA`TEMPLATE`TABLE: |-
+        {"rule":"","delim":"","nowrap":"","priority":"","grow":""}
+      # The list's table options: every list in them is split by a new line. The dates never wrap, and the name has the
+      # spare width.
+      FUN`LIST`OPTIONS:
+        value: |-
+          json_fill(v(DATA`TEMPLATE`TABLE),/delim,%r,/nowrap,2%r3,/priority,1%r2%r3%r4,/grow,1%r%r%r1)
+        flags: [funsyntax]
+      INC`READ`LIST:
+        value: |-
+          think setqm(list_ids,u(%!/FUN`ENTRY`IDS),
+          list_shown,u(%!/FUN`ROOM`SHOWN)); @assert words(%q<list_ids>)=@pemit %#=notice(RDESC,This room has no saved descriptions.[if(%q<rd_may_change>,%b+rdesc <name>=<text> saves one.)]); @pemit %#=rule(Descriptions of [name(%q<rd_room>)])%r[datacolumns(u(%!/FUN`LIST`OPTIONS),tone(strong,Name)%r[iter(%q<list_ids>,u(%!/FUN`LIST`NAME,%i0),%b,%r)],tone(strong,Shown)%r[iter(%q<list_ids>,if(comp(%i0,%q<list_shown>),-,tone(success,shown)),%b,%r)],tone(strong,Changed)%r[iter(%q<list_ids>,u(%!/FUN`LIST`WHEN,%i0),%b,%r)],tone(strong,By)%r[iter(%q<list_ids>,u(%!/FUN`LIST`BY,%i0),%b,%r)])]%r[rule(if(%q<rd_may_change>,+rdesc/switch <name> shows another,+rdesc <name> reads one))][if(controls(%#,%q<rd_room>),%r[tone(muted,@lock/user:rdesc here=<key> lets others change these.)])]
+        flags: [cmdsyntax]
+      FUN`LIST`NAME:
+        value: |-
+          cmdlink(u(%!/FUN`ENTRY`NAME,%0),+rdesc [u(%!/FUN`ENTRY`NAME,%0)],Read it)
+        flags: [funsyntax]
+      # %0 an id: the date it was last changed, in the reader's time zone, or -.
+      FUN`LIST`WHEN:
+        value: |-
+          if(strlen(setr(list_at,get(%q<rd_room>/ROOMDESC`ENTRY`%0`AT))),if(strlen(setr(list_zone,timezone(%#))),timefmt($Y-$m-$d,%q<list_at>,%q<list_zone>),timefmt($Y-$m-$d,%q<list_at>)),-)
+        flags: [funsyntax]
+      # %0 an id: who last changed it, or - when they are gone.
+      FUN`LIST`BY:
+        value: |-
+          if(isdbref(setr(list_by,get(%q<rd_room>/ROOMDESC`ENTRY`%0`BY))),name(%q<list_by>),-)
+        flags: [funsyntax]
+      # +rdesc <name>: the text, evaluated as look would, as the room.
+      INC`READ`ONE:
+        value: |-
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @pemit %#=rule(%q<rd_name>)%r[u(%q<rd_room>/ROOMDESC`ENTRY`%q<rd_id>`TEXT)]%r[rule(if(comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN)),if(%q<rd_may_change>,+rdesc/switch %q<rd_name> shows it),The room shows this one))]
+        flags: [cmdsyntax]
+
+      # ---- writing a room -----------------------------------------------------------
+      # Flags the room's root wizard and no_command the first time the package writes it, so only this object writes it
+      # from then on.
+      INC`ROOM`PROTECT:
+        value: |-
+          @assert u(%!/FUN`ROOM`FITS,12)=@pemit %#=notice(RDESC,This room holds as many attributes as the game allows%, so nothing was changed.,error); @if not(hasflag(%q<rd_room>/ROOMDESC,wizard))={&ROOMDESC %q<rd_room>=v(DATA`ROOT); @set %q<rd_room>/ROOMDESC=wizard; @set %q<rd_room>/ROOMDESC=no_command}; @assert hasflag(%q<rd_room>/ROOMDESC,wizard)=@pemit %#=notice(RDESC,This room's descriptions could not be protected%, so nothing was changed.,error)
+        flags: [cmdsyntax]
+      # Writes %q<save_text> to description %<id>, checks it was kept, and records who wrote it and when.
+      INC`ENTRY`WRITE:
+        value: |-
+          &ROOMDESC`ENTRY`%<id>`TEXT %q<rd_room>=%q<save_text>; @assert not(comp(get(%q<rd_room>/ROOMDESC`ENTRY`%<id>`TEXT),%q<save_text>))=@pemit %#=notice(RDESC,The game keeps no text that long%, so nothing was saved.,error); &ROOMDESC`ENTRY`%<id>`NAME %q<rd_room>=%<name>; &ROOMDESC`ENTRY`%<id>`BY %q<rd_room>=%:; &ROOMDESC`ENTRY`%<id>`AT %q<rd_room>=secs()
+        flags: [cmdsyntax]
+      # Makes description %<id> the one the room shows.
+      INC`ROOM`WRITE:
+        value: |-
+          think setq(write_code,u(%!/FUN`ROOM`CODE,%<id>,get(%!/DATA`CONFIG`SHOW-NAME))); &DESCRIBE %q<rd_room>=%q<write_code>; @assert not(comp(get(%q<rd_room>/DESCRIBE),%q<write_code>))=@pemit %#=notice(RDESC,The room's description could not be written%, so it is as it was.,error); &ROOMDESC`SHOWN %q<rd_room>=%<id>
+        flags: [cmdsyntax]
+      # Before DESCRIBE is written: a description the package did not write is saved first, so nothing is lost. The first
+      # is called original, later ones kept-<id>.
+      INC`ROOM`KEEP:
+        value: |-
+          @if cand(strlen(get(%q<rd_room>/DESCRIBE)),not(u(%!/FUN`ROOM`KEPT)))={think setqm(save_text,get(%q<rd_room>/DESCRIBE),
+          keep_id,u(%!/FUN`ENTRY`NEXT),
+          keep_name,if(strlen(u(%!/FUN`ENTRY`EXACT,v(DATA`ORIGINAL))),kept-%q<keep_id>,v(DATA`ORIGINAL))); @include/args %!/INC`ENTRY`WRITE=id,%q<keep_id>,name,%q<keep_name>; @pemit %#=notice(RDESC,The room's own description is saved as '%q<keep_name>'.)}
+        flags: [cmdsyntax]
+
+      # ---- +rdesc <name>=<text>, /save, /switch, /rename, /delete ----------------------
+      # With an =, new text for a new or a saved description. /save <name> alone saves the description the room has now,
+      # code and all.
+      INC`CHANGE`SAVE:
+        value: |-
+          think setqm(save_typed,if(%q<cmd_has_equals>,%q<cmd_text>,get(%q<rd_room>/DESCRIBE)),
+          rd_id,u(%!/FUN`ENTRY`EXACT,%q<cmd_name>),
+          save_new,not(strlen(%q<rd_id>)),
+          save_shown,cor(not(%q<cmd_has_equals>),cand(strlen(%q<rd_id>),not(comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))))),
+          save_problem,u(%!/FUN`NAME`PROBLEM,%q<cmd_name>)); @assert not(strlen(%q<save_problem>))=@pemit %#=notice(RDESC,%q<save_problem>,warn); @assert cor(%q<cmd_has_equals>,not(u(%!/FUN`ROOM`KEPT)))=@pemit %#=notice(RDESC,The room shows '[u(%!/FUN`ENTRY`NAME,u(%!/FUN`ROOM`SHOWN))]'%, which is saved already.,warn); @assert strlen(%q<save_typed>)=@pemit %#=notice(RDESC,if(%q<cmd_has_equals>,A description needs some text. +rdesc/delete <name> takes one away.,This room has no description to save. +rdesc <name>=<text> saves new text.),warn); @assert lte(strlen(%q<save_typed>),u(%!/FUN`TEXT`MAX))=@pemit %#=notice(RDESC,Keep a description to [u(%!/FUN`TEXT`MAX)] characters. That one is [strlen(%q<save_typed>)].,warn); @assert cor(not(%q<save_new>),lt(words(u(%!/FUN`ENTRY`IDS)),get(%!/DATA`CONFIG`MAX-ENTRIES)))=@pemit %#=notice(RDESC,This room keeps [get(%!/DATA`CONFIG`MAX-ENTRIES)] descriptions%, the most there can be. +rdesc/delete one first.,warn); @include %!/INC`ROOM`PROTECT; think setqm(save_text,if(%q<cmd_has_equals>,decompose(%q<save_typed>),%q<save_typed>),
+          rd_name,if(%q<save_new>,%q<cmd_name>,u(%!/FUN`ENTRY`NAME,%q<rd_id>)),
+          rd_id,firstof(%q<rd_id>,u(%!/FUN`ENTRY`NEXT))); @include/args %!/INC`ENTRY`WRITE=id,%q<rd_id>,name,%q<rd_name>; @if %q<save_shown>={@include/args %!/INC`ROOM`WRITE=id,%q<rd_id>}; @pemit %#=notice(RDESC,if(%q<save_new>,Saved,Changed) '%q<rd_name>'[if(%q<save_shown>,%, which the room shows now.,. +rdesc/switch %q<rd_name> shows it.)],ok)
+        flags: [cmdsyntax]
+      # +rdesc/switch <name>, and with /noisy the room is told.
+      INC`CHANGE`SWITCH:
+        value: |-
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @assert comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))=@pemit %#=notice(RDESC,The room shows '%q<rd_name>' already.,warn); @include %!/INC`ROOM`PROTECT; @include %!/INC`ROOM`KEEP; @include/args %!/INC`ROOM`WRITE=id,%q<rd_id>; @break %q<cmd_noisy>={@remit/spoof/silent %q<rd_room>=notice(RDESC,name(%#) changes this room's description to '%q<rd_name>'.)}; @pemit %#=notice(RDESC,The room shows '%q<rd_name>' now.,ok)
+        flags: [cmdsyntax]
+      # +rdesc/rename <name>=<new name>
+      INC`CHANGE`RENAME:
+        value: |-
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_text>))=@pemit %#=notice(RDESC,+rdesc/rename <name>=<new name> renames one.,warn); @include/args %!/INC`ENTRY`NEED=name,%q<cmd_name>,whole,1; think setqm(save_problem,u(%!/FUN`NAME`PROBLEM,%q<cmd_text>),
+          rename_taken,u(%!/FUN`ENTRY`EXACT,%q<cmd_text>)); @assert not(strlen(%q<save_problem>))=@pemit %#=notice(RDESC,%q<save_problem>,warn); @assert cor(not(strlen(%q<rename_taken>)),not(comp(%q<rename_taken>,%q<rd_id>)))=@pemit %#=notice(RDESC,This room already has a description called '[u(%!/FUN`ENTRY`NAME,%q<rename_taken>)]'.,warn); &ROOMDESC`ENTRY`%q<rd_id>`NAME %q<rd_room>=%q<cmd_text>; @pemit %#=notice(RDESC,'%q<rd_name>' is now '%q<cmd_text>'.,ok)
+        flags: [cmdsyntax]
+      # +rdesc/delete <name>, the whole name. The one the room shows stays until the room shows another.
+      INC`CHANGE`DELETE:
+        value: |-
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,1; @assert comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN))=@pemit %#=notice(RDESC,The room shows '%q<rd_name>'. +rdesc/switch to another one first.,warn); @dolist/inline NAME TEXT BY AT={&ROOMDESC`ENTRY`%q<rd_id>`## %q<rd_room>}; &ROOMDESC`ENTRY`%q<rd_id> %q<rd_room>; &ROOMDESC`TOP %q<rd_room>=max(%q<rd_id>,firstof(get(%q<rd_room>/ROOMDESC`TOP),0)); @pemit %#=notice(RDESC,Deleted '%q<rd_name>'.,ok)
+        flags: [cmdsyntax]
+
+  - ref: roomdesc_help
+    type: thing
+    name: Room Descriptions Help
+    location: "{{roomdesc}}"
+    attributes:
+      HELP: |-
+        Several descriptions for one room: +rdesc.
+      HELP`RDESC: |-
+        `+rdesc` keeps more than one description for a room and changes between them. One room can then stand for several places, or change with the season or the scene. Stand in the room to use it.
+
+        - `+rdesc` lists the room's saved descriptions and marks the one it shows.
+        - `+rdesc <name>` reads one without changing the room. The start of the name is enough when only one matches.
+        - `+rdesc/switch <name>` makes the room show it. `+rdesc/noisy <name>` does the same and tells everyone in the room.
+
+        Example:
+
+        ```
+        > +rdesc/switch ballroom
+        \[RDESC\] Done: The room shows 'ballroom' now.
+        ```
+
+        Output: one line for you, and `look` shows the new description.
+
+        ## Saving
+
+        - `+rdesc <name>=<text>` saves a description. If the room already has one with that name, its text is replaced, and if the room shows it, the room changes at once.
+        - `+rdesc/save <name>` saves the description the room has now, written with `@describe` or any other way, code and all.
+        - `+rdesc/rename <name>=<new name>` renames one.
+        - `+rdesc/delete <name>` deletes one. The one the room shows can't be deleted until the room shows another.
+
+        When you switch and the room's description was written another way, such as with `@describe`, it is saved first, as `original` the first time and as `kept-<number>` after that, so nothing is lost.
+
+        What you type is evaluated as you, as `say` is. To keep `\[`, `\]` or `%%` as they are, put a `\\` before each.
+
+        Example:
+
+        ```
+        > +rdesc ballroom=Candles light a long hall of mirrors.
+        \[RDESC\] Done: Saved 'ballroom'. +rdesc/switch ballroom shows it.
+        ```
+
+        Output: one line that says what was saved.
+
+        ## Who may change them
+
+        Whoever controls the room may save, switch, rename and delete. To let others, set the room's `rdesc` lock:
+
+        - `@lock/user:rdesc here==Ann` lets Ann.
+        - `@lock/user:rdesc here==Ann|=Bo` lets Ann and Bo.
+        - `@lock/user:rdesc here=role^stagehand` lets everyone who has the role `stagehand`.
+        - `@unlock/user:rdesc here` takes it away again.
+
+        Those people can change the room's saved descriptions and nothing else about the room. Everyone in the room can read them, unless the game has turned that off.
