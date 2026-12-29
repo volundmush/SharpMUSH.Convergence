@@ -1,0 +1,34 @@
+# What +shortdesc refuses, and a room that has a @conformat of its own.
+install: [multidescer, shortdescs]
+cleanup: ["&CONFORMAT [config(ancestor_room)]"]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+unique: [line, own]
+steps:
+  - as: ann
+    run: +shortdesc
+    sees: You have no short description.
+  - as: ann
+    run: +shortdesc nothing=Text.
+    sees: You have no piece or outfit called 'nothing'.
+  - as: ann
+    run: +shortdesc/wave
+    sees: "+shortdesc has no /wave switch."
+  - as: ann
+    run: "+shortdesc [repeat(x,351)]"
+    sees: Keep a short description to 350 characters. That one is 351.
+  - as: ann
+    run: +shortdesc
+    sees: You have no short description.
+  - as: ann
+    run: "+shortdesc [ansi(r,${line})] and more"
+    sees: "${line} and more"
+  - as: bo
+    run: look
+    sees: "${line} and more"
+  - god: "@conformat [loc(${ann})]=${own}"
+  - as: bo
+    run: look
+    sees: "${own}"
+    not_sees: "${line}"

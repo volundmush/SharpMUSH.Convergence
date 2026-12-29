@@ -36,3 +36,18 @@ packages:
     package: roomdesc-config
     version: 1.0.0
     description: "Puts the room descriptions settings into +config, so staff see and change them with +config roomdesc."
+  - path: shortdescs/
+    name: "Short descriptions"
+    package: shortdescs
+    version: 1.0.0
+    description: "+shortdesc: one line about a character, shown beside their name when somebody looks at the room, and changed by the outfit they wear."
+  - path: shortdescs-help/
+    name: "Short descriptions: +help topic"
+    package: shortdescs-help
+    version: 1.0.0
+    description: "Puts the +shortdesc topic into +help: registers the short descriptions package's help with the +help librarian."
+  - path: shortdescs-config/
+    name: "Short descriptions: +config settings"
+    package: shortdescs-config
+    version: 1.0.0
+    description: "Puts the short descriptions settings into +config, so staff see and change them with +config shortdescs."

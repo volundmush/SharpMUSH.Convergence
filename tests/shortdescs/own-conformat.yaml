@@ -1,0 +1,20 @@
+# An Ancestor Room that already has a @conformat keeps it, and it can call the package's list.
+install: [multidescer]
+cleanup: ["&CONFORMAT [config(ancestor_room)]"]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+unique: [own, line]
+steps:
+  - god: "@conformat [config(ancestor_room)]=${own}"
+  - install: shortdescs
+  - as: ann
+    run: +shortdesc ${line}
+  - as: bo
+    run: look
+    sees: "${own}"
+    not_sees: "${line}"
+  - god: "@conformat [config(ancestor_room)]=${own}%r[u(${object:shortdescs/shortdescs}/ROOMLIST,%<contents>)]"
+  - as: bo
+    run: look
+    sees: ["${own}", "${ann.name}", "${line}"]

@@ -1,0 +1,42 @@
+# An outfit's short description shows while all of its pieces are worn, and comes before a piece's.
+install: [multidescer, shortdescs]
+cleanup: ["&CONFORMAT [config(ancestor_room)]"]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+unique: [suit, shirt]
+steps:
+  - as: ann
+    run: +desc/save top/shirt=A white shirt.
+    sees: shirt
+  - as: ann
+    run: +desc/save bottom/trousers=Black trousers.
+    sees: trousers
+  - as: ann
+    run: +wear trousers
+  - as: ann
+    run: +wear shirt
+  - as: ann
+    run: +desc/outfit suit
+    sees: suit
+  - as: ann
+    run: +shortdesc suit=${suit} suited.
+    sees: "${suit} suited."
+  - as: ann
+    run: +shortdesc shirt=${shirt} in white.
+    sees: "${shirt} in white."
+  - as: bo
+    run: look
+    sees: "${suit} suited."
+    not_sees: "${shirt}"
+  - as: ann
+    run: +remove trousers
+  - as: bo
+    run: look
+    sees: "${shirt} in white."
+    not_sees: "${suit}"
+  - as: ann
+    run: +desc/delete shirt
+  - as: bo
+    run: look
+    not_sees: ["${suit}", "${shirt}"]

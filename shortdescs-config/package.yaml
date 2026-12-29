@@ -1,0 +1,41 @@
+format: "1.28"
+package: shortdescs-config
+title: "Short descriptions: +config settings"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts the short descriptions settings into +config, so staff see and change them with +config shortdescs."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [desc, short, config, bridge]
+category: Characters
+bridge: true
+requires_server: ">=0.1"
+
+# A bridge: it joins two packages that do not know about each other. shortdescs declares its settings as
+# DATA`CONFIG`<NAME>, with their types and limits, and reads them whether or not +config is installed. This package
+# tells the +config registry where they are.
+depends:
+  - package: shortdescs
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: shortdescs/
+      branch: main
+  - package: plus-config
+    version: ">=1.6"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-config/
+      branch: main
+
+contributes:
+  - slot: plus-config/systems
+    object: config_registration
+    attribute: SYSTEM`SHORTDESCS
+
+objects:
+  - ref: config_registration
+    target: "{{plus-config/registry}}"
+    attributes:
+      SYSTEM`SHORTDESCS: |-
+        {{shortdescs/shortdescs}}
