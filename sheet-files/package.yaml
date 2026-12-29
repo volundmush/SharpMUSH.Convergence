@@ -235,12 +235,12 @@ objects:
         flags: [funsyntax]
       INC`SHOW`SHEET:
         value: |-
-          @pemit %#=card(iter(%q<sheet_kinds>,u(%!/FUN`SHEET`KIND,%i0),%b,%r%r),name(%q<sheet_player>) · sheet,tone(muted,+list [name(%q<sheet_player>)] shows what they say))
+          @pemit %#=card(iter(%q<sheet_kinds>,u(%!/FUN`SHEET`KIND,%i0),%b,%r),name(%q<sheet_player>) · sheet,tone(muted,+list [name(%q<sheet_player>)] shows what they say))
         flags: [cmdsyntax]
-      # %0 a command word: its files, as many side by side as fit, each name a link that reads it.
+      # %0 a command word: its title, then its files in columns, each name a link that reads it.
       FUN`SHEET`KIND:
         value: |-
-          ldatatable(%{"sets":2%,"rule":""%,"delim":"%*<^>"%},tone(strong,u({{info/info}}/API`TITLE,%0)),iter(u({{info/info}}/API`FILES,%0,%q<sheet_player>),u(%!/FUN`SHEET`FILE,%i0,%0),%b,%r),%r)
+          rule(u({{info/info}}/API`TITLE,%0))%r[grid(iter(u({{info/info}}/API`FILES,%0,%q<sheet_player>),u(%!/FUN`SHEET`FILE,%i0,%0),%b,%*<^>),%*<^>)]
         flags: [funsyntax]
       # %0 a file, %1 a command word.
       FUN`SHEET`FILE:
@@ -249,7 +249,7 @@ objects:
         flags: [funsyntax]
       INC`SHOW`LIST:
         value: |-
-          @dolist/inline %q<sheet_kinds>={@pemit %#=card(iter(u({{info/info}}/API`FILES,##,%q<sheet_player>),u(%!/FUN`LIST`FILE,%i0,##),%b,%r%r),name(%q<sheet_player>) · [u({{info/info}}/API`TITLE,##)])}
+          @dolist/inline %q<sheet_kinds>={@pemit %#=card(iter(u({{info/info}}/API`FILES,##,%q<sheet_player>),u(%!/FUN`LIST`FILE,%i0,##),%b,%r),name(%q<sheet_player>) · [u({{info/info}}/API`TITLE,##)])}
         flags: [cmdsyntax]
       # %0 a file, %1 a command word: its name, then its summary, or its text when it has none or /full was typed.
       FUN`LIST`FILE:
