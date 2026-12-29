@@ -11,7 +11,7 @@ Packages for Convergence MUSH on [SharpMUSH](https://github.com/SharpMUSH/SharpM
 <tr>
 <td align="center" valign="top" width="33%"><a href="grand-convergence/"><img src="grand-convergence/shots/levels.webp" alt="Grand Convergence" width="100%" /><br><img src="grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-grand-convergence/"><img src="tiles-grand-convergence/shots/first-shell.webp" alt="Grand Convergence Tiles" width="100%" /><br><img src="tiles-grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="theme-convergence/"><img src="theme-convergence/shots/cover.webp" alt="Convergence" width="100%" /><br><img src="theme-convergence/logo.svg" alt="" width="24" /> <b>Convergence</b></a></td>
+<td align="center" valign="top" width="33%"><a href="theme-umiwa/"><img src="theme-umiwa/shots/home.webp" alt="Umiwa" width="100%" /><br><img src="theme-umiwa/logo.svg" alt="" width="24" /> <b>Umiwa</b></a></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="theme-convergence/"><img src="theme-convergence/shots/cover.webp" alt="Convergence" width="100%" /><br><img src="theme-convergence/logo.svg" alt="" width="24" /> <b>Convergence</b></a></td>
@@ -46,7 +46,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.0.0 | Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo. |
+| <img src="theme-umiwa/logo.svg" alt="" width="20" /> [Umiwa](theme-umiwa/)<br><sub>`theme-umiwa` · theme</sub> | 1.0.0 | Two portal themes for Umiwa, Convergence MUSH's virtual idol singer. Umiwa is a light theme in peach, plum and knitted sage green. Umiwa Live is a dark theme where a concert plays behind the page, with stage lights and an audience waving light sticks. |
 | <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.0.0 | Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo. |
 <!-- packages-table:end -->
 

@@ -11,11 +11,11 @@ packages:
     package: grand-convergence
     version: 1.0.0
     description: "The layered world of Convergence MUSH as one hex map to walk: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. The game's own rooms stand on it with their own names, descriptions and exits, and each level has its own tile set."
-  - path: theme-convergence/
-    name: Convergence
-    package: theme-convergence
+  - path: theme-umiwa/
+    name: Umiwa
+    package: theme-umiwa
     version: 1.0.0
-    description: "Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo."
+    description: "Two portal themes for Umiwa, Convergence MUSH's virtual idol singer. Umiwa is a light theme in peach, plum and knitted sage green. Umiwa Live is a dark theme where a concert plays behind the page, with stage lights and an audience waving light sticks."
   - path: theme-convergence/
     name: Convergence
     package: theme-convergence
