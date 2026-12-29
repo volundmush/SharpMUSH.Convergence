@@ -91,3 +91,23 @@ packages:
     package: ic-calls-config
     version: 1.0.0
     description: "Puts the settings for calls into +config, so staff change them with +config calls."
+  - path: dice-and-beep/
+    name: "Dice, coins and beeps"
+    package: dice-and-beep
+    version: 1.0.0
+    description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person."
+  - path: dice-and-beep-help/
+    name: "Dice, coins and beeps: +help topics"
+    package: dice-and-beep-help
+    version: 1.0.0
+    description: "Puts the +dice, +flip and +beep topics into +help."
+  - path: zone-building/
+    name: "Building in a zone"
+    package: zone-building
+    version: 1.0.0
+    description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner."
+  - path: zone-building-help/
+    name: "Building in a zone: +help topics"
+    package: zone-building-help
+    version: 1.0.0
+    description: "Puts the +zdig and +zopen topics into +help."

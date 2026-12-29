@@ -1,0 +1,162 @@
+format: "1.28"
+package: dice-and-beep
+title: "Dice, coins and beeps"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for somebody who isn't looking at the game."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [dice, coin, beep]
+category: Roleplay
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+# Kept on a character who typed +beep/off. The root is wizard-only, so only the command writes it.
+attributes:
+  BEEP:
+    flags: [wizard, no_command]
+    retroactive: true
+
+commands:
+  - name: "+dice"
+    object: dice
+    attribute: CMD`DICE
+  - name: "+flip"
+    object: dice
+    attribute: CMD`FLIP
+  - name: "+beep"
+    object: dice
+    attribute: CMD`BEEP
+
+objects:
+  # The command object, in the master room. It needs staff reach because it writes BEEP on characters and speaks in the
+  # rooms they are in.
+  #
+  # BEEP`OFF is 1 on a character who takes no beeps.
+  # Trees: CMD` the hooked commands, INC`BEEP` the switches, FUN` the lines and reads, DATA` what a coin can do.
+  - ref: dice
+    type: thing
+    name: Dice, Coins and Beeps
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      # One flip in 100 gives one of these at random. A line follows the player's name and "flips a coin".
+      DATA`ODD: |-
+        What a coin does on one flip in 100, a line to an attribute. Add, change or clear them.
+      DATA`ODD`1: |-
+        and it stops on its edge, between two floorboards.
+      DATA`ODD`2: |-
+        and a passing bird takes it.
+      DATA`ODD`3: |-
+        and it rolls out of sight. Nobody saw which way it fell.
+      DATA`ODD`4: |-
+        and finds it has tails on both sides.
+      DATA`ODD`5: |-
+        and drops it down a drain.
+      DATA`ODD`6: |-
+        and two coins land. One is heads, one is tails.
+
+      # ---- the commands ---------------------------------------------------------------
+      CMD`DICE:
+        value: |-
+          $(?is)^\+dice(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(DICE,+dice has no switches.,warn); think setq(dice_formula,trim(%2)); @assert strlen(%q<dice_formula>)=@pemit %#=notice(DICE,Say what to roll%, such as +dice 3d6.,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(DICE,You cannot roll while gagged.,error); think setq(dice_roll,roll(%q<dice_formula>,,record)); @assert not(strmatch(%q<dice_roll>,#-*))=@pemit %#=notice(DICE,%q<dice_formula> is not a roll. Try +dice 3d6 or +dice 1d20+5.,warn); @remit/spoof/silent %L=notice(DICE,u(%!/FUN`DICE`LINE,%q<dice_formula>,%q<dice_roll>))
+        flags: [regexp, cmdsyntax]
+      CMD`FLIP:
+        value: |-
+          $(?is)^\+flip\s*$:@assert not(hasflag(%#,GAGGED))=@pemit %#=notice(FLIP,You cannot flip a coin while gagged.,error); @remit/spoof/silent %L=notice(FLIP,u(%!/FUN`FLIP`LINE))
+        flags: [regexp, cmdsyntax]
+      CMD`BEEP:
+        value: |-
+          $(?is)^\+beep(/\S*)?(?\: +(.*))?$:think setqm(beep_switch,lcstr(after(%1,/)),beep_name,trim(%2)); @assert match(|on|off,%q<beep_switch>,|)=@pemit %#=notice(BEEP,+beep has no /%q<beep_switch> switch. Its switches are /on and /off.,warn); @include %!/INC`BEEP`[firstof(ucstr(%q<beep_switch>),SEND)]
+        flags: [regexp, cmdsyntax]
+
+      # ---- +beep ------------------------------------------------------------------------
+      INC`BEEP`SEND:
+        value: |-
+          @assert strlen(%q<beep_name>)=@pemit %#=notice(BEEP,Say who to beep%, such as +beep Ann.,warn); @assert isdbref(setr(beep_who,pmatch(%q<beep_name>)))=@pemit %#=notice(BEEP,There is no character called %q<beep_name>.,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(BEEP,You cannot beep anybody while gagged.,error); @assert member(lwhoid(%#),objid(%q<beep_who>))=@pemit %#=notice(BEEP,[name(%q<beep_who>)] is not connected.,warn); @assert u(%!/FUN`BEEP`TAKES,%q<beep_who>)=@pemit %#=notice(BEEP,[name(%q<beep_who>)] is not taking beeps from you.,warn); @pemit %q<beep_who>=[notice(BEEP,[name(%#)] wants your attention.)][beep()]; @if not(strmatch(%q<beep_who>,%#))={@pemit %#=notice(BEEP,You beep [name(%q<beep_who>)].)}
+        flags: [cmdsyntax]
+      INC`BEEP`OFF:
+        value: |-
+          &BEEP`OFF %#=1; @pemit %#=notice(BEEP,Nobody can beep you now. +beep/on allows it again.)
+        flags: [cmdsyntax]
+      INC`BEEP`ON:
+        value: |-
+          &BEEP`OFF %#; @pemit %#=notice(BEEP,People can beep you now.)
+        flags: [cmdsyntax]
+      # %0 a character: 1 when they take beeps from the caller. HAVEN and a page lock keep beeps out as they do pages.
+      FUN`BEEP`TAKES:
+        value: |-
+          cand(not(get(%0/BEEP`OFF)),not(hasflag(%0,HAVEN)),elock(%0/page,%#))
+        flags: [funsyntax]
+
+      # ---- lines ------------------------------------------------------------------------
+      # %0 the formula, %1 the roll as roll() records it. A roll whose dice take more than 400 characters gives its total.
+      FUN`DICE`LINE:
+        value: |-
+          [name(%#)] rolls [if(lte(strlen(json_query(%1,extract,$.text)),400),json_query(%1,extract,$.text),%0 = [json_query(%1,extract,$.total)])] [tone(muted,%(roll [json_query(%1,extract,$.id)]%))]
+        flags: [funsyntax]
+      FUN`FLIP`LINE:
+        value: |-
+          [name(%#)] flips a coin[if(cand(words(lattr(%!/DATA`ODD`*)),not(rand(100))),%b[get(%!/[pickrand(lattr(%!/DATA`ODD`*))])],: [tone(strong,if(rand(2),heads,tails))])]
+        flags: [funsyntax]
+
+  # The topics, in the format +help reads. dice-and-beep-help registers them.
+  - ref: dice_help
+    type: thing
+    name: Dice, Coins and Beeps Help
+    location: "{{dice}}"
+    attributes:
+      HELP: |-
+        Dice, coins and getting somebody's attention: +dice, +flip and +beep.
+      SEE`DICE: |-
+        flip
+      HELP`DICE: |-
+        `+dice <roll>` rolls dice. Everyone in the room sees the result.
+
+        - `+dice 3d6` rolls three six-sided dice and adds them up.
+        - `+dice 1d20+5` adds 5 to the roll.
+        - `+dice 4d6kh3` keeps the highest three of four dice.
+
+        Example:
+
+        ```
+        > +dice 3d6
+        %[DICE%] Ann rolls 3d6%[4, 2, 5%] = 11 \(roll 57\)
+        ```
+
+        Output: each die, the total, and the roll's number.
+
+        The game keeps every roll under its number. `think rollinfo\(57\)` shows roll 57 again, so anyone can check who rolled what.
+
+        `help roll dice` and `help roll modifiers` list everything a roll can have in it.
+      SEE`FLIP: |-
+        dice
+      HELP`FLIP: |-
+        `+flip` flips a coin. Everyone in the room sees if it is heads or tails.
+
+        Example:
+
+        ```
+        > +flip
+        %[FLIP%] Ann flips a coin: heads
+        ```
+
+        Output: the coin came up heads.
+
+        About one flip in 100, something else happens to the coin. Flip it again.
+      HELP`BEEP: |-
+        `+beep <name>` sounds a bell for one person, wherever they are, and tells them who wants their attention. Use it when somebody has stopped answering, and not over and over.
+
+        Example:
+
+        ```
+        > +beep Ann
+        %[BEEP%] You beep Ann.
+        ```
+
+        Output: Ann sees that you want their attention, and Ann's client makes a sound if it plays bells.
+
+        - `+beep/off` stops everybody from beeping you.
+        - `+beep/on` lets people beep you again.
+
+        If you are set `HAVEN`, or your page lock keeps somebody out, they can't beep you either.
