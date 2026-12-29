@@ -1,7 +1,7 @@
 format: "1.34"
 package: grand-convergence
 title: "Grand Convergence"
-version: 2.1.0
+version: 2.1.1
 authors: [SharpMUSH]
 description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
@@ -1265,21 +1265,46 @@ objects:
       # Where the game's rooms stand: <x>,<y>,<level>=<name of the room>, with | between.
       ROOMS: |-
         66,29,0=Istamnir - Midnight Sun|76,21,0=Istamnir - Primary Power Siphon Complex|55,32,0=Istamnir - High-Energy Research Centre|53,39,0=Istamnir - Fractal Exploration Foundation|98,55,1=Drasin Spire|66,29,1=Delerath Spire|100,-2,1=The Skorch - Oasis|16,83,1=Apiaxtlan - Thousand Tears Lake|21,94,1=Apiaxtlan - City-Hive Entrance|21,90,1=Apiaxtlan - The Plaza|20,86,1=Apiaxtlan - Shore|31,85,1=Apiaxtlan - General Corrections|31,78,1=Apiaxtlan - Water Treatment And Pipeworks|70,30,1=Delerath - Forgeworks|55,38,1=Delerath - The Chemworks|76,20,1=Grid Occupation Zone|55,28,1=Delerath - Sheffield|67,38,1=Delerath - Craftsman's Terrace|101,53,1=Charnel - The Nameless City|89,59,1=Charnel - Neutral Ground|98,46,1=Charnel - The Hellpit|107,45,1=Charnel - Four Winds|110,-12,1=The Skorch - Godgraves|105,-4,1=The Skorch - Shifting Sands|107,2,1=The Skorch - Great Sandy Waste|115,-1,1=The Skorch - The Chorus|92,-9,1=The Skorch - Blank Memorial|69,31,1=Steelsilk Enterprises|66,29,2=Bin Agal Spire|18,81,2=Everendel Spire|98,55,2=Drasin - Grand Market Initiative HQ|100,-2,2=The Desolation - Visitor's Center|64,31,2=Bin Agal - Upper District|65,21,2=Bin Agal - Council Building|75,17,2=Bin Agal - Grand Stage|56,33,2=Bin Agal - Central Precinct|67,42,2=Anos - Old Town|67,49,2=Anos - Defunct Spire|67,46,2=Anos - Temple Circle|59,46,2=The Lantern Stage|58,51,2=Anos - The Oubliette|77,42,2=Anos - Grand Courthouse|75,37,2=Anos - Gallows Row|21,80,2=Everendel - The Roads Of Recovery|30,75,2=Everendel - Academy Of Domestic Arts|98,62,2=Drasin - Grand Bazaar|107,58,2=Drasin - The Golden Road|90,67,2=Drasin - Interplanetary Ballroom|109,-5,2=The Desolation - Broken Highway|108,-13,2=The Desolation - The Withering|118,-7,2=The Desolation - Cerise|92,6,2=The Desolation - Backrooms|63,32,2=The Duchess' Arms|62,30,2=Vale's Cafe|60,33,2=Wildrose Lodge|100,-2,3=Lost Spire|13,89,3=Aurborea - Laketown|31,76,3=Aurborea - The Hotline|40,71,3=Aurborea - The Snarl|101,53,3=Drakkenweald - Enhasa|97,71,3=Drakkenweald - The Mint|81,55,3=Drakkenweald - Nomanisan Island|110,41,3=Drakkenweald - Gapspace Observatory|86,2,3=The Quiet - Aithreachas|97,0,3=The Quiet - Red Marsh|107,-15,3=The Quiet - Grendith Cross|91,-4,3=MEDJAI Base|66,29,4=The Spireways|106,61,4=Grand Convergence - Space|119,59,4=Vados' Garden
-      # %0 a name: the one room called that, or nothing when no room or more than one is.
       ROOMS`FIND: |-
-        [setq(gc_found,matchall(%q<gc_names>,%0,|))][if(eq(words(%q<gc_found>),1),elements(%q<gc_refs>,%q<gc_found>))]
-      # Puts each room on its place, and tells you which it could not. Run it again for rooms made or renamed later: @trigger/inline <map>/ROOMS`PLACE
+        @@(The one room with a name, or nothing when no room or more than one has it.
+           %0 the name
+           %q<gc_names> the names of the game's rooms, with | between them
+           %q<gc_refs> the rooms themselves, in the same order
+        )[setq(gc_found,matchall(%q<gc_names>,%0,|))][
+        if(eq(words(%q<gc_found>),1),elements(%q<gc_refs>,%q<gc_found>))]
       ROOMS`PLACE:
         value: |-
-          think setqm(gc_missing,,gc_refs,squish(iter(lsearch(all,type,room),if(strmatch(worldplace(%i0,permanent),0),,num(%i0))))); think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|)); @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##; @pemit %#=if(strlen(%q<gc_missing>),notice(MAP,These are not on the map%, because no room or more than one has the name: [edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),notice(MAP,Every room of the game is on the map.,ok))
+          @@ Puts each room on its place, and tells you which it could not. Run it again for rooms made or
+             renamed later: @trigger/inline <map>/ROOMS`PLACE;
+          @@ A room that is on a map, but was not placed there to stay, is left out.;
+          think setqm(
+            gc_missing,,
+            gc_refs,squish(iter(lsearch(all,type,room),if(strmatch(worldplace(%i0,permanent),0),,num(%i0)))));
+          think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|));
+          @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##;
+          @pemit %#=if(strlen(%q<gc_missing>),
+              notice(MAP,These are not on the map%, because no room or more than one has the name: [
+              edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),
+              notice(MAP,Every room of the game is on the map.,ok))
         flags: [cmdsyntax]
-      # %0 one entry of ROOMS. The map becomes the room's first zone, and the zones it was in follow.
       ROOMS`PUT:
         value: |-
-          think setqm(gc_at,first(%0,=),gc_room,u(me/ROOMS`FIND,rest(%0,=))); think setq(gc_zones,lzone(%q<gc_room>)); @if strlen(%q<gc_room>)={@world/room me/%q<gc_at>=%q<gc_room>; @dolist/inline remove(%q<gc_zones>,num(me))=@chzone/add/preserve %q<gc_room>=##},{think setq(gc_missing,trim(%q<gc_missing>|[rest(%0,=)],|))}
+          @@ Puts one room on its place. The map becomes the room's first zone, and the zones it was in
+             follow.
+             %0 one entry of ROOMS, <x>,<y>,<level>=<name of the room>
+             %q<gc_missing> the names no room could be found for, with | between them;
+          think setqm(gc_at,first(%0,=),gc_room,u(me/ROOMS`FIND,rest(%0,=)));
+          think setq(gc_zones,lzone(%q<gc_room>));
+          @if strlen(%q<gc_room>)={
+            @world/room me/%q<gc_at>=%q<gc_room>;
+            @dolist/inline remove(%q<gc_zones>,num(me))=@chzone/add/preserve %q<gc_room>=##},{
+            think setq(gc_missing,trim(%q<gc_missing>|[rest(%0,=)],|))}
         flags: [cmdsyntax]
-      # Once, after the install. An update leaves the land alone, because a game may have painted over it.
       AINSTALL:
         value: |-
-          @world/create me=hex; @dolist/inline lnum(0,4)=@world/paint/rows me/0,100,##=v(LAND`##); @include me/ROOMS`PLACE
+          @@ Runs once, after the install: makes the map, paints its five levels and places the rooms. An
+             update leaves the land alone, because a game may have painted over it.;
+          @world/create me=hex;
+          @dolist/inline lnum(0,4)=@world/paint/rows me/0,100,##=v(LAND`##);
+          @include me/ROOMS`PLACE
         flags: [cmdsyntax]

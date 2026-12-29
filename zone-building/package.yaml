@@ -1,7 +1,7 @@
 format: "1.28"
 package: zone-building
 title: "Building in a zone"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "+zdig digs a room and +zopen opens an exit, and both put what they make in the zone you are building in and give it to that zone's owner. +region lists the zones people build in, one inside another, and says who may build in each."
 license: MIT
@@ -35,145 +35,385 @@ objects:
     location: "{{$master_room}}"
     privilege: admin
     attributes:
-      # +zdig <name>[=<exit to>[,<exit back>]]
       CMD`ZDIG:
         value: |-
-          $(?is)^\+zdig(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(BUILD,+zdig has no switches.,warn); think setqm(build_name,trim(before(%2,=)),build_to,trim(before(after(%2,=),%,)),build_back,trim(after(after(%2,=),%,))); @assert strlen(%q<build_name>)=@pemit %#=notice(BUILD,Name the room%, such as +zdig Kitchen=North%;n%,South%;s,warn); @include %!/INC`BUILD`MAY; think setq(build_room,objeval(%#,dig(%q<build_name>))); @assert isdbref(%q<build_room>)=@pemit %#=notice(BUILD,The room was not made.,error); think setq(build_out,if(strlen(%q<build_to>),objeval(%#,open(%q<build_to>,%q<build_room>,%q<build_here>)))); think setq(build_in,if(strlen(%q<build_back>),objeval(%#,open(%q<build_back>,%q<build_here>,%q<build_room>)))); think setq(build_made,squish(iter(%q<build_room> %q<build_out> %q<build_in>,if(isdbref(%i0),%i0)))); @include %!/INC`BUILD`HANDOVER
+          $(?is)^\+zdig(/\S*)?(?\: +(.*))?$:
+          @@ +zdig <name>=<exit to>,<exit back>: digs a room and puts it in the zone of the room the player is
+             in. Both exits may be left out.
+             %1 the switch, which +zdig does not have
+             %2 the rest
+             %q<build_name> the room's name
+             %q<build_to> the exit to it
+             %q<build_back> the exit back;
+          @include %!/INC`ZDIG`READ;
+          @include %!/INC`BUILD`MAY;
+          @include %!/INC`ZDIG`MAKE;
+          @include %!/INC`BUILD`HANDOVER
         flags: [regexp, cmdsyntax]
-      # +zopen <name>=<destination>
+      INC`ZDIG`READ:
+        value: |-
+          @@ Reads what was typed. Stops without a name for the room.
+             %1 the switch
+             %2 the rest;
+          @assert not(strlen(%1))=@pemit %#=notice(BUILD,+zdig has no switches.,warn);
+          think setqm(
+            build_name,trim(before(%2,=)),
+            build_to,trim(before(after(%2,=),%,)),
+            build_back,trim(after(after(%2,=),%,)));
+          @assert strlen(%q<build_name>)=
+            @pemit %#=notice(BUILD,Name the room%, such as +zdig Kitchen=North%;n%,South%;s,warn)
+        flags: [cmdsyntax]
+      INC`ZDIG`MAKE:
+        value: |-
+          @@ Digs the room and opens its exits as the player, with the player's own rights and quota. Puts
+             what was made in %q<build_made>.;
+          think setq(build_room,objeval(%#,dig(%q<build_name>)));
+          @assert isdbref(%q<build_room>)=@pemit %#=notice(BUILD,The room was not made.,error);
+          think setq(build_out,if(strlen(%q<build_to>),
+              objeval(%#,open(%q<build_to>,%q<build_room>,%q<build_here>))));
+          think setq(build_in,if(strlen(%q<build_back>),
+              objeval(%#,open(%q<build_back>,%q<build_here>,%q<build_room>))));
+          think setq(build_made,squish(iter(%q<build_room> %q<build_out> %q<build_in>,if(isdbref(%i0),%i0))))
+        flags: [cmdsyntax]
       CMD`ZOPEN:
         value: |-
-          $(?is)^\+zopen(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(BUILD,+zopen has no switches.,warn); think setqm(build_name,trim(before(%2,=)),build_to,trim(after(%2,=))); @assert cand(strlen(%q<build_name>),strlen(%q<build_to>))=@pemit %#=notice(BUILD,Name the exit and the room it leads to%, such as +zopen North%;n=#123,warn); @include %!/INC`BUILD`MAY; think setq(build_dest,locate(%#,%q<build_to>,*)); @assert hastype(%q<build_dest>,ROOM)=@pemit %#=notice(BUILD,There is no room called %q<build_to> here. Give its number%, such as #123.,warn); think setq(build_made,objeval(%#,open(%q<build_name>,%q<build_dest>,%q<build_here>))); @assert isdbref(%q<build_made>)=@pemit %#=notice(BUILD,The exit was not made.,error); @include %!/INC`BUILD`HANDOVER
+          $(?is)^\+zopen(/\S*)?(?\: +(.*))?$:
+          @@ +zopen <name>=<destination>: opens an exit from here and puts it in the zone of the room the
+             player is in.
+             %1 the switch, which +zopen does not have
+             %2 the rest
+             %q<build_name> the exit's name
+             %q<build_to> the room it leads to, as typed;
+          @include %!/INC`ZOPEN`READ;
+          @include %!/INC`BUILD`MAY;
+          @include %!/INC`ZOPEN`MAKE;
+          @include %!/INC`BUILD`HANDOVER
         flags: [regexp, cmdsyntax]
+      INC`ZOPEN`READ:
+        value: |-
+          @@ Reads what was typed. Stops without an exit name or a destination.
+             %1 the switch
+             %2 the rest;
+          @assert not(strlen(%1))=@pemit %#=notice(BUILD,+zopen has no switches.,warn);
+          think setqm(build_name,trim(before(%2,=)),build_to,trim(after(%2,=)));
+          @assert cand(strlen(%q<build_name>),strlen(%q<build_to>))=
+            @pemit %#=notice(BUILD,Name the exit and the room it leads to%, such as +zopen North%;n=#123,warn)
+        flags: [cmdsyntax]
+      INC`ZOPEN`MAKE:
+        value: |-
+          @@ Finds the destination and opens the exit as the player, with the player's own rights and quota.
+             Puts the exit in %q<build_made>.;
+          think setq(build_dest,locate(%#,%q<build_to>,*));
+          @assert hastype(%q<build_dest>,ROOM)=
+            @pemit %#=notice(BUILD,There is no room called %q<build_to> here. Give its number%, such as #123.,warn);
+          think setq(build_made,objeval(%#,open(%q<build_name>,%q<build_dest>,%q<build_here>)));
+          @assert isdbref(%q<build_made>)=@pemit %#=notice(BUILD,The exit was not made.,error)
+        flags: [cmdsyntax]
 
-      # Sets build_here and build_zone. objeval() runs as the player only when this object controls them, which it does
-      # not for God.
       INC`BUILD`MAY:
         value: |-
-          @assert controls(%!,%#)=@pemit %#=notice(BUILD,Use @dig and @open with this character.,warn); think setq(build_here,loc(%#)); @assert hastype(%q<build_here>,ROOM)=@pemit %#=notice(BUILD,Stand in a room to build from it.,warn); think setq(build_zone,u(%!/FUN`ZONE,%q<build_here>))
+          @@ Stops unless the player can build from where they stand. Puts the room they stand in into
+             %q<build_here>, and the zone that takes what they build in %q<build_zone>, or nothing when no
+             zone does.;
+          @@ objeval runs as the player only when this object controls them, which it does not for God.;
+          @assert controls(%!,%#)=@pemit %#=notice(BUILD,Use @dig and @open with this character.,warn);
+          think setq(build_here,loc(%#));
+          @assert hastype(%q<build_here>,ROOM)=@pemit %#=notice(BUILD,Stand in a room to build from it.,warn);
+          think setq(build_zone,u(%!/FUN`ZONE,%q<build_here>))
         flags: [cmdsyntax]
-      # Puts %q<build_made> in the zone, gives it to the zone's owner and tells the player. An exit the player could not
-      # link stays theirs, so they can still link or destroy it.
       INC`BUILD`HANDOVER:
         value: |-
-          think setq(build_loose,squish(iter(%q<build_made>,if(cand(hastype(%i0,EXIT),not(isdbref(loc(%i0)))),%i0)))); think setq(build_done,setdiff(%q<build_made>,%q<build_loose>)); @if strlen(%q<build_zone>)={@dolist/inline %q<build_done>={@chzone ##=%q<build_zone>; @chown/preserve ##=[owner(%q<build_zone>)]}}; @if strlen(%q<build_done>)={@pemit %#=notice(BUILD,u(%!/FUN`REPORT))}; @if strlen(%q<build_loose>)={@pemit %#=notice(BUILD,The exit [u(%!/FUN`NAMED,%q<build_loose>)] leads nowhere yet and is yours. Link it with @link or remove it with @destroy.,warn)}
+          @@ Puts what was made in the zone, gives it to the zone's owner and tells the player.
+             %q<build_made> the rooms and exits made
+             %q<build_zone> the zone, or nothing;
+          @@ An exit that leads nowhere stays the player's, so they can still link or destroy it.;
+          think setq(build_loose,squish(iter(%q<build_made>,
+              if(cand(hastype(%i0,EXIT),not(isdbref(loc(%i0)))),%i0))));
+          think setq(build_done,setdiff(%q<build_made>,%q<build_loose>));
+          @if strlen(%q<build_zone>)={
+            @dolist/inline %q<build_done>={
+              @chzone ##=%q<build_zone>;
+              @chown/preserve ##=[owner(%q<build_zone>)]}};
+          @if strlen(%q<build_done>)={@pemit %#=notice(BUILD,u(%!/FUN`REPORT))};
+          @if strlen(%q<build_loose>)={
+            @pemit %#=notice(BUILD,The exit [u(%!/FUN`NAMED,%q<build_loose>)] leads nowhere yet and is yours. Link it with @link or remove it with @destroy.,warn)}
         flags: [cmdsyntax]
-      # %0 a room: the first of its zones that is a region %# may put things in, else its first zone when they may put
-      # things in that. A room on a map is in the map's zone first and in its region after it. As @chzone decides, they
-      # may when they control the zone or pass its Chzone lock. A zone without that lock takes nothing from other people.
       FUN`ZONE:
         value: |-
-          strfirstof(first(squish(iter(lzone(%0),if(cand(u(%!/FUN`REGION`IS,%i0),u(%!/FUN`MAY,%i0)),%i0)))),if(isdbref(zone(%0)),if(u(%!/FUN`MAY,zone(%0)),zone(%0))))
+          @@(The zone that takes what the player builds in a room, or nothing. It is the first region among
+             the room's zones the player may build in, else the room's first zone when they may build in that.
+             A room on a map is in the map's zone first and in its region after it.
+             %0 the room)[
+          strfirstof(first(squish(iter(lzone(%0),if(cand(u(%!/FUN`REGION`IS,%i0),u(%!/FUN`MAY,%i0)),%i0)))),
+            if(isdbref(zone(%0)),if(u(%!/FUN`MAY,zone(%0)),zone(%0))))]
         flags: [funsyntax]
-      # %0 a zone: 1 when %# controls it or passes its Chzone lock.
       FUN`MAY:
         value: |-
-          cor(controls(%#,%0),cand(member(llocks(%0),Chzone),elock(%0/Chzone,%#)))
+          @@(1 when the player may put things in a zone: they control it or pass its Chzone lock, as @chzone
+             decides. A zone without that lock takes nothing from other people.
+             %0 the zone)[
+          cor(controls(%#,%0),cand(member(llocks(%0),Chzone),elock(%0/Chzone,%#)))]
         flags: [funsyntax]
       FUN`REPORT:
         value: |-
-          if(strlen(%q<build_zone>),Put [u(%!/FUN`NAMED,%q<build_done>)] in the zone [name(%q<build_zone>)]. The owner is now [name(owner(%q<build_zone>))].,[u(%!/FUN`NAMED,%q<build_done>)] [if(gt(words(%q<build_done>),1),are,is)] yours%, in no zone.)
+          @@(What +zdig and +zopen say after building.
+             %q<build_done> the rooms and exits made
+             %q<build_zone> the zone they are in, or nothing)[
+          if(strlen(%q<build_zone>),
+            Put [u(%!/FUN`NAMED,%q<build_done>)] in the zone [name(%q<build_zone>)]. The owner is now [
+            name(owner(%q<build_zone>))].,
+            [u(%!/FUN`NAMED,%q<build_done>)] [if(gt(words(%q<build_done>),1),are,is)] yours%, in no zone.)]
         flags: [funsyntax]
-      # %0 rooms and exits: their names in a sentence.
       FUN`NAMED:
         value: |-
-          itemize(iter(%0,name(%i0),%b,|),|)
+          @@(The names of rooms and exits as a sentence reads them.
+             %0 the rooms and exits)[
+          itemize(iter(%0,name(%i0),%b,|),|)]
         flags: [funsyntax]
 
       # ---- +region: the zones people build in ------------------------------------------
-      # A region is a thing with a REGION attribute only staff can set. One that is inside another region, or in a room
-      # of its zone, belongs to that region. Who may build in it is its Chzone lock.
-      #
-      # Registers: region_all the regions %# may see, region_switch, region_left and region_right what was typed,
-      # region_ref the region named.
       CMD`REGION:
         value: |-
-          $(?is)^\+regions?(/\S*)?(?\: +(.*))?$:think setqm(region_typed,lcstr(after(%1,/)),region_switch,u(%!/FUN`REGION`SWITCH,%q<region_typed>),region_left,trim(before(%2,=)),region_right,trim(after(%2,=)),region_all,u(%!/FUN`REGION`SEEN)); @assert strlen(%q<region_switch>)=@pemit %#=notice(REGION,+region has no /%q<region_typed> switch. Use /list%, /create%, /rename%, /delete%, /grant or /revoke.,warn); @include %!/INC`REGION`%q<region_switch>
+          $(?is)^\+regions?(/\S*)?(?\: +(.*))?$:
+          @@ +region and its switches. Runs INC`REGION`<SWITCH>. A region is a thing with a REGION attribute
+             only staff can set. One that is inside another region, or in a room of its zone, belongs to that
+             region. Its Chzone lock says who may build in it.
+             %1 the switch
+             %2 the rest, <region>=<value>
+             %q<region_left> what is before the =
+             %q<region_right> what is after it
+             %q<region_all> the regions the player may see;
+          think setqm(
+            region_typed,lcstr(after(%1,/)),
+            region_switch,u(%!/FUN`REGION`SWITCH,%q<region_typed>),
+            region_left,trim(before(%2,=)),
+            region_right,trim(after(%2,=)),
+            region_all,u(%!/FUN`REGION`SEEN));
+          @assert strlen(%q<region_switch>)=
+            @pemit %#=notice(REGION,+region has no /%q<region_typed> switch. Use /list%, /create%, /rename%, /delete%, /grant or /revoke.,warn);
+          @include %!/INC`REGION`%q<region_switch>
         flags: [regexp, cmdsyntax]
-      # %0 a switch as typed: the routine it names, in full or by the start only it has.
       FUN`REGION`SWITCH:
         value: |-
-          if(not(strlen(%0)),LIST,if(cand(regmatch(%0,^%[a-z%]+$),eq(words(setr(region_near,graball(LIST CREATE RENAME DELETE GRANT REVOKE,%0*))),1)),%q<region_near>))
+          @@(The full name of a switch of +region. The start of a switch is enough while it can mean only one.
+             Empty when no switch starts so, and LIST when none was typed.
+             %0 the switch as typed)[
+          if(not(strlen(%0)),
+            LIST,
+            if(cand(regmatch(%0,^%[a-z%]+$),
+                eq(words(setr(region_near,graball(LIST CREATE RENAME DELETE GRANT REVOKE,%0*))),1)),
+              %q<region_near>))]
         flags: [funsyntax]
       FUN`REGION`IS:
         value: |-
-          cand(isdbref(%0),hasattr(%0,REGION),hasflag(%0/REGION,wizard))
+          @@(1 when an object is a region: it has a REGION attribute that only staff can set.
+             %0 the object)[
+          cand(isdbref(%0),hasattr(%0,REGION),hasflag(%0/REGION,wizard))]
         flags: [funsyntax]
-      # Staff see every region, anyone else those they may build in.
       FUN`REGION`SEEN:
         value: |-
-          sort(squish(iter(lsearch(all,type,thing,elock,REGION:1),if(cand(u(%!/FUN`REGION`IS,%i0),cor(orflags(%#,Wr),u(%!/FUN`MAY,%i0))),%i0))),namei)
+          @@(The regions the player may see, by name: every region for staff, and those they may build in for
+             anyone else.)[
+          sort(squish(iter(lsearch(all,type,thing,elock,REGION:1),
+              if(cand(u(%!/FUN`REGION`IS,%i0),cor(orflags(%#,Wr),u(%!/FUN`MAY,%i0))),%i0))),
+            namei)]
         flags: [funsyntax]
-      # %0 a region: the region it belongs to, or nothing.
       FUN`REGION`UP:
         value: |-
-          if(u(%!/FUN`REGION`IS,loc(%0)),loc(%0),if(hastype(loc(%0),ROOM),first(squish(iter(lzone(loc(%0)),if(cand(u(%!/FUN`REGION`IS,%i0),comp(num(%i0),num(%0))),num(%i0)))))))
+          @@(The region a region belongs to, or nothing.
+             %0 the region)[
+          if(u(%!/FUN`REGION`IS,loc(%0)),
+            loc(%0),
+            if(hastype(loc(%0),ROOM),
+              first(squish(iter(lzone(loc(%0)),
+                if(cand(u(%!/FUN`REGION`IS,%i0),comp(num(%i0),num(%0))),num(%i0)))))))]
         flags: [funsyntax]
-      # %0 a region: the regions %# may see that belong to it.
       FUN`REGION`DOWN:
         value: |-
-          squish(iter(%q<region_all>,if(strmatch(num(u(%!/FUN`REGION`UP,%i0)),num(%0)),%i0)))
+          @@(The regions the player may see that belong to a region.
+             %0 the region)[
+          squish(iter(%q<region_all>,if(strmatch(num(u(%!/FUN`REGION`UP,%i0)),num(%0)),%i0)))]
         flags: [funsyntax]
-      # %0 a name or number: the region of that name, or the only one whose name starts with it.
       FUN`REGION`FIND:
         value: |-
-          if(isdbref(%0),if(member(%q<region_all>,num(%0)),num(%0)),if(eq(words(setr(region_near,squish(iter(%q<region_all>,if(strmatch(name(%i0),%0),%i0))))),1),%q<region_near>,if(eq(words(setr(region_near,squish(iter(%q<region_all>,if(not(comp(lcstr(left(name(%i0),strlen(%0))),lcstr(%0))),%i0))))),1),%q<region_near>)))
+          @@(The region with a name or number, or the only one whose name starts with it. Empty when there is
+             none.
+             %0 the name or number as typed)[
+          if(isdbref(%0),
+            if(member(%q<region_all>,num(%0)),num(%0)),
+            if(eq(words(setr(region_near,squish(iter(%q<region_all>,if(strmatch(name(%i0),%0),%i0))))),1),
+              %q<region_near>,
+              if(eq(words(setr(region_near,
+                    squish(iter(%q<region_all>,if(not(comp(lcstr(left(name(%i0),strlen(%0))),lcstr(%0))),%i0))))),
+                  1),
+                %q<region_near>)))]
         flags: [funsyntax]
-      # %0 regions: a line for each, with how many are inside it.
       FUN`REGION`LINES:
         value: |-
-          iter(%0,cmdlink(name(%i0),+region %i0,Show it) %(%i0%)[if(words(setr(region_inside,u(%!/FUN`REGION`DOWN,%i0))),%b· [words(%q<region_inside>)] inside)],%b,%r)
+          @@(A line for each region, with how many regions are inside it.
+             %0 the regions)[
+          iter(%0,
+            cmdlink(name(%i0),+region %i0,Show it) %(%i0%)[
+            if(words(setr(region_inside,u(%!/FUN`REGION`DOWN,%i0))),%b· [words(%q<region_inside>)] inside)],%b,%r)]
         flags: [funsyntax]
-      # Sets region_ref from %q<region_left>.
       INC`REGION`NEED:
         value: |-
-          @assert strlen(%q<region_left>)=@pemit %#=notice(REGION,Which region? +region lists them.,warn); think setq(region_ref,u(%!/FUN`REGION`FIND,%q<region_left>)); @assert strlen(%q<region_ref>)=@pemit %#=notice(REGION,There is no region called %q<region_left>%, or more than one. +region lists them%, and a number such as #123 names one.,warn)
+          @@ Finds the region the player named and puts it in %q<region_ref>. Stops the command when there is
+             none.
+             %q<region_left> the name or number as typed;
+          @assert strlen(%q<region_left>)=@pemit %#=notice(REGION,Which region? +region lists them.,warn);
+          think setq(region_ref,u(%!/FUN`REGION`FIND,%q<region_left>));
+          @assert strlen(%q<region_ref>)=
+            @pemit %#=notice(REGION,There is no region called %q<region_left>%, or more than one. +region lists them%, and a number such as #123 names one.,warn)
         flags: [cmdsyntax]
       INC`REGION`CONTROL:
         value: |-
-          @include %!/INC`REGION`NEED; @assert controls(%#,%q<region_ref>)=@pemit %#=notice(REGION,Permission denied. You don't control [name(%q<region_ref>)].,error)
+          @@ Does what INC`REGION`NEED does, and stops unless the player controls the region too.;
+          @include %!/INC`REGION`NEED;
+          @assert controls(%#,%q<region_ref>)=
+            @pemit %#=notice(REGION,Permission denied. You don't control [name(%q<region_ref>)].,error)
         flags: [cmdsyntax]
-      # %q<region_left> a player's name after =: sets region_who.
       INC`REGION`WHO:
         value: |-
-          think setq(region_who,pmatch(%q<region_right>)); @assert isdbref(%q<region_who>)=@pemit %#=notice(REGION,Name the region and a player%, such as +region/grant Old Town=Ann.,warn)
+          @@ Finds the player named after the = and puts them in %q<region_who>. Stops the command when there
+             is none.
+             %q<region_right> the name as typed;
+          think setq(region_who,pmatch(%q<region_right>));
+          @assert isdbref(%q<region_who>)=
+            @pemit %#=notice(REGION,Name the region and a player%, such as +region/grant Old Town=Ann.,warn)
         flags: [cmdsyntax]
-      # +region: the regions in no other region. +region <name>: one region.
       INC`REGION`LIST:
         value: |-
-          @break strlen(%q<region_left>)=@include %!/INC`REGION`SHOW; @assert words(%q<region_all>)=@pemit %#=notice(REGION,There are no regions you may build in.); @pemit %#=box([u(%!/FUN`REGION`LINES,squish(iter(%q<region_all>,if(not(member(%q<region_all>,u(%!/FUN`REGION`UP,%i0))),%i0))))]%r[rule()]%r[tone(muted,+region <name> shows one)],Regions)
+          @@ +region: the regions that are in no other region the player may see. +region <name> shows one
+             region.;
+          @break strlen(%q<region_left>)=@include %!/INC`REGION`SHOW;
+          @assert words(%q<region_all>)=@pemit %#=notice(REGION,There are no regions you may build in.);
+          @pemit %#=box([u(%!/FUN`REGION`LINES,
+                squish(iter(%q<region_all>,if(not(member(%q<region_all>,u(%!/FUN`REGION`UP,%i0))),%i0))))]%r[
+              rule()]%r[tone(muted,+region <name> shows one)],
+              Regions)
         flags: [cmdsyntax]
       INC`REGION`SHOW:
         value: |-
-          @include %!/INC`REGION`NEED; think setqm(region_up,u(%!/FUN`REGION`UP,%q<region_ref>),region_inside,u(%!/FUN`REGION`DOWN,%q<region_ref>)); @pemit %#=box([fields(,Number,%q<region_ref>,Part of,if(strlen(%q<region_up>),name(%q<region_up>),-),Owner,name(owner(%q<region_ref>)),Rooms,words(lsearch(all,zone,%q<region_ref>,type,room)),Who may build,if(member(llocks(%q<region_ref>),Chzone),lock(%q<region_ref>/Chzone),its owner))][if(words(%q<region_inside>),%r[rule(Inside it)]%r[u(%!/FUN`REGION`LINES,%q<region_inside>)])],name(%q<region_ref>))
+          @@ +region <name>: one region, its owner, how many rooms it has, who may build in it and what is
+             inside it.;
+          @include %!/INC`REGION`NEED;
+          think setqm(
+            region_up,u(%!/FUN`REGION`UP,%q<region_ref>),
+            region_inside,u(%!/FUN`REGION`DOWN,%q<region_ref>));
+          @pemit %#=box([u(%!/FUN`REGION`FACTS)][
+              if(words(%q<region_inside>),%r[rule(Inside it)]%r[u(%!/FUN`REGION`LINES,%q<region_inside>)])],
+              name(%q<region_ref>))
         flags: [cmdsyntax]
-      # +region/create <name>[=<region it is part of>]
+      FUN`REGION`FACTS:
+        value: |-
+          @@(The facts +region <name> shows.
+             %q<region_ref> the region
+             %q<region_up> the region it belongs to, or nothing)[
+          fields(,
+            Number,%q<region_ref>,
+            Part of,if(strlen(%q<region_up>),name(%q<region_up>),-),
+            Owner,name(owner(%q<region_ref>)),
+            Rooms,words(lsearch(all,zone,%q<region_ref>,type,room)),
+            Who may build,if(member(llocks(%q<region_ref>),Chzone),lock(%q<region_ref>/Chzone),its owner))]
+        flags: [funsyntax]
       INC`REGION`CREATE:
         value: |-
-          @assert orflags(%#,Wr)=@pemit %#=notice(REGION,Permission denied. Only staff make regions.,error); @assert controls(%!,%#)=@pemit %#=notice(REGION,Make regions with another character than #1.,warn); @assert strlen(%q<region_left>)=@pemit %#=notice(REGION,+region/create <name>%[=<region it is part of>%],warn); think setqm(region_into,if(strlen(%q<region_right>),u(%!/FUN`REGION`FIND,%q<region_right>),%!)); @assert strlen(%q<region_into>)=@pemit %#=notice(REGION,There is no region called %q<region_right>.,warn); think setq(region_ref,objeval(%#,create(%q<region_left>))); @assert isdbref(%q<region_ref>)=@pemit %#=notice(REGION,The region was not made.,error); &REGION %q<region_ref>=1; @set %q<region_ref>/REGION=wizard; @tel/silent %q<region_ref>=%q<region_into>; @pemit %#=notice(REGION,Made [name(%q<region_ref>)] %(%q<region_ref>%). @chzone <room>=%q<region_ref> puts a room in it.,ok)
+          @@ +region/create <name>=<region it is part of>. The second part may be left out.
+             %q<region_left> the new region's name
+             %q<region_right> the region it goes in, as typed;
+          @include %!/INC`REGION`CREATE`CHECK;
+          @@ Made as the player, who owns it.;
+          think setq(region_ref,objeval(%#,create(%q<region_left>)));
+          @assert isdbref(%q<region_ref>)=@pemit %#=notice(REGION,The region was not made.,error);
+          @include %!/INC`REGION`CREATE`MARK;
+          @pemit %#=notice(REGION,Made [name(%q<region_ref>)] %(%q<region_ref>%). @chzone <room>=%q<region_ref> puts a room in it.,ok)
+        flags: [cmdsyntax]
+      INC`REGION`CREATE`CHECK:
+        value: |-
+          @@ Stops unless the player is staff and named the new region. Puts what the region goes inside in
+             %q<region_into>: the region named, or this object.;
+          @assert orflags(%#,Wr)=@pemit %#=notice(REGION,Permission denied. Only staff make regions.,error);
+          @assert controls(%!,%#)=@pemit %#=notice(REGION,Make regions with another character than #1.,warn);
+          @assert strlen(%q<region_left>)=
+            @pemit %#=notice(REGION,+region/create <name>%[=<region it is part of>%],warn);
+          think setqm(region_into,if(strlen(%q<region_right>),u(%!/FUN`REGION`FIND,%q<region_right>),%!));
+          @assert strlen(%q<region_into>)=
+            @pemit %#=notice(REGION,There is no region called %q<region_right>.,warn)
+        flags: [cmdsyntax]
+      INC`REGION`CREATE`MARK:
+        value: |-
+          @@ Makes the new thing %q<region_ref> a region, and puts it inside %q<region_into>.;
+          &REGION %q<region_ref>=1;
+          @set %q<region_ref>/REGION=wizard;
+          @tel/silent %q<region_ref>=%q<region_into>
         flags: [cmdsyntax]
       INC`REGION`RENAME:
         value: |-
-          @include %!/INC`REGION`CONTROL; @assert strlen(%q<region_right>)=@pemit %#=notice(REGION,+region/rename <region>=<new name>,warn); think setq(region_was,name(%q<region_ref>)); @name %q<region_ref>=%q<region_right>; @pemit %#=notice(REGION,%q<region_was> is called [name(%q<region_ref>)] now.,ok)
+          @@ +region/rename <region>=<new name>.
+             %q<region_right> the new name;
+          @include %!/INC`REGION`CONTROL;
+          @assert strlen(%q<region_right>)=@pemit %#=notice(REGION,+region/rename <region>=<new name>,warn);
+          think setq(region_was,name(%q<region_ref>));
+          @name %q<region_ref>=%q<region_right>;
+          @pemit %#=notice(REGION,%q<region_was> is called [name(%q<region_ref>)] now.,ok)
         flags: [cmdsyntax]
-      # +region/delete <region>=<its name again>: only an empty one.
       INC`REGION`DELETE:
         value: |-
-          @include %!/INC`REGION`CONTROL; @assert cor(not(comp(lcstr(%q<region_right>),lcstr(name(%q<region_ref>)))),strmatch(%q<region_right>,%q<region_ref>))=@pemit %#=notice(REGION,Type its name again to delete it: +region/delete [name(%q<region_ref>)]=[name(%q<region_ref>)],warn); @assert not(words(lsearch(all,zone,%q<region_ref>)))=@pemit %#=notice(REGION,[words(lsearch(all,zone,%q<region_ref>))] rooms or things are in [name(%q<region_ref>)]. Move them to another zone first.,warn); @assert not(words(lcon(%q<region_ref>)))=@pemit %#=notice(REGION,Other regions or things are inside [name(%q<region_ref>)]. Move them out first.,warn); @pemit %#=notice(REGION,Deleted [name(%q<region_ref>)].,ok); @destroy %q<region_ref>
+          @@ +region/delete <region>=<its name again>. Deletes a region with nothing in it.
+             %q<region_right> the name again;
+          @include %!/INC`REGION`CONTROL;
+          @include %!/INC`REGION`DELETE`CHECK;
+          @pemit %#=notice(REGION,Deleted [name(%q<region_ref>)].,ok);
+          @destroy %q<region_ref>
         flags: [cmdsyntax]
-      # +region/grant and /revoke <region>=<player>: the player in its Chzone lock.
+      INC`REGION`DELETE`CHECK:
+        value: |-
+          @@ Stops unless the name was typed again and nothing is in the region's zone or inside it.;
+          @assert cor(not(comp(lcstr(%q<region_right>),lcstr(name(%q<region_ref>)))),
+              strmatch(%q<region_right>,%q<region_ref>))=
+            @pemit %#=notice(REGION,Type its name again to delete it: +region/delete [name(%q<region_ref>)]=[
+              name(%q<region_ref>)],warn);
+          @assert not(words(lsearch(all,zone,%q<region_ref>)))=
+            @pemit %#=notice(REGION,[words(lsearch(all,zone,%q<region_ref>))] rooms or things are in [
+              name(%q<region_ref>)]. Move them to another zone first.,warn);
+          @assert not(words(lcon(%q<region_ref>)))=
+            @pemit %#=notice(REGION,Other regions or things are inside [name(%q<region_ref>)]. Move them out first.,warn)
+        flags: [cmdsyntax]
       INC`REGION`GRANT:
         value: |-
-          @include %!/INC`REGION`CONTROL; @include %!/INC`REGION`WHO; @assert not(cand(member(llocks(%q<region_ref>),Chzone),elock(%q<region_ref>/Chzone,%q<region_who>)))=@pemit %#=notice(REGION,name(%q<region_who>) may build in [name(%q<region_ref>)] already.,warn); think setq(region_key,u(%!/FUN`REGION`WITHOUT)); @lock/chzone %q<region_ref>=[if(strlen(%q<region_key>),%q<region_key>|)]=[num(%q<region_who>)]; @pemit %#=notice(REGION,name(%q<region_who>) may build in [name(%q<region_ref>)] now.,ok)
+          @@ +region/grant <region>=<player>: adds the player to the region's Chzone lock.
+             %q<region_who> the player;
+          @include %!/INC`REGION`CONTROL;
+          @include %!/INC`REGION`WHO;
+          @assert not(cand(member(llocks(%q<region_ref>),Chzone),elock(%q<region_ref>/Chzone,%q<region_who>)))=
+            @pemit %#=notice(REGION,name(%q<region_who>) may build in [name(%q<region_ref>)] already.,warn);
+          think setq(region_key,u(%!/FUN`REGION`WITHOUT));
+          @lock/chzone %q<region_ref>=[if(strlen(%q<region_key>),%q<region_key>|)]=[num(%q<region_who>)];
+          @pemit %#=notice(REGION,name(%q<region_who>) may build in [name(%q<region_ref>)] now.,ok)
         flags: [cmdsyntax]
       INC`REGION`REVOKE:
         value: |-
-          @include %!/INC`REGION`CONTROL; @include %!/INC`REGION`WHO; think setqm(region_key,u(%!/FUN`REGION`WITHOUT)); @assert cand(member(llocks(%q<region_ref>),Chzone),comp(%q<region_key>,lock(%q<region_ref>/Chzone)))=@pemit %#=notice(REGION,The lock of [name(%q<region_ref>)] doesn't name [name(%q<region_who>)].,warn); @lock/chzone %q<region_ref>=firstof(%q<region_key>,#FALSE); @pemit %#=notice(REGION,The lock of [name(%q<region_ref>)] doesn't name [name(%q<region_who>)] now.,ok)
+          @@ +region/revoke <region>=<player>: takes the player out of the region's Chzone lock.
+             %q<region_who> the player;
+          @include %!/INC`REGION`CONTROL;
+          @include %!/INC`REGION`WHO;
+          think setqm(region_key,u(%!/FUN`REGION`WITHOUT));
+          @assert cand(member(llocks(%q<region_ref>),Chzone),comp(%q<region_key>,lock(%q<region_ref>/Chzone)))=
+            @pemit %#=notice(REGION,The lock of [name(%q<region_ref>)] doesn't name [name(%q<region_who>)].,warn);
+          @@ With nobody left in it, the lock is one that nobody passes.;
+          @lock/chzone %q<region_ref>=firstof(%q<region_key>,#FALSE);
+          @pemit %#=notice(REGION,The lock of [name(%q<region_ref>)] doesn't name [name(%q<region_who>)] now.,ok)
         flags: [cmdsyntax]
-      # The Chzone key of region_ref without region_who, or nothing.
       FUN`REGION`WITHOUT:
         value: |-
-          if(member(llocks(%q<region_ref>),Chzone),edit(regeditalli(lock(%q<region_ref>/Chzone),%[|%]=?[num(%q<region_who>)]%(:%[0-9%]+%)?%(?!%[0-9:%]%),,^=?[num(%q<region_who>)]%(:%[0-9%]+%)?%(%[|%]|$%),),#FALSE,))
+          @@(The Chzone key of a region without one player, or nothing when nobody else is in it.
+             %q<region_ref> the region
+             %q<region_who> the player)[
+          if(member(llocks(%q<region_ref>),Chzone),
+            edit(regeditalli(lock(%q<region_ref>/Chzone),
+                %[|%]=?[num(%q<region_who>)]%(:%[0-9%]+%)?%(?!%[0-9:%]%),,
+                ^=?[num(%q<region_who>)]%(:%[0-9%]+%)?%(%[|%]|$%),),#FALSE,))]
         flags: [funsyntax]
 
   # The topics, in the format +help reads. zone-building-help registers them.
