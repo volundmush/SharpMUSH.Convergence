@@ -2,7 +2,7 @@
 
 Packages for Convergence MUSH on [SharpMUSH](https://github.com/SharpMUSH/SharpMUSH): its map, its portal themes and the softcode only this game uses.
 
-**Keep players' data out of this repository.** That covers database files, logs, account names, passwords and anything copied out of them, also while the repository is private. Players and staff can read what is here, so leave out plot secrets too.
+**Keep players' data out of this repository.** That covers database files, logs, account names, passwords and anything copied out of them. Anyone can read what is here, so leave out plot secrets too.
 
 ## Gallery
 
@@ -39,7 +39,7 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 ## Install a package
 
-1. In the portal, open **Admin → Packages → Remotes** and add `https://github.com/volundmush/SharpMUSH.Convergence`. While the repository is private, the remote also needs a GitHub token that can read it.
+1. In the portal, open **Admin → Packages → Remotes** and add `https://github.com/volundmush/SharpMUSH.Convergence`.
 2. Choose a package and a version, look through the changes it will make, and apply them.
 
 The map does not install its tile set by itself: install **Grand Convergence Tiles** first, then **Grand Convergence**.
