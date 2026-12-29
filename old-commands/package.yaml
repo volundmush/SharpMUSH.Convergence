@@ -342,11 +342,18 @@ objects:
           old_new,firstof(if(strlen(%<switches>),get(%!/DATA`WORD`%q<old_word>`SWITCHED)),get(%!/DATA`WORD`%q<old_word>),+[lcstr(%q<old_word>)]),
           old_name,ucstr(edit(first(%q<old_new>,/),+,,@,)),
           old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%<switches>),
+          old_text,if(strmatch(%q<old_name>,CHANNEL),u(%!/FUN`CHANNEL`TEXT,%<argument>),%<argument>),
           old_first,ucstr(first(trim(%q<old_switches>,/),/)),
           old_key,if(regmatch(%q<old_first>,^%[A-Z%]+$),%q<old_name>`%q<old_first>,%q<old_name>),
           old_note,firstof(get(%!/DATA`NOTE`%q<old_key>),get(%!/DATA`NOTE`%q<old_name>)),
-          old_do,if(comp(%q<old_key>,%q<old_name>),get(%!/DATA`DO`%q<old_key>),get(%!/DATA`DO`WORD`%q<old_word>))); @break strlen(%q<old_note>)=@pemit %#=notice(%q<old_name>,%q<old_note>,info); @break strlen(%q<old_do>)={@include/args %!/INC`%q<old_do>=argument,%<argument>,left,trim(before(%<argument>,=)),right,trim(after(%<argument>,=)),switch,%q<old_first>}; @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%<argument>
+          old_do,if(comp(%q<old_key>,%q<old_name>),get(%!/DATA`DO`%q<old_key>),get(%!/DATA`DO`WORD`%q<old_word>))); @break strlen(%q<old_note>)=@pemit %#=notice(%q<old_name>,%q<old_note>,info); @break strlen(%q<old_do>)={@include/args %!/INC`%q<old_do>=argument,%q<old_text>,left,trim(before(%q<old_text>,=)),right,trim(after(%q<old_text>,=)),switch,%q<old_first>}; @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%q<old_text>
         flags: [cmdsyntax]
+      # %0 what follows an old channel command. Two channels had spaces in their names and have - now, so a name typed
+      # with spaces is written with - when there is such a channel.
+      FUN`CHANNEL`TEXT:
+        value: |-
+          setqm(text_name,before(before(%0,=),/),text_new,edit(squish(trim(%q<text_name>)),%b,-))[if(cand(comp(%q<text_name>,%q<text_new>),strlen(%q<text_new>),not(strmatch(cinfo(%q<text_new>),#-*))),%q<text_new>[mid(%0,strlen(%q<text_name>),strlen(%0))],%0)]
+        flags: [funsyntax]
       # %<command> with its switches, %<argument>: types it as the player, which @force can't do for #1. decompose() keeps the argument as it was typed.
       INC`RUN:
         value: |-

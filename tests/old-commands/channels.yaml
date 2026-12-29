@@ -68,3 +68,23 @@ steps:
   - as: staff
     run: +chan/delete ${chan}=${chan}
     sees: deleted
+  - as: staff
+    run: +channel/create ${chan}-big-room
+    sees: created
+  - as: ann
+    run: +channel/join ${chan} big room
+    sees: ${chan}-big-room
+  - as: ann
+    run: +channel/alias ${chan} big room=zr
+    sees: zr
+  - as: ann
+    run: zr hello again
+    sees: hello again
+  - as: staff
+    run: +channel/lock ${chan} big room/speak=flag^wizard
+  - eval: "clock(${chan}-big-room/speak)"
+    sees: FLAG^WIZARD
+  - as: ann
+    run: +channel/join ${chan} no such room
+    because: a name that fits no channel is left as typed
+    not_sees: ${chan}-no-such-room
