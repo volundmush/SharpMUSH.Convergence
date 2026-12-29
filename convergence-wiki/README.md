@@ -54,6 +54,7 @@ text to keep.
 - The Power Copying section is left out: it only links to a page the website does not have.
 - Character Rules gives the spoiler period as two months throughout. The website also says two weeks.
 - Apostrophes missing from Game Rules and Roleplay Rules are put back.
+- The pictures of a room in MUSHing 101 and of the meters in Challenge Resolution System were taken on SharpMUSH's Play page.
 
 Everything else is worded as on the website, and its pictures are where the website has them.
 

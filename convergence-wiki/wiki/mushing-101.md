@@ -30,7 +30,7 @@ Once you have created the character object and selected to play it, you will be 
 ## The Room
 
 ::: center
-![A room as a player sees it, with its name, description, characters and exits marked](images/room-example.webp){width=480}
+![The OOC Nexus in Play, with its name, description, characters and exits labeled](images/room-example.webp){width=640}
 
 *A labeled example of what a room typically looks like on a MUSH.*
 :::

@@ -7,7 +7,7 @@ A player is faced with a challenge of some kind. To resolve this, the player wil
 This can either be applied to a single roll challenge or applied to an ongoing situation in the form of a Meter.
 
 :::note[Commands]
-`+challenge <ability>` rolls the 2d10 and adds the modifier of that ability on your sheet. `+meter` shows the meters of the scene in your room. See `+help challenge` and `+help meter`.
+`+challenge <ability>` rolls the 2d10 and adds the modifier of that ability on your sheet. `+meter` shows the meters of the scene in your room. It calls Positive meters Fill and Negative meters Drain. See `+help challenge` and `+help meter`.
 :::
 
 ### Activity Flow
@@ -65,7 +65,7 @@ Meters can track many different facets of a situation as shown below:
 ### Meter Example
 
 ::: center
-![Three meters with their target numbers and progress bars](images/meter-example.webp){width=480}
+![Three meters in Play, with their target numbers and progress bars](images/meter-example.webp){width=640}
 
 *A sample image of several meter displays akin to those in the example.*
 :::
