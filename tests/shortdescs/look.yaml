@@ -1,0 +1,77 @@
+# look shows a short description beside a name, and the one it shows follows what the character wears.
+install: [multidescer, shortdescs, shortdescs-help]
+cleanup: ["&CONFORMAT [config(ancestor_room)]"]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+unique: [usual, gown, hat]
+steps:
+  - as: ann
+    run: +help outfitdesc
+    sees: sets the one for an outfit or piece.
+  - as: bo
+    run: look
+    sees: ["Contents:", "${ann.name}"]
+    not_sees: "#-1"
+    because: nobody has a short description yet
+  - as: ann
+    run: +shortdesc ${usual} in grey wool.
+    sees: "Your short description is now: ${usual} in grey wool."
+  - as: ann
+    run: +desc/save ballgown=A red gown.
+    sees: ballgown
+  - as: ann
+    run: +outfitdesc ballgown=${gown} in red.
+    sees: "While you wear 'ballgown', your short description is: ${gown} in red."
+  - as: ann
+    run: +desc/save hat=A tall hat.
+  - as: ann
+    run: +outfitdesc hat=${hat} in a hat.
+  - as: ann
+    run: +remove/all
+  - as: bo
+    run: look
+    sees: "${usual} in grey wool."
+  - as: ann
+    run: +desc ballgown
+  - as: bo
+    run: look
+    sees: "${gown} in red."
+    not_sees: "${usual}"
+  - as: ann
+    run: +outfitdesc
+    sees: ["${usual}", "${gown}", "${hat}", shown]
+  - as: ann
+    run: +desc hat
+  - as: bo
+    run: look
+    sees: "${hat} in a hat."
+    not_sees: "${gown}"
+  - as: ann
+    run: +outfitdesc hat=
+    sees: "'hat' has no short description of its own now."
+  - as: bo
+    run: look
+    sees: "${usual} in grey wool."
+  - as: ann
+    run: +shortdesc/clear
+    sees: Your short description is cleared.
+  - as: bo
+    run: look
+    sees: "${ann.name}"
+    not_sees: ["${usual}", "#-1"]
+  - uninstall: shortdescs
+  - as: bo
+    run: look
+    sees: ["Contents:", "${ann.name}"]
+    not_sees: "#-1"
+    because: the Ancestor Room lists the names itself when the package is gone
+  - as: ann
+    run: +shortdesc ${usual} again.
+  - install: shortdescs
+  - as: ann
+    run: +shortdesc ${usual} again.
+  - as: bo
+    run: look
+    sees: "${usual} again."
+    because: installing the package again puts the list back
