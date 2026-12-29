@@ -20,7 +20,7 @@ steps:
     run: +sheet ${ann.name}
     sees: Boat
   - as: bo
-    run: +sheet ${ann.name}/res
+    run: +sheets ${ann.name}/res
     not_sees: Archery
   - as: bo
     run: +sheet ${ann.name}/Abil

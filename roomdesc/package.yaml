@@ -145,7 +145,7 @@ objects:
       # %1 the switches and %2 what follows, exactly as typed.
       CMD`RDESC:
         value: |-
-          $(?is)^\+rdesc(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
+          $(?is)^\+rdescs?(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       # Parses the command into registers every routine shares, checks the switch, the room and the right to change it,
       # and runs the routine.

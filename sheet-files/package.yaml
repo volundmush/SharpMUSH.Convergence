@@ -150,11 +150,11 @@ objects:
         The commands of the sheet files.
       CMD`SHEET`ABI:
         value: |-
-          $(?is)^\+(?\:abi|ability|abilities)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,abi,switches,%1,argument,%2
+          $(?is)^\+(?\:abis?|ability|abilities)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,abi,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       CMD`SHEET`COP:
         value: |-
-          $(?is)^\+(?\:cop|copy)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,cop,switches,%1,argument,%2
+          $(?is)^\+(?\:cops?|copy|copies)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,cop,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       CMD`SHEET`RES:
         value: |-
@@ -166,15 +166,15 @@ objects:
         flags: [regexp, cmdsyntax]
       CMD`SHEET`EXT:
         value: |-
-          $(?is)^\+(?\:ext|extra)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,ext,switches,%1,argument,%2
+          $(?is)^\+(?\:exts?|extras?)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,ext,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       CMD`SHEET`COM:
         value: |-
-          $(?is)^\+(?\:com|complication|complications)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,com,switches,%1,argument,%2
+          $(?is)^\+(?\:coms?|complications?)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,com,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       CMD`SHEET`APP:
         value: |-
-          $(?is)^\+(?\:app|application)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,app,switches,%1,argument,%2
+          $(?is)^\+(?\:apps?|applications?)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,app,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
 
   # +sheet and +list, which read the files through the info package's API` attributes.
@@ -188,11 +188,11 @@ objects:
         Settings and constants.
       CMD`SHEET:
         value: |-
-          $(?is)^\+sheet(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND=word,sheet,switches,%1,argument,%2
+          $(?is)^\+sheets?(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND=word,sheet,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       CMD`LIST:
         value: |-
-          $(?is)^\+list(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND=word,list,switches,%1,argument,%2
+          $(?is)^\+lists?(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND=word,list,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       # The one switch each command has: +sheet/all adds each file's place in the list, +list/full both the summary
       # and the text.

@@ -35,9 +35,9 @@ steps:
   - { as: bo, run: "+theme/links glass", sees: "+theme/links takes no name." }
   - { as: bo, run: "+theme/unapproved", sees: "No theme you may see waits for approval." }
   - { as: bo, run: "+theme/retired", sees: "No theme is retired." }
-  - { as: bo, run: "+world", sees: "1 theme · +theme <name> shows one" }
+  - { as: bo, run: "+worlds", sees: "1 theme · +theme <name> shows one" }
   - { as: bo, run: "+cast harb", sees: "${ann.name}" }
-  - { as: bo, run: "+cast nowhere", sees: "There is no theme with 'nowhere' in its name." }
+  - { as: bo, run: "+casts nowhere", sees: "There is no theme with 'nowhere' in its name." }
   - { as: bo, run: "+theme/cast Glass", sees: "${ann.name}" }
   - { as: ann, run: "+theme/describe Glass=Mine.", sees: "Glass Harbour is locked, so only staff change it." }
   - { as: staff, run: "+theme/unlock Glass", sees: "Glass Harbour is unlocked" }

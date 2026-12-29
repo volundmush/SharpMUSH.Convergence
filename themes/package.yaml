@@ -266,12 +266,12 @@ objects:
       # The words are kept exactly as typed.
       CMD`THEME:
         value: |-
-          $(?is)^\+(?\:theme|world|origin)(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
+          $(?is)^\+(?\:themes?|worlds?|origins?)(/\S*)?(?\: +(.*))?$:@include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
       # +cast <words>: who comes from the themes with those words in their name.
       CMD`CAST:
         value: |-
-          $(?is)^\+cast(?\: +(.*))?$:@assert strlen(trim(%1))=@pemit %#=notice(THEME,Whose cast? +cast <theme> takes any part of its name.,warn); @assert not(pos(/,%1))=@include/args %!/INC`COMMAND`RUN=switches,/cast,argument,%1; @include/args %!/INC`SHOW`CASTS=words,trim(%1)
+          $(?is)^\+casts?(?\: +(.*))?$:@assert strlen(trim(%1))=@pemit %#=notice(THEME,Whose cast? +cast <theme> takes any part of its name.,warn); @assert not(pos(/,%1))=@include/args %!/INC`COMMAND`RUN=switches,/cast,argument,%1; @include/args %!/INC`SHOW`CASTS=words,trim(%1)
         flags: [regexp, cmdsyntax]
       INC`COMMAND`RUN:
         value: |-
@@ -802,7 +802,7 @@ objects:
         The command of the theme files.
       CMD`THEMES`TINFO:
         value: |-
-          $(?is)^\+tinfo(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,tinfo,switches,%1,argument,%2
+          $(?is)^\+tinfos?(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,tinfo,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
 
   # The census reads a character's theme: %0 the characters, %1 NAME, CATEGORY or SPIREWAY. A retired

@@ -96,11 +96,11 @@ objects:
       # +call and +text are one command.
       CMD`CALL:
         value: |-
-          $(?is)^\+(call|text)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3)); think setq(call_route,if(strlen(%q<call_switch>),u(%!/FUN`SWITCH,%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))); @assert strlen(%q<call_route>)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn); @include %!/INC`CALL`%q<call_route>
+          $(?is)^\+(calls?|texts?)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),call_typed,trim(%3)); think setq(call_route,if(strlen(%q<call_switch>),u(%!/FUN`SWITCH,%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))); @assert strlen(%q<call_route>)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list and /reply.,warn); @include %!/INC`CALL`%q<call_route>
         flags: [regexp, cmdsyntax]
       CMD`RCALL:
         value: |-
-          $(?is)^\+rcall(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CALL,+rcall has no switches.,warn); think setq(call_typed,trim(%2)); @include %!/INC`CALL`REPLY
+          $(?is)^\+rcalls?(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CALL,+rcall has no switches.,warn); think setq(call_typed,trim(%2)); @include %!/INC`CALL`REPLY
         flags: [regexp, cmdsyntax]
 
       # ---- the switches -----------------------------------------------------------------
