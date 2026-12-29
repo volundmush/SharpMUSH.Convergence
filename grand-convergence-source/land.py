@@ -133,13 +133,14 @@ class Level:
                 y = r - x // 2; near = [old[Y + X // 2, X] for X, Y in ((x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y), (x - 1, y + 1), (x + 1, y - 1)) if 0 <= X < W and 0 <= Y + X // 2 < H]
                 near = [n for n in near if n not in ('', rest)]
                 if near: self.region[r, x] = max(sorted(set(near)), key=near.count)
-# the Spires: Bin Agal, Everendel, Drasin, Delerath, the Lost Spire. The same column and row on every level.
+# the Spires. Bin Agal and Delerath are one Spire: Delerath and Istamnir are drawn at DEL and stand under Bin Agal on the finished map.
 BIN, EVE, DRA, DEL, LOST = SPIRES = (74, 56), (26, 90), (122, 90), (44, 21), (104, 23)
 DONE, LOW = (128, 132), -27      # the finished map, and its lowest y
-MOVE = [(-8, 6), (-8, 0), (-20, 14), (-8, 0), (-8, 23)]
+MOVE = [(-8, 6), (-8, 0), (-24, 14), (BIN[0] - 8 - DEL[0], BIN[1] + 6 - DEL[1]), (-4, 25)]
 def place(z, x, r):
     """Where a place of the drawing stands on the finished map."""
     if z == 3 and r > 70 and 62 <= x < 92: dx, dr = -12, 10       # the deep wilds, a Plate without a Spire
+    elif z == 0 and math.hypot(x - 70, r - 53) < 24: dx, dr = -42, 6       # the Core, west of Istamnir
     else: dx, dr = (MOVE[1] if x < 62 else MOVE[2]) if z == 3 and r > 70 else MOVE[min(range(5), key=lambda i: math.hypot((x - SPIRES[i][0]) * .875, r - SPIRES[i][1]))]
     return x + dx, r + dr
 side = lambda s: lambda k: [(s[0] - 1, s[1]), (s[0] + 2, s[1]), (s[0], s[1] - 1)][k]
@@ -154,18 +155,19 @@ def edge(l, mask, t, end):
         if r and l.g[r - 1, x] == '': l.g[r, x] = end
 def gap():
     """Gapspace: the Spireways as roads of light over everything, and Space above Enhasa."""
-    l = Level(4); l.shove(); g = l.g; mid, *ends = [place(4, *s) for s in SPIRES]
+    l = Level(4); l.shove(); g = l.g; mid, *ends = [place(4, *s) for s in (BIN, EVE, DRA, LOST)]
     for i, s in enumerate(ends): l.bridge(mid, s, 'spireway', gaps=3, seed=i)
     top = place(4, 130, 100); g[dist(*mid) < 2.2] = 'spireway'; l.room(*mid, 'spireways'); g[dist(*top) < 1.7] = 'rock'; l.room(*top, 'space')
     isle = dist(119, 118); g[isle < 3.1] = 'forest'; g[isle < 1.8] = 'grass'; l.region[isle < 3.1] = 'planetoid'; l.room(119, 118, 'vados_garden')
     l.plates.append(g == 'spireway'); l.regions([('spireway', *mid)], 'space_edge'); return l
 def outer():
     l = Level(3); g = l.g
-    a = l.plate(34, 92, 20, 13, 'grass', 11); w = l.plate(77, 91, 9, 7, 'grass', 14); c = l.plate(78, 58, 11, 8, 'grass', 10); d = l.plate(48, 18, 11, 7, 'grass', 15); k = l.plate(122, 91, 10, 7.5, 'rock', 13, .2); m = l.plate(101, 19, 17, 11, 'red-grass', 12)
-    for s in (EVE, DRA, LOST, BIN, DEL): l.big(*s, 'spire', 'plaza', 'lost_spire' if s == LOST else None, ring=2.6)
+    a = l.plate(34, 92, 20, 13, 'grass', 11); w = l.plate(77, 91, 9, 7, 'grass', 14); c = l.plate(76, 57, 15, 10, 'grass', 10); k = l.plate(122, 91, 10, 7.5, 'rock', 13, .2); m = l.plate(101, 19, 17, 11, 'red-grass', 12)
+    for s in (EVE, DRA, LOST, BIN): l.big(*s, 'spire', 'plaza', 'lost_spire' if s == LOST else None, ring=2.6)
     # Aurborea: Laketown by its lake, the Hotline round the settled land, the jungle past it and the Snarl deep inside
     n = noise(5, 21); f = noise(4, 22); far = dist(23, 91)
-    for p in (a, w, c, d): l.fill(p & (n > .62), 'forest'); l.fill(p & (f > .74), 'hills', 'grass'); l.fill(p & (n < .24), 'meadow', 'grass')
+    l.fill(c & (n > .5), 'forest')
+    for p in (a, w, c): l.fill(p & (n > .62), 'forest'); l.fill(p & (f > .74), 'hills', 'grass'); l.fill(p & (n < .24), 'meadow', 'grass')
     l.fill(a & (far < 11.4), 'grass', 'forest hills'); l.fill(a & (far > 15.4), 'forest'); l.fill(a & (far > 11.4) & (far <= 15.4), 'burnt-ground')
     l.fill(a & (ell(17, 89, 5.2, 5.6) < 1 + (noise(3, 25) - .5) * .5), 'lake'); l.big(21, 95, 'laketown', 'grass', 'laketown', ring=2.4)
     for x, r in ((30, 97), (32, 86), (24, 82), (30, 80)): l.big(x, r, 'dome-farm', 'farm', ring=1.9); l.fill(a & (dist(x, r) < 3) & (far < 11.2), 'farm', 'grass meadow')
@@ -175,8 +177,7 @@ def outer():
     l.big(48, 91, 'snarl', 'grass', 'snarl', ring=2); l.way([EVE_(1), (33, 91), (39, 91), (47, 91)], 'road', wind=1); l.way([EVE_(0), (22, 94)], 'road', wind=1); l.way([(29, 90), (31, 96)], 'road', wind=1); l.way([(29, 89), (32, 87)], 'road', wind=1); l.way([(25, 89), (24, 84), (20, 82)], 'road', {'lake': 'jetty'}, wind=1)
     l.fill(w, 'forest', 'grass hills meadow'); l.fill(w & (n < .3), 'grass', 'forest'); l.one(76, 91, 'titanbear', ground='grass'); l.one(81, 94, 'hunting-post', ground='grass')
     l.big(83, 60, 'dome-farm', 'farm'); l.one(70, 62, 'homestead', ground='farm'); l.one(82, 53, 'hunting-post', ground='grass'); l.way([(70, 62), BIN_(0)], 'road'); l.way([BIN_(1), (82, 59)], 'road'); l.way([BIN_(1), (82, 53)], 'road', seed=2)
-    l.one(53, 20, 'homestead', ground='farm'); l.one(52, 13, 'hunting-post', ground='grass'); l.way([DEL_(1), (53, 20)], 'road'); l.way([DEL_(1), (52, 13)], 'road')
-    river(l, [(75, 65), (79, 59), (77, 51)], 'spirit-river', 'falls'); river(l, [(41, 24), (40, 19), (40, 12)], 'spirit-river', 'falls')
+    river(l, [(75, 65), (79, 59), (77, 51)], 'spirit-river', 'falls')
     # Drakkenweald: Enhasa on the greatest of its islands, and the others round it
     n = noise(4, 31); l.fill(k & (n > .60), 'mountain'); l.fill(k & (ell(122, 90, 7, 5.4) < 1), 'plaza', 'rock mountain'); l.room(125, 89, 'enhasa'); l.one(116, 94, 'bank', ground='rock'); l.one(129, 95, 'bank', ground='rock')
     isle = [(122, 106, 3.0), (105, 81, 2.5), (136, 81, 4.4), (108, 100, 2.4), (138, 99, 2.7), (112, 74, 2.0), (143, 89, 2.0), (103, 91, 1.7), (131, 107, 1.8), (124, 77, 2.2)]
@@ -192,16 +193,16 @@ def outer():
     l.fill(m & (ell(112, 13, 6.4, 4.8) < 1), 'plaza'); ring = m & (ell(112, 13, 5.2, 3.7) < 1) & (ell(112, 13, 3.7, 2.6) >= 1); l.fill(ring, 'lake'); l.big(111, 13, 'grendith-cross', 'plaza', 'grendith_cross', ring=1.8); l.some(m & (ell(112, 13, 6.6, 5) < 1), 'silver-homestead', .9, 'plaza', 1.2)
     for x, r in ((97, 27), (94, 13), (103, 12), (110, 24), (87, 15)): l.one(x, r, 'silver-homestead', ground='red-grass')
     ov = {'mire': 'boardwalk', 'lake': 'boardwalk'}; l.way([(90, 19), (101, 23), LOST_(0), (112, 14)], 'road', ov); l.way([(94, 13), (103, 13), (101, 23)], 'road', ov, seed=3); l.way([(97, 27), (101, 23)], 'road', ov); l.way([(110, 24), LOST_(1)], 'road', ov); edge(l, m, 'lake', 'falls'); l.region[hot & (g != '')] = 'hotline_'
-    seeds = l.shove(*[('aurborea', 22, 91), ('aurborea', 30, 90), ('jungle', 47, 92), ('wilds', 77, 91), ('crown', 78, 58), ('uplands', 48, 18), ('drakken', 122, 91), ('islands', 121, 105), ('islands', 105, 82), ('islands', 136, 81), ('marsh', 101, 20), ('marsh', 90, 19), ('grendith', 112, 13)]); g = l.g; at = lambda x, r: place(l.z, x, r)
-    l.bridge(at(54, 91), at(68, 91), seed=1); l.bridge(at(86, 91), at(111, 91), seed=2, gaps=.3); l.bridge(at(60, 19), at(84, 19), seed=3, gaps=.3)
+    seeds = l.shove(*[('aurborea', 22, 91), ('aurborea', 30, 90), ('jungle', 47, 92), ('wilds', 77, 91), ('crown', 78, 58), ('drakken', 122, 91), ('islands', 121, 105), ('islands', 105, 82), ('islands', 136, 81), ('marsh', 101, 20), ('marsh', 90, 19), ('grendith', 112, 13)]); g = l.g; at = lambda x, r: place(l.z, x, r)
+    l.bridge(at(54, 91), at(68, 91), seed=1); l.bridge(at(86, 91), at(111, 91), seed=2, gaps=.3); l.bridge(at(86, 53), at(93, 29), seed=3, gaps=.3)
     l.islets(24, ['grass', 'grass', 'rock', 'red-grass', 'forest'], 51)
     x, r = 91, 41; assert set(g[dist(x, r) < 2.5]) <= {'mire', 'red-grass', 'red-forest'}; l.big(x, r, 'mecha-base', 'red-grass', 'medjai_base', ring=1.9); l.way([(93, 45), (92, 43)], 'boardwalk', wind=.5)
     l.regions(seeds, 'shards_3')
     return l
 def second():
     l = Level(2); g = l.g
-    b = l.plate(75, 52, 14, 9, 'old-street', 20, .2); q = l.plate(76, 73, 14, 8, 'old-town', 27, .2); e = l.plate(27, 90, 15, 10, 'park', 22); d = l.plate(123, 93, 15, 11, 'neon-street', 23, .2); f = l.plate(45, 21, 6.4, 5, 'wasteland', 24); o = l.plate(108, 22, 19, 12, 'wasteland', 25)
-    l.big(*BIN, 'spire', 'span', 'bin_spire', ring=2.2); l.big(*EVE, 'spire', 'white-court', 'ever_spire', ring=2.6); l.big(*DRA, 'gmi-ring', 'neon-street', 'grand_market_initiative_hq', ring=3); l.big(*DEL, 'spire', 'span', ring=2.6); l.big(*LOST, 'visitors-center', 'wasteland', 'visitors_center', ring=3)
+    b = l.plate(75, 52, 14, 9, 'old-street', 20, .2); q = l.plate(76, 73, 14, 8, 'old-town', 27, .2); e = l.plate(27, 90, 15, 10, 'park', 22); d = l.plate(123, 93, 15, 11, 'neon-street', 23, .2); o = l.plate(108, 22, 19, 12, 'wasteland', 25)
+    l.big(*BIN, 'spire', 'span', 'bin_spire', ring=2.2); l.big(*EVE, 'spire', 'white-court', 'ever_spire', ring=2.6); l.big(*DRA, 'gmi-ring', 'neon-street', 'grand_market_initiative_hq', ring=3); l.big(*LOST, 'visitors-center', 'wasteland', 'visitors_center', ring=3)
     # Bin Agal, and Anos to the north of it
     g[(np.abs(X - 75) < 2.5) & (PY > 58) & (PY < 68) & (g == '')] = 'old-street'; l.room(72, 57, 'upper_district'); l.big(73, 47, 'council', 'old-street', 'council', ring=2.6); l.big(83, 48, 'stage', 'old-street', 'stage', ring=2.2); l.one(64, 56, 'precinct', 'precinct', 'old-street')
     n = noise(4, 61); l.fill(b & (n > .82), 'ruins', 'old-street'); l.way([(65, 56), (72, 57), BIN_(0), (74, 49)], '=road', wind=.6); l.way([(75, 48), (82, 48)], '=road', wind=.6); l.way([(72, 57), (75, 61), (75, 68)], '=road', wind=.4); l.some(b & (noise(3, 62) < .78), 'townhouse', .8, 'old-street'); l.some(g == '=road', 'lamp-street', .22, '=road', 3)
@@ -216,21 +217,19 @@ def second():
     l.way([(114, 97), (122, 97), (130, 97)], 'road', wind=.4); l.way([DRA_(0), (113, 91)], 'road', wind=1); l.way([DRA_(1), (133, 90)], 'road', wind=1); l.way([DRA_(2), (120, 84)], 'road', wind=1)
     for x, r in ((113, 94), (132, 92), (118, 84)): l.one(x, r, 'screen-tower')
     l.some(d, 'neon-tower', .42, 'neon-street', 1.3); l.some(d, 'bazaar', .08, 'neon-street')
-    # what is left round the Spire above Delerath
-    l.some(f, 'ruins', .4, 'wasteland', 1.2); l.some(f, 'husk', .2, 'wasteland', 1.2)
     # the Desolation: the highway from the Visitor's Center to Cerise, and the Withering beside it
     n = noise(4, 91); f3 = noise(4, 92); C = (122, 27); l.fill(o & (f3 > .66) & (dist(*LOST) < 12), 'husk', 'wasteland'); l.fill(o & (n > .58), 'blight', 'wasteland'); l.fill(o & (dist(112, 15) < 3.4), 'blight'); l.fill(o & (dist(*C) < 3.8), 'wasteland')
     l.room(113, 24, 'broken_highway'); l.room(112, 16, 'withering'); l.one(122, 27, 'farm-stand', 'cerise', 'wasteland'); l.big(95, 28, 'backrooms', 'wasteland', 'backrooms'); l.fill(o & (dist(*C) >= 3.0) & (dist(*C) < 4.4), 'metal-corn', 'wasteland blight')
     l.way([LOST_(1), (113, 24), (121, 27)], 'road', wind=1.5); l.way([LOST_(0), (96, 27)], 'road'); l.some(o & (dist(*C) < 3), 'deco-house', .9, 'wasteland', .9); l.some(o, 'husk', .05, 'wasteland')
-    seeds = l.shove(*[('binagal', 74, 54), ('council_', 73, 46), ('anos', 76, 73), ('recovery_', 24, 91), ('gardens', 34, 88), ('drasin', 124, 88), ('bazaar', 122, 99), ('ruin', 45, 21), ('desolation', 102, 23), ('withering_', 112, 14), ('withering_', 118, 20), ('cerise_', 122, 27)]); g = l.g; at = lambda x, r: place(l.z, x, r)
-    l.bridge(at(42, 86), at(62, 74), seed=11, gaps=.3); l.bridge(at(89, 74), at(108, 88), seed=12, gaps=.42); l.bridge(at(52, 22), at(89, 23), seed=13, gaps=.3)
+    seeds = l.shove(*[('binagal', 74, 54), ('council_', 73, 46), ('anos', 76, 73), ('recovery_', 24, 91), ('gardens', 34, 88), ('drasin', 124, 88), ('bazaar', 122, 99), ('desolation', 102, 23), ('withering_', 112, 14), ('withering_', 118, 20), ('cerise_', 122, 27)]); g = l.g; at = lambda x, r: place(l.z, x, r)
+    l.bridge(at(42, 86), at(62, 74), seed=11, gaps=.3); l.bridge(at(89, 74), at(108, 88), seed=12, gaps=.42); l.bridge(at(86, 48), at(94, 31), seed=13, gaps=.3)
     l.islets(20, ['wasteland', 'old-street', 'old-town', 'park', 'ruins', 'husk'], 52)
     for x, r, key in ((63, 63, 'duchess'), (62, 61, 'vales_cafe'), (60, 63, 'wildrose')): l.at_home(x, r, 'townhouse', key)
     l.regions(seeds, 'shards_2'); return l
 def third():
     l = Level(1); g = l.g
-    a = l.plate(75, 56, 6, 4.6, 'terrace-stone', 30); p = l.plate(29, 92, 16, 14, 'terrace-stone', 32, .2); c = l.plate(121, 88, 14, 11, 'gloom-street', 33); i = l.plate(43, 21, 16, 12, 'foundry-floor', 34, .2); s = l.plate(109, 21, 19, 13, 'desert', 35)
-    l.big(*BIN, 'spire', 'span', ring=2.2); l.big(*EVE, 'spire', 'terrace-stone', ring=2); l.big(*DRA, 'spire', 'span', 'drasin_spire', ring=2.2); l.big(*DEL, 'spire', 'span', 'dele_spire', ring=2.2); l.big(*LOST, 'ring-spire', 'sandstone', 'oasis', ring=2.8)
+    p = l.plate(29, 92, 16, 14, 'terrace-stone', 32, .2); c = l.plate(121, 88, 14, 11, 'gloom-street', 33); i = l.plate(43, 21, 16, 12, 'foundry-floor', 34, .2); s = l.plate(109, 21, 19, 13, 'desert', 35)
+    l.big(*EVE, 'spire', 'terrace-stone', ring=2); l.big(*DRA, 'spire', 'span', 'drasin_spire', ring=2.2); l.big(*DEL, 'spire', 'span', 'dele_spire', ring=2.2); l.big(*LOST, 'ring-spire', 'sandstone', 'oasis', ring=2.8)
     # Apiaxtlan: the lake about the Spire, the port north of it, and the city going up to the Hive
     n = noise(5, 101); lake = p & (ell(24, 87, 14, 8.6) < 1.05 + (n - .5) * .3) & (dist(*EVE) > 1.5); l.fill(lake, 'lake'); up = p & ~lake; f = noise(3, 102); l.room(24, 91, 'tears_lake'); l.names[(24, 91)] = 'Thousand Tears Lake'
     l.big(29, 104, 'city-hive', 'terrace-stone', 'city_hive', ring=2.4); l.room(29, 100, 'plaza'); l.room(28, 96, 'shore'); l.big(39, 100, 'corrections', 'terrace-stone', 'corrections', ring=2); l.big(39, 93, 'pipeworks', 'terrace-stone', 'pipeworks', ring=2)
@@ -253,17 +252,17 @@ def third():
     l.fill(s & (PY > 27.5) & (n > .55), 'dune-hills', 'desert'); l.fill(s & (PY > 27.5) & (n < .2), 'jungle', 'desert'); l.one(96, 12, 'blank-memorial', 'blank_memorial', 'sandstone'); l.fill(s & (dist(94, 13) < 4.4) & (noise(2, 114) > .45), 'sandstone', 'desert')
     for x, r in ((124, 16), (103, 13), (117, 25)): l.one(x, r, 'gigapede', ground='desert')
     l.way([LOST_(1), (109, 23), (113, 19)], 'track'); l.way([(109, 23), (111, 30), (118, 31)], 'track'); l.way([(109, 23), (104, 17), (97, 12)], 'track'); l.way([(96, 12), (91, 14)], 'track')
-    seeds = l.shove(*[('underbin', 75, 56), ('upper', 29, 102), ('docks', 28, 95), ('lake', 24, 85), ('pipes', 40, 95), ('delerath', 45, 23), ('terrace_', 45, 31), ('sheffield_', 35, 13), ('charnel', 120, 90), ('charnel', 124, 82), ('skorch', 109, 22), ('waste', 112, 31), ('eye', 114, 17), ('wall', 95, 12)]); g = l.g; at = lambda x, r: place(l.z, x, r)
+    seeds = l.shove(*[('upper', 29, 102), ('docks', 28, 95), ('lake', 24, 85), ('pipes', 40, 95), ('delerath', 45, 23), ('terrace_', 45, 31), ('sheffield_', 35, 13), ('charnel', 120, 90), ('charnel', 124, 82), ('skorch', 109, 22), ('waste', 112, 31), ('eye', 114, 17), ('wall', 95, 12)]); g = l.g; at = lambda x, r: place(l.z, x, r)
     l.bridge(at(36, 82), at(41, 31), 'rail', gaps=3, seed=4)       # the railway from the port to Delerath
-    l.bridge(at(61, 19), at(92, 15), seed=22, gaps=.42); l.bridge(at(46, 88), at(68, 58), seed=21, gaps=.3)
+    l.bridge(at(60, 21), at(90, 21), seed=22, gaps=.42)
     l.islets(20, ['desert', 'gloom-street', 'foundry-floor', 'terrace-stone', 'jungle'], 53)
-    l.at_home(39, 24, 'foundry', 'steelsilk')
+    l.at_home(69, 65, 'foundry', 'steelsilk')
     l.regions(seeds, 'shards_1'); l.region[g == 'rail'] = 'railway'; return l
 def depths():
     l = Level(0); g = l.g
     a = l.plate(70, 53, 13, 9, 'dead-sector', 40); e = l.plate(30, 92, 9, 7, 'dead-sector', 42); d = l.plate(125, 91, 10, 7, 'plating', 43); f = l.plate(43, 20, 16, 10, 'lab-floor', 44, .2); o = l.plate(112, 20, 15, 10, 'dead-street', 45)
-    for s in (BIN, EVE, DRA, LOST): l.big(*s, 'spire-foot', 'plating', ring=2.6)
-    l.fill(a & (dist(64, 50) < 5.4), 'black-pool'); l.fill(a & (dist(64.5, 50.5) < 3.2), 'plating'); l.big(64, 50, 'core', 'plating', ring=2.2); l.names[(64, 50)] = 'The Core'; n = noise(3, 121); l.fill(a & (n > .66) & (dist(64, 50) > 5.4), 'shards', 'dead-sector'); l.way([(65, 50), BIN_(0)], 'catwalk', wind=1)
+    for s in (EVE, DRA, LOST): l.big(*s, 'spire-foot', 'plating', ring=2.6)
+    l.fill(a & (dist(64, 50) < 5.4), 'black-pool'); l.fill(a & (dist(64.5, 50.5) < 3.2), 'plating'); l.big(64, 50, 'core', 'plating', ring=2.2); l.names[(64, 50)] = 'The Core'; n = noise(3, 121); l.fill(a & (n > .66) & (dist(64, 50) > 5.4), 'shards', 'dead-sector'); l.way([(65, 50), (74, 55)], 'catwalk', wind=1)
     l.fill(e & (n > .6), 'black-pool', 'dead-sector'); l.some(e, 'shards', .3, 'dead-sector'); l.some(d, 'machinery', .4, 'plating', 1.8); l.some(d, 'great-wheel', .12, 'plating', 3)
     # Istamnir: the Siphon Complex under the Grid Occupation Zone, the Midnight Sun on the Spire's foot
     l.big(*DEL, 'midnight-sun', 'lab-floor', 'midnight_sun', ring=3); l.big(54, 18, 'siphon-complex', 'lab-floor', 'siphon_complex', ring=2.4); l.big(33, 18, 'research-centre', 'lab-floor', 'research_centre', ring=2.4); l.one(31, 24, 'fractal-foundation', 'fractal', 'lab-floor'); l.way([(53, 18), DEL_(1)], 'catwalk', wind=.5); l.way([(53, 17), (43, 15), (34, 17)], 'catwalk', wind=.5); l.way([(33, 20), (31, 23)], 'catwalk', wind=.5)
