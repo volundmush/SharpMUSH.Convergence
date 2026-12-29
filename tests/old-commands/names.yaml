@@ -188,6 +188,9 @@ steps:
     run: +plot/create Heist
     sees: Plots are not kept apart from scenes now.
   - as: ann
+    run: +plots
+    sees: Plots are not kept apart from scenes now.
+  - as: ann
     run: +finfo
     sees: Groups keep their files on the wiki now.
   - as: ann
