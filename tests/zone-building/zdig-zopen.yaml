@@ -1,0 +1,64 @@
+# What a builder makes goes to the zone's owner when the zone's Chzone lock lets them in, and stays theirs when it
+# doesn't or there is no zone.
+install: [zone-building, zone-building-help]
+players:
+  owner:
+  ann: { room: site }
+  bo: { room: site }
+unique: [zone, plain, hall, shed, door]
+steps:
+  - as: ann
+    run: +zdig ${plain}
+    sees: "${plain} is yours, in no zone."
+  - as: owner
+    run: "@create ${zone}"
+  - eval: "locate(${owner},${zone},*)"
+    capture: zmo
+  - eval: "loc(${ann})"
+    capture: here
+  - god: "@chzone ${here}=${zmo}"
+  - god: "@chown ${here}=*${ann.name}"
+  - as: owner
+    run: "@lock/chzone ${zone}=*${ann.name}"
+  - as: ann
+    run: +zdig ${hall}=${hall} Door;hd,Back Out;bo
+    sees: "Put ${hall}, ${hall} Door, and Back Out in the zone ${zone}. The owner is now ${owner.name}."
+  - eval: "setr(room,loc(first(iter(lexits(${here}),if(strmatch(name(%i0),${hall} Door),%i0)))))[null(%q<room>)]"
+    capture: room
+  - eval: "iter(${room} [lexits(${room})],strmatch(num(zone(%i0)),${zmo})[strmatch(owner(%i0),${owner})])"
+    is: "11 11"
+    because: the room and the exit back are the zone owner's and in the zone
+  - eval: "iter(lexits(${here}),strmatch(num(zone(%i0)),${zmo})[strmatch(owner(%i0),${owner})])"
+    is: "11"
+  - as: ann
+    run: +zopen Dead End;de=${room}
+    sees: The exit Dead End leads nowhere yet and is yours.
+    because: ann does not control the room it should lead to
+  # With a shared owner whose zone lock lets ann in, ann can change and link to what they built.
+  - god: "@set *${owner.name}=SHARED"
+  - as: owner
+    run: "@lock/zone me=*${ann.name}"
+  - as: ann
+    run: +zopen ${door};d=${room}
+    sees: "Put ${door} in the zone ${zone}. The owner is now ${owner.name}."
+  - eval: "controls(${ann},${room})[controls(${bo},${room})]"
+    is: "10"
+  - as: bo
+    run: +zdig ${shed}
+    sees: "${shed} is yours, in no zone."
+    because: the zone's lock does not let bo in
+  - as: bo
+    run: +zopen Hole=${room}
+    sees: The exit was not made.
+  - as: ann
+    run: +zdig
+    sees: Name the room, such as +zdig Kitchen=North;n,South;s
+  - as: ann
+    run: +zopen Nowhere
+    sees: Name the exit and the room it leads to
+  - as: ann
+    run: +zopen Nowhere=Nosuchplace
+    sees: There is no room called Nosuchplace here.
+  - as: ann
+    run: +help zdig
+    sees: "Put Kitchen, North, and South in the zone Old Town."

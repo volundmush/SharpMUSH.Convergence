@@ -1,0 +1,122 @@
+format: "1.28"
+package: zone-building
+title: "Building in a zone"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "+zdig digs a room and +zopen opens an exit, and both put what they make in the zone you are building in and give it to that zone's owner."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [building, zone, dig]
+category: Building
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+commands:
+  - name: "+zdig"
+    object: zone_building
+    attribute: CMD`ZDIG
+  - name: "+zopen"
+    object: zone_building
+    attribute: CMD`ZOPEN
+
+objects:
+  # The command object, in the master room. Rooms and exits are made by the player, with the player's own rights and
+  # quota: objeval() runs dig() and open() as %#. It needs staff reach for that, and to give what was made to the zone's
+  # owner.
+  #
+  # Registers: build_name, build_to and build_back what was typed, build_made the dbrefs made, build_loose the
+  # exits among them that lead nowhere, build_done the rest, build_zone the zone they go in, or nothing.
+  - ref: zone_building
+    type: thing
+    name: Building in a Zone
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      # +zdig <name>[=<exit to>[,<exit back>]]
+      CMD`ZDIG:
+        value: |-
+          $(?is)^\+zdig(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(BUILD,+zdig has no switches.,warn); think setqm(build_name,trim(before(%2,=)),build_to,trim(before(after(%2,=),%,)),build_back,trim(after(after(%2,=),%,))); @assert strlen(%q<build_name>)=@pemit %#=notice(BUILD,Name the room%, such as +zdig Kitchen=North%;n%,South%;s,warn); @include %!/INC`BUILD`MAY; think setq(build_room,objeval(%#,dig(%q<build_name>))); @assert isdbref(%q<build_room>)=@pemit %#=notice(BUILD,The room was not made.,error); think setq(build_out,if(strlen(%q<build_to>),objeval(%#,open(%q<build_to>,%q<build_room>,%q<build_here>)))); think setq(build_in,if(strlen(%q<build_back>),objeval(%#,open(%q<build_back>,%q<build_here>,%q<build_room>)))); think setq(build_made,squish(iter(%q<build_room> %q<build_out> %q<build_in>,if(isdbref(%i0),%i0)))); @include %!/INC`BUILD`HANDOVER
+        flags: [regexp, cmdsyntax]
+      # +zopen <name>=<destination>
+      CMD`ZOPEN:
+        value: |-
+          $(?is)^\+zopen(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(BUILD,+zopen has no switches.,warn); think setqm(build_name,trim(before(%2,=)),build_to,trim(after(%2,=))); @assert cand(strlen(%q<build_name>),strlen(%q<build_to>))=@pemit %#=notice(BUILD,Name the exit and the room it leads to%, such as +zopen North%;n=#123,warn); @include %!/INC`BUILD`MAY; think setq(build_dest,locate(%#,%q<build_to>,*)); @assert hastype(%q<build_dest>,ROOM)=@pemit %#=notice(BUILD,There is no room called %q<build_to> here. Give its number%, such as #123.,warn); think setq(build_made,objeval(%#,open(%q<build_name>,%q<build_dest>,%q<build_here>))); @assert isdbref(%q<build_made>)=@pemit %#=notice(BUILD,The exit was not made.,error); @include %!/INC`BUILD`HANDOVER
+        flags: [regexp, cmdsyntax]
+
+      # Sets build_here and build_zone. objeval() runs as the player only when this object controls them, which it does
+      # not for God.
+      INC`BUILD`MAY:
+        value: |-
+          @assert controls(%!,%#)=@pemit %#=notice(BUILD,Use @dig and @open with this character.,warn); think setq(build_here,loc(%#)); @assert hastype(%q<build_here>,ROOM)=@pemit %#=notice(BUILD,Stand in a room to build from it.,warn); think setq(build_zone,u(%!/FUN`ZONE,%q<build_here>))
+        flags: [cmdsyntax]
+      # Puts %q<build_made> in the zone, gives it to the zone's owner and tells the player. An exit the player could not
+      # link stays theirs, so they can still link or destroy it.
+      INC`BUILD`HANDOVER:
+        value: |-
+          think setq(build_loose,squish(iter(%q<build_made>,if(cand(hastype(%i0,EXIT),not(isdbref(loc(%i0)))),%i0)))); think setq(build_done,setdiff(%q<build_made>,%q<build_loose>)); @if strlen(%q<build_zone>)={@dolist/inline %q<build_done>={@chzone ##=%q<build_zone>; @chown/preserve ##=[owner(%q<build_zone>)]}}; @if strlen(%q<build_done>)={@pemit %#=notice(BUILD,u(%!/FUN`REPORT))}; @if strlen(%q<build_loose>)={@pemit %#=notice(BUILD,The exit [u(%!/FUN`NAMED,%q<build_loose>)] leads nowhere yet and is yours. Link it with @link or remove it with @destroy.,warn)}
+        flags: [cmdsyntax]
+      # %0 a room: its zone when %# may put things in it, as @chzone decides: they control the zone or pass its Chzone
+      # lock. A zone without that lock takes nothing from other people.
+      FUN`ZONE:
+        value: |-
+          if(isdbref(zone(%0)),if(cor(controls(%#,zone(%0)),cand(member(llocks(zone(%0)),Chzone),elock(zone(%0)/Chzone,%#))),zone(%0)))
+        flags: [funsyntax]
+      FUN`REPORT:
+        value: |-
+          if(strlen(%q<build_zone>),Put [u(%!/FUN`NAMED,%q<build_done>)] in the zone [name(%q<build_zone>)]. The owner is now [name(owner(%q<build_zone>))].,[u(%!/FUN`NAMED,%q<build_done>)] [if(gt(words(%q<build_done>),1),are,is)] yours%, in no zone.)
+        flags: [funsyntax]
+      # %0 rooms and exits: their names in a sentence.
+      FUN`NAMED:
+        value: |-
+          itemize(iter(%0,name(%i0),%b,|),|)
+        flags: [funsyntax]
+
+  # The topics, in the format +help reads. zone-building-help registers them.
+  - ref: zone_building_help
+    type: thing
+    name: Building in a Zone Help
+    location: "{{zone_building}}"
+    attributes:
+      HELP: |-
+        Building in a zone: +zdig and +zopen.
+      SEE`ZDIG: |-
+        zopen
+      HELP`ZDIG: |-
+        `+zdig` digs a room as `@dig` does, then puts it in the zone of the room you are standing in.
+
+        - `+zdig <name>` digs a room.
+        - `+zdig <name>=<exit to>` also opens an exit from here to the new room.
+        - `+zdig <name>=<exit to>,<exit back>` opens one in each direction.
+
+        Give an exit more names with `;` between them, such as `North;n`.
+
+        Example:
+
+        ```
+        > +zdig Kitchen=North;n,South;s
+        Kitchen created with room number 210.
+        %[BUILD%] Put Kitchen, North, and South in the zone Old Town. The owner is now Harbormaster.
+        ```
+
+        Output: the room's number, the lines `@dig` shows for each exit, then the zone everything went into and who owns it.
+
+        The room and its exits go in the zone when you control the zone or pass its `Chzone` lock. The zone's owner then owns them. If you can't put things in the zone, or the room you are in has none, you get what `@dig` makes: a room of your own, in no zone.
+
+        To let somebody build in a zone, its owner sets `@lock/chzone <zone>=<who>`.
+
+        Once the zone's owner has your room, you can only change it if that owner is a shared player whose zone lock you pass. `help shared players` explains how staff set that up.
+      SEE`ZOPEN: |-
+        zdig
+      HELP`ZOPEN: |-
+        `+zopen <name>=<room>` opens an exit from here to a room, as `@open` does, then puts it in the zone of the room you are standing in and gives it to the zone's owner. Give the room by its number.
+
+        Example:
+
+        ```
+        > +zopen Cellar;c=#215
+        %[BUILD%] Put Cellar in the zone Old Town. The owner is now Harbormaster.
+        ```
+
+        Output: after the lines `@open` shows, the zone the exit went into and who owns it.
+
+        `+help zdig` says when something goes in the zone.

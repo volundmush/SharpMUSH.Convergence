@@ -1,0 +1,85 @@
+# The room hears a roll and a flip, a bad roll is refused, and a beep reaches one person unless they turned beeps off.
+install: [dice-and-beep, dice-and-beep-help]
+players:
+  ann: { room: inn }
+  bo: { room: inn }
+  cy:
+steps:
+  - as: ann
+    run: +dice 3d6
+    sees: ["${ann.name} rolls 3d6[", "] = ", "(roll "]
+  - heard: bo
+    containing: ${ann.name} rolls 3d6[
+    count: 1
+  - heard: cy
+    containing: ${ann.name} rolls
+    lines: []
+    because: cy is in another room
+  - as: ann
+    run: +dice 1d20+5
+    sees: "${ann.name} rolls 1d20["
+  - as: ann
+    run: +dice 900d6
+    sees: "${ann.name} rolls 900d6 = "
+    because: a roll with too many dice to list shows its total
+  - as: ann
+    run: +dice lots
+    sees: lots is not a roll. Try +dice 3d6 or +dice 1d20+5.
+  - as: ann
+    run: +dice
+    sees: Say what to roll, such as +dice 3d6.
+  - as: ann
+    run: +dice/big 3d6
+    sees: +dice has no switches.
+
+  - as: ann
+    run: +flip
+    sees: ${ann.name} flips a coin
+  - heard: bo
+    containing: ${ann.name} flips a coin
+    count: 1
+  # About one flip in 100 is odd. With no odd lines left, every flip is heads or tails.
+  - eval: "gt(words(iter(lnum(1500),if(strmatch(u(${object:dice-and-beep/dice}/FUN`FLIP`LINE),*coin and *),x))),0)"
+    is: "1"
+  - god: "@dolist/inline lattr(${object:dice-and-beep/dice}/DATA`ODD`*)=@wipe ${object:dice-and-beep/dice}/##"
+  - eval: "words(iter(lnum(1500),if(regmatch(u(${object:dice-and-beep/dice}/FUN`FLIP`LINE),coin: %(heads|tails%)$),,x)))"
+    is: "0"
+
+  - as: ann
+    run: +beep ${cy.name}
+    sees: You beep ${cy.name}.
+  - heard: cy
+    containing: wants your attention
+    lines: ["[BEEP] ${ann.name} wants your attention."]
+  - heard: bo
+    containing: wants your attention
+    lines: []
+  - as: cy
+    run: +beep/off
+    sees: Nobody can beep you now.
+  - as: ann
+    run: +beep ${cy.name}
+    sees: ${cy.name} is not taking beeps from you.
+  - as: cy
+    run: +beep/on
+    sees: People can beep you now.
+  - as: cy
+    run: "@lock/page me=#false"
+  - as: ann
+    run: +beep ${cy.name}
+    sees: ${cy.name} is not taking beeps from you.
+  - heard: cy
+    containing: wants your attention
+    lines: ["[BEEP] ${ann.name} wants your attention."]
+  - as: ann
+    run: +beep Nobodyhere
+    sees: There is no character called Nobodyhere.
+  - as: ann
+    run: +beep/loud ${cy.name}
+    sees: +beep has no /loud switch.
+  - as: ann
+    run: +help dice
+    sees: [+dice 3d6, "[DICE] Ann rolls 3d6[4, 2, 5] = 11 (roll 57)"]
+  - as: ann
+    run: +help beep
+    sees: +beep/off
