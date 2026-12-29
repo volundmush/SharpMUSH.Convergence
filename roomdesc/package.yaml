@@ -482,7 +482,7 @@ objects:
 
         ## Pictures
 
-        - `+rdesc/image here=<address>` gives the room a picture. It shows on the portal's Play page and beside the description when people `look`.
+        - `+rdesc/image here=<address>` gives the room a picture. It shows on the portal's Play page, and with the description when people `look`.
         - `+rdesc/image <name>=<address>` gives one saved description a picture of its own, which the room shows with that description.
 
         `+help rdesc pictures` goes through it step by step.
@@ -498,11 +498,11 @@ objects:
 
         Those people can change the room's saved descriptions and pictures, and nothing else about the room. Everyone in the room can read them, unless the game has turned that off.
       HELP`RDESC`PICTURES: |-
-        A room can have a picture. The portal shows it at the top of the Play page and on exits that lead to the room, and `look` shows it beside the description. A client that can't draw pictures shows the words you give it instead.
+        A room can have a picture. The portal shows it behind the room's name at the top of the Play page and on exits that lead to the room, and `look` shows it with the description. A client that can't draw pictures shows the words you give it instead.
 
         ## Setting a room's picture
 
-        1. Put the picture on the web. Staff can upload it in the portal: open Admin, then Image library, choose the file, and press Copy URL on its card. A picture on another website works too, if its address starts with `https://`.
+        1. Put the picture on the web. Staff can upload it in the portal: open Build & manage, then Image library, press Browse files and choose the picture. The first button on its card, Copy URL, copies the address. A picture on another website works too, if its address starts with `https://`.
         2. Stand in the room and type `+rdesc/image here=<address>`.
         3. Say what the picture shows, for people who can't see it: `+rdesc/alt here=<words>`.
         4. Type `+rdesc/image` to check. It tells you which picture the room shows, and its words.
@@ -516,7 +516,7 @@ objects:
         \[RDESC\] Done: The words for this room's picture are saved.
         ```
 
-        Everyone in the room sees the new picture on the Play page at once.
+        Everyone in the room sees the new picture at the top of the Play page at once. The arrow beside the room's name opens it. That strip is wide and low, so a wide picture with its subject in the middle works best.
 
         ## A picture for each description
 
@@ -540,4 +540,4 @@ objects:
         - Open the address in a browser. If it shows a web page and not the picture alone, copy the address of the picture itself.
         - If the address has a `%%` in it, type `\\%%` in its place.
         - `+rdesc/image` says whose picture the room shows. While it shows the picture of a saved description, the room's own waits.
-        - On the Play page, press the arrow by the room's name if the picture is folded away.
+        - If the Play page shows the picture and `look` does not, tell a wizard: the game may have no Ancestor Room, or the room may have a `@descformat` of its own.
