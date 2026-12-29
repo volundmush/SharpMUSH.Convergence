@@ -1,0 +1,151 @@
+format: "1.26"
+package: convergence-wiki
+title: Convergence wiki
+version: 1.0.0
+authors: [Convergence MUSH staff]
+description: "The Convergence MUSH website as wiki pages: the setting and its Boroughs, the policies, the game systems, and the guides for new players."
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [wiki, setting, policies, newbie, convergence]
+kind: wiki
+category: Wiki
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+settings:
+  wiki_home_title: Convergence MUSH
+  wiki_home_tagline: "A text-based roleplaying environment centered around a bizarre, multi-layered planetoid named Grand Convergence."
+
+wiki:
+  - page: main:faq
+    title: "FAQ"
+    categories: [Getting Started]
+    file: wiki/faq.md
+  - page: main:mushing_101
+    title: "MUSHing 101"
+    categories: [Getting Started]
+    file: wiki/mushing-101.md
+  - page: main:character_creation
+    title: "Character Creation"
+    categories: [Getting Started]
+    file: wiki/character-creation.md
+  - page: main:credits
+    title: "Credits"
+    categories: [Getting Started]
+    file: wiki/credits.md
+  - page: main:grand_convergence
+    title: "Grand Convergence"
+    categories: [Setting]
+    file: wiki/grand-convergence.md
+  - page: main:spires
+    title: "Spires"
+    categories: [Setting]
+    file: wiki/spires.md
+  - page: main:gapspace
+    title: "Gapspace"
+    categories: [Setting]
+    file: wiki/gapspace.md
+  - page: main:the_unmade
+    title: "The Unmade"
+    categories: [Setting]
+    file: wiki/the-unmade.md
+  - page: main:society
+    title: "Society"
+    categories: [Setting]
+    file: wiki/society.md
+  - page: main:core_factions
+    title: "Core Factions"
+    categories: [Setting]
+    file: wiki/core-factions.md
+  - page: main:metaphysics
+    title: "Metaphysics"
+    categories: [Setting]
+    file: wiki/metaphysics.md
+  - page: main:gaptech
+    title: "Gaptech"
+    categories: [Setting]
+    file: wiki/gaptech.md
+  - page: main:lexicon
+    title: "Lexicon"
+    categories: [Setting]
+    file: wiki/lexicon.md
+  - page: main:boroughs_overview
+    title: "Boroughs Overview"
+    categories: [Boroughs]
+    file: wiki/boroughs-overview.md
+  - page: main:bin_agal
+    title: "Bin Agal"
+    categories: [Boroughs]
+    file: wiki/bin-agal.md
+  - page: main:everendel
+    title: "Everendel"
+    categories: [Boroughs]
+    file: wiki/everendel.md
+  - page: main:drasin
+    title: "Drasin"
+    categories: [Boroughs]
+    file: wiki/drasin.md
+  - page: main:delerath
+    title: "Delerath"
+    categories: [Boroughs]
+    file: wiki/delerath.md
+  - page: main:the_lost_sectors
+    title: "The Lost Sectors"
+    categories: [Boroughs]
+    file: wiki/the-lost-sectors.md
+  - page: main:game_rules
+    title: "Game Rules"
+    categories: [Policies]
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/game-rules.md
+  - page: main:roleplay_rules
+    title: "Roleplay Rules"
+    categories: [Policies]
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/roleplay-rules.md
+  - page: main:character_rules
+    title: "Character Rules"
+    categories: [Policies]
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/character-rules.md
+  - page: main:power_rules
+    title: "Power Rules"
+    categories: [Policies]
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/power-rules.md
+  - page: main:theme_rules
+    title: "Theme Rules"
+    categories: [Policies]
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/theme-rules.md
+  - page: main:challenge_resolution_system
+    title: "Challenge Resolution System"
+    categories: [Systems]
+    file: wiki/challenge-resolution-system.md
+  - page: main:combat_system
+    title: "Combat System"
+    categories: [Systems]
+    file: wiki/combat-system.md
+  - page: category:getting_started
+    title: "Getting Started"
+    pin: true
+    file: wiki/category/getting-started.md
+  - page: category:setting
+    title: "Setting"
+    pin: true
+    file: wiki/category/setting.md
+  - page: category:boroughs
+    title: "Boroughs"
+    pin: true
+    categories: [Setting]
+    file: wiki/category/boroughs.md
+  - page: category:policies
+    title: "Policies"
+    pin: true
+    requires: {edit: [wiki.admin], delete: [wiki.admin]}
+    file: wiki/category/policies.md
+  - page: category:systems
+    title: "Systems"
+    pin: true
+    file: wiki/category/systems.md
+
+pin_order: [getting_started, setting, boroughs, policies, systems]
