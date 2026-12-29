@@ -17,7 +17,7 @@ ROOMS`PLACE: |-
   @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##;
   @pemit %#=if(strlen(%q<gc_missing>),
       notice(MAP,{These are not on the map, because no room or more than one has the name: [
-      edit(%q<gc_missing>,|,{,%b})]. Place them with @world/room.},warn),
+      edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.},warn),
       notice(MAP,Every room of the game is on the map.,ok))
 ROOMS`PUT: |-
   @@ Puts one room on its place. The map becomes the room's first zone, and the zones it was in
