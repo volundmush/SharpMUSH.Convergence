@@ -52,6 +52,7 @@ and the meter's bar, with the points that changed marked.
 | `+meter/new <name>=<target number>/<kind>/<size>` | Makes a meter. Any part may be left out | Whoever runs the scene |
 | `+meter/set <meter>=<points>` | Sets the points. `+2` and `-1` count from where it stands | Whoever runs the scene |
 | `+meter/set <meter>/<what>=<value>` | Changes its name, target, kind, size or value | Whoever runs the scene |
+| `+meter/set <meter>/open=<yes or no>` | Opens or closes it. `active` is another name for `open` | Whoever runs the scene |
 | `+meter/close <meter>`, `+meter/open <meter>` | Stops rolls against it, and allows them again | Whoever runs the scene |
 
 `<meter>` is a number, a name or the start of a word in the name. Left out, it is the scene's only open meter. `+meter/roll <meter>`
@@ -64,7 +65,9 @@ A scene is run by its owner, its GMs, and staff who manage scenes. The scene kee
 
 ### Switch names
 
-The start of a switch is enough when it can mean only one thing.
+The start of a switch is enough when it can mean only one thing. `/c`, `/d`, `/r` and `/s` are `/create`, `/delete`,
+`/remove` and `/set`. Singular and plural both work, for the switches and the commands: `+meters/raises` is
+`+meter/raise`, and `+challenges` is `+challenge`.
 
 | Switch | Other names |
 |---|---|

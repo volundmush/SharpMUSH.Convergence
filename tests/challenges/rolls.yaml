@@ -16,6 +16,7 @@ steps:
   - { as: ann, run: +challenge 2x Archery, sees: ["best of ", " and "], not_sees: "#-1" }
   - { as: ann, run: +challenge 5, sees: ["rolls a flat 5: ", " + 5 = ", "(roll "] }
   - { as: ann, run: +challenge Archaeology, sees: "rolls Archaeology: " }
+  - { as: ann, run: +challenges 2x -3/2, sees: ["rolls 2x a flat -3/+2: best of ", " - 3 + 2 = "] }
   - { as: ann, run: +challenge arch, sees: You have no ability called 'arch' }
   - { as: ann, run: +challenge 11x Archery, sees: A roll takes the best of 1 to 10 tries. }
   - { as: ann, run: +challenge 0x Archery, sees: A roll takes the best of 1 to 10 tries. }

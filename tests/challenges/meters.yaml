@@ -50,7 +50,7 @@ steps:
   - { as: ann, run: +meter/set Tide/value=99, sees: from 4 to 7 of 7. }
   - { as: ann, run: +meter/set Tide/value=7, sees: That wouldn't change anything. }
   - { as: ann, run: +meter/set Tide/name=Door, sees: This scene already has a meter called 'Door'. }
-  - { as: ann, run: +meter/set Tide/zone=9, sees: "There is no 'zone'. Use kind, name, size, target, or value." }
+  - { as: ann, run: +meter/set Tide/zone=9, sees: "There is no 'zone'. Use kind, name, open, size, target, or value." }
   - { as: ann, run: +meter/set/quiet Tide/name=Flood, sees: "The room wasn't told: ${ann.name} changes Flood (meter 3): name from Tide to Flood." }
   - { as: ann, run: +meter/setsilent Flood=6, sees: "The room wasn't told: " }
   - { as: ann, run: +meter/resolve Flood, sees: "closes Flood (meter 3) at 6 of 7." }
@@ -61,10 +61,38 @@ steps:
   - { as: ann, run: +meter/open 3, sees: "opens Flood (meter 3) at 6 of 7." }
   # Switch names.
   - { as: ann, run: +meter/ra 3=100, sees: up by 1 }
-  - { as: ann, run: +meter/re 3, sees: "'re' could be /lower, /open, or /close." }
+  - { as: ann, run: +meter/e 3, sees: "'e' could be /set or /close." }
   - { as: ann, run: +meter/twist Door, sees: There is no /twist switch. Use /close }
   - { as: ann, run: +meter/open/close Door, sees: Use one switch at a time. }
   - { as: ann, run: +meter/info/quiet Door, sees: /quiet goes with another switch }
+  # The old game's switches, their starts and its fields.
+  - { as: ann, run: +meter/create Old Gate=15/Positive/8, sees: "adds Old Gate (meter 4): Fill, target number 15, 0 of 8." }
+  - { as: ann, run: +meter/c Old Well=15/n/8, sees: "adds Old Well (meter 5): Drain, target number 15, 8 of 8." }
+  - { as: ann, run: +meter/gain Old Ga=3x 100/2, sees: "Old Gate (meter 4): " }
+  - { as: ann, run: +meter/set 4=5, sees: to 5 of 8. }
+  - { as: ann, run: +meter/g 4=100, sees: "up by 3, to 8 of 8" }
+  - { as: ann, run: +meter/remove 4=2x 2/-100, sees: so it stays at 8 of 8. }
+  - { as: ann, run: +meter/r 4=100, sees: "down by 8, to 0 of 8." }
+  - { as: ann, run: +meter/s 4/v=3, sees: points from 0 to 3 of 8. }
+  - { as: ann, run: +meter/set 4/t=16, sees: target number from 15 to 16. }
+  - { as: ann, run: +meter/set 4/ty=Neg, sees: kind to Drain. }
+  - { as: ann, run: +meter/setsilent 4/Size=9, sees: "The room wasn't told: " }
+  - { as: ann, run: +meter/set 4/active=0, sees: "closes Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meter/set 4/Active=no, sees: is already closed. }
+  - { as: ann, run: +meter/set 4/active=1, sees: "opens Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meter/set 4/active=maybe, sees: Say yes or no }
+  - { as: ann, run: +meter/setsilent 4/a=no, sees: "The room wasn't told: ${ann.name} closes Old Gate" }
+  - { as: ann, run: +meter/delete Old Well, sees: "closes Old Well (meter 5) at 8 of 8." }
+  - { as: bo, run: +meter/set 4/active=1, sees: "Only whoever runs scene ${scene} may do that." }
+  - { as: ann, run: "+meter =2035-01-01 20:00", sees: ["As they were at 2035-01-01 20:00", Old Gate] }
+  # Singular and plural.
+  - { as: ann, run: +meters/opens 4, sees: "opens Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meters/sets 4=5, sees: points from 3 to 5 of 9. }
+  - { as: ann, run: +meters/raises 4=100, sees: "up by 4, to 9 of 9." }
+  - { as: ann, run: +meter/tries 4=100, sees: "down by 9, to 0 of 9." }
+  - { as: ann, run: +meter/set 4/points=2, sees: points from 0 to 2 of 9. }
+  - { as: ann, run: +meter/histories 4, sees: Meter 4 }
+  - { as: ann, run: +meters/finishes 4, sees: "closes Old Gate (meter 4) at 2 of 9." }
   # Other scenes and earlier times.
   - { as: ann, run: "+scene ${scene}", sees: [Meters, Flood] }
   - { as: ann, run: "+meter ${scene}=2020-01-01 20:00", sees: "Scene ${scene} has no meters at that time." }

@@ -11,6 +11,7 @@ steps:
     capture: job
   - { as: ann, run: "+tchallenge ${job}=5", sees: ["On job ${job}: ${ann.name} rolls a flat 5: "] }
   - { as: ann, run: "+job ${job}", sees: "rolls a flat 5: " }
+  - { as: ann, run: "+tchallenges ${job}=6", sees: "rolls a flat 6: " }
   - { as: bo, run: "+tchallenge ${job}=5", sees: "You have no job ${job}." }
   - { as: ann, run: "+tchallenge ${job}", sees: "+tchallenge <job>=<roll>" }
   - { as: ann, run: "+tchallenge ${job}=nothing", sees: You have no ability called 'nothing' }
@@ -23,3 +24,4 @@ steps:
   - { as: ann, run: +challenge 5, sees: The dice setting can't be rolled. }
   - { as: ann, run: +help challenge, sees: "best of 11, 8," }
   - { as: ann, run: +help meter running, sees: Whoever runs the scene makes and changes its meters }
+  - { as: ann, run: +help meters, sees: A meter shows how far a scene has come }

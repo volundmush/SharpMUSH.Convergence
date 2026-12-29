@@ -50,7 +50,13 @@ commands:
   - name: "+challenge"
     object: challenges
     attribute: CMD`CHALLENGE
+  - name: "+challenges"
+    object: challenges
+    attribute: CMD`CHALLENGE
   - name: "+tchallenge"
+    object: challenges
+    attribute: CMD`TCHALLENGE
+  - name: "+tchallenges"
     object: challenges
     attribute: CMD`TCHALLENGE
   - name: "+meter"
@@ -168,7 +174,7 @@ objects:
       # ---- the commands ---------------------------------------------------------------
       CMD`CHALLENGE:
         value: |-
-          $(?is)^\+challenge(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CHALLENGE,+challenge has no switches.,warn);
+          $(?is)^\+challenges?(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CHALLENGE,+challenge has no switches.,warn);
           @include/args %!/INC`ROLL`MAKE=roll,%2;
           @include/args %!/INC`TELL=type,challenge,scene,u(%!/FUN`SCENE`HERE),line,u(%!/FUN`ROLL`LINE)
         flags: [regexp, cmdsyntax]
@@ -176,7 +182,7 @@ objects:
       # thrown.
       CMD`TCHALLENGE:
         value: |-
-          $(?is)^\+tchallenge(/\S*)?(?\: +(.*))?$:@assert cand(not(strlen(%1)),pos(=,%2))=@pemit %#=notice(CHALLENGE,+tchallenge <job>=<roll> puts a roll on a job.,warn);
+          $(?is)^\+tchallenges?(/\S*)?(?\: +(.*))?$:@assert cand(not(strlen(%1)),pos(=,%2))=@pemit %#=notice(CHALLENGE,+tchallenge <job>=<roll> puts a roll on a job.,warn);
           think setqm(job_number,edit(trim(before(%2,=)),#,),
           job_object,if(isint(%q<job_number>),u({{jobs/jobs}}/FUN`JOB`FIND,%q<job_number>)));
           @assert cand(strlen(%q<job_object>),u({{jobs/jobs}}/FUN`CAN`SEE,%q<job_object>,%#))=@pemit %#=notice(CHALLENGE,You have no job %q<job_number>.,warn);
@@ -290,7 +296,7 @@ objects:
 
       # ---- words a player may type --------------------------------------------------------
       # In each of these trees the leaf is the word and its value is what the word stands for, so an alias is one more
-      # leaf. FUN`WORD reads them; the start of a word is enough while it can mean only one thing.
+      # leaf. FUN`WORD reads them, as singular or plural; the start of a word is enough while it can mean only one thing.
       DATA`SWITCH: |-
         The switches of +meter and the routine each one runs.
       DATA`SWITCH`ROLL: |-
@@ -353,6 +359,23 @@ objects:
         QUIET
       DATA`SWITCH`SILENT: |-
         QUIET
+      # The starts the old game's switches had, for those that could now mean several things.
+      DATA`START: |-
+        Starts of words that have a meaning of their own.
+      DATA`START`SWITCH: |-
+        The starts of /create, /delete, /remove and /set.
+      DATA`START`SWITCH`C: |-
+        NEW
+      DATA`START`SWITCH`D: |-
+        CLOSE
+      DATA`START`SWITCH`R: |-
+        LOWER
+      DATA`START`SWITCH`RE: |-
+        LOWER
+      DATA`START`SWITCH`S: |-
+        SET
+      DATA`START`SWITCH`SE: |-
+        SET
       DATA`CAN-BE-QUIET: |-
         NEW SET CLOSE OPEN
       DATA`FIELD: |-
@@ -373,6 +396,20 @@ objects:
         VALUE
       DATA`FIELD`POINTS: |-
         VALUE
+      DATA`FIELD`OPEN: |-
+        OPEN
+      DATA`FIELD`ACTIVE: |-
+        OPEN
+      DATA`START`FIELD: |-
+        The start of tn and type.
+      DATA`START`FIELD`T: |-
+        TARGET
+      DATA`YESNO: |-
+        What a yes or a no may be typed as, in upper case.
+      DATA`YESNO`YES: |-
+        1 YES Y TRUE ON OPEN ACTIVE
+      DATA`YESNO`NO: |-
+        0 NO N FALSE OFF CLOSED INACTIVE
       DATA`KINDNAME: |-
         The names of the kinds of meter.
       DATA`KINDNAME`FILL: |-
@@ -448,10 +485,21 @@ objects:
         value: |-
           if(eq(words(setr(word_meanings,u(%!/FUN`WORD`MEANINGS,%0,%1)),|),1),%q<word_meanings>)
         flags: [funsyntax]
-      # Everything the word could stand for, with | between them. The whole word comes before the start of others.
+      # Everything the word could stand for, with | between them. The whole word comes first, then its singular, then a
+      # start with a meaning of its own, then the words it starts.
       FUN`WORD`MEANINGS:
         value: |-
-          if(regmatch(%1,^%[A-Za-z%]+$),firstof(get(%!/DATA`%0`%1),unique(iter(lattr(%!/DATA`%0`%1*),get(%!/%i0),,|),,|)))
+          if(regmatch(%1,^%[A-Za-z%]+$),firstof(get(%!/DATA`%0`%1),
+          u(%!/FUN`WORD`SINGULAR,%0,%1),
+          get(%!/DATA`START`%0`%1),
+          unique(iter(lattr(%!/DATA`%0`%1*),get(%!/%i0),,|),,|)))
+        flags: [funsyntax]
+      # What a plural stands for: raises is raise, finishes is finish and tries is try.
+      FUN`WORD`SINGULAR:
+        value: |-
+          if(gt(strlen(%1),2),firstof(get(%!/DATA`%0`[regediti(%1,s$,)]),
+          get(%!/DATA`%0`[regediti(%1,es$,)]),
+          get(%!/DATA`%0`[regediti(%1,ies$,y)])))
         flags: [funsyntax]
       # Why a word can't be used.
       FUN`WORD`PROBLEM:
@@ -705,11 +753,12 @@ objects:
       INC`DO`SET:
         value: |-
           @include %!/INC`NEED`RUNNER;
-          @assert %q<cmd_has_equals>=@pemit %#=notice(METER,+meter/set <meter>=<points> sets it%, and +meter/set <meter>/<what>=<value> changes its name%, target%, kind or size.,warn);
+          @assert %q<cmd_has_equals>=@pemit %#=notice(METER,+meter/set <meter>=<points> sets it%, and +meter/set <meter>/<what>=<value> changes its name%, target%, kind or size%, or whether it is open.,warn);
           @include/args %!/INC`NEED`METER=meter,before(%q<cmd_name>,/);
           think setqm(set_word,firstof(trim(after(%q<cmd_name>,/)),value),
           set_field,u(%!/FUN`WORD,FIELD,%q<set_word>));
           @assert strlen(%q<set_field>)=@pemit %#=notice(METER,u(%!/FUN`WORD`PROBLEM,FIELD,%q<set_word>),warn);
+          @break strmatch(%q<set_field>,OPEN)={@include %!/INC`SET`OPEN};
           think setqm(set_from,r(meter_%q<set_field>),
           set_to,u(%!/FUN`SET`%q<set_field>,%q<cmd_text>));
           @include/args %!/INC`NEED`NO-PROBLEM=problem,u(%!/FUN`SET`PROBLEM);
@@ -719,6 +768,19 @@ objects:
           @include/args %!/INC`METER`SAVE=did,changes %q<set_change>;
           @include/args %!/INC`METER`TELL=line,[name(%#)] changes [u(%!/FUN`TEXT`LABEL)]: %q<set_change>[u(%!/FUN`TEXT`REACHED)],before,%q<set_before>
         flags: [cmdsyntax]
+      # +meter/set <meter>/open=<yes or no> does what /open and /close do.
+      INC`SET`OPEN:
+        value: |-
+          think setqm(cmd_name,before(%q<cmd_name>,/),
+          set_to,u(%!/FUN`YESNO,%q<cmd_text>));
+          @assert strlen(%q<set_to>)=@pemit %#=notice(METER,Say yes or no: +meter/set <meter>/open=no closes it.,warn);
+          @include/args %!/INC`DOOR=to,%q<set_to>,did,if(%q<set_to>,opens,closes)
+        flags: [cmdsyntax]
+      # %0 yes, no, 1, 0 and the like: 1, 0, or nothing for anything else.
+      FUN`YESNO:
+        value: |-
+          cond(match(v(DATA`YESNO`YES),ucstr(%0)),1,match(v(DATA`YESNO`NO),ucstr(%0)),0)
+        flags: [funsyntax]
       # %0 what was typed for each field: the value it stands for.
       FUN`SET`NAME:
         value: |-
@@ -1016,7 +1078,7 @@ objects:
       SEE`CHALLENGE: |-
         meter|sheet|jobs
       HELP`CHALLENGE: |-
-        `+challenge <roll>` throws dice with one of your abilities and tells the room. While a scene is running there, the roll goes into the scene too.
+        `+challenge <roll>` throws dice with one of your abilities and tells the room. While a scene is running there, the roll goes into the scene too. `+challenges` is the same command.
 
         `+tchallenge <job>=<roll>` throws the same dice and puts the result on a job you can see, as a reply.
 
@@ -1044,7 +1106,7 @@ objects:
       HELP`METER: |-
         A meter shows how far a scene has come toward something, such as a door giving way or a ritual falling apart. It has a number of points, and rolls add points or take them away.
 
-        - `+meter` shows the meters of the scene running in the room.
+        - `+meter` shows the meters of the scene running in the room. `+meters` is the same command.
         - `+meter/roll <meter>=<roll>` rolls toward the meter's goal.
         - `+meter/raise <meter>=<roll>` rolls to add points, and `+meter/lower <meter>=<roll>` rolls to take points away.
         - `+meter/info <meter>` shows one meter and its history.
@@ -1080,6 +1142,7 @@ objects:
         - `+meter/new <name>=<target number>/<kind>/<size>` sets them. Leave out any you don't need. The kind can come anywhere, and the first number is the target number.
         - `+meter/set <meter>=<points>` sets the points. `+2` and `-1` count from where the meter stands.
         - `+meter/set <meter>/<what>=<value>` changes its `name`, `target`, `kind`, `size` or `value`.
+        - `+meter/set <meter>/open=no` does the same as `/close`, and `open=yes` the same as `/open`. `active` is another name for `open`, and `1` and `0` work for yes and no.
         - `+meter/close <meter>` stops rolls against it, and `+meter/open <meter>` allows them again. A closed meter keeps its history.
 
         Add `/quiet` to `/new`, `/set`, `/close` or `/open` to leave the room out, as in `+meter/set/quiet 1=4`. The scene's log still keeps the change.
@@ -1094,7 +1157,9 @@ objects:
 
         Output: the room sees the new meter, and the scene keeps the lines.
       HELP`METER`SWITCHES: |-
-        The start of a switch is enough when it can mean only one thing, so `+meter/ra` is `+meter/raise`.
+        The start of a switch is enough when it can mean only one thing, so `+meter/ra` is `+meter/raise`. `/c`, `/d`, `/r` and `/s` are `/create`, `/delete`, `/remove` and `/set`.
+
+        Singular and plural both work: `/raises` is `/raise`, and `/tries` is `/try`.
 
         - `/roll`: `/try`
         - `/raise`: `/gain`, `/add`, `/up`
@@ -1110,8 +1175,8 @@ objects:
         Example:
 
         ```
-        > +meter/re 1
-        \[METER\] Warning: 're' could be /lower, /open, or /close.
+        > +meter/e 1
+        \[METER\] Warning: 'e' could be /set or /close.
         ```
 
         Output: when what you typed can mean more than one switch, the game names them and does nothing else.
