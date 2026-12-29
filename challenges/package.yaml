@@ -163,9 +163,9 @@ objects:
       DATA`TEMPLATE`METER: |-
         {"name":"","tn":0,"type":"","size":0,"value":0,"active":true,"at":0,"by":""}
       DATA`TEMPLATE`BAR: |-
-        {"bar":16,"show":"none","gradient":""}
+        {"show":"none","gradient":""}
       DATA`TEMPLATE`TABLE: |-
-        {"rule":"","delim":"","priority":"","nowrap":""}
+        {"rule":"","delim":"","priority":"","nowrap":"","grow":"","min":""}
       PALETTE`METERS: |-
         {"label":"Meters of the scene here","line":"+meter","when":["scene_here"],"icon":"Speed","keywords":"meter challenge progress"}
 
@@ -451,7 +451,7 @@ objects:
       # %0 a scene and %1 a moment or nothing: a table of its meters, or nothing when it had none.
       FUN`SHOW`TABLE:
         value: |-
-          if(words(setr(show_ids,squish(iter(u(%!/FUN`METER`NUMBERS,%0),if(strlen(u(%!/FUN`METER`RECORD,%0,%i0,%1)),%i0))))),datacolumns(json_fill(v(DATA`TEMPLATE`TABLE),/delim,%r,/priority,1%r1%r1%r3%r1%r2,/nowrap,1%r3%r5),u(%!/FUN`SHOW`COLUMN,%0,%1,#,NUMBER),u(%!/FUN`SHOW`COLUMN,%0,%1,Meter,NAME),u(%!/FUN`SHOW`COLUMN,%0,%1,TN,TN),u(%!/FUN`SHOW`COLUMN,%0,%1,Type,TYPE),u(%!/FUN`SHOW`COLUMN,%0,%1,Stands at,STATUS),u(%!/FUN`SHOW`COLUMN,%0,%1,,BAR)))
+          if(words(setr(show_ids,squish(iter(u(%!/FUN`METER`NUMBERS,%0),if(strlen(u(%!/FUN`METER`RECORD,%0,%i0,%1)),%i0))))),datacolumns(json_fill(v(DATA`TEMPLATE`TABLE),/delim,%r,/priority,1%r1%r1%r3%r1%r2,/nowrap,1%r3%r5,/grow,%r%r%r%r%r1,/min,%r%r%r%r%r12),u(%!/FUN`SHOW`COLUMN,%0,%1,#,NUMBER),u(%!/FUN`SHOW`COLUMN,%0,%1,Meter,NAME),u(%!/FUN`SHOW`COLUMN,%0,%1,TN,TN),u(%!/FUN`SHOW`COLUMN,%0,%1,Type,TYPE),u(%!/FUN`SHOW`COLUMN,%0,%1,Stands at,STATUS),u(%!/FUN`SHOW`COLUMN,%0,%1,,BAR)))
         flags: [funsyntax]
       # %0 a scene, %1 a moment, %2 a heading, %3 what the column shows: one line for each of show_ids.
       FUN`SHOW`COLUMN:
