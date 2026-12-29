@@ -2,35 +2,27 @@
 
 # Grand Convergence
 
-The layered world of Convergence MUSH as one map to walk. Plates of city, forest and desert float one above another, and the Spires join them.
+The layered world of Convergence MUSH as one map, with the game's own rooms on it. Plates of city, forest and desert float one above another, and the Spires join them.
 
 ![All five levels, one above another: the Spireways, the First, Second and Third Shell, and the ground under it.](shots/levels.webp)
 
 You get:
 
 - a hex map with **five levels**: Gapspace, the First Shell, the Second Shell, the Third Shell and the ground under the Third Shell
-- **70 rooms** of the game, with their own names, descriptions and exits, each on its place on the map
-- walkable land between the rooms, in 48 regions with a short description each
+- **the game's own 70 rooms**, each on its place. They keep their numbers, descriptions, exits and zones
+- painted land around the rooms: cities, forests, deserts and lakes
 - weather and light: rain on Thousand Tears Lake, sand over the Skorch, embers over Delerath, and gloom in Charnel
 - a tile set for each level, from [Grand Convergence Tiles](../tiles-grand-convergence/)
 
-The names, descriptions and exits of the 70 rooms belong to Convergence MUSH. The short descriptions of the land between them were written for this map.
-
 ## Getting about
 
-Each Spire is one room. Its exits lead to the Shells it serves and to the Spireways:
+People go from room to room by the exits the rooms have, as they do without the map. The painted land is only a picture. Nobody can walk on it:
 
-```
-> look
-Everendel Spire
-The interior of each Spire is strange and somewhat abstract. ...
-Obvious exits:
-Spireway, Third Shell, Second Shell, and First Shell
-```
+- The map adds no exits, and `look` lists only a room's own.
+- On the portal's flat map, only the 70 rooms have names and can be clicked. In 3D, a click on painted land shows what it is and says that you cannot go there.
+- Staff get no **Go there** button on painted land either.
 
-The compass exits walk the map one place at a time. Where a room has an exit of its own called `North`, that one is used. `+map` draws the land around you.
-
-Up and down work only at the Spires of Everendel, Drasin and the Lost Sectors, between the three Shells. Anywhere else the next Shell is out of reach.
+`+map` draws the land around your room, with `@` where you stand.
 
 ![Bin Agal and its Council Building, with Anos to the north.](shots/bin-agal.webp)
 
@@ -48,11 +40,26 @@ Up and down work only at the Spires of Everendel, Drasin and the Lost Sectors, b
 
 Rooms follow the directions of the game's exits. Anos is north of Bin Agal, for example, and the Blank Memorial is south-west of the Shifting Sands. The game does not say how far apart the boroughs are, so those distances were chosen for this map.
 
-Exits to other themes are not included.
+Rooms of other themes are not on the map. The exits to them still work.
+
+## Install it
+
+The map finds the 70 rooms by their names, so import the game first. The package makes no rooms.
+
+Then check that every room is on the map:
+
+```
+@trigger/inline <map>/ROOMS`PLACE
+```
+
+It says that every room is on the map, or lists the names it could not place because no room, or more than one, has that name. Rename the rooms and run it again, or place them yourself with `@world/room`.
+
+The map becomes the first zone of each room. The zones a room was in come after it, in the same order.
 
 ## Change it
 
-- **Edit map** in the portal paints land, moves names and places rooms.
-- To put a room on the map yourself, give its place as column, row and level: `@world/room <map>/10,12,2=<room>`.
+- **Edit map** in the portal paints land and places rooms. A name given to painted land makes a button of it, which says that nobody can go there.
+- To put a room on the map, give its place as column, row and level: `@world/room <map>/10,12,2=<room>`. This makes the map the room's only zone. Put the others back with `@chzone/add <room>=<zone>`.
+- A new kind of land needs ``&MAP`LEGEND`<type>`CLOSED <map>=<reason>``. Without it, the portal offers staff a **Go there** button on that land.
 - The map has the same light at every hour. To have day and night, remove that setting: ``&MAP`EFFECT`WORLD-MAP <map>=``
 - An update of this package leaves the painted land as it is.
