@@ -525,7 +525,7 @@ objects:
       HELP: |-
         Rolling dice with an ability, and the meters of a scene: +challenge, +tchallenge and +meter.
       SEE`CHALLENGE: |-
-        meter|abi|jobs
+        meter|sheet|jobs
       HELP`CHALLENGE: |-
         `+challenge <roll>` throws dice with one of your abilities and tells the room. While a scene is running there, the roll goes into the scene too.
 
