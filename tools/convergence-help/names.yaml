@@ -1,0 +1,130 @@
+# What convergence-help adds to each shared topic, and the topics of its own.
+# shared: the topic's text comes from <package>/package.yaml, and the text here goes under it.
+# own: a topic no shared package has.
+# A body is evaluated for its reader: write \[ \] \( \) and %% for those characters outside code marks too.
+shared:
+  - topic: DESC
+    package: multidescer
+    text: |-
+      ## Names from before
+
+      `+mdesc` is the same command. `+mdesc/get` is `+desc/view`, and `+mdesc/switch` and `+mdesc/noisy` wear a description, as `+desc <name>` does.
+
+      `+mdesc/summary <name>=<text>` is `+shortdesc <name>=<text>`: the line beside your name in a room.
+  - topic: FINGER
+    package: finger
+    text: |-
+      ## Names from before
+
+      `finger` and `profile` are `+finger`. `ofinger` and `oocfinger` are `+oocfinger`.
+  - topic: INFO
+    package: info
+    text: |-
+      ## Names from before
+
+      `+inf` is `+info`, and `+pinf` and `pinfo` are `+pinfo`. `+help sheet` lists the other kinds of file.
+  - topic: SCENE
+    package: scene
+    text: |-
+      ## Names from before
+
+      `+log`, `+logs`, `+rplog` and `+rplogs` are `+scene`, with the same switches. `+event`, `+calendar`, `+schedule` and `+upcoming` list the scenes to come, and take the switches of `+scene` too, such as `+event/tag 12`.
+
+      - `+scene/role <name>` is `+scene/as <name>`.
+      - `+scene/capacity <id>=<number>` is `+scene/limit <id>=<number>`.
+      - `+scene/outcome <id>=<text>` is `+scene/set <id>/outcome=<text>`.
+  - topic: GROUPS
+    package: groups
+    text: |-
+      ## Names from before
+
+      `+faction` and `+fac` are the same command, and a faction is a group. These switches have another name on `+group`, and both work on `+faction`:
+
+      | `+faction` | `+group` |
+      |---|---|
+      | `/addmember`, `/kick` | `/add`, `/remove` |
+      | `/acceptinvite`, `/rejectinvite` | `/accept`, `/decline` |
+      | `/acceptapp`, `/rejectapp`, `/cancel` | `/admit`, `/refuse`, `/withdraw` |
+      | `/assign` | `/rank` |
+      | `/mkrank`, `/rnrank`, `/rmrank` | `/addrank`, `/namerank`, `/delrank` |
+      | `/options`, `/config` | `/settings` |
+      | `/rename <faction>=<name>` | `/set <group>/name=<name>` |
+      | `/desc <faction>=<text>` | `/set <group>/description=<text>` |
+  - topic: BBOARDS
+    package: bboards
+    text: |-
+      ## Names from before
+
+      `bread` and `b` are `+bbread`.
+  - topic: STAFF
+    package: staff
+    text: |-
+      ## Names from before
+
+      `staff`, `wizlist` and `immlist` are `+staff`.
+  - topic: TIMEZONE
+    package: time
+    text: |-
+      ## Names from before
+
+      `+tz` is the same command.
+  - topic: ALTS
+    package: alts
+    text: |-
+      ## Names from before
+
+      `+alt` is the same command.
+  - topic: WHERE
+    package: who-where
+    text: |-
+      ## Names from before
+
+      `where` is the same command.
+  - topic: RADIO
+    package: radio
+    text: |-
+      ## Names from before
+
+      `+rad` is the same command. `+radio/chown <frequency>=<player>` makes the player one of its admins.
+  - topic: TRAVEL
+    package: travel
+    text: |-
+      ## Names from before
+
+      `+idlesweep` is `+travel/sweep`, for staff.
+own:
+  - topic: CHANNELS
+    also: [CHANNEL, CHAN]
+    text: |-
+      `+channel` and `+chan` run `@channel`, the command for public chat channels. `help @channel` explains it in full.
+
+      - `+channel` lists the channels you can see, and `+channel/examine <channel>` shows one.
+      - `+channel/join <channel>` and `+channel/leave <channel>` do what they say.
+      - `+<channel> <text>` speaks on it. The start of its name is enough.
+      - `+channel/alias <channel>=<word>` lets you speak with `<word> <text>`, and `=none` takes the word away.
+      - `+channel/gag <channel>` stops what you hear on it, `+channel/ungag <channel>` starts it again, and `all` means every channel.
+      - `+channel/title <channel>=<title>` puts a title before your name.
+
+      ## For moderators
+
+      - `+channel/restrict <channel>=<player>/<time>` stops a player speaking there, for a time such as `1h 30m`. `+channel/unrestrict <channel>=<player>` lifts it.
+      - `+channel/memadd` and `/memrem <channel>=<player>` put a player in the channel's join and speak locks, or take them out.
+
+      ## For staff
+
+      - `+channel/create <channel>`, `+channel/rename <channel>=<name>` and `+channel/desc <channel>=<text>` make and change one. `+channel/delete <channel>=<its name>` deletes it.
+      - `+channel/modadd` and `/admadd <channel>=<player>` make a player one of those who run the channel, and `/modrem` and `/admrem` end that.
+      - `+channel/lock <channel>/<lock>=<key>` sets a lock: `speak`, `join`, `mod`, `see` or `hide`. `+channel/unlock <channel>/<lock>` takes it off. The old names `TalkLock`, `ModerateLock` and `AdminLock` work too.
+
+      Example:
+
+      ```
+      > +channel/restrict Public=Ann/1h 30m
+      \[CHANNEL\] Done: Ann can't speak on Public for 1h 30m.
+      ```
+
+      Output: one line that says for how long.
+  - topic: ACCOUNT
+    also: [ACCOUNTS]
+    text: |-
+      Your account is on the website. Sign in there to change your password, add a character or make a new one. `+account` says so too.

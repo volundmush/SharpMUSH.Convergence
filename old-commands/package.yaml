@@ -101,9 +101,9 @@ objects:
       DATA`WORD`FAC: |-
         +group
       DATA`WORD`CHAN: |-
-        @channel
+        @channel/list
       DATA`WORD`CHANNEL: |-
-        @channel
+        @channel/list
       DATA`WORD`RAD: |-
         +radio
       DATA`WORD`B: |-
@@ -128,6 +128,21 @@ objects:
         +help
       DATA`WORD`IDLESWEEP: |-
         +travel/sweep
+      # A name whose switches belong to another command than the bare name has that command in SWITCHED.
+      DATA`WORD`EVENT: |-
+        +scene/upcoming
+      DATA`WORD`EVENT`SWITCHED: |-
+        +scene
+      DATA`WORD`CALENDAR`SWITCHED: |-
+        +scene
+      DATA`WORD`SCHEDULE`SWITCHED: |-
+        +scene
+      DATA`WORD`UPCOMING`SWITCHED: |-
+        +scene
+      DATA`WORD`CHAN`SWITCHED: |-
+        @channel
+      DATA`WORD`CHANNEL`SWITCHED: |-
+        @channel
       # Per new command: an old switch to the new one, or none where the command needs no switch.
       DATA`SWITCH: |-
         The old switches that have another name now, by command.
@@ -169,17 +184,132 @@ objects:
         as
       DATA`SWITCH`SCENE`CAPACITY: |-
         limit
+      DATA`SWITCH`GROUP`DESC: |-
+        description
+      DATA`SWITCH`DESC`ALL: |-
+        none
+      DATA`SWITCH`DESC`REORDER: |-
+        order
+      DATA`SWITCH`DESC`UNLOCK: |-
+        lock
+      DATA`SWITCH`DESC`LSET: |-
+        lock
+      DATA`SWITCH`DESC`LOCKALL: |-
+        lock
+      DATA`SWITCH`DESC`UNLOCKALL: |-
+        lock
+      DATA`SWITCH`TRAVEL`SWEEP: |-
+        none
+      DATA`SWITCH`CHANNEL`CREATE: |-
+        add
+      DATA`SWITCH`CHANNEL`EXAMINE: |-
+        what
+      DATA`SWITCH`CHANNEL`DESC: |-
+        describe
+      DATA`SWITCH`CHANNEL`CONFIG: |-
+        options
+      DATA`SWITCH`CHANNEL`STOPLOG: |-
+        log
+      # Per new command: what the game says for an old switch that has no match, or for an old command with none.
+      DATA`NOTE: |-
+        What the game says for the old commands and switches that nothing replaces.
+      DATA`NOTE`DESC`ORDER: |-
+        Your descriptions are listed by name now, so they have no order to set.
+      DATA`NOTE`DESC`LOCK: |-
+        Descriptions have no lock now. Only you and staff can change yours.
+      DATA`NOTE`SCENE`CONFIG: |-
+        The settings of scenes are in +config scene now.
+      DATA`NOTE`STAFF`CONFIG: |-
+        The settings of the staff list are in +config staff now.
+      DATA`NOTE`TRAVEL`CONFIG: |-
+        The settings of the idle sweep are in +config travel now.
+      DATA`NOTE`CHANNEL`OPTIONS: |-
+        Channels have privileges instead of options now. @channel/what <channel> shows them, and @channel/privs <channel>=<privilege> sets one.
+      DATA`NOTE`CHANNEL`CATEGORY: |-
+        Channels have no categories now. @channel/list lists them all.
+      DATA`NOTE`CHANNEL`COLOR: |-
+        You can't choose a colour for a channel's name now. Staff can colour it for everyone with @channel/rename.
+      DATA`NOTE`CHANNEL`ALTEREGO: |-
+        Channels show your own name now. @channel/title <channel>=<title> puts a title before it.
+      DATA`NOTE`CHANNEL`LOG: |-
+        Channels are not recorded in scenes now. @channel/recall <channel> shows what was said.
+      DATA`NOTE`PLOT: |-
+        Plots are not kept apart from scenes now. Put the scenes of a story in one of your own with +scene/tag, or write the story on the wiki.
+      DATA`NOTE`ID: |-
+        Everything has its number from the start now, so there is nothing to scan or reassign.
+      DATA`NOTE`FINFO: |-
+        Groups keep their files on the wiki now. +group/set <group>/wiki=<page> links a page to a group.
+      # Per new command: the INC` routine for an old switch that takes its text in another form than the new one.
+      DATA`DO: |-
+        Which routine runs an old switch whose text has to change.
+      DATA`DO`GROUP`RENAME: |-
+        GROUP`NAME
+      DATA`DO`GROUP`DESCRIPTION: |-
+        GROUP`DESCRIPTION
+      DATA`DO`DESC`SUMMARY: |-
+        DESC`SUMMARY
+      DATA`DO`CHANNEL`GAG: |-
+        CHANNEL`GAG
+      DATA`DO`CHANNEL`UNGAG: |-
+        CHANNEL`GAG
+      DATA`DO`CHANNEL`DELETE: |-
+        CHANNEL`DELETE
+      DATA`DO`CHANNEL`ALIAS: |-
+        CHANNEL`ALIAS
+      DATA`DO`CHANNEL`LOCK: |-
+        CHANNEL`LOCK
+      DATA`DO`CHANNEL`UNLOCK: |-
+        CHANNEL`LOCK
+      DATA`DO`CHANNEL`MEMADD: |-
+        CHANNEL`ADD
+      DATA`DO`CHANNEL`MODADD: |-
+        CHANNEL`ADD
+      DATA`DO`CHANNEL`ADMADD: |-
+        CHANNEL`ADD
+      DATA`DO`CHANNEL`MEMREM: |-
+        CHANNEL`REMOVE
+      DATA`DO`CHANNEL`MODREM: |-
+        CHANNEL`REMOVE
+      DATA`DO`CHANNEL`ADMREM: |-
+        CHANNEL`REMOVE
+      DATA`DO`CHANNEL`RESTRICT: |-
+        CHANNEL`RESTRICT
+      DATA`DO`CHANNEL`UNRESTRICT: |-
+        CHANNEL`UNRESTRICT
+      # An old or new name of a channel lock to the switch of @clock.
+      DATA`LOCK: |-
+        Which @clock switch each lock name is.
+      DATA`LOCK`TALK: |-
+        speak
+      DATA`LOCK`SPEAK: |-
+        speak
+      DATA`LOCK`MODERATE: |-
+        mod
+      DATA`LOCK`MODERATOR: |-
+        mod
+      DATA`LOCK`ADMIN: |-
+        mod
+      DATA`LOCK`MOD: |-
+        mod
+      DATA`LOCK`JOIN: |-
+        join
+      DATA`LOCK`MEMBER: |-
+        join
+      DATA`LOCK`SEE: |-
+        see
+      DATA`LOCK`HIDE: |-
+        hide
 
       # ---- the old names --------------------------------------------------------------
       # A name that is also the new one, such as finger, is listed without its +.
       CMD`WORD:
         value: |-
-          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|logs?|rplogs?|calendar|schedule|upcoming|fac|faction|chan|channel|rad|tz|alt|globalconfig|shelp))(/\S*)?(?\: +(.*))?$:think setq(old_new,get(%!/DATA`WORD`[ucstr(edit(%1,+,,@,))])); think setq(old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%2)); @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%3
+          $(?is)^(@?(?\:finger|oocfinger)|[+@]?(?\:profile|ofinger|b|bread)|where|staff|pinfo|\+?(?\:pinf|wizlist|immlist|idlesweep)|@idlesweep|\+(?\:inf|mdesc|logs?|rplogs?|event(?=/|$)|calendar|schedule|upcoming|fac|faction|chan|channel|rad|tz|alt|globalconfig|shelp|plot|id|finfo))(/\S*)?(?\: +(.*))?$:@include/args %!/INC`OLD=word,%1,switches,%2,argument,%3
         flags: [regexp, cmdsyntax]
-      # Old switches of +scene. The scene package has no switch of these names.
-      CMD`SCENE:
+      # The old switches of a command that kept its name, where its own package has no switch of that name.
+      CMD`SWITCH:
         value: |-
-          $(?is)^\+scene/(role|capacity)(?\: +(.*))?$:@include/args %!/INC`RUN=command,+scene[u(%!/FUN`SWITCHES,+scene,/%1)],argument,%2
+          $(?is)^\+(scene(?=/(?\:role|capacity|config)\b))(/\S*)(?\: +(.*))?$:@include/args %!/INC`OLD=word,%1,switches,%2,argument,%3
         flags: [regexp, cmdsyntax]
       CMD`OUTCOME:
         value: |-
@@ -196,6 +326,20 @@ objects:
           $(?is)^\+acc(?\:ount)?(?\:/\S*)?(?\: +.*)?$:@pemit %#=notice(ACCOUNT,Your account is on the website now. Sign in there to change your password%, add a character or make a new one.,info)
         flags: [regexp, cmdsyntax]
 
+      # %<word> the old name, %<switches> and %<argument> as typed. Sets old_new (the new command), old_switches (its
+      # switches), old_name (the new command as a word) and old_key (that and the first switch), then says the note,
+      # includes the routine or runs the new command.
+      INC`OLD:
+        value: |-
+          think setqm(old_word,ucstr(edit(%<word>,+,,@,)),
+          old_new,firstof(if(strlen(%<switches>),get(%!/DATA`WORD`%q<old_word>`SWITCHED)),get(%!/DATA`WORD`%q<old_word>),+[lcstr(%q<old_word>)]),
+          old_name,ucstr(edit(first(%q<old_new>,/),+,,@,)),
+          old_switches,u(%!/FUN`SWITCHES,%q<old_new>,%<switches>),
+          old_first,ucstr(first(trim(%q<old_switches>,/),/)),
+          old_key,if(regmatch(%q<old_first>,^%[A-Z%]+$),%q<old_name>`%q<old_first>,%q<old_name>),
+          old_note,firstof(get(%!/DATA`NOTE`%q<old_key>),get(%!/DATA`NOTE`%q<old_name>)),
+          old_do,if(comp(%q<old_key>,%q<old_name>),get(%!/DATA`DO`%q<old_key>))); @break strlen(%q<old_note>)=@pemit %#=notice(%q<old_name>,%q<old_note>,info); @break strlen(%q<old_do>)={@include/args %!/INC`%q<old_do>=argument,%<argument>,left,trim(before(%<argument>,=)),right,trim(after(%<argument>,=)),switch,%q<old_first>}; @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%<argument>
+        flags: [cmdsyntax]
       # %<command> with its switches, %<argument>: types it as the player, which @force can't do for #1. decompose() keeps the argument as it was typed.
       INC`RUN:
         value: |-
@@ -207,43 +351,89 @@ objects:
           edit(squish(iter(edit(trim(%1,/),/,%b),if(strmatch(setr(old_switch,firstof(get(%!/DATA`SWITCH`[ucstr(edit(first(%0,/),+,,@,))]`[ucstr(%i0)]),%i0)),none),,/%q<old_switch>))),%b,)
         flags: [funsyntax]
 
-  # The topic, in the format +help reads. old-commands-help registers it.
-  - ref: old_help
-    type: thing
-    name: Old Command Names Help
-    location: "{{old}}"
-    attributes:
-      HELP: |-
-        The command names from before the move to SharpMUSH, and what each runs now.
-      HELP`OLD`COMMANDS: |-
-        The command names from before the move to SharpMUSH still work. Type an old name, and the game runs the new command with what you typed after it.
-
-        | Old name | Runs |
-        |---|---|
-        | `+mdesc` | `+desc` |
-        | `finger`, `profile` | `+finger` |
-        | `ofinger`, `oocfinger` | `+oocfinger` |
-        | `+inf`, `+pinf`, `pinfo` | `+info`, `+pinfo` |
-        | `+log`, `+rplog` | `+scene` |
-        | `+calendar`, `+schedule`, `+upcoming` | `+scene/upcoming` |
-        | `+faction`, `+fac` | `+group` |
-        | `+channel`, `+chan` | `@channel` |
-        | `+rad` | `+radio` |
-        | `bread`, `b` | `+bbread` |
-        | `staff`, `wizlist`, `immlist` | `+staff` |
-        | `where` | `+where` |
-        | `+tz` | `+timezone` |
-        | `+alt` | `+alts` |
-        | `osay <text>`, `'<text>` | `ooc <text>` |
-
-        Some switches have a new name too. The old ones work on the old command names, such as `+faction/kick`, and `+scene` takes `/role`, `/capacity` and `/outcome`.
-
-        Example:
-
-        ```
-        > +mdesc/switch Winter coat
-        ```
-
-        Output: the same as `+desc Winter coat`.
-
-        `+account` tells you to use the website, where your account is now.
+      # ---- old switches whose text changes ----------------------------------------------
+      # Each gets %<argument> as typed, %<left> and %<right> of its first =, and %<switch>, the switch in capitals.
+      INC`GROUP`NAME:
+        value: |-
+          @include/args %!/INC`RUN=command,+group/set,argument,%<left>/name=%<right>
+        flags: [cmdsyntax]
+      INC`GROUP`DESCRIPTION:
+        value: |-
+          @include/args %!/INC`RUN=command,+group/set,argument,%<left>/description=%<right>
+        flags: [cmdsyntax]
+      INC`DESC`SUMMARY:
+        value: |-
+          @include/args %!/INC`RUN=command,+shortdesc,argument,%<argument>
+        flags: [cmdsyntax]
+      # /gag all and /ungag all: @channel takes no name for all of them.
+      INC`CHANNEL`GAG:
+        value: |-
+          @include/args %!/INC`RUN=command,@channel/[lcstr(%<switch>)],argument,[if(comp(lcstr(%<argument>),all),%<argument>)]
+        flags: [cmdsyntax]
+      # /delete <channel>=<its name again>
+      INC`CHANNEL`DELETE:
+        value: |-
+          @assert cor(not(strlen(%<right>)),not(comp(lcstr(%<left>),lcstr(%<right>))))=@pemit %#=notice(CHANNEL,The two names differ%, so nothing was deleted.,warn); @include/args %!/INC`RUN=command,@channel/delete,argument,%<left>
+        flags: [cmdsyntax]
+      # /alias <channel>=<alias>, or =none to take it away.
+      INC`CHANNEL`ALIAS:
+        value: |-
+          @assert cand(strlen(%<left>),strlen(%<right>))=@pemit %#=notice(CHANNEL,Name the channel and the alias%, such as +channel/alias Public=gen. Then gen <message> speaks there.,warn); think setq(old_alias,comalias(%#,%<left>)); @break comp(lcstr(%<right>),none)={@include/args %!/INC`RUN=command,addcom,argument,%<right>=%<left>}; @assert cand(strlen(%q<old_alias>),not(strmatch(%q<old_alias>,#-*)))=@pemit %#=notice(CHANNEL,You have no alias for that channel.,warn); @include/args %!/INC`RUN=command,delcom,argument,%q<old_alias>
+        flags: [cmdsyntax]
+      # /lock <channel>/<lock>=<key> and /unlock <channel>/<lock>.
+      INC`CHANNEL`LOCK:
+        value: |-
+          think setq(old_type,get(%!/DATA`LOCK`[firstof(regeditall(ucstr(after(%<left>,/)),%[^A-Z%],,LOCK$,),NONE)])); @assert strlen(%q<old_type>)=@pemit %#=notice(CHANNEL,Name the channel and one of its locks: speak%, join%, mod%, see or hide%, such as +channel/lock Public/speak=flag^wizard.,warn); @include/args %!/INC`RUN=command,@clock/%q<old_type>,argument,[trim(before(%<left>,/))]=[if(comp(%<switch>,UNLOCK),%<right>)]
+        flags: [cmdsyntax]
+      # Sets old_who from %<right>, a player's name, and old_types, the locks the switch changes: members have join and
+      # speak, moderators and admins mod.
+      INC`CHANNEL`NEED:
+        value: |-
+          @assert strlen(%<left>)=@pemit %#=notice(CHANNEL,Name the channel and the player%, such as +channel/[lcstr(%<switch>)] Public=Ann.,warn); @assert not(strmatch(cinfo(%<left>),#-*))=@pemit %#=notice(CHANNEL,There is no channel called %<left>.,warn); think setqm(old_who,pmatch(%<right>),old_types,if(strmatch(%<switch>,MEM*),join speak,mod)); @assert isdbref(%q<old_who>)=@pemit %#=notice(CHANNEL,There is no player called %<right>.,warn)
+        flags: [cmdsyntax]
+      # /memadd, /modadd, /admadd. A join or speak lock nobody set lets everyone in, so it stays unset.
+      INC`CHANNEL`ADD:
+        value: |-
+          @include/args %!/INC`CHANNEL`NEED=left,%<left>,right,%<right>,switch,%<switch>; think setq(old_types,squish(iter(%q<old_types>,if(cor(strmatch(%i0,mod),strlen(clock(%<left>/%i0))),%i0)))); @assert words(%q<old_types>)=@pemit %#=notice(CHANNEL,Everyone may join %<left> and speak on it already.); @dolist/inline %q<old_types>={@include/args %!/INC`RUN=command,@clock/##,argument,%<left>=[u(%!/FUN`KEY`ADD,clock(%<left>/##),%q<old_who>)]}
+        flags: [cmdsyntax]
+      INC`CHANNEL`REMOVE:
+        value: |-
+          @include/args %!/INC`CHANNEL`NEED=left,%<left>,right,%<right>,switch,%<switch>; think setq(old_types,squish(iter(%q<old_types>,if(comp(clock(%<left>/%i0),u(%!/FUN`KEY`REMOVE,clock(%<left>/%i0),%q<old_who>)),%i0)))); @assert words(%q<old_types>)=@pemit %#=notice(CHANNEL,The locks of %<left> don't name [name(%q<old_who>)].,warn); @dolist/inline %q<old_types>={@include/args %!/INC`RUN=command,@clock/##,argument,%<left>=[u(%!/FUN`KEY`REMOVE,clock(%<left>/##),%q<old_who>)]}
+        flags: [cmdsyntax]
+      # /restrict <channel>=<player>/<time>: the speak lock shuts the player out until the time is over. What was shut out
+      # is kept in RESTRICT`<n>, so a restart doesn't lose it.
+      INC`CHANNEL`RESTRICT:
+        value: |-
+          think setq(old_time,stringsecs(trim(after(%<right>,/)))); @assert gt(%q<old_time>,0)=@pemit %#=notice(CHANNEL,Say for how long%, such as +channel/restrict Public=Ann/1h 30m.,warn); @include/args %!/INC`CHANNEL`NEED=left,%<left>,right,trim(before(%<right>,/)),switch,%<switch>; think setq(old_lock,clock(%<left>/speak)); @assert not(comp(%q<old_lock>,u(%!/FUN`KEY`ALLOW,%q<old_lock>,%q<old_who>)))=@pemit %#=notice(CHANNEL,name(%q<old_who>) is shut out of %<left> already.,warn); @include/args %!/INC`RUN=command,@clock/speak,argument,%<left>=[u(%!/FUN`KEY`SHUT,%q<old_lock>,%q<old_who>)]; @assert comp(%q<old_lock>,clock(%<left>/speak)); think setq(old_id,inc(firstof(v(RESTRICT),0))); &RESTRICT %!=%q<old_id>; &RESTRICT`%q<old_id>`CHANNEL %!=%<left>; &RESTRICT`%q<old_id>`WHO %!=objid(%q<old_who>); &RESTRICT`%q<old_id>`UNTIL %!=add(secs(),%q<old_time>); @wait %q<old_time>=@include %!/INC`RESTRICT`LIFT; @pemit %#=notice(CHANNEL,name(%q<old_who>) can't speak on %<left> for [squish(after(%<right>,/))].,ok)
+        flags: [cmdsyntax]
+      INC`CHANNEL`UNRESTRICT:
+        value: |-
+          @include/args %!/INC`CHANNEL`NEED=left,%<left>,right,%<right>,switch,%<switch>; think setq(old_lock,clock(%<left>/speak)); @assert comp(%q<old_lock>,u(%!/FUN`KEY`ALLOW,%q<old_lock>,%q<old_who>))=@pemit %#=notice(CHANNEL,name(%q<old_who>) is not shut out of %<left>.,warn); @include/args %!/INC`RUN=command,@clock/speak,argument,%<left>=[u(%!/FUN`KEY`ALLOW,%q<old_lock>,%q<old_who>)]
+        flags: [cmdsyntax]
+      # Lets everyone speak again whose time is over.
+      INC`RESTRICT`LIFT:
+        value: |-
+          @dolist/inline iter(lattr(%!/RESTRICT`*`UNTIL),if(lte(get(%!/%i0),secs()),extract(%i0,2,1,`)))={think setqm(old_channel,v(RESTRICT`##`CHANNEL),old_who,v(RESTRICT`##`WHO)); @if not(strmatch(cinfo(%q<old_channel>),#-*))={@clock/speak %q<old_channel>=[u(%!/FUN`KEY`ALLOW,clock(%q<old_channel>/speak),%q<old_who>)]}; &RESTRICT`##`CHANNEL %!; &RESTRICT`##`WHO %!; &RESTRICT`##`UNTIL %!}
+        flags: [cmdsyntax]
+      STARTUP:
+        value: |-
+          @dolist/inline lattr(%!/RESTRICT`*`UNTIL)={@wait max(1,sub(get(%!/##),secs()))=@include %!/INC`RESTRICT`LIFT}
+        flags: [cmdsyntax]
+      # %0 a lock key and %1 a player: the key with the player let in as well, shut out, no longer let in, or no longer
+      # shut out. A key that let in only that player becomes #FALSE, because an empty one lets everyone in.
+      FUN`KEY`ADD:
+        value: |-
+          if(cand(strlen(setr(key_rest,u(%!/FUN`KEY`REMOVE,%0,%1))),comp(%q<key_rest>,#FALSE)),%q<key_rest>|=[num(%1)],=[num(%1)])
+        flags: [funsyntax]
+      FUN`KEY`SHUT:
+        value: |-
+          if(strlen(%0),%(%0%)&!=[num(%1)],!=[num(%1)])
+        flags: [funsyntax]
+      FUN`KEY`REMOVE:
+        value: |-
+          regeditalli(%0,%[|%]=?[num(%1)]%(:%[0-9%]+%)?%(?!%[0-9:%]%),,^=?[num(%1)]%(:%[0-9%]+%)?%[|%],,^=?[num(%1)]%(:%[0-9%]+%)?$,#FALSE)
+        flags: [funsyntax]
+      FUN`KEY`ALLOW:
+        value: |-
+          regeditalli(%0,&!=?[num(%1)]%(:%[0-9%]+%)?%(?!%[0-9:%]%),,^!=?[num(%1)]%(:%[0-9%]+%)?%(&|$%),)
+        flags: [funsyntax]

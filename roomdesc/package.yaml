@@ -1,7 +1,7 @@
 format: "1.25"
 package: roomdesc
 title: "Room descriptions"
-version: 1.0.1
+version: 1.1.0
 authors: [SharpMUSH]
 description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
 license: MIT
@@ -138,6 +138,33 @@ objects:
         CHANGE`RENAME
       DATA`ROUTE`DELETE: |-
         CHANGE`DELETE
+      DATA`ROUTE`GET: |-
+        READ`GET
+      DATA`ROUTE`ALL: |-
+        READ`ALL
+      DATA`ROUTE`SUMMARY: |-
+        READ`NOTE
+      DATA`ROUTE`ORDER: |-
+        READ`NOTE
+      DATA`ROUTE`REORDER: |-
+        READ`NOTE
+      DATA`ROUTE`LOCK: |-
+        READ`NOTE
+      DATA`ROUTE`UNLOCK: |-
+        READ`NOTE
+      DATA`ROUTE`LSET: |-
+        READ`NOTE
+      DATA`ROUTE`LOCKALL: |-
+        READ`NOTE
+      DATA`ROUTE`UNLOCKALL: |-
+        READ`NOTE
+      # What the switches with no work to do say. A lock switch says LOCK.
+      DATA`NOTE`LOCK: |-
+        A single description has no lock. @lock/user:rdesc here says who may change this room's descriptions.
+      DATA`NOTE`ORDER: |-
+        Descriptions are listed by name, so they have no order to set.
+      DATA`NOTE`SUMMARY: |-
+        Descriptions have no summary. +rdesc/rename <name>=<new name> gives one a clearer name.
       PALETTE`RDESC: |-
         {"label":"This room's descriptions","line":"+rdesc","icon":"Landscape","keywords":"room desc description switch"}
 
@@ -151,7 +178,7 @@ objects:
       # and runs the routine.
       INC`COMMAND`RUN:
         value: |-
-          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /switch%, /noisy%, /rename or /delete.,warn); @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=@pemit %#=notice(RDESC,/noisy goes with /switch.,warn); @assert hastype(%q<rd_room>,room)=@pemit %#=notice(RDESC,Stand in the room whose descriptions you want.,warn); @assert cor(%q<rd_may_change>,not(strmatch(%q<cmd_route>,CHANGE`*)))=@pemit %#=notice(RDESC,You may not change this room's descriptions.,error); @assert cor(%q<rd_may_change>,get(%!/DATA`CONFIG`PUBLIC))=@pemit %#=notice(RDESC,You may not read this room's saved descriptions.,error); @include %!/INC`%q<cmd_route>
+          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /get%, /all%, /switch%, /noisy%, /rename or /delete.,warn); @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=@pemit %#=notice(RDESC,/noisy goes with /switch.,warn); @assert hastype(%q<rd_room>,room)=@pemit %#=notice(RDESC,Stand in the room whose descriptions you want.,warn); @assert cor(%q<rd_may_change>,not(strmatch(%q<cmd_route>,CHANGE`*)))=@pemit %#=notice(RDESC,You may not change this room's descriptions.,error); @assert cor(%q<rd_may_change>,get(%!/DATA`CONFIG`PUBLIC))=@pemit %#=notice(RDESC,You may not read this room's saved descriptions.,error); @include %!/INC`%q<cmd_route>
         flags: [cmdsyntax]
       # %0 the switches and %1 the argument, as typed. Sets cmd_switch_list, cmd_noisy (1 when /noisy was given, which
       # is then left out of the list and means /switch when alone), cmd_switch, cmd_argument, cmd_has_equals, cmd_name
@@ -283,6 +310,20 @@ objects:
         value: |-
           @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @pemit %#=rule(%q<rd_name>)%r[u(%q<rd_room>/ROOMDESC`ENTRY`%q<rd_id>`TEXT)]%r[rule(if(comp(%q<rd_id>,u(%!/FUN`ROOM`SHOWN)),if(%q<rd_may_change>,+rdesc/switch %q<rd_name> shows it),The room shows this one))]
         flags: [cmdsyntax]
+      # +rdesc/get <name>: the line that saves it again, to copy and change.
+      INC`READ`GET:
+        value: |-
+          @include/args %!/INC`ENTRY`NEED=name,%q<cmd_argument>,whole,0; @pemit %#=+rdesc %q<rd_name>=[get(%q<rd_room>/ROOMDESC`ENTRY`%q<rd_id>`TEXT)]
+        flags: [cmdsyntax]
+      # +rdesc/all: every description, one after the other.
+      INC`READ`ALL:
+        value: |-
+          think setq(list_ids,u(%!/FUN`ENTRY`IDS)); @assert words(%q<list_ids>)=@pemit %#=notice(RDESC,This room has no saved descriptions.); @dolist/inline %q<list_ids>={@pemit %#=rule(u(%!/FUN`ENTRY`NAME,##))%r[u(%q<rd_room>/ROOMDESC`ENTRY`##`TEXT)]}
+        flags: [cmdsyntax]
+      INC`READ`NOTE:
+        value: |-
+          @pemit %#=notice(RDESC,get(%!/DATA`NOTE`[if(strmatch(%q<cmd_switch>,*order),ORDER,if(strmatch(%q<cmd_switch>,summary),SUMMARY,LOCK))]))
+        flags: [cmdsyntax]
 
       # ---- writing a room -----------------------------------------------------------
       # Flags the room's root wizard and no_command the first time the package writes it, so only this object writes it
@@ -352,6 +393,7 @@ objects:
 
         - `+rdesc` lists the room's saved descriptions and marks the one it shows.
         - `+rdesc <name>` reads one without changing the room. The start of the name is enough when only one matches.
+        - `+rdesc/all` reads them all, and `+rdesc/get <name>` gives you the line that saves one, to copy and change.
         - `+rdesc/switch <name>` makes the room show it. `+rdesc/noisy <name>` does the same and tells everyone in the room.
 
         Example:

@@ -3,7 +3,7 @@ package: zone-building-help
 title: "Building in a zone: +help topics"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "Puts the +zdig and +zopen topics into +help."
+description: "Puts the +zdig, +zopen and +region topics into +help."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [building, help, bridge]

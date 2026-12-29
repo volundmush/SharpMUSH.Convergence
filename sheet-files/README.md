@@ -19,7 +19,7 @@ and more, each with a command of its own. `+sheet` lists them all.
 | `+npc` | `+npcs` | The people in the character's story | Staff change them |
 | `+ext` | `+extra` | Anything else | The `approval-lock` setting of `+info` decides |
 | `+com` | `+complication`, `+complications` | Complications | Staff change them |
-| `+app` | `+application` | The character's application | Staff change them |
+| `+application` | | The character's application | Staff change them |
 
 Each takes every switch `+info` does:
 

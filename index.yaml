@@ -24,7 +24,7 @@ packages:
   - path: roomdesc/
     name: "Room descriptions"
     package: roomdesc
-    version: 1.0.1
+    version: 1.1.0
     description: "+rdesc: save several descriptions for one room, switch between them, and choose who may."
   - path: roomdesc-help/
     name: "Room descriptions: +help topic"
@@ -40,7 +40,7 @@ packages:
     name: "Character sheet files"
     package: sheet-files
     version: 1.0.0
-    description: "+abi, +res, +npc, +com, +ext, +app and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
+    description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
   - path: sheet-files-help/
     name: "Character sheet files: +help topics"
     package: sheet-files-help
@@ -105,19 +105,24 @@ packages:
     name: "Building in a zone"
     package: zone-building
     version: 1.0.0
-    description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner."
+    description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each."
   - path: zone-building-help/
     name: "Building in a zone: +help topics"
     package: zone-building-help
     version: 1.0.0
-    description: "Puts the +zdig and +zopen topics into +help."
+    description: "Puts the +zdig, +zopen and +region topics into +help."
   - path: old-commands/
     name: "Old command names"
     package: old-commands
     version: 1.0.0
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
-  - path: old-commands-help/
-    name: "Old command names: +help topic"
-    package: old-commands-help
+  - path: old-commands-radio/
+    name: "Old command names: radio"
+    package: old-commands-radio
     version: 1.0.0
-    description: "Puts the topic on old command names into +help."
+    description: "+radio/chown and +radio/alias, two +radio switches from before SharpMUSH."
+  - path: convergence-help/
+    name: "Convergence help"
+    package: convergence-help
+    version: 1.0.0
+    description: "The +help topics of the shared commands, each with the names Convergence used before SharpMUSH, and topics on channels and accounts."

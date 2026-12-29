@@ -1,0 +1,70 @@
+# The old +channel switches work on @channel and its locks.
+install: [old-commands]
+players:
+  staff: { room: inn, roles: [wizard] }
+  ann: { room: inn }
+unique: [chan]
+steps:
+  - as: staff
+    run: +channel/create ${chan}
+    sees: created
+  - as: staff
+    run: "+channel/lock ${chan}/TalkLock=flag^wizard|role^x"
+  - as: staff
+    run: +channel/memadd ${chan}=${ann.name}
+  - eval: "clock(${chan}/speak)"
+    sees: "|=${ann}"
+  - as: staff
+    run: +channel/restrict ${chan}=${ann.name}/1h 30m
+    sees: "${ann.name} can't speak on ${chan} for 1h 30m."
+  - eval: "clock(${chan}/speak)"
+    sees: "&!=${ann}"
+  - as: staff
+    run: +channel/restrict ${chan}=${ann.name}/1h
+    sees: is shut out of ${chan} already.
+  - as: ann
+    run: +channel/unrestrict ${chan}=${ann.name}
+    sees: Permission denied.
+  - as: staff
+    run: +channel/unrestrict ${chan}=${ann.name}
+  - eval: "t(pos(!=,clock(${chan}/speak)))"
+    is: "0"
+  - as: staff
+    run: +channel/memrem ${chan}=${ann.name}
+  - eval: "t(pos(${ann},clock(${chan}/speak)))"
+    is: "0"
+  - as: staff
+    run: +channel/unlock ${chan}/TalkLock
+  - as: staff
+    run: +channel/memadd ${chan}=${ann.name}
+    sees: Everyone may join ${chan} and speak on it already.
+  - as: staff
+    run: +channel/modadd ${chan}=${ann.name}
+  - eval: "clock(${chan}/mod)"
+    is: "=${ann}"
+  - as: staff
+    run: +channel/modrem ${chan}=${ann.name}
+  - eval: "clock(${chan}/mod)"
+    is: "#FALSE"
+    because: an empty lock would mean something else
+  - as: ann
+    run: +channel/alias ${chan}=zq
+    sees: zq
+  - as: ann
+    run: zq hello there
+    sees: hello there
+  - as: ann
+    run: +channel/alias ${chan}=none
+    sees: deleted
+  - as: ann
+    run: +channel/options ${chan}
+    sees: "@channel/privs"
+  - as: ann
+    run: +channel
+    sees: ${chan}
+  - as: staff
+    run: +chan/delete ${chan}=other
+    sees: The two names differ
+  - as: staff
+    run: +chan/delete ${chan}=${chan}
+    sees: deleted

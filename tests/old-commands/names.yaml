@@ -1,5 +1,5 @@
 # Each old name runs the new command, with its switches renamed and its text as it was typed.
-install: [old-commands, old-commands-help, multidescer, finger, scene, groups, info, who-where, staff, time, alts, bboards]
+install: [old-commands, multidescer, finger, scene, groups, info, who-where, staff, time, alts, bboards]
 players:
   ann: { room: inn }
   bo: { room: inn }
@@ -105,5 +105,42 @@ steps:
     run: +account/password old=new
     sees: Your account is on the website now.
   - as: ann
-    run: +help old commands
-    sees: +mdesc
+    run: +mdesc/lockall
+    sees: Descriptions have no lock now.
+  - as: ann
+    run: +mdesc/order Coat=2
+    sees: Your descriptions are listed by name now
+  - as: ann
+    run: +mdesc/all
+    sees: Coat
+  - as: staff
+    run: +scene/config
+    sees: "+config scene"
+  - as: staff
+    run: +event/tag 999999
+    sees: "No such scene: 999999"
+  - as: staff
+    run: +event
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +plot/create Heist
+    sees: Plots are not kept apart from scenes now.
+  - as: ann
+    run: +finfo
+    sees: Groups keep their files on the wiki now.
+  - as: ann
+    run: +id
+    sees: Everything has its number from the start now
+  - god: "@role/assign ${staff}=groups-admin"
+  - as: staff
+    run: +faction/create Guards
+    sees: Guards
+  - as: staff
+    run: +faction/rename Guards=Watch
+    not_sees: "no /"
+  - as: staff
+    run: "+faction/desc Watch=The [lcstr(TOWN)] watch, 100%% awake."
+    not_sees: "no /"
+  - as: staff
+    run: +faction Watch
+    sees: ["Watch", "The town watch, 100% awake."]

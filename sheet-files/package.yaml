@@ -3,7 +3,7 @@ package: sheet-files
 title: "Character sheet files"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +app and +cop keep files as +info does, +sheet lists them all, and +list shows what they say."
+description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +application and +cop keep files as +info does, +sheet lists them all, and +list shows what they say."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [sheet, abilities, resources, character]
@@ -75,12 +75,9 @@ commands:
   - name: "+complications"
     object: info_files
     attribute: CMD`SHEET`COM
-  - name: "+app"
-    object: info_files
-    attribute: CMD`SHEET`APP
   - name: "+application"
     object: info_files
-    attribute: CMD`SHEET`APP
+    attribute: CMD`SHEET`APPLICATION
 
 objects:
   # The kinds of file, added to the info package's object, which keeps the files and runs every switch. A character
@@ -138,13 +135,13 @@ objects:
         lock
       KIND`SHEET`COM`ORDER: |-
         6
-      KIND`SHEET`APP: |-
+      KIND`SHEET`APPLICATION: |-
         Application
-      KIND`SHEET`APP`NOUN: |-
+      KIND`SHEET`APPLICATION`NOUN: |-
         application file
-      KIND`SHEET`APP`APPROVAL: |-
+      KIND`SHEET`APPLICATION`APPROVAL: |-
         lock
-      KIND`SHEET`APP`ORDER: |-
+      KIND`SHEET`APPLICATION`ORDER: |-
         7
       CMD`SHEET: |-
         The commands of the sheet files.
@@ -172,9 +169,9 @@ objects:
         value: |-
           $(?is)^\+(?\:coms?|complications?)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,com,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
-      CMD`SHEET`APP:
+      CMD`SHEET`APPLICATION:
         value: |-
-          $(?is)^\+(?\:apps?|applications?)(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,app,switches,%1,argument,%2
+          $(?is)^\+applications?(/\S*)?(?\: +(.*))?$:@include/args %!/API`COMMAND=word,application,switches,%1,argument,%2
         flags: [regexp, cmdsyntax]
 
   # +sheet and +list, which read the files through the info package's API` attributes.
@@ -309,7 +306,7 @@ objects:
         - `+npc`: the people who belong to your character's story.
         - `+ext`: anything else.
         - `+com`: complications.
-        - `+app`: your application.
+        - `+application`: your application.
 
         `+res <name>=<text>` writes one, `+res/summary <name>=<text>` says in a line what it is, and `+res/order` or `+res/reorder` changes the order. `+help info` explains every switch.
 

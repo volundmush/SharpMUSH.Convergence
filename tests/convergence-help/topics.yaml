@@ -1,0 +1,27 @@
+# A shared topic reads with the old names under it, and taking the package out gives back the shared one.
+install: [plus-help, multidescer, multidescer-help, groups, groups-help, convergence-help]
+players:
+  ann: {}
+steps:
+  - as: ann
+    run: +help desc
+    sees: ["Pieces and slots", "Names from before", "+mdesc"]
+  - as: ann
+    run: +help groups
+    sees: ["/addrank", "/mkrank"]
+  - as: ann
+    run: +help groups joining
+    sees: groups/groups joining
+    because: a topic the package leaves alone still comes from its own package
+  - as: ann
+    run: +help channels
+    sees: ["[CHANNEL] Done: Ann can't speak on Public for 1h 30m."]
+  - as: ann
+    run: +help chan
+    sees: +channel/restrict
+  - as: ann
+    run: +help scene
+    sees: "+event/tag 12"
+  - as: ann
+    run: +help account
+    sees: Your account is on the website.

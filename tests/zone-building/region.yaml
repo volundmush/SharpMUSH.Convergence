@@ -1,0 +1,66 @@
+# Staff make regions and say who builds in them; a builder sees the ones they may build in.
+install: [zone-building, zone-building-help]
+players:
+  staff: { room: site, roles: [wizard] }
+  ann: { room: site }
+unique: [town, dock, port]
+steps:
+  - as: ann
+    run: +region
+    sees: There are no regions you may build in.
+  - as: ann
+    run: +region/create ${town}
+    sees: Only staff make regions.
+  - as: staff
+    run: +region/create ${town}
+    sees: Made ${town}
+  - as: staff
+    run: +region/create ${dock}=${town}
+    sees: Made ${dock}
+  - as: staff
+    run: +region
+    sees: "${town}"
+    not_sees: ${dock}
+  - as: staff
+    run: +region ${town}
+    sees: ["Inside it", "${dock}", "its owner"]
+  - as: staff
+    run: +region/rename ${dock}=${port}
+    sees: ${dock} is called ${port} now.
+  - as: staff
+    run: +region/grant ${port}=${ann.name}
+    sees: ${ann.name} may build in ${port} now.
+  - as: staff
+    run: +region/grant ${port}=${ann.name}
+    sees: may build in ${port} already.
+  - as: ann
+    run: +region
+    sees: ${port}
+    not_sees: ${town}
+  - as: ann
+    run: +region ${port}
+    sees: ${staff.name}
+  - as: ann
+    run: +region/delete ${port}=${port}
+    sees: Permission denied.
+  - as: staff
+    run: +region/revoke ${port}=${ann.name}
+    sees: doesn't name ${ann.name} now.
+  - as: ann
+    run: +region
+    sees: There are no regions you may build in.
+  - as: staff
+    run: +region/delete ${town}=${town}
+    sees: Other regions or things are inside
+  - as: staff
+    run: +region/delete ${port}
+    sees: Type its name again to delete it
+  - as: staff
+    run: +region/delete ${port}=${port}
+    sees: Deleted ${port}.
+  - as: staff
+    run: +region/fly
+    sees: +region has no /fly switch.
+  - as: staff
+    run: +help region
+    sees: Ann may build in Old Town now.
