@@ -76,7 +76,7 @@ objects:
              %2 the roll;
           @assert not(strlen(%1))=@pemit %#=notice(DICE,+dice has no switches.,warn);
           think setq(dice_formula,trim(%2));
-          @assert strlen(%q<dice_formula>)=@pemit %#=notice(DICE,Say what to roll%, such as +dice 3d6.,warn);
+          @assert strlen(%q<dice_formula>)=@pemit %#=notice(DICE,{Say what to roll, such as +dice 3d6.},warn);
           @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(DICE,You cannot roll while gagged.,error)
         flags: [cmdsyntax]
       INC`DICE`ROLL:
@@ -118,7 +118,7 @@ objects:
       INC`BEEP`SEND`FIND:
         value: |-
           @@ Finds the character called %q<beep_name> and puts them in %q<beep_who>.;
-          @assert strlen(%q<beep_name>)=@pemit %#=notice(BEEP,Say who to beep%, such as +beep Ann.,warn);
+          @assert strlen(%q<beep_name>)=@pemit %#=notice(BEEP,{Say who to beep, such as +beep Ann.},warn);
           @assert isdbref(setr(beep_who,pmatch(%q<beep_name>)))=
             @pemit %#=notice(BEEP,There is no character called %q<beep_name>.,warn)
         flags: [cmdsyntax]

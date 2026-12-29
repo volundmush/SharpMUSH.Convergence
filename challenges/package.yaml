@@ -254,7 +254,7 @@ objects:
              an ability the player does not have.;
           think u(%!/FUN`ROLL`PARSE,trim(%<roll>));
           @assert strlen(%q<roll_name>)=
-            @pemit %#=notice(CHALLENGE,A roll is an ability or a number%, such as Archery%, 3x Archery or 3x Archery/+2.,warn);
+            @pemit %#=notice(CHALLENGE,{A roll is an ability or a number, such as Archery, 3x Archery or 3x Archery/+2.},warn);
           @assert cand(gte(%q<roll_tries>,1),lte(%q<roll_tries>,get(%!/DATA`CONFIG`MAX-TRIES)))=
             @pemit %#=notice(CHALLENGE,A roll takes the best of 1 to [get(%!/DATA`CONFIG`MAX-TRIES)] tries.,warn);
           @assert strlen(%q<roll_label>)=
@@ -313,7 +313,7 @@ objects:
           @@(The formula that is rolled: one try, or the best of several, then the ability and the modifier.
           )[if(eq(%q<roll_tries>,1),
             get(%!/DATA`CONFIG`DICE),
-            [chr(123)][iter(lnum(%q<roll_tries>),get(%!/DATA`CONFIG`DICE),%b,%,)][chr(125)]kh)][
+            [chr(123)][iter(lnum(%q<roll_tries>),get(%!/DATA`CONFIG`DICE),%b,{,})][chr(125)]kh)][
           u(%!/FUN`SIGNED,%q<roll_value>)][
           u(%!/FUN`SIGNED,%q<roll_modifier>)]
         flags: [funsyntax]
@@ -575,7 +575,7 @@ objects:
             @pemit %#=notice(METER,u(%!/FUN`WORD`PROBLEM,SWITCH,%q<switch_unknown>),warn);
           @assert eq(words(%q<cmd_routine>),1)=@pemit %#=notice(METER,Use one switch at a time.,warn);
           @assert cor(not(%q<cmd_quiet>),match(v(DATA`CAN-BE-QUIET),%q<cmd_routine>))=
-            @pemit %#=notice(METER,/quiet goes with another switch: /new%, /set%, /close or /open%, as in +meter/set/quiet.,warn)
+            @pemit %#=notice(METER,{/quiet goes with another switch: /new, /set, /close or /open, as in +meter/set/quiet.},warn)
         flags: [cmdsyntax]
 
       # ---- words ----------------------------------------------------------------------------
@@ -653,7 +653,7 @@ objects:
           @@ Needs somebody who may pose in scenes.;
           @include %!/INC`NEED`SCENE;
           @assert u({{scene/logger}}/FUN`MAY,%#,scene.pose)=
-            @pemit %#=notice(METER,Permission denied. You may not pose in scenes%, so you can't change their meters.,error)
+            @pemit %#=notice(METER,{Permission denied. You may not pose in scenes, so you can't change their meters.},error)
         flags: [cmdsyntax]
       INC`NEED`METER:
         value: |-
@@ -869,13 +869,13 @@ objects:
              %1 the kind of meter it is for)[
           cond(not(cand(isint(%0),gte(%0,1),lte(%0,u(%!/FUN`SETTING,MAX-SIZE)))),A size is a whole number from 1 to [
             u(%!/FUN`SETTING,MAX-SIZE)].,
-            cand(strmatch(%1,BALANCE),not(mod(%0,2))),A Balance meter starts in the middle%, so its size must be odd.)]
+            cand(strmatch(%1,BALANCE),not(mod(%0,2))),{A Balance meter starts in the middle, so its size must be odd.})]
         flags: [funsyntax]
       FUN`PROBLEM`KIND:
         value: |-
           @@(Why a kind can't be used, or nothing.
              %0 the kind as FUN`WORD gives it, empty when the word typed is no kind)[
-          if(not(strlen(%0)),A meter's kind is Fill%, Drain or Balance.)]
+          if(not(strlen(%0)),{A meter's kind is Fill, Drain or Balance.})]
         flags: [funsyntax]
       FUN`SETTING:
         value: |-
@@ -896,7 +896,7 @@ objects:
           @include/args %!/INC`NEED`NO-PROBLEM=problem,u(%!/FUN`NEW`PROBLEM);
           think setq(meter_id,inc(firstof(get({{store}}/METER`%q<scene_id>),0)));
           &METER`%q<scene_id> {{store}}=%q<meter_id>;
-          think setq(new_text,[u(%!/FUN`TEXT`KIND)]%, target number %q<meter_target>%, [u(%!/FUN`TEXT`LEVEL)].);
+          think setq(new_text,{[u(%!/FUN`TEXT`KIND)], target number %q<meter_target>, [u(%!/FUN`TEXT`LEVEL)].});
           @include/args %!/INC`METER`SAVE=did,adds it: %q<new_text>;
           @include/args %!/INC`METER`TELL=line,[name(%#)] adds [u(%!/FUN`TEXT`LABEL)]: %q<new_text>,
             before,%q<meter_value>
@@ -932,7 +932,7 @@ objects:
           @@(Why the new meter can't be made, or nothing.)[
           firstof(u(%!/FUN`PROBLEM`NAME,%q<meter_name>),
             u(%!/FUN`PROBLEM`KIND,%q<meter_kind>),
-            if(gt(words(%q<new_numbers>),2),Give two numbers at most: the target number%, then the size.),
+            if(gt(words(%q<new_numbers>),2),{Give two numbers at most: the target number, then the size.}),
             u(%!/FUN`PROBLEM`TARGET,%q<meter_target>),
             u(%!/FUN`PROBLEM`SIZE,%q<meter_size>,%q<meter_kind>))]
         flags: [funsyntax]
@@ -963,7 +963,7 @@ objects:
           @@ Loads the meter and puts what to change in %q<set_field>. Stops when something is missing or
              unknown.;
           @assert %q<cmd_has_equals>=
-            @pemit %#=notice(METER,+meter/set <meter>=<points> sets it%, and +meter/set <meter>/<what>=<value> changes its name%, target%, kind or size%, or whether it is open.,warn);
+            @pemit %#=notice(METER,{+meter/set <meter>=<points> sets it, and +meter/set <meter>/<what>=<value> changes its name, target, kind or size, or whether it is open.},warn);
           @include/args %!/INC`NEED`METER=meter,before(%q<cmd_name>,/);
           think setqm(
             set_word,firstof(trim(after(%q<cmd_name>,/)),value),
@@ -1031,9 +1031,9 @@ objects:
               KIND,firstof(u(%!/FUN`PROBLEM`KIND,%q<set_to>),u(%!/FUN`PROBLEM`SIZE,%q<meter_size>,%q<set_to>)),
               SIZE,firstof(u(%!/FUN`PROBLEM`SIZE,%q<set_to>,%q<meter_kind>),
                 if(lt(%q<set_to>,%q<meter_value>),
-                  The meter stands at %q<meter_value>%, so its size can't be less.)),
+                  {The meter stands at %q<meter_value>, so its size can't be less.})),
               VALUE,if(not(strlen(%q<set_to>)),
-                Give a whole number%, or +1 or -1 to count from where it stands.)),
+                {Give a whole number, or +1 or -1 to count from where it stands.})),
             if(not(comp(%q<set_from>,%q<set_to>)),That wouldn't change anything.))]
         flags: [funsyntax]
       FUN`SET`CHANGE:
@@ -1080,7 +1080,7 @@ objects:
           @include %!/INC`NEED`PLAYER;
           @include/args %!/INC`NEED`METER=meter,%q<cmd_name>;
           @assert strlen(get(%!/DATA`KIND`%q<meter_kind>`GOAL))=
-            @pemit %#=notice(METER,[u(%!/FUN`TEXT`LABEL)] is a Balance meter%, so say which way: +meter/raise %q<meter_id>=<roll> or +meter/lower %q<meter_id>=<roll>.,warn);
+            @pemit %#=notice(METER,{[u(%!/FUN`TEXT`LABEL)] is a Balance meter, so say which way: +meter/raise %q<meter_id>=<roll> or +meter/lower %q<meter_id>=<roll>.},warn);
           @include/args %!/INC`ROLL=way,get(%!/DATA`KIND`%q<meter_kind>`GOAL)
         flags: [cmdsyntax]
       INC`DO`RAISE:
@@ -1139,15 +1139,15 @@ objects:
           @@(What the roll did to the meter, such as: up by 2, to 5 of 6.
           )[switch(sub(%q<meter_value>,%q<roll_before>),
             0,so it stays at,
-            >0,up by %$0%, to,
-            down by [abs(%$0)]%, to)] [u(%!/FUN`TEXT`LEVEL)].
+            >0,{up by %$0, to},
+            {down by [abs(%$0)], to})] [u(%!/FUN`TEXT`LEVEL)].
         flags: [funsyntax]
       FUN`ROLL`RESULT:
         value: |-
           @@(The line under a roll against a meter: whether it reached the target number, and what it did.
           )[u(%!/FUN`TEXT`LABEL)]: [if(%q<roll_points>,
             tone(success,%q<roll_total> reaches the target number %q<meter_target>),
-            tone(error,%q<roll_total> misses the target number %q<meter_target>))]%, %q<roll_effect>[
+            tone(error,%q<roll_total> misses the target number %q<meter_target>))], %q<roll_effect>[
           if(%q<roll_points>,u(%!/FUN`TEXT`REACHED))]
         flags: [funsyntax]
 
@@ -1179,14 +1179,14 @@ objects:
           @@(Why there are no meters to show, or nothing: no scene, no such scene, or no such time.)[
           cond(cand(not(strlen(%q<cmd_name>)),not(isint(%q<scene_id>))),No scene is running in this room. +meter <scene> shows another scene's meters.,
             not(cand(isint(%q<scene_id>),not(strmatch(scene(%q<scene_id>,status),#-*)))),There is no scene %q<scene_id>.,
-            cand(strlen(%q<cmd_text>),not(isnum(%q<show_at>))),I can't read that as a time. Give a date and time%, such as 2026-12-24 20:00.)]
+            cand(strlen(%q<cmd_text>),not(isnum(%q<show_at>))),{I can't read that as a time. Give a date and time, such as 2026-12-24 20:00.})]
         flags: [funsyntax]
       FUN`SHOW`FOOTER:
         value: |-
           @@(The line below the meters: the time they are shown at, or what the player can type next.)[
           if(strlen(%q<show_at>),
             As they were at [timefmt($Y-$m-$d $H:$M,%q<show_at>,u(%!/FUN`ZONE))],
-            +meter/roll <meter>=<roll> rolls against one%, and +meter/info <meter> shows its history.)]
+            {+meter/roll <meter>=<roll> rolls against one, and +meter/info <meter> shows its history.})]
         flags: [funsyntax]
       FUN`ZONE:
         value: |-
@@ -1240,7 +1240,7 @@ objects:
       FUN`SCREEN`RULES:
         value: |-
           @@(What the loaded meter's kind does, and what a roll has to be to earn points.
-          )[get(%!/DATA`KIND`%q<meter_kind>)] A roll of %q<meter_target> or more earns a point%, and every [
+          )[get(%!/DATA`KIND`%q<meter_kind>)] A roll of %q<meter_target> or more earns a point, and every [
           u(%!/FUN`SETTING,POINT-STEP)] over it earns another.
         flags: [funsyntax]
       FUN`SCREEN`HISTORY:
@@ -1286,7 +1286,7 @@ objects:
             firstof(grid(iter(u({{info/info}}/API`FILES,abi,name(%#)),u(%!/FUN`SCREEN`ABILITY,%0,%i0),,%*<^>),%*<^>),
               You have no abilities on file. A roll can use a number instead.)],
             Roll to %0 meter %q<meter_id>,
-            +meter/%0 %q<meter_id>=<ability> rolls one. Write 3x <ability> for the best of three%, and <ability>/+2 to add 2.)]
+            {+meter/%0 %q<meter_id>=<ability> rolls one. Write 3x <ability> for the best of three, and <ability>/+2 to add 2.})]
         flags: [funsyntax]
       FUN`SCREEN`ABILITY:
         value: |-
@@ -1304,7 +1304,7 @@ objects:
             +meter/new %0=%1/%2/%3,
             Add it,
             field(text,Name,lit({"required":true})),
-            field(text,Kind: Fill%, Drain or Balance,lit({"required":true,"value":"Fill"})),
+            field(text,{Kind: Fill, Drain or Balance},lit({"required":true,"value":"Fill"})),
             field(number,Target number,json(object,value,json(string,u(%!/FUN`SETTING,TARGET)))),
             field(number,Size,json(object,value,json(string,u(%!/FUN`SETTING,SIZE)))))]
         flags: [funsyntax]

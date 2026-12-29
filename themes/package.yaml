@@ -392,7 +392,7 @@ objects:
         value: |-
           @@(Why the player may not use the switch %q<cmd_switch> on the theme.
           )Permission denied. [cond(strmatch(%q<cmd_need>,STAFF),Only staff do that to a theme.,
-            cand(strmatch(%q<cmd_need>,HOLDER),u(%!/FUN`THEME`HOLDS,%q<theme_id>,%:)),%q<theme_name> is locked%, so only staff change it.,
+            cand(strmatch(%q<cmd_need>,HOLDER),u(%!/FUN`THEME`HOLDS,%q<theme_id>,%:)),{%q<theme_name> is locked, so only staff change it.},
             You don't look after %q<theme_name>.)]
         flags: [funsyntax]
 
@@ -574,8 +574,8 @@ objects:
           @assert strlen(u(%!/FUN`THEME`LEAF,%<id>,PAGE));
           @if strmatch(permission(%!,themes.t%<id>),#-*)={
             @permission/define themes.t%<id>=Themes/Edit the wiki page of one theme.};
-          @wiki/require [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]=edit [
-            if(u(%!/FUN`THEME`LEAF,%<id>,LOCKED),softcode.themes.staff,themes.t%<id>)]%, delete wiki.admin;
+          @wiki/require [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]={edit [
+            if(u(%!/FUN`THEME`LEAF,%<id>,LOCKED),softcode.themes.staff,themes.t%<id>)], delete wiki.admin};
           @dolist/inline [u(%!/FUN`THEME`LEAF,%<id>,HOLDER)] [u(%!/FUN`THEME`LEAF,%<id>,HELPERS)]={
             @permission/allow ##=themes.t%<id>}
         flags: [cmdsyntax]
@@ -717,7 +717,7 @@ objects:
           @include %!/INC`DO`CREATE`STORE;
           @include/nobreak/args %!/INC`PAGE`CREATE=id,%q<theme_id>;
           @pemit %#=notice(THEME,%q<cmd_name> is made and waits for staff. +theme/describe %q<cmd_name>=<text> writes its description.,ok);
-          @include/nobreak/args %!/INC`LOG=text,[name(%#)] made the theme %q<cmd_name>%, which waits for approval.
+          @include/nobreak/args %!/INC`LOG=text,{[name(%#)] made the theme %q<cmd_name>, which waits for approval.}
         flags: [cmdsyntax]
       INC`DO`CREATE`CHECK:
         value: |-
@@ -781,7 +781,7 @@ objects:
           &THEME`%q<theme_id> {{store}}=%q<cmd_text>;
           @include/args %!/INC`DONE=text,%q<theme_name> is called %q<cmd_text> now.[
             if(strlen(%q<theme_page>),
-              %bIts wiki page is still titled %q<theme_page>%, which staff change on the web.)]
+              {%bIts wiki page is still titled %q<theme_page>, which staff change on the web.})]
         flags: [cmdsyntax]
       INC`DO`SPIREWAY:
         value: |-
@@ -888,7 +888,7 @@ objects:
           @if strlen(%q<theme_before>)={
             @include/nobreak/args %!/INC`PAGE`LEAVE=id,%q<theme_before>,who,%q<theme_player>};
           @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] comes from %q<theme_name> now[
-            if(strlen(%q<theme_before>),%, not [u(%!/FUN`THEME`NAME,%q<theme_before>)])].;
+            if(strlen(%q<theme_before>),{, not [u(%!/FUN`THEME`NAME,%q<theme_before>)]})].;
           @pemit %q<theme_player>=notice(THEME,You come from the theme %q<theme_name> now.)
         flags: [cmdsyntax]
       INC`DO`REMOVE:
@@ -912,7 +912,7 @@ objects:
           @if get(%!/DATA`CONFIG`LOCK-APPROVED)={&THEME`%q<theme_id>`LOCKED {{store}}=1};
           @include/nobreak/args %!/INC`STATUS=status,approved;
           @include/nobreak/args %!/INC`DONE=text,%q<theme_name> is approved[
-            if(u(%!/FUN`THEME`LEAF,%q<theme_id>,LOCKED),%, and its page is locked)].;
+            if(u(%!/FUN`THEME`LEAF,%q<theme_id>,LOCKED),{, and its page is locked})].;
           @if isobjid(setr(theme_player,u(%!/FUN`THEME`LEAF,%q<theme_id>,HOLDER)))={
             @pemit %q<theme_player>=notice(THEME,Your theme %q<theme_name> is approved.,ok)}
         flags: [cmdsyntax]
@@ -931,7 +931,7 @@ objects:
           @assert strmatch(%q<theme_status>,approved)=
             @pemit %#=notice(THEME,Only an approved theme can be retired. %q<theme_name> is %q<theme_status>.,warn);
           @include/nobreak/args %!/INC`STATUS=status,retired;
-          @include/args %!/INC`DONE=text,%q<theme_name> is retired. +theme leaves it out%, and +theme/retired lists it.
+          @include/args %!/INC`DONE=text,{%q<theme_name> is retired. +theme leaves it out, and +theme/retired lists it.}
         flags: [cmdsyntax]
       INC`DO`UNRETIRE:
         value: |-
@@ -963,7 +963,7 @@ objects:
              cast has no theme afterwards.
              %q<cmd_text> the name again;
           @assert not(comp(lcstr(%q<cmd_text>),lcstr(%q<theme_name>)))=
-            @pemit %#=notice(THEME,This deletes %q<theme_name>%, its page and its files%, for good. To do it%, type +theme/delete %q<theme_name>=%q<theme_name>,warn);
+            @pemit %#=notice(THEME,{This deletes %q<theme_name>, its page and its files, for good. To do it, type +theme/delete %q<theme_name>=%q<theme_name>},warn);
           @include %!/INC`DO`DELETE`WIPE;
           @pemit %#=notice(THEME,%q<theme_name> is deleted. [words(%q<delete_cast>)] [
             if(eq(words(%q<delete_cast>),1),character has,characters have)] no theme now.,ok);
@@ -1124,8 +1124,8 @@ objects:
              %0 the theme's id)[
           fields(,
             Status,[%q<theme_status>][
-            if(%q<theme_locked>,%, locked)][
-            if(not(strlen(%q<theme_page>)),%, not described yet)][
+            if(%q<theme_locked>,{, locked})][
+            if(not(strlen(%q<theme_page>)),{, not described yet})][
             if(not(strlen(%q<theme_page>)),
               %rKind: [firstof(u(%!/FUN`THEME`LEAF,%0,CATEGORY),-)]%rSpireway: [
               firstof(u(%!/FUN`THEME`LEAF,%0,SPIREWAY),-)])],

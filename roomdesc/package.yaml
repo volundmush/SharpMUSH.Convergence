@@ -216,9 +216,9 @@ objects:
         value: |-
           @@ Stops on two switches, one +rdesc does not have, or /noisy without /switch.;
           @assert lte(words(%q<cmd_switch_list>),1)=
-            @pemit %#=notice(RDESC,Use one switch at a time%, besides /noisy.,warn);
+            @pemit %#=notice(RDESC,{Use one switch at a time, besides /noisy.},warn);
           @assert strlen(%q<cmd_route>)=
-            @pemit %#=notice(RDESC,+rdesc has no /%q<cmd_switch> switch. Use /save%, /get%, /all%, /switch%, /noisy%, /image%, /alt%, /rename or /delete.,warn);
+            @pemit %#=notice(RDESC,{+rdesc has no /%q<cmd_switch> switch. Use /save, /get, /all, /switch, /noisy, /image, /alt, /rename or /delete.},warn);
           @assert cor(not(%q<cmd_noisy>),strmatch(%q<cmd_route>,CHANGE`SWITCH))=
             @pemit %#=notice(RDESC,/noisy goes with /switch.,warn)
         flags: [cmdsyntax]
@@ -286,7 +286,7 @@ objects:
              %0 the description's id
              %1 whether its name goes above it, 1 or 0)[
           if(%1,
-            %[tone%(strong%,get%(%%!/ROOMDESC`ENTRY`%0`NAME%)%)%]%%r%[u%(%%!/ROOMDESC`ENTRY`%0`TEXT%)%],
+            {%[tone%(strong,get%(%%!/ROOMDESC`ENTRY`%0`NAME%)%)%]%%r%[u%(%%!/ROOMDESC`ENTRY`%0`TEXT%)%]},
             get(%q<rd_room>/ROOMDESC`ENTRY`%0`TEXT))]
         flags: [funsyntax]
       FUN`ROOM`KEPT:
@@ -372,9 +372,9 @@ objects:
         value: |-
           @@(Why an address cannot be a picture's, or nothing when it can.
              %0 the address)[
-          cond(not(strlen(%0)),Give the picture's address%, or none to take the picture away.,
+          cond(not(strlen(%0)),{Give the picture's address, or none to take the picture away.},
             regmatchi(%0,v(DATA`PICTURE`ADDRESS)),,
-            A picture's address starts with https:// or /%, and has no spaces.)]
+            {A picture's address starts with https:// or /, and has no spaces.})]
         flags: [funsyntax]
       FUN`NAME`PROBLEM:
         value: |-
@@ -382,7 +382,7 @@ objects:
              %0 the name as typed)[
           cond(not(strlen(%0)),Give it a name.,
             gt(strlen(%0),get(%!/DATA`CONFIG`NAME-LENGTH)),Keep a name to [get(%!/DATA`CONFIG`NAME-LENGTH)] characters.,
-            not(regmatch(%0,^%[A-Za-z0-9%]%[A-Za-z0-9 _'.%,&!-%]*$)),A name is letters%, digits%, spaces and _ ' . %, & ! -%, and starts with a letter or digit.,
+            not(regmatch(%0,{^%[A-Za-z0-9%]%[A-Za-z0-9 _'.,&!-%]*$})),{A name is letters, digits, spaces and _ ' . , & ! -, and starts with a letter or digit.},
             strmatch(%0,here),'here' stands for the room itself. Pick another name.,)]
         flags: [funsyntax]
       FUN`TEXT`MAX:
@@ -510,13 +510,13 @@ objects:
           @@ Flags the room's root wizard and no_command the first time the package writes it, so only this
              object writes it from then on. Stops when the room is full or the flag did not take.;
           @assert u(%!/FUN`ROOM`FITS,24)=
-            @pemit %#=notice(RDESC,This room holds as many attributes as the game allows%, so nothing was changed.,error);
+            @pemit %#=notice(RDESC,{This room holds as many attributes as the game allows, so nothing was changed.},error);
           @if not(hasflag(%q<rd_room>/ROOMDESC,wizard))={
             &ROOMDESC %q<rd_room>=v(DATA`ROOT);
             @set %q<rd_room>/ROOMDESC=wizard;
             @set %q<rd_room>/ROOMDESC=no_command};
           @assert hasflag(%q<rd_room>/ROOMDESC,wizard)=
-            @pemit %#=notice(RDESC,This room's descriptions could not be protected%, so nothing was changed.,error)
+            @pemit %#=notice(RDESC,{This room's descriptions could not be protected, so nothing was changed.},error)
         flags: [cmdsyntax]
       INC`ENTRY`WRITE:
         value: |-
@@ -526,7 +526,7 @@ objects:
              %q<save_text> its text;
           &ROOMDESC`ENTRY`%<id>`TEXT %q<rd_room>=%q<save_text>;
           @assert not(comp(get(%q<rd_room>/ROOMDESC`ENTRY`%<id>`TEXT),%q<save_text>))=
-            @pemit %#=notice(RDESC,The game keeps no text that long%, so nothing was saved.,error);
+            @pemit %#=notice(RDESC,{The game keeps no text that long, so nothing was saved.},error);
           &ROOMDESC`ENTRY`%<id>`NAME %q<rd_room>=%<name>;
           &ROOMDESC`ENTRY`%<id>`BY %q<rd_room>=%:;
           &ROOMDESC`ENTRY`%<id>`AT %q<rd_room>=secs()
@@ -538,7 +538,7 @@ objects:
           think setq(write_code,u(%!/FUN`ROOM`CODE,%<id>,get(%!/DATA`CONFIG`SHOW-NAME)));
           &DESCRIBE %q<rd_room>=%q<write_code>;
           @assert not(comp(get(%q<rd_room>/DESCRIBE),%q<write_code>))=
-            @pemit %#=notice(RDESC,The room's description could not be written%, so it is as it was.,error);
+            @pemit %#=notice(RDESC,{The room's description could not be written, so it is as it was.},error);
           @include %!/INC`PICTURE`KEEP;
           &ROOMDESC`SHOWN %q<rd_room>=%<id>;
           @include %!/INC`PICTURE`SHOW;
@@ -618,7 +618,7 @@ objects:
           @include/args %!/INC`ENTRY`WRITE=id,%q<rd_id>,name,%q<rd_name>;
           @if %q<save_shown>={@include/args %!/INC`ROOM`WRITE=id,%q<rd_id>};
           @pemit %#=notice(RDESC,if(%q<save_new>,Saved,Changed) '%q<rd_name>'[
-            if(%q<save_shown>,%, which the room shows now.,. +rdesc/switch %q<rd_name> shows it.)],ok)
+            if(%q<save_shown>,{, which the room shows now.},. +rdesc/switch %q<rd_name> shows it.)],ok)
         flags: [cmdsyntax]
       INC`CHANGE`SAVE`READ:
         value: |-
@@ -637,7 +637,7 @@ objects:
              description that is saved already.;
           @assert not(strlen(%q<save_problem>))=@pemit %#=notice(RDESC,%q<save_problem>,warn);
           @assert cor(%q<cmd_has_equals>,not(u(%!/FUN`ROOM`KEPT)))=
-            @pemit %#=notice(RDESC,The room shows '[u(%!/FUN`ENTRY`NAME,u(%!/FUN`ROOM`SHOWN))]'%, which is saved already.,warn);
+            @pemit %#=notice(RDESC,{The room shows '[u(%!/FUN`ENTRY`NAME,u(%!/FUN`ROOM`SHOWN))]', which is saved already.},warn);
           @assert strlen(%q<save_typed>)=
             @pemit %#=notice(RDESC,if(%q<cmd_has_equals>,
                 A description needs some text. +rdesc/delete <name> takes one away.,
@@ -646,7 +646,7 @@ objects:
             @pemit %#=notice(RDESC,Keep a description to [u(%!/FUN`TEXT`MAX)] characters. That one is [
               strlen(%q<save_typed>)].,warn);
           @assert cor(not(%q<save_new>),lt(words(u(%!/FUN`ENTRY`IDS)),get(%!/DATA`CONFIG`MAX-ENTRIES)))=
-            @pemit %#=notice(RDESC,This room keeps [get(%!/DATA`CONFIG`MAX-ENTRIES)] descriptions%, the most there can be. +rdesc/delete one first.,warn)
+            @pemit %#=notice(RDESC,{This room keeps [get(%!/DATA`CONFIG`MAX-ENTRIES)] descriptions, the most there can be. +rdesc/delete one first.},warn)
         flags: [cmdsyntax]
       INC`CHANGE`SWITCH:
         value: |-
@@ -677,7 +677,7 @@ objects:
             picture_root,if(%q<picture_here>,ROOMDESC`,ROOMDESC`ENTRY`%q<rd_id>`),
             picture_whose,if(%q<picture_here>,This room,'%q<rd_name>'));
           @assert cor(%q<picture_here>,strlen(%q<cmd_name>))=
-            @pemit %#=notice(RDESC,Whose picture? Name a description%, or here for the room itself.,warn);
+            @pemit %#=notice(RDESC,{Whose picture? Name a description, or here for the room itself.},warn);
           @assert cor(%q<picture_here>,strlen(%q<rd_id>))=
             @pemit %#=notice(RDESC,This room has no description called '%q<cmd_name>'. +rdesc lists them.,warn)
         flags: [cmdsyntax]

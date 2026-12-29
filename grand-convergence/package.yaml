@@ -1283,8 +1283,8 @@ objects:
           think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|));
           @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##;
           @pemit %#=if(strlen(%q<gc_missing>),
-              notice(MAP,These are not on the map%, because no room or more than one has the name: [
-              edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),
+              notice(MAP,{These are not on the map, because no room or more than one has the name: [
+              edit(%q<gc_missing>,|,{,%b})]. Place them with @world/room.},warn),
               notice(MAP,Every room of the game is on the map.,ok))
         flags: [cmdsyntax]
       ROOMS`PUT:

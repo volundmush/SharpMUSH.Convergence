@@ -82,7 +82,7 @@ objects:
           think setqm(sd_who,%#,sd_worn,get(%#/MULTIDESC`WORN),sd_argument,trim(%2));
           @break not(strlen(%q<sd_argument>))=@include %!/INC`SHOW;
           @assert pos(=,%q<sd_argument>)=
-            @pemit %#=notice(OUTFITDESC,Say which outfit and what others see%, such as +outfitdesc ballgown=A tall woman in a red ball gown.,warn);
+            @pemit %#=notice(OUTFITDESC,{Say which outfit and what others see, such as +outfitdesc ballgown=A tall woman in a red ball gown.},warn);
           @include %!/INC`ENTRY
         flags: [regexp, cmdsyntax]
       INC`ENTRY:
@@ -99,7 +99,7 @@ objects:
           @include %!/INC`CHECK;
           &SHORTDESC`%q<sd_ref> %#=%q<sd_text>;
           @pemit %#=notice(OUTFITDESC,if(strlen(%q<sd_text>),
-              While you wear '%q<sd_name>'%, your short description is: %q<sd_text>,
+              {While you wear '%q<sd_name>', your short description is: %q<sd_text>},
               '%q<sd_name>' has no short description of its own now.),ok)
         flags: [cmdsyntax]
       INC`NEED:
@@ -134,7 +134,7 @@ objects:
             list_usual,u(%!/FUN`LINE`CLEAN,get(%#/SHORTDESC)),
             list_from,u(%!/FUN`LINE`FROM));
           @assert cor(strlen(%q<list_usual>),words(%q<list_refs>))=
-            @pemit %#=notice(OUTFITDESC,You have no short description. +shortdesc <text> sets your usual one%, and +outfitdesc <name>=<text> one for an outfit.);
+            @pemit %#=notice(OUTFITDESC,{You have no short description. +shortdesc <text> sets your usual one, and +outfitdesc <name>=<text> one for an outfit.});
           @pemit %#=box(u(%!/FUN`LIST`TABLE)%r[rule()]%r[
               tone(muted,+shortdesc <text> sets the usual one · +outfitdesc <name>=<text> sets the one for a piece or outfit)],
               Your short descriptions)

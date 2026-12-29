@@ -369,7 +369,7 @@ objects:
           $(?is)^\+acc(?\:ount)?(?\:/\S*)?(?\: +.*)?$:
           @@ +account: says where accounts are. A password may follow the old command, so this runs nothing
              and keeps nothing.;
-          @pemit %#=notice(ACCOUNT,Your account is on the website now. Sign in there to change your password%, add a character or make a new one.,info)
+          @pemit %#=notice(ACCOUNT,{Your account is on the website now. Sign in there to change your password, add a character or make a new one.},info)
         flags: [regexp, cmdsyntax]
 
       INC`OLD:
@@ -494,7 +494,7 @@ objects:
           @assert cor(not(strlen(%<right>)),
               not(comp(lcstr(%<right>),confirm)),
               not(comp(lcstr(%<left>),lcstr(%<right>))))=
-            @pemit %#=notice(GROUPS,The two names differ%, so nothing was deleted.,warn);
+            @pemit %#=notice(GROUPS,{The two names differ, so nothing was deleted.},warn);
           @include/args %!/INC`RUN=command,+group/delete,argument,%<left>[if(strlen(%<right>),=confirm)]
         flags: [cmdsyntax]
       INC`DESC`SHOW:
@@ -523,7 +523,7 @@ objects:
               pmatch(%<argument>)));
           @@ The old /delete hid a scene. +scene/delete takes a pose out, so this only says what to use.;
           @break cand(strlen(%<switches>),strmatch(delete,%q<log_switch>*),gte(strlen(%q<log_switch>),3))=
-            @pemit %#=notice(SCENE,+scene/delete takes out one pose now%, not a scene. +scene/private <id> hides a finished scene from everyone who was not in it.,info);
+            @pemit %#=notice(SCENE,{+scene/delete takes out one pose now, not a scene. +scene/private <id> hides a finished scene from everyone who was not in it.},info);
           @@ +scene/recall takes the last poses of a scene as <id>=.;
           @include/args %!/INC`OLD=word,scene,
             switches,cond(strlen(%<switches>),%<switches>,
@@ -544,7 +544,7 @@ objects:
               squish(iter(v(DATA`ZONES),if(strmatch(%i0,*[edit(%<text>,%b,_)]*),%i0))),),
             zone_most,40);
           @assert strlen(%<text>)=
-            @pemit %#=notice(TIME,+tz <text> lists the time zones with that in their name%, such as +tz america/n or +tz london. +timezone shows yours.,info);
+            @pemit %#=notice(TIME,{+tz <text> lists the time zones with that in their name, such as +tz america/n or +tz london. +timezone shows yours.},info);
           @assert words(%q<zone_found>)=@pemit %#=notice(TIME,No time zone has '%<text>' in its name.,warn);
           @pemit %#=box(u(%!/FUN`ZONES`TABLE,
                 extract(sortkey(%!/FUN`ZONES`OFFSET,%q<zone_found>,n),1,%q<zone_most>))[
@@ -589,7 +589,7 @@ objects:
              %<left> the channel
              %<right> the name again;
           @assert cor(not(strlen(%<right>)),not(comp(lcstr(%<left>),lcstr(%<right>))))=
-            @pemit %#=notice(CHANNEL,The two names differ%, so nothing was deleted.,warn);
+            @pemit %#=notice(CHANNEL,{The two names differ, so nothing was deleted.},warn);
           @include/args %!/INC`RUN=command,@channel/delete,argument,%<left>
         flags: [cmdsyntax]
       INC`CHANNEL`ALIAS:
@@ -598,7 +598,7 @@ objects:
              %<left> the channel
              %<right> the alias, or none;
           @assert cand(strlen(%<left>),strlen(%<right>))=
-            @pemit %#=notice(CHANNEL,Name the channel and the alias%, such as +channel/alias Public=gen. Then gen <message> speaks there.,warn);
+            @pemit %#=notice(CHANNEL,{Name the channel and the alias, such as +channel/alias Public=gen. Then gen <message> speaks there.},warn);
           think setq(old_alias,comalias(%#,%<left>));
           @break comp(lcstr(%<right>),none)={
             @include/args %!/INC`RUN=command,addcom,argument,%<right>=%<left>};
@@ -615,7 +615,7 @@ objects:
           think setq(old_type,get(%!/DATA`LOCK`[
             firstof(regeditall(ucstr(after(%<left>,/)),%[^A-Z%],,LOCK$,),NONE)]));
           @assert strlen(%q<old_type>)=
-            @pemit %#=notice(CHANNEL,Name the channel and one of its locks: speak%, join%, mod%, see or hide%, such as +channel/lock Public/speak=flag^wizard.,warn);
+            @pemit %#=notice(CHANNEL,{Name the channel and one of its locks: speak, join, mod, see or hide, such as +channel/lock Public/speak=flag^wizard.},warn);
           @include/args %!/INC`RUN=command,@clock/%q<old_type>,
             argument,[trim(before(%<left>,/))]=[if(comp(%<switch>,UNLOCK),%<right>)]
         flags: [cmdsyntax]
@@ -629,7 +629,7 @@ objects:
              %q<old_types> the locks the switch changes: join and speak for members, mod for moderators and
                admins;
           @assert strlen(%<left>)=
-            @pemit %#=notice(CHANNEL,Name the channel and the player%, such as +channel/[lcstr(%<switch>)] Public=Ann.,warn);
+            @pemit %#=notice(CHANNEL,{Name the channel and the player, such as +channel/[lcstr(%<switch>)] Public=Ann.},warn);
           @assert not(strmatch(cinfo(%<left>),#-*))=
             @pemit %#=notice(CHANNEL,There is no channel called %<left>.,warn);
           think setqm(old_who,pmatch(%<right>),old_types,if(strmatch(%<switch>,MEM*),join speak,mod));
@@ -676,7 +676,7 @@ objects:
              %<switch> the switch in capitals;
           think setq(old_time,stringsecs(trim(after(%<right>,/))));
           @assert gt(%q<old_time>,0)=
-            @pemit %#=notice(CHANNEL,Say for how long%, such as +channel/restrict Public=Ann/1h 30m.,warn);
+            @pemit %#=notice(CHANNEL,{Say for how long, such as +channel/restrict Public=Ann/1h 30m.},warn);
           @include/args %!/INC`CHANNEL`NEED=left,%<left>,right,trim(before(%<right>,/)),switch,%<switch>;
           think setq(old_lock,clock(%<left>/speak));
           @assert not(comp(%q<old_lock>,u(%!/FUN`KEY`ALLOW,%q<old_lock>,%q<old_who>)))=

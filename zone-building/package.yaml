@@ -58,10 +58,10 @@ objects:
           @assert not(strlen(%1))=@pemit %#=notice(BUILD,+zdig has no switches.,warn);
           think setqm(
             build_name,trim(before(%2,=)),
-            build_to,trim(before(after(%2,=),%,)),
-            build_back,trim(after(after(%2,=),%,)));
+            build_to,trim(before(after(%2,=),{,})),
+            build_back,trim(after(after(%2,=),{,})));
           @assert strlen(%q<build_name>)=
-            @pemit %#=notice(BUILD,Name the room%, such as +zdig Kitchen=North%;n%,South%;s,warn)
+            @pemit %#=notice(BUILD,{Name the room, such as +zdig Kitchen=North%;n,South%;s},warn)
         flags: [cmdsyntax]
       INC`ZDIG`MAKE:
         value: |-
@@ -97,7 +97,7 @@ objects:
           @assert not(strlen(%1))=@pemit %#=notice(BUILD,+zopen has no switches.,warn);
           think setqm(build_name,trim(before(%2,=)),build_to,trim(after(%2,=)));
           @assert cand(strlen(%q<build_name>),strlen(%q<build_to>))=
-            @pemit %#=notice(BUILD,Name the exit and the room it leads to%, such as +zopen North%;n=#123,warn)
+            @pemit %#=notice(BUILD,{Name the exit and the room it leads to, such as +zopen North%;n=#123},warn)
         flags: [cmdsyntax]
       INC`ZOPEN`MAKE:
         value: |-
@@ -105,7 +105,7 @@ objects:
              Puts the exit in %q<build_made>.;
           think setq(build_dest,locate(%#,%q<build_to>,*));
           @assert hastype(%q<build_dest>,ROOM)=
-            @pemit %#=notice(BUILD,There is no room called %q<build_to> here. Give its number%, such as #123.,warn);
+            @pemit %#=notice(BUILD,{There is no room called %q<build_to> here. Give its number, such as #123.},warn);
           think setq(build_made,objeval(%#,open(%q<build_name>,%q<build_dest>,%q<build_here>)));
           @assert isdbref(%q<build_made>)=@pemit %#=notice(BUILD,The exit was not made.,error)
         flags: [cmdsyntax]
@@ -162,7 +162,7 @@ objects:
           if(strlen(%q<build_zone>),
             Put [u(%!/FUN`NAMED,%q<build_done>)] in the zone [name(%q<build_zone>)]. The owner is now [
             name(owner(%q<build_zone>))].,
-            [u(%!/FUN`NAMED,%q<build_done>)] [if(gt(words(%q<build_done>),1),are,is)] yours%, in no zone.)]
+            {[u(%!/FUN`NAMED,%q<build_done>)] [if(gt(words(%q<build_done>),1),are,is)] yours, in no zone.})]
         flags: [funsyntax]
       FUN`NAMED:
         value: |-
@@ -190,7 +190,7 @@ objects:
             region_right,trim(after(%2,=)),
             region_all,u(%!/FUN`REGION`SEEN));
           @assert strlen(%q<region_switch>)=
-            @pemit %#=notice(REGION,+region has no /%q<region_typed> switch. Use /list%, /create%, /rename%, /delete%, /grant or /revoke.,warn);
+            @pemit %#=notice(REGION,{+region has no /%q<region_typed> switch. Use /list, /create, /rename, /delete, /grant or /revoke.},warn);
           @include %!/INC`REGION`%q<region_switch>
         flags: [regexp, cmdsyntax]
       FUN`REGION`SWITCH:
@@ -264,7 +264,7 @@ objects:
           @assert strlen(%q<region_left>)=@pemit %#=notice(REGION,Which region? +region lists them.,warn);
           think setq(region_ref,u(%!/FUN`REGION`FIND,%q<region_left>));
           @assert strlen(%q<region_ref>)=
-            @pemit %#=notice(REGION,There is no region called %q<region_left>%, or more than one. +region lists them%, and a number such as #123 names one.,warn)
+            @pemit %#=notice(REGION,{There is no region called %q<region_left>, or more than one. +region lists them, and a number such as #123 names one.},warn)
         flags: [cmdsyntax]
       INC`REGION`CONTROL:
         value: |-
@@ -280,7 +280,7 @@ objects:
              %q<region_right> the name as typed;
           think setq(region_who,pmatch(%q<region_right>));
           @assert isdbref(%q<region_who>)=
-            @pemit %#=notice(REGION,Name the region and a player%, such as +region/grant Old Town=Ann.,warn)
+            @pemit %#=notice(REGION,{Name the region and a player, such as +region/grant Old Town=Ann.},warn)
         flags: [cmdsyntax]
       INC`REGION`LIST:
         value: |-

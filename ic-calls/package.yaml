@@ -199,7 +199,7 @@ objects:
             @if not(strlen(%q<call_unknown>))={
               @pemit %#=notice(CALL,A call needs somebody other than you.,warn)};
           @assert strlen(%q<call_text>)=
-            @pemit %#=notice(CALL,Say something%, such as +call Ann=Are you there?,warn);
+            @pemit %#=notice(CALL,{Say something, such as +call Ann=Are you there?},warn);
           @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(CALL,You cannot speak while gagged.,error);
           @assert lte(words(%q<call_people>),v(DATA`CONFIG`MAX-PEOPLE))=
             @pemit %#=notice(CALL,A call reaches up to [v(DATA`CONFIG`MAX-PEOPLE)] people.,warn)
