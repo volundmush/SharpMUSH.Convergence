@@ -71,7 +71,7 @@ The game's wiki pages.
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="convergence-wiki/logo.svg" alt="" width="20" /> [Convergence wiki](convergence-wiki/)<br><sub>`convergence-wiki`</sub> | 1.0.0 | The Convergence MUSH website as wiki pages: the setting and its Boroughs, the policies, the game systems, and the guides for new players. |
+| <img src="convergence-wiki/logo.svg" alt="" width="20" /> [Convergence wiki](convergence-wiki/)<br><sub>`convergence-wiki`</sub> | 1.0.1 | The Convergence MUSH website as wiki pages: the setting and its Boroughs, the policies, the game systems, and the guides for new players. |
 
 ### Building
 

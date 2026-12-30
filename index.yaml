@@ -154,5 +154,5 @@ packages:
   - path: convergence-wiki/
     name: Convergence wiki
     package: convergence-wiki
-    version: 1.0.0
+    version: 1.0.1
     description: "The Convergence MUSH website as wiki pages: the setting and its Boroughs, the policies, the game systems, and the guides for new players."
