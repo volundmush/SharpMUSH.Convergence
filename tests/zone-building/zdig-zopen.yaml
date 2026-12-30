@@ -61,4 +61,4 @@ steps:
     sees: There is no room called Nosuchplace here.
   - as: ann
     run: +help zdig
-    sees: "Put Kitchen (#123), North, and South in the zone Old Town."
+    sees: "Put Kitchen (#210), North, and South in the zone Old Town."

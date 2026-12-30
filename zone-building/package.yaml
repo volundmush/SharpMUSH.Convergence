@@ -8,7 +8,7 @@ license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [building, zone, dig]
 category: Building
-requires_server: ">=1.4.0"
+requires_server: ">1.4.0"
 verified_server: "1.4.0"
 
 commands:
@@ -446,11 +446,10 @@ objects:
 
         ```
         > +zdig Kitchen=North;n,South;s
-        Kitchen created with room number 210.
-        %[BUILD%] Put Kitchen (#123), North, and South in the zone Old Town. The owner is now Harbormaster.
+        %[BUILD%] Put Kitchen (#210), North, and South in the zone Old Town. The owner is now Harbormaster.
         ```
 
-        Output: the room's number, the lines `@dig` shows for each exit, then the zone everything went into and who owns it.
+        Output: the room with its number, its exits, the zone everything went into and who owns it. When something can't be made, the reason.
 
         The room and its exits go in the zone when you control the zone or pass its `Chzone` lock. The zone's owner then owns them. If you can't put things in the zone, or the room you are in has none, you get what `@dig` makes: a room of your own, in no zone.
 
@@ -466,10 +465,10 @@ objects:
 
         ```
         > +zopen Cellar;c=#215
-        %[BUILD%] Put Cellar (#124) in the zone Old Town. The owner is now Harbormaster.
+        %[BUILD%] Put Cellar in the zone Old Town. The owner is now Harbormaster.
         ```
 
-        Output: after the lines `@open` shows, the zone the exit went into and who owns it.
+        Output: the exit, the zone it went into and who owns it. When it can't be made, the reason.
 
         `+help zdig` says when something goes in the zone.
       SEE`REGION: |-
