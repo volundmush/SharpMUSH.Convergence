@@ -7,7 +7,8 @@ players:
 steps:
   - as: ann
     run: +dice 3d6
-    sees: ["${ann.name} rolls 3d6[", "] = ", "(roll "]
+    sees: ["${ann.name} rolls 3d6[", "] = "]
+    not_sees: "(roll"
   - heard: bo
     containing: ${ann.name} rolls 3d6[
     count: 1

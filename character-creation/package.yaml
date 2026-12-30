@@ -161,73 +161,73 @@ objects:
       DATA`ITEM`SPECIES: |-
         Species
       DATA`ITEM`SPECIES`WHAT: |-
-        What they are. You can say which kind in brackets, such as Elf (Dunmer).
+        What they are, such as Human or Elf (Dunmer).
       DATA`ITEM`SPECIES`HOW: |-
         +finger/set species=<species>
       DATA`ITEM`JOB: |-
         Job
       DATA`ITEM`JOB`WHAT: |-
-        What they do for a living, or what they are best known for.
+        What they do for a living, or are known for.
       DATA`ITEM`JOB`HOW: |-
         +finger/set job=<job>
       DATA`ITEM`PROFILE: |-
         Profile
       DATA`ITEM`PROFILE`WHAT: |-
-        A short introduction that takes thirty seconds to read: who they are, their personality and their history.
+        A short introduction: who they are, their personality and their history.
       DATA`ITEM`PROFILE`HOW: |-
         +finger/set profile=<introduction>
       DATA`ITEM`DESC: |-
         Description
       DATA`ITEM`DESC`WHAT: |-
-        What others see when they look at your character.
+        What others see when they look at them.
       DATA`ITEM`DESC`HOW: |-
         @desc me=<how they look>
       DATA`ITEM`THEME: |-
         Theme
       DATA`ITEM`THEME`WHAT: |-
-        The setting they come from. If +theme lists it, ask its holder to add you. If not, create it, and say what the setting is about, what matters there and what its mood is.
+        The setting they come from. If +theme lists it, ask its holder to add you. If not, create it.
       DATA`ITEM`THEME`HOW: |-
         +theme/create <setting>=<what it is about>
       DATA`ITEM`ABILITIES: |-
         Abilities
       DATA`ITEM`ABILITIES`WHAT: |-
-        What they can do that others can't, such as a power or a trained skill. Write an entry for each one.
+        What they can do, such as a power or a skill. One entry for each.
       DATA`ITEM`ABILITIES`HOW: |-
         +abi <ability>=<what it does>
       DATA`ITEM`COMPLICATIONS: |-
         Complications
       DATA`ITEM`COMPLICATIONS`WHAT: |-
-        What gets in their way: a physical, mental or social problem. Write an entry for each one.
+        What gets in their way: a physical, mental or social problem. One entry for each.
       DATA`ITEM`COMPLICATIONS`HOW: |-
         +com <problem>=<how it gets in their way>
       DATA`ITEM`BACKGROUND: |-
         Background
       DATA`ITEM`BACKGROUND`WHAT: |-
-        Their past, and how they came to be where they are now. Only you and staff can read it.
+        Their past, and how they got where they are now. Only you and staff can read it.
       DATA`ITEM`BACKGROUND`HOW: |-
         +pinfo Background=<their past>
       DATA`ITEM`PERSONALITY: |-
         Personality
       DATA`ITEM`PERSONALITY`WHAT: |-
-        What drives them, what they are capable of, and how they get along with others. Only you and staff can read it.
+        What drives them, and how they get along with others. Only you and staff can read it.
       DATA`ITEM`PERSONALITY`HOW: |-
         +pinfo Personality=<what they are like>
       DATA`ITEM`RESOURCES: |-
         Resources
       DATA`ITEM`RESOURCES`WHAT: |-
-        What they own and could lose, such as a ship, a weapon or money. Write an entry for each one.
+        What they own and could lose, such as a ship. One entry for each.
       DATA`ITEM`RESOURCES`HOW: |-
         +res <thing>=<what it is>
       DATA`ITEM`SHORTDESC: |-
         Short description
       DATA`ITEM`SHORTDESC`WHAT: |-
-        A few words that others see beside your character's name when they look at the room.
+        A few words beside their name in the room.
       DATA`ITEM`SHORTDESC`HOW: |-
         +shortdesc <a few words on how they look>
       DATA`ITEM`NPCS: |-
         NPCs
       DATA`ITEM`NPCS`WHAT: |-
-        People who belong to your character's story and have no player of their own, such as a sidekick. Write an entry for each one.
+        People in their story whom nobody plays, such as a sidekick. One entry for each.
       DATA`ITEM`NPCS`HOW: |-
         +npc <name>=<who they are>
 

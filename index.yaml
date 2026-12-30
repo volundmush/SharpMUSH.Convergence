@@ -114,7 +114,7 @@ packages:
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep
-    version: 1.0.2
+    version: 1.1.0
     description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person."
   - path: dice-and-beep-help/
     name: "Dice, coins and beeps: +help topics"
