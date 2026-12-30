@@ -1,7 +1,7 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 2.0.0
+version: 2.0.1
 authors: [SharpMUSH]
 description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
 license: MIT
@@ -88,7 +88,7 @@ objects:
           @@(Keeps the room's name for LOOKEXITS, or draws its header when the room has a format of its own.
              %0 the room
              %1 its name as the person looking sees it)[
-          setqm(room_whole,u(%!/FUN`WHOLE,%0),room_name,%1,room_text,,room_inside,)][
+          setqm(room_whole,u(%!/FUN`WHOLE,%0),room_name,u(%!/FUN`NAME,%0,%1),room_text,,room_inside,)][
           if(not(%q<room_whole>),u(%!/NAMELINES,%0,%1))]
         flags: [public, visual, funsyntax]
       LOOKDESC:
@@ -194,12 +194,20 @@ objects:
              name, the regions alone on a line of their own, for a room format that draws its own header.
              %0 the room
              %1 its name as the person looking sees it)[
-          setq(look_place,u(%!/FUN`PLACE,%0))][
+          setqm(look_place,u(%!/FUN`PLACE,%0),look_name,if(strlen(%1),u(%!/FUN`NAME,%0,%1)))][
           cond(
             not(strlen(%1)),if(strlen(%q<look_place>),%r[tone(muted,Location: %q<look_place>)]),
-            strlen(%q<look_place>),rule(%1,,json_fill(v(DATA`HEADER),/titles/0/text,%q<look_place>)),
-            1,rule(%1,,json(object,title,json(string,left))))]
+            strlen(%q<look_place>),rule(%q<look_name>,,json_fill(v(DATA`HEADER),/titles/0/text,%q<look_place>)),
+            1,rule(%q<look_name>,,json(object,title,json(string,left))))]
         flags: [public, visual, funsyntax]
+      FUN`NAME:
+        value: |-
+          @@(A room's name. Staff, and whoever controls the room, see its number and flags after it. The game gives
+             them to everybody for a room that anyone may link or teleport to, and players have no use for them.
+             %0 the room
+             %1 its name as the person looking sees it)[
+          if(cor(orflags(%#,Wr),controls(%#,%0)),%1,name(%0))]
+        flags: [funsyntax]
       FUN`REGIONS:
         value: |-
           @@(A region and those it is inside, the smallest first. Ten at most, in case two are inside each other.

@@ -85,7 +85,7 @@ steps:
     not_sees: Official
   - as: ann
     run: +channel/alias ${club}=zq
-    sees: zq
+    sees: "Type zq <message> to speak there"
   - as: ann
     run: zq hello there
     sees: hello there

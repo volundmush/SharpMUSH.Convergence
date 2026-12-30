@@ -84,7 +84,7 @@ Commands for the people who describe and build rooms.
 |---|---|---|---|
 | <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 | <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.2 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
-| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.0.0 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
+| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.0.1 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
 
 ### Tile Maps
 
@@ -107,7 +107,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.0.2 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
+| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.0.3 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
 | [Convergence help](convergence-help/)<br><sub>`convergence-help`</sub> | 1.0.0 | The +help topic for the switches +channel has besides those of @channel. |  |
 
 ### Community
