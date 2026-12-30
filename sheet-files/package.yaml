@@ -1,0 +1,440 @@
+format: "1.28"
+package: sheet-files
+title: "Character sheet files"
+version: 1.0.1
+authors: [SharpMUSH]
+description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +application and +cop keep files as +info does, +sheet lists them all, and +list shows what they say."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [sheet, abilities, resources, character]
+category: Characters
+requires_server: ">=1.1.6"
+
+depends:
+  - package: info
+    version: ">=1.9"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/info/
+      branch: main
+
+contributes:
+  - slot: info/kinds
+    object: info_files
+    attribute: KIND`SHEET
+
+commands:
+  - name: "+sheet"
+    object: sheet
+    attribute: CMD`SHEET
+  - name: "+list"
+    object: sheet
+    attribute: CMD`LIST
+  - name: "+abi"
+    object: info_files
+    attribute: CMD`SHEET`ABI
+  - name: "+ability"
+    object: info_files
+    attribute: CMD`SHEET`ABI
+  - name: "+abilities"
+    object: info_files
+    attribute: CMD`SHEET`ABI
+  - name: "+cop"
+    object: info_files
+    attribute: CMD`SHEET`COP
+  - name: "+copy"
+    object: info_files
+    attribute: CMD`SHEET`COP
+  - name: "+res"
+    object: info_files
+    attribute: CMD`SHEET`RES
+  - name: "+resource"
+    object: info_files
+    attribute: CMD`SHEET`RES
+  - name: "+resources"
+    object: info_files
+    attribute: CMD`SHEET`RES
+  - name: "+npc"
+    object: info_files
+    attribute: CMD`SHEET`NPC
+  - name: "+npcs"
+    object: info_files
+    attribute: CMD`SHEET`NPC
+  - name: "+ext"
+    object: info_files
+    attribute: CMD`SHEET`EXT
+  - name: "+extra"
+    object: info_files
+    attribute: CMD`SHEET`EXT
+  - name: "+com"
+    object: info_files
+    attribute: CMD`SHEET`COM
+  - name: "+complication"
+    object: info_files
+    attribute: CMD`SHEET`COM
+  - name: "+complications"
+    object: info_files
+    attribute: CMD`SHEET`COM
+  - name: "+application"
+    object: info_files
+    attribute: CMD`SHEET`APPLICATION
+
+objects:
+  # The kinds of file, added to the info package's object, which keeps the files and runs every switch. A character
+  # keeps them under ABIFILE, RESFILE and so on, in the same leaves as INFOFILE.
+  - ref: info_files
+    target: "{{info/info}}"
+    attributes:
+      KIND`SHEET: |-
+        The files of a Convergence character sheet.
+      KIND`SHEET`ABI: |-
+        Abilities
+      KIND`SHEET`ABI`NOUN: |-
+        ability
+      KIND`SHEET`ABI`APPROVAL: |-
+        lock
+      KIND`SHEET`ABI`VALUE: |-
+        Modifier
+      KIND`SHEET`ABI`ORDER: |-
+        1
+      KIND`SHEET`COP: |-
+        Copied powers
+      KIND`SHEET`COP`NOUN: |-
+        copied power
+      KIND`SHEET`COP`APPROVAL: |-
+        open
+      KIND`SHEET`COP`ORDER: |-
+        2
+      KIND`SHEET`RES: |-
+        Resources
+      KIND`SHEET`RES`NOUN: |-
+        resource
+      KIND`SHEET`RES`APPROVAL: |-
+        lock
+      KIND`SHEET`RES`ORDER: |-
+        3
+      KIND`SHEET`NPC: |-
+        NPCs
+      KIND`SHEET`NPC`NOUN: |-
+        NPC
+      KIND`SHEET`NPC`APPROVAL: |-
+        lock
+      KIND`SHEET`NPC`ORDER: |-
+        4
+      KIND`SHEET`EXT: |-
+        Extra
+      KIND`SHEET`EXT`NOUN: |-
+        extra file
+      KIND`SHEET`EXT`ORDER: |-
+        5
+      KIND`SHEET`COM: |-
+        Complications
+      KIND`SHEET`COM`NOUN: |-
+        complication
+      KIND`SHEET`COM`APPROVAL: |-
+        lock
+      KIND`SHEET`COM`ORDER: |-
+        6
+      KIND`SHEET`APPLICATION: |-
+        Application
+      KIND`SHEET`APPLICATION`NOUN: |-
+        application file
+      KIND`SHEET`APPLICATION`APPROVAL: |-
+        lock
+      KIND`SHEET`APPLICATION`ORDER: |-
+        7
+      CMD`SHEET: |-
+        The commands of the sheet files.
+      CMD`SHEET`ABI:
+        value: |-
+          $(?is)^\+(?\:abis?|ability|abilities)(/\S*)?(?\: +(.*))?$:
+          @@ +abi, one of the seven commands that keep the files of a sheet. info's own API`COMMAND does the
+             work, with the kind of file as its word.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,abi,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`COP:
+        value: |-
+          $(?is)^\+(?\:cops?|copy|copies)(/\S*)?(?\: +(.*))?$:
+          @@ +cop: the player's copied powers.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,cop,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`RES:
+        value: |-
+          $(?is)^\+(?\:res|resource|resources)(/\S*)?(?\: +(.*))?$:
+          @@ +res: the player's resources.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,res,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`NPC:
+        value: |-
+          $(?is)^\+(?\:npc|npcs)(/\S*)?(?\: +(.*))?$:
+          @@ +npc: the player's NPCs.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,npc,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`EXT:
+        value: |-
+          $(?is)^\+(?\:exts?|extras?)(/\S*)?(?\: +(.*))?$:
+          @@ +ext: the player's extra files.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,ext,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`COM:
+        value: |-
+          $(?is)^\+(?\:coms?|complications?)(/\S*)?(?\: +(.*))?$:
+          @@ +com: the player's complications.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,com,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`SHEET`APPLICATION:
+        value: |-
+          $(?is)^\+applications?(/\S*)?(?\: +(.*))?$:
+          @@ +application: the player's application files.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,application,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+
+  # +sheet and +list, which read the files through the info package's API` attributes.
+  - ref: sheet
+    type: thing
+    name: Character Sheets
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      DATA: |-
+        Settings and constants.
+      CMD`SHEET:
+        value: |-
+          $(?is)^\+sheets?(/\S*)?(?\: +(.*))?$:
+          @@ +sheet <player>/<category>: the names of a character's files, by category. Both parts may be left
+             out.
+             %1 the switch, /all or none
+             %2 the rest;
+          @include/args %!/INC`COMMAND=word,sheet,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`LIST:
+        value: |-
+          $(?is)^\+lists?(/\S*)?(?\: +(.*))?$:
+          @@ +list <player>/<category>: what each file on a sheet is about. Both parts may be left out.
+             %1 the switch, /full or none
+             %2 the rest;
+          @include/args %!/INC`COMMAND=word,list,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      # The one switch each command has: +sheet/all adds each file's place in the list, +list/full both the summary
+      # and the text.
+      DATA`SWITCH: |-
+        The switch each command takes.
+      DATA`SWITCH`SHEET: |-
+        all
+      DATA`SWITCH`LIST: |-
+        full
+      INC`COMMAND:
+        value: |-
+          @@ What +sheet and +list share. Reads what was typed, finds the files, and runs INC`SHOW`<WORD>.
+             %<word> sheet or list
+             %<switches> the switch as typed
+             %<argument> <player>/<category> as typed;
+          @include %!/INC`COMMAND`READ;
+          @include %!/INC`COMMAND`PLAYER;
+          @include %!/INC`COMMAND`KINDS;
+          @include %!/INC`SHOW`%<word>
+        flags: [cmdsyntax]
+      INC`COMMAND`READ:
+        value: |-
+          @@ Splits what was typed into %q<sheet_named> and %q<sheet_category>. %q<sheet_long> is above 0 when
+             the command's own switch was typed. Stops on any other switch.;
+          think setqm(
+            sheet_switch,lcstr(trim(edit(%<switches>,/,%b))),
+            sheet_long,strlen(%q<sheet_switch>),
+            sheet_named,trim(before(%<argument>,/)),
+            sheet_category,trim(after(%<argument>,/)));
+          @assert cor(not(%q<sheet_long>),strmatch(get(%!/DATA`SWITCH`%<word>),%q<sheet_switch>))=
+            @pemit %#=notice(SHEET,+%<word> has no /%q<sheet_switch> switch.,warn)
+        flags: [cmdsyntax]
+      INC`COMMAND`PLAYER:
+        value: |-
+          @@ Finds the character called %q<sheet_named> and puts them in %q<sheet_player>. No name means the
+             player.;
+          think setq(sheet_player,u(%!/FUN`PLAYER,%q<sheet_named>));
+          @assert strlen(%q<sheet_player>)=
+            @pemit %#=notice(SHEET,There is no player called '%q<sheet_named>'.,warn)
+        flags: [cmdsyntax]
+      INC`COMMAND`KINDS:
+        value: |-
+          @@ Puts the categories to show in %q<sheet_kinds>: those asked for in which the character has a
+             file. Stops when there are none.;
+          think setq(sheet_kinds,filterbool(%!/FUN`KIND`ASKED,u({{info/info}}/API`KINDS),,,%q<sheet_category>));
+          @assert words(%q<sheet_kinds>)=
+            @pemit %#=notice(SHEET,There is no category '%q<sheet_category>'. Use one of [
+              itemize(iter(u({{info/info}}/API`KINDS),%i0),,or)].,warn);
+          think setq(sheet_kinds,filterbool(%!/FUN`KIND`FILLED,%q<sheet_kinds>));
+          @assert words(%q<sheet_kinds>)=
+            @pemit %#=notice(SHEET,name(%q<sheet_player>) has [
+              if(strlen(%q<sheet_category>),nothing there,no sheet files)] yet.)
+        flags: [cmdsyntax]
+      FUN`PLAYER:
+        value: |-
+          @@(The character a name stands for, or nothing. No name and me both mean the player.
+             %0 the name as typed)[
+          cond(not(strlen(%0)),%:,strmatch(%0,me),%:,isdbref(pmatch(%0)),objid(pmatch(%0)))]
+        flags: [funsyntax]
+      FUN`KIND`ASKED:
+        value: |-
+          @@(1 when a category was asked for, by its command word or the start of its title. All are when none
+             was typed.
+             %0 the category's command word, such as abi
+             %1 the category as typed)[
+          cor(not(strlen(%1)),strmatch(%0,left(%1,3)),strmatch(u({{info/info}}/API`TITLE,%0),%1*))]
+        flags: [funsyntax]
+      FUN`KIND`FILLED:
+        value: |-
+          @@(1 when %q<sheet_player> has a file in a category.
+             %0 the category's command word)[
+          t(words(u({{info/info}}/API`FILES,%0,%q<sheet_player>)))]
+        flags: [funsyntax]
+      FUN`LEAF:
+        value: |-
+          @@(One fact about a file of %q<sheet_player>.
+             %0 the file
+             %1 the category's command word
+             %2 the fact: NAME, SUMMARY, TEXT, VALUE or ORDER)[
+          u({{info/info}}/API`LEAF,%1,%q<sheet_player>,%0,%2)]
+        flags: [funsyntax]
+      FUN`MODIFIER:
+        value: |-
+          @@(A number with its sign, green above 0 and red below. Nothing for no number.
+             %0 the number)[
+          if(strlen(%0),case(sign(%0),1,tone(success,+%0),-1,tone(error,%0),0))]
+        flags: [funsyntax]
+      INC`SHOW`SHEET:
+        value: |-
+          @@ +sheet: the files of %q<sheet_player> by category, in one box.
+             %q<sheet_kinds> the categories to show;
+          @pemit %#=card(iter(%q<sheet_kinds>,u(%!/FUN`SHEET`KIND,%i0),%b,%r),
+              name(%q<sheet_player>) · sheet,
+              tone(muted,+list [name(%q<sheet_player>)] shows what they say))
+        flags: [cmdsyntax]
+      FUN`SHEET`KIND:
+        value: |-
+          @@(One category of +sheet: its title, then the names of its files in columns.
+             %0 the category's command word
+          )[rule(u({{info/info}}/API`TITLE,%0))]%r[
+          grid(iter(u({{info/info}}/API`FILES,%0,%q<sheet_player>),u(%!/FUN`SHEET`FILE,%i0,%0),%b,%*<^>),%*<^>)]
+        flags: [funsyntax]
+      FUN`SHEET`FILE:
+        value: |-
+          @@(One file of +sheet: its place in the list for +sheet/all, its number if it has one, and its name,
+             which reads it when clicked.
+             %0 the file
+             %1 the category's command word
+          )[setq(sheet_modifier,u(%!/FUN`MODIFIER,u(%!/FUN`LEAF,%0,%1,VALUE)))][
+          if(%q<sheet_long>,tone(muted,%([firstof(u(%!/FUN`LEAF,%0,%1,ORDER),-)]%))%b)][
+          if(strlen(%q<sheet_modifier>),%q<sheet_modifier>%b)][
+          cmdlink(setr(sheet_file,u(%!/FUN`LEAF,%0,%1,NAME)),+%1 [name(%q<sheet_player>)]/%q<sheet_file>,Read it)]
+        flags: [funsyntax]
+      INC`SHOW`LIST:
+        value: |-
+          @@ +list: a box for each category of %q<sheet_player>.
+             %q<sheet_kinds> the categories to show;
+          @dolist/inline %q<sheet_kinds>={
+            @pemit %#=card(iter(u({{info/info}}/API`FILES,##,%q<sheet_player>),
+                  u(%!/FUN`LIST`FILE,%i0,##),%b,%r),
+                name(%q<sheet_player>) · [u({{info/info}}/API`TITLE,##)])}
+        flags: [cmdsyntax]
+      FUN`LIST`FILE:
+        value: |-
+          @@(One file of +list: its name, then its summary. The text follows for +list/full, or when there is
+             no summary.
+             %0 the file
+             %1 the category's command word
+          )[setqm(
+            sheet_modifier,u(%!/FUN`MODIFIER,u(%!/FUN`LEAF,%0,%1,VALUE)),
+            sheet_summary,u(%!/FUN`LEAF,%0,%1,SUMMARY))][
+          rule([u(%!/FUN`LEAF,%0,%1,NAME)][if(strlen(%q<sheet_modifier>),%b%q<sheet_modifier>)])]%r[
+          if(strlen(%q<sheet_summary>),u({{info/info}}/API`SHOWN,%q<sheet_summary>))][
+          if(cand(strlen(%q<sheet_summary>),%q<sheet_long>),%r%r)][
+          if(cor(%q<sheet_long>,not(strlen(%q<sheet_summary>))),
+            u({{info/info}}/API`SHOWN,u(%!/FUN`LEAF,%0,%1,TEXT)))]
+        flags: [funsyntax]
+
+  - ref: sheet_help
+    type: thing
+    name: Character Sheets Help
+    location: "{{sheet}}"
+    attributes:
+      HELP: |-
+        A character's sheet, kept as files: +sheet, +list and the commands of each kind.
+      HELP`SHEET: |-
+        `+sheet` lists everything on a character's sheet by category. Each name is a link that reads the file.
+
+        - `+sheet` shows your own sheet, and `+sheet <player>` someone else's.
+        - `+sheet <player>/<category>` shows one category. The start of its name or the first letters of its command are enough.
+        - `+sheet/all <player>` also shows the place of each file in its list.
+
+        Example:
+
+        ```
+        > +sheet Ann/abilities
+        Ann · sheet
+        ==== Abilities ====
+        +2 Archery   -1 Stage Fright
+        ```
+
+        Output: a box with a line of names for each category that has files.
+
+        `+list` shows what the files say. See `+help list`. `+help sheet files` explains the commands that write them.
+      HELP`LIST: |-
+        `+list <player>` shows what each file on a sheet is about: its summary, or its text when it has none.
+
+        - `+list <player>/<category>` shows one category.
+        - `+list/full <player>/<category>` shows the summary and the text.
+
+        Example:
+
+        ```
+        > +list Ann/abilities
+        Ann · Abilities
+        ==== Archery +2 ====
+        Never misses.
+        ```
+
+        Output: a box for each category.
+      HELP`SHEET`FILES: |-
+        A sheet is made of files. Each category has a command of its own, which takes every switch `+info` does.
+
+        - `+abi`: abilities, each with a modifier that staff set.
+        - `+cop`: copied powers.
+        - `+res`: resources.
+        - `+npc`: the people who belong to your character's story.
+        - `+ext`: anything else.
+        - `+com`: complications.
+        - `+application`: your application.
+
+        `+res <name>=<text>` writes one, `+res/summary <name>=<text>` says in a line what it is, and `+res/order` or `+res/reorder` changes the order. `+help info` explains every switch.
+
+        Example:
+
+        ```
+        > +res Boat=A twelve foot skiff with one oar.
+        \[INFO\] Done: Your resource Boat is saved.
+        ```
+
+        Output: one line that says what was saved.
+
+        ## After approval
+
+        Once staff approve your character, only they change abilities, resources, NPCs, complications and the application. You can still change their order. Copied powers stay yours to change.
+
+        ## For staff
+
+        - `+abi/value <player>/<name>=<number>` sets a modifier. `|` between names sets several at once.
+        - `+abi/lock <player>/<name>` keeps a file from being changed, and `+abi/lockall <player>` does it for all of them.

@@ -1,0 +1,256 @@
+# Each old name runs the new command, with its switches renamed and its text as it was typed.
+install: [old-commands, multidescer, shortdescs, finger, scene, groups, info, who-where, staff, time, alts, bboards]
+players:
+  ann: { room: inn }
+  bo: { room: inn }
+  staff: { room: inn, roles: [wizard] }
+unique: [cup]
+steps:
+  - as: staff
+    run: "@create ${cup}"
+  - as: staff
+    run: "@desc ${cup}=A chipped cup."
+  - as: staff
+    run: +drop ${cup}
+  - eval: "strmatch(loc(locate(${staff},${cup},*)),loc(${staff}))"
+    is: "1"
+  - as: ann
+    run: +look ${cup}
+    sees: A chipped cup.
+  - as: ann
+    run: +l ${cup}
+    sees: A chipped cup.
+  - as: staff
+    run: +get ${cup}
+  - eval: "loc(locate(${staff},${cup},*))"
+    is: "${staff}"
+  - as: staff
+    run: +give ${bo.name}=5
+    not_sees: "Huh?"
+  - as: ann
+    run: +desc Coat=A %b[red] coat, 50% wool.
+    sees: Coat
+  - as: ann
+    run: +mdesc/switch Coat
+    not_sees: ["no /", "#-1", "Huh?"]
+  - as: ann
+    run: +mdesc
+    sees: Coat
+  - as: ann
+    run: +mdesc Scarf=A [blue] scarf, 50% wool; warm.
+    sees: Scarf
+  - as: ann
+    run: +mdesc Coat
+    sees: "coat, 50% wool."
+    because: +mdesc <name> shows a description
+  - eval: strmatch(get(${ann}/DESCRIBE),*coat*)
+    capture: wore
+  - as: ann
+    run: +mdesc Scarf
+    sees: "scarf, 50% wool; warm."
+  - eval: strmatch(get(${ann}/DESCRIBE),*coat*)
+    is: ${wore}
+    because: and doesn't put it on
+  - as: ann
+    run: +mdesc/noisy Coat
+  - heard: bo
+    containing: "${ann.name} changes into Coat"
+    count: 1
+  - as: ann
+    run: +mdesc/summary Coat=Red coat
+    sees: "While you wear 'Coat'"
+  - as: ann
+    run: +mdesc/get Scarf
+    sees: "scarf, 50% wool; warm."
+  - as: ann
+    run: finger ${bo.name}
+    sees: ${bo.name}
+    not_sees: "Huh?"
+  - as: ann
+    run: "@finger ${bo.name}"
+    sees: ${bo.name}
+  - as: ann
+    run: profile ${bo.name}
+    sees: ${bo.name}
+  - as: ann
+    run: ofinger ${bo.name}
+    sees: ${bo.name}
+  - as: ann
+    run: where
+    sees: "< Where >"
+  - as: ann
+    run: immlist
+    not_sees: "Huh?"
+  - as: ann
+    run: +tz par
+    sees: ["Europe/Paris", "+01:00", "America/Paramaribo"]
+    because: +tz lists zones and sets none
+  - eval: hasattr(${ann},TZ)
+    is: "0"
+  - as: ann
+    run: +tz europe
+    sees: more. Type more of the name.
+  - as: ann
+    run: +tz
+    sees: lists the time zones
+  - as: ann
+    run: +tz nowhere
+    sees: No time zone has 'nowhere' in its name.
+  - as: ann
+    run: bread
+    not_sees: ["Huh?", "There is no"]
+  - as: ann
+    run: +alt
+    not_sees: "Huh?"
+  - as: staff
+    run: +scene/create A quiet night
+    sees: created and focused
+  - eval: scenefocus(${staff})
+    capture: scene
+  - as: staff
+    run: +scene/role Night Watch
+    sees: Night Watch
+    not_sees: "+scene/help"
+  - as: staff
+    run: +scene/role None
+    sees: under your own name
+  - as: staff
+    run: +log
+    sees: ["Scenes: mine", "A quiet night"]
+  - as: ann
+    run: +rplogs
+    not_sees: A quiet night
+    because: +log alone lists your own scenes
+  - as: ann
+    run: +log ${staff.name}
+    sees: A quiet night
+  - as: ann
+    run: +log ${scene}
+    sees: A quiet night
+  - as: ann
+    run: +log/old
+    sees: "Scenes: yours, finished"
+  - as: staff
+    run: +log/recall ${scene}
+    sees: has no poses yet
+  - as: staff
+    run: +log/delete ${scene}
+    sees: takes out one pose now
+  - as: staff
+    run: +event/capacity ${scene}=4
+    not_sees: ["Huh?", "no /"]
+  - as: staff
+    run: 'ooc one [add(1,1)], \[x\] 100%% ; end'
+    sees: "one 2, [x] 100% ; end"
+  - as: staff
+    run: "'two [add(1,1)], \\[x\\] 100%% ; end"
+    sees: "two 2, [x] 100% ; end"
+    because: the text is evaluated once, as the ooc command itself does
+  - as: staff
+    run: 'osay three [add(1,1)], \[x\] 100%% ; end'
+    sees: "three 2, [x] 100% ; end"
+  - as: staff
+    run: +log
+    sees: A quiet night
+  - eval: scenefocus(${staff})
+    capture: scene
+  - as: staff
+    run: +scene/capacity ${scene}=4
+    sees: Player cap set to 4.
+  - as: staff
+    run: +scene/outcome ${scene}=Everyone got home, 100% safe.
+    sees: "[SCENE] Done"
+  - as: staff
+    run: +scene ${scene}
+    sees: Everyone got home, 100% safe.
+  - as: staff
+    run: +calendar
+    not_sees: ["no /", "Huh?"]
+  - as: staff
+    run: +channel/list
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +inf
+    not_sees: "Huh?"
+  - as: ann
+    run: pinfo
+    not_sees: "Huh?"
+  - as: staff
+    run: +log/finish
+    not_sees: "Huh?"
+  - as: staff
+    run: +fac
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +faction/kick Nobody=${bo.name}
+    sees: +group
+    not_sees: "/kick"
+  - as: ann
+    run: +account/password old=new
+    sees: Your account is on the website now.
+  - as: ann
+    run: +mdesc/lockall
+    sees: Descriptions have no lock now.
+  - as: ann
+    run: +mdesc/order Coat=2
+    sees: Your descriptions are listed by name now
+  - as: ann
+    run: +mdesc/all
+    sees: Coat
+  - as: staff
+    run: +scene/config
+    sees: "+config scene"
+  - as: staff
+    run: +event/tag 999999
+    sees: "No such scene: 999999"
+  - as: staff
+    run: +event
+    not_sees: ["Huh?", "no /"]
+  - as: ann
+    run: +plot/create Heist
+    sees: Plots are not kept apart from scenes now.
+  - as: ann
+    run: +plots
+    sees: Plots are not kept apart from scenes now.
+  - as: ann
+    run: +finfo
+    sees: Groups keep their files on the wiki now.
+  - as: ann
+    run: +id
+    sees: Everything has its number from the start now
+  - god: "@role/assign ${staff}=groups-admin"
+  - as: staff
+    run: +faction/create Guards
+    sees: Guards
+  - as: staff
+    run: +faction/rename Guards=Watch
+    not_sees: "no /"
+  - as: staff
+    run: "+faction/desc Watch=The [lcstr(TOWN)] watch, 100%% awake."
+    not_sees: "no /"
+  - as: staff
+    run: +faction Watch
+    sees: ["Watch", "The town watch, 100% awake."]
+  - as: staff
+    run: +faction/addmember Watch/${staff.name}
+  - as: staff
+    run: +faction/mkrank Watch/7=Sergeant
+    sees: "Sergeant. +group/rank"
+    not_sees: "7=Sergeant"
+  - as: staff
+    run: +faction/select Watch
+  - as: staff
+    run: +faction/mkrank 8=Corporal
+    sees: "Corporal. +group/rank"
+  - as: staff
+    run: +faction/title Night captain
+    sees: Night captain
+  - as: staff
+    run: +faction/delete Watch=Guards
+    sees: The two names differ
+  - as: staff
+    run: +faction/delete Watch=watch
+    not_sees: ["To go ahead", "differ"]
+  - as: staff
+    run: +faction Watch
+    not_sees: The town watch

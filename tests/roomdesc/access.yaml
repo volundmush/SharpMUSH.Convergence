@@ -13,7 +13,7 @@ steps:
     run: +rdesc Dusk=Long shadows.
     sees: Saved 'Dusk'.
   - as: bo
-    run: +rdesc Night=Dark.
+    run: +rdescs Night=Dark.
     sees: You may not change this room's descriptions.
   - as: bo
     run: +rdesc/switch Dawn

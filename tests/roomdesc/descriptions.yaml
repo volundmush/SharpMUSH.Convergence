@@ -36,6 +36,18 @@ steps:
     run: look
     sees: A bare hall, 5 paces long.
   - as: ann
+    run: +rdesc/get Ballroom
+    sees: '+rdesc Ballroom=Candles light a hall of mirrors'
+  - as: bo
+    run: +rdesc/all
+    sees: ["Candles light a hall of mirrors, 100% bright; [glass]."]
+  - as: ann
+    run: +rdesc/lockall
+    sees: "@lock/user:rdesc here says who may change"
+  - as: ann
+    run: +rdesc/reorder Ballroom=2
+    sees: Descriptions are listed by name
+  - as: ann
     run: +rdesc/rename Ballroom=Winter, closed
     sees: "'Ballroom' is now 'Winter, closed'."
   - as: ann

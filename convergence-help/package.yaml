@@ -1,0 +1,52 @@
+format: "1.28"
+package: convergence-help
+title: "Convergence help"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "The +help topic for the switches +channel has besides those of @channel."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [help, channel]
+category: Administration
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+depends:
+  - package: plus-help
+    version: ">=1.10"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-help/
+      branch: main
+
+objects:
+  # The game's own help, which +help reads before a package's. Staff change a topic there with +help/write.
+  # A topic belongs here only when no shared package explains the command. An older name that runs a shared command
+  # needs none.
+  - ref: game_help
+    target: "{{plus-help/game_help}}"
+    attributes:
+      # Only what `help @channel` doesn't have.
+      HELP`CHANNELS: |-
+        `+channel` lists the channels under their categories. Its switches are those of `@channel`, which `help @channel` explains, and these:
+
+        - `+channel/alterego <channel>=<name>` lets you speak there under another name.
+        - `+channel/color <channel>=<colour>` colours the channel's name on your screen.
+
+        Nothing after the `=` clears either one.
+
+        ## For moderators
+
+        - `+channel/category <channel>=<category>` puts a channel under a heading of the list, for staff only. Nothing after the `=` takes it out.
+        - `+channel/restrict <channel>=<player>/<time>` stops a player speaking there, for a time such as `1h 30m`. `+channel/unrestrict <channel>=<player>` lifts it.
+        - `+channel/memadd` and `/memrem <channel>=<player>` put a player in the channel's join and speak locks, or take them out.
+        - `+channel/modadd` and `/modrem <channel>=<player>` do the same with its moderate lock.
+
+        Example:
+
+        ```
+        > +channel/restrict Public=Ann/1h 30m
+        \[CHANNEL\] Done: Ann can't speak on Public for 1h 30m.
+        ```
+
+        Output: one line that says for how long.

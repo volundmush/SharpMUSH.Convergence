@@ -1,0 +1,58 @@
+# A character makes a theme, writes its page, and staff approve it.
+install: [info, finger, census, plus-config, census-config, themes]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+  cy: { room: hall }
+  staff: { room: hall }
+steps:
+  - god: "@permission/allow ${staff}=softcode.themes.staff"
+  - { as: ann, run: "+theme/create Glass Harbour=**A harbour** of blown glass.", sees: "Glass Harbour is made and waits for staff." }
+  - { as: staff, run: "+theme/create Glass Desert=Sand and mirrors.", sees: "Glass Desert is made and waits for staff." }
+  - { as: staff, run: "+theme glass", sees: "More than one theme has 'glass' in its name: Glass Harbour and Glass Desert." }
+  - { as: staff, run: "+theme/cast glass h", sees: "Glass Harbour" }
+  - { as: staff, run: "+theme/delete Glass Desert=Glass Desert", sees: "deleted" }
+  - { as: ann, run: "+theme/create Second", sees: "You come from Glass Harbour already." }
+  - { as: ann, run: "+theme glass", sees: "harbour" }
+  - { as: ann, run: "+theme glass", sees: "waiting" }
+  - { as: ann, run: "+theme glass", sees: "${ann.name}" }
+  - { as: bo, run: "+theme glass", sees: "There is no theme called 'glass'." }
+  - { as: bo, run: "+census theme", not_sees: "Glass Harbour" }
+  - { as: ann, run: "+theme/describe Glass Harbour=A harbour of green glass.", sees: "The description of Glass Harbour is saved." }
+  - { as: staff, run: "+theme Glass Harbour", sees: "waiting" }
+  - { as: ann, run: "+theme/approve Glass", sees: "Only staff do that to a theme." }
+  - { as: staff, run: "+theme/category Glass=orig", sees: "Glass Harbour is one of the Original themes now." }
+  - { as: staff, run: "+theme/category Glass=nope", sees: "Use Original, What If, or Canon." }
+  - { as: ann, run: "+theme/spireway Glass=North Spire", sees: "Glass Harbour is reached by North Spire now." }
+  - { as: staff, run: "+theme/approve Glass", sees: "Glass Harbour is approved, and its page is locked." }
+  - { as: bo, run: "+theme Glass", sees: "green glass" }
+  - { as: bo, run: "+theme Glass", sees: "North Spire" }
+  - { as: bo, run: "+census theme", sees: "Glass Harbour" }
+  - { as: bo, run: "+theme", sees: "Glass Harbour" }
+  - { as: bo, run: "+theme/categories", sees: "Original" }
+  - { as: bo, run: "+theme/categories", sees: "Glass Harbour" }
+  - { as: bo, run: "+theme/links", sees: "North Spire" }
+  - { as: bo, run: "+theme/links glass", sees: "+theme/links takes no name." }
+  - { as: bo, run: "+theme/unapproved", sees: "No theme you may see waits for approval." }
+  - { as: bo, run: "+theme/retired", sees: "No theme is retired." }
+  - { as: bo, run: "+worlds", sees: "1 theme · +theme <name> shows one" }
+  - { as: bo, run: "+cast harb", sees: "${ann.name}" }
+  - { as: bo, run: "+casts nowhere", sees: "There is no theme with 'nowhere' in its name." }
+  - { as: bo, run: "+theme/cast Glass", sees: "${ann.name}" }
+  - { as: ann, run: "+theme/describe Glass=Mine.", sees: "Glass Harbour is locked, so only staff change it." }
+  - { as: staff, run: "+theme/unlock Glass", sees: "Glass Harbour is unlocked" }
+  - { as: ann, run: "+theme/describe Glass=A harbour of blue glass.", sees: "saved" }
+  - { as: bo, run: "+theme Glass", sees: "blue glass" }
+  - { as: bo, run: "+theme/describe Glass=Mine.", sees: "You don't look after Glass Harbour." }
+  - { as: bo, run: "+theme/nothing Glass", sees: "+theme has no /nothing switch." }
+  - { as: staff, run: "+theme/retire Glass", sees: "Glass Harbour is retired." }
+  - { as: bo, run: "+theme", sees: "There are no themes yet." }
+  - { as: bo, run: "+theme/retired", sees: "Glass Harbour" }
+  - { as: bo, run: "+cast harb", sees: "${ann.name}" }
+  - { as: bo, run: "+census theme", sees: "Retired theme" }
+  - { as: staff, run: "+theme/unretire Glass", sees: "back on the list" }
+  - { as: staff, run: "+theme/unapprove Glass", sees: "waits for approval again" }
+  - { as: bo, run: "+theme Glass", sees: "There is no theme called" }
+  - { as: staff, run: "+theme/delete Glass", sees: "To do it, type +theme/delete Glass Harbour=Glass Harbour" }
+  - { as: staff, run: "+theme/delete Glass=Glass Harbour", sees: "1 character has no theme now." }
+  - { as: ann, run: "+theme/create Glass Harbour", sees: "is made and waits" }

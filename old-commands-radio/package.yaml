@@ -1,0 +1,47 @@
+format: "1.28"
+package: old-commands-radio
+title: "Old command names: radio"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "+radio/chown, a +radio switch from before SharpMUSH."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [alias, radio, bridge]
+category: Administration
+bridge: true
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+# The radio package takes switches from other packages, and this adds the one it has no match for.
+depends:
+  - package: old-commands
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: old-commands/
+      branch: main
+  - package: radio
+    version: ">=1.14"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: radio/
+      branch: main
+
+contributes:
+  - slot: radio/switches
+    object: old_radio
+    attribute: EXT`OLD-COMMANDS
+
+objects:
+  - ref: old_radio
+    type: thing
+    name: Old Radio Switches
+    privilege: admin
+    attributes:
+      EXT`OLD-COMMANDS: |-
+        The switches this adds to +radio, each with the object that runs it.
+      EXT`OLD-COMMANDS`CHOWN: |-
+        {{old_radio}}
+      # A frequency has admins and no owner, so handing it over makes the other player an admin.
+      INC`CHOWN: |-
+        @include {{radio/radio}}/INC`ADMADD

@@ -1,0 +1,44 @@
+# Who may do what: the holder, those they let in, the cast and staff, in the game and on the wiki.
+install: [info, finger, census, plus-config, census-config, themes, themes-config]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+  cy: { room: hall }
+  staff: { room: hall }
+steps:
+  - god: "@permission/allow ${staff}=softcode.themes.staff softcode.info.staff"
+  - { as: staff, run: "+theme/create Low Tide: Reborn", sees: "Low Tide: Reborn is made" }
+  - { as: staff, run: "+theme/create Low Tide: Reborn", sees: "There is a theme called 'Low Tide: Reborn' already." }
+  - { as: staff, run: "+theme/create Fate/Stay", sees: "A theme's name cannot hold" }
+  - { as: staff, run: "+theme/transfer Low=${ann.name}", sees: "${ann.name} holds Low Tide: Reborn now." }
+  - { as: staff, run: "+theme/add Low=${bo.name}", sees: "${bo.name} comes from Low Tide: Reborn now." }
+  - { as: bo, run: "+theme low", sees: "Nobody has described this theme yet." }
+  - { as: cy, run: "+theme low", sees: "There is no theme called 'low'." }
+  - { as: ann, run: "+theme/grant low=${cy.name}", sees: "${cy.name} helps look after Low Tide: Reborn now." }
+  - { as: cy, run: "+theme low", sees: "${ann.name} and ${cy.name}" }
+  - { as: cy, run: "+theme/grant low=${bo.name}", sees: "You don't look after" }
+  - { as: cy, run: "+tinfo Low Tide/Moons=Two of them.", sees: "saved" }
+  - { as: bo, run: "+tinfo Low Tide/Moons=Three.", sees: "You may not change the files of Low Tide: Reborn." }
+  - { as: bo, run: "+tinfo Low Tide/Moons", sees: "Two of them." }
+  - { as: bo, run: "+theme low", sees: "Moons" }
+  - god: "+config themes/lock-approved=no"
+  - { as: staff, run: "+theme/approve low", sees: "Low Tide: Reborn is approved." }
+  - god: "@role/assign ${ann}=approved"
+  - god: "@role/assign ${bo}=approved"
+  - { god: "think wiki:[wikiaccess(Low Tide - Reborn,edit,${ann})][wikiaccess(Low Tide - Reborn,delete,${ann})][wikiaccess(Low Tide - Reborn,edit,${bo})]", sees: "wiki:100" }
+  - { as: ann, run: "+theme/describe low=# Low Tide", sees: "Low Tide - Reborn" }
+  - { as: staff, run: "+theme/lock low", sees: "is locked" }
+  - { god: "think wiki:[wikiaccess(Low Tide - Reborn,edit,${ann})]", sees: "wiki:0" }
+  - { as: staff, run: "+theme/unlock low", sees: "is unlocked" }
+  - { as: ann, run: "+theme/revoke low=${cy.name}", sees: "no longer helps" }
+  - { as: cy, run: "+theme/describe low=Mine", sees: "You don't look after" }
+  - { as: ann, run: "+theme/transfer low=${bo.name}", sees: "${bo.name} holds" }
+  - { god: "think wiki:[wikiaccess(Low Tide - Reborn,edit,${ann})][wikiaccess(Low Tide - Reborn,edit,${bo})]", sees: "wiki:01" }
+  - { as: bo, run: "+theme/rename low=High Tide", sees: "is called High Tide now" }
+  - { as: staff, run: "+theme/remove high=${bo.name}", sees: "doesn't come from High Tide any more" }
+  - { as: staff, run: "+theme/remove high=${bo.name}", sees: "doesn't come from High Tide." }
+  - { as: staff, run: "+theme/add high=Nobody Such", sees: "There is no character called" }
+  - god: "+config themes/wiki-category=Worlds"
+  - { god: "think in:[wiki(Low Tide - Reborn,categories)]", sees: "in:worlds" }
+  - { as: ann, run: "+theme/create Another", sees: "An approved character has a theme already." }
+  - { as: ann, run: "+theme/get high", sees: "# Low Tide" }

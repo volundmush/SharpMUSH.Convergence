@@ -1,0 +1,102 @@
+# The meters of a scene: who may make and change them, what a roll does to one, and how they were at an earlier time.
+install: [info, sheet-files, scene, jobs, challenges]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+steps:
+  - god: "@role/assign ${ann}=approved"
+  - as: ann
+    run: +scene/create Siege of the hall
+  - eval: scenefocus(${ann})
+    capture: scene
+  - as: ann
+    run: +scene/start ${scene}
+  - { as: ann, run: +meter, sees: "Scene ${scene} has no meters." }
+  # A new meter: every part after the name may be left out, and the parts may come in any order.
+  - { as: ann, run: +meter/new, sees: [New meter, Target number] }
+  - { as: ann, run: +meter/new Door, sees: ["${ann.name} adds Door (meter 1): Fill, target number 15, 0 of 8.", 0/8] }
+  - { as: ann, run: +meter/create Wall=15/negative/6, sees: "Drain, target number 15, 6 of 6." }
+  - { as: ann, run: +meter/new Tide=balance 15 7, sees: "Balance, target number 15, 4 of 7." }
+  - { as: ann, run: +meter/new door, sees: This scene already has a meter called 'door'. }
+  - { as: ann, run: +meter/new Moon=15/Balance/8, sees: its size must be odd }
+  - { as: ann, run: +meter/new Moon=0/Balance/7, sees: A target number is a whole number }
+  - { as: ann, run: +meter/new Moon=5/Round/7, sees: "A meter's kind is Fill, Drain or Balance." }
+  - { as: ann, run: +meter/new Moon=5/Balance/900, sees: A size is a whole number from 1 to 100. }
+  - { as: ann, run: +meter/new Moon=5/6/7, sees: Give two numbers at most }
+  - { as: ann, run: +meter/new 7=5/Balance/7, sees: A meter's name can't be a number. }
+  - { as: bo, run: +meter/new Moon, sees: "Only whoever runs scene ${scene} may do that." }
+  - { as: bo, run: +meter/set Door=8, sees: "Only whoever runs scene ${scene} may do that." }
+  - { as: bo, run: +meter/close Door, sees: "Only whoever runs scene ${scene} may do that." }
+  # Rolls. 100 against 15 is worth 18 points, more than any of these meters holds.
+  - { as: bo, run: +meter/roll Door=100, sees: You may not pose in scenes }
+  - god: "@role/assign ${bo}=approved"
+  - { as: bo, run: +meter/roll Do=100, sees: ["${bo.name} rolls a flat 100: ", "Door (meter 1): ", " reaches the target number 15, up by 8, to 8 of 8. It is full!", 8/8] }
+  - { as: ann, run: +meter/gain 1=100, sees: "Door (meter 1) is already full." }
+  - { as: ann, run: +meter/roll Wall=-100, sees: " misses the target number 15, so it stays at 6 of 6." }
+  - { as: ann, run: +meter/roll Wall=100, sees: "down by 6, to 0 of 6. It is empty!" }
+  - { as: ann, run: +meter/remove Wall=100, sees: "Wall (meter 2) is already empty." }
+  - { as: ann, run: +meter/roll Tide=100, sees: "is a Balance meter, so say which way: +meter/raise 3=<roll> or +meter/lower 3=<roll>." }
+  - { as: ann, run: +meter/lower Tide=100, sees: "down by 4, to 0 of 7. It is empty!" }
+  - { as: ann, run: +meter/raise Tide, sees: Roll to raise meter 3 }
+  - { as: ann, run: +meter/raise Moon=5, sees: "has no meter 'Moon'" }
+  - { as: ann, run: +meter/raise =5, sees: "Which meter? +meter lists them." }
+  # Changes.
+  - { as: ann, run: +meter/set Tide=4, sees: "changes Tide (meter 3): points from 0 to 4 of 7." }
+  - { as: ann, run: +meter/set Tide=+1, sees: points from 4 to 5 of 7. }
+  - { as: ann, run: +meter/set Tide=-1, sees: points from 5 to 4 of 7. }
+  - { as: ann, run: +meter/set Tide/tn=20, sees: "changes Tide (meter 3): target number from 15 to 20." }
+  - { as: ann, run: +meter/set Tide/size=3, sees: The meter stands at 4 }
+  - { as: ann, run: +meter/set Tide/size=8, sees: its size must be odd }
+  - { as: ann, run: +meter/set Tide/value=99, sees: from 4 to 7 of 7. }
+  - { as: ann, run: +meter/set Tide/value=7, sees: That wouldn't change anything. }
+  - { as: ann, run: +meter/set Tide/name=Door, sees: This scene already has a meter called 'Door'. }
+  - { as: ann, run: +meter/set Tide/zone=9, sees: "There is no 'zone'. Use kind, name, open, size, target, or value." }
+  - { as: ann, run: +meter/set/quiet Tide/name=Flood, sees: "The room wasn't told: ${ann.name} changes Flood (meter 3): name from Tide to Flood." }
+  - { as: ann, run: +meter/setsilent Flood=6, sees: "The room wasn't told: " }
+  - { as: ann, run: +meter/resolve Flood, sees: "closes Flood (meter 3) at 6 of 7." }
+  - { as: ann, run: +meter/lower Flood=5, sees: "Flood (meter 3) is closed." }
+  - { as: ann, run: +meter/close Flood, sees: is already closed. }
+  - { as: bo, run: +meter, sees: [Door, 8/8, Full, Flood, 6/7, Closed] }
+  - { as: bo, run: +meter/info Flood, sees: ["Meter 3", "points from 7 to 6 of 7", "adds it: Balance"] }
+  - { as: ann, run: +meter/open 3, sees: "opens Flood (meter 3) at 6 of 7." }
+  # Switch names.
+  - { as: ann, run: +meter/ra 3=100, sees: up by 1 }
+  - { as: ann, run: +meter/e 3, sees: "'e' could be /set or /close." }
+  - { as: ann, run: +meter/twist Door, sees: There is no /twist switch. Use /close }
+  - { as: ann, run: +meter/open/close Door, sees: Use one switch at a time. }
+  - { as: ann, run: +meter/info/quiet Door, sees: /quiet goes with another switch }
+  # The old game's switches, their starts and its fields.
+  - { as: ann, run: +meter/create Old Gate=15/Positive/8, sees: "adds Old Gate (meter 4): Fill, target number 15, 0 of 8." }
+  - { as: ann, run: +meter/c Old Well=15/n/8, sees: "adds Old Well (meter 5): Drain, target number 15, 8 of 8." }
+  - { as: ann, run: +meter/gain Old Ga=3x 100/2, sees: "Old Gate (meter 4): " }
+  - { as: ann, run: +meter/set 4=5, sees: to 5 of 8. }
+  - { as: ann, run: +meter/g 4=100, sees: "up by 3, to 8 of 8" }
+  - { as: ann, run: +meter/remove 4=2x 2/-100, sees: so it stays at 8 of 8. }
+  - { as: ann, run: +meter/r 4=100, sees: "down by 8, to 0 of 8." }
+  - { as: ann, run: +meter/s 4/v=3, sees: points from 0 to 3 of 8. }
+  - { as: ann, run: +meter/set 4/t=16, sees: target number from 15 to 16. }
+  - { as: ann, run: +meter/set 4/ty=Neg, sees: kind to Drain. }
+  - { as: ann, run: +meter/setsilent 4/Size=9, sees: "The room wasn't told: " }
+  - { as: ann, run: +meter/set 4/active=0, sees: "closes Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meter/set 4/Active=no, sees: is already closed. }
+  - { as: ann, run: +meter/set 4/active=1, sees: "opens Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meter/set 4/active=maybe, sees: Say yes or no }
+  - { as: ann, run: +meter/setsilent 4/a=no, sees: "The room wasn't told: ${ann.name} closes Old Gate" }
+  - { as: ann, run: +meter/delete Old Well, sees: "closes Old Well (meter 5) at 8 of 8." }
+  - { as: bo, run: +meter/set 4/active=1, sees: "Only whoever runs scene ${scene} may do that." }
+  - { as: ann, run: "+meter =2035-01-01 20:00", sees: ["As they were at 2035-01-01 20:00", Old Gate] }
+  # Singular and plural.
+  - { as: ann, run: +meters/opens 4, sees: "opens Old Gate (meter 4) at 3 of 9." }
+  - { as: ann, run: +meters/sets 4=5, sees: points from 3 to 5 of 9. }
+  - { as: ann, run: +meters/raises 4=100, sees: "up by 4, to 9 of 9." }
+  - { as: ann, run: +meter/tries 4=100, sees: "down by 9, to 0 of 9." }
+  - { as: ann, run: +meter/set 4/points=2, sees: points from 0 to 2 of 9. }
+  - { as: ann, run: +meter/histories 4, sees: Meter 4 }
+  - { as: ann, run: +meters/finishes 4, sees: "closes Old Gate (meter 4) at 2 of 9." }
+  # Other scenes and earlier times.
+  - { as: ann, run: "+scene ${scene}", sees: [Meters, Flood] }
+  - { as: ann, run: "+meter ${scene}=2020-01-01 20:00", sees: "Scene ${scene} has no meters at that time." }
+  - { as: ann, run: "+meter ${scene}=2035-01-01 20:00", sees: ["As they were at 2035-01-01 20:00", Flood] }
+  - { as: ann, run: "+meter ${scene}=whenever", sees: I can't read that as a time. }
+  - { as: ann, run: +meter 99999, sees: There is no scene 99999. }
+  - { as: ann, run: "+scene/log ${scene}", sees: ["adds Door (meter 1): ", up by 8, from Tide to Flood.] }

@@ -34,6 +34,8 @@ GALLERY_COLUMNS = 3
 # after these, in alphabetical order, with no line.
 CATEGORIES = {
 	"Worlds": "The game's places as maps to walk.",
+	"Characters": "What players keep about their characters.",
+	"Roleplay": "What players roll and keep track of in a scene.",
 	"Wiki": "The game's wiki pages.",
 	"Building": "Commands for the people who describe and build rooms.",
 	"Tile Maps": "Pictures for World maps: a set draws the land and the rooms of a map in its own style.",

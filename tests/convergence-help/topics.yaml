@@ -1,0 +1,18 @@
+# The topic on +channel, and shared topics as their own packages have them.
+install: [plus-help, multidescer, multidescer-help, convergence-help]
+players:
+  ann: {}
+steps:
+  - as: ann
+    run: +help channels
+    sees: ["[CHANNEL] Done: Ann can't speak on Public for 1h 30m."]
+  - as: ann
+    run: +help channel
+    sees: +channel/restrict
+  - as: ann
+    run: +help chan
+    sees: +channel/restrict
+  - as: ann
+    run: +help desc
+    sees: Pieces and slots
+    not_sees: Names from before

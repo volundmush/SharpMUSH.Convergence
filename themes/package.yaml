@@ -1,0 +1,1337 @@
+format: "1.28"
+package: themes
+title: "Themes"
+version: 1.0.1
+authors: [SharpMUSH]
+description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [theme, world, origin, cast, wiki]
+category: Characters
+requires_server: ">=1.1.6"
+
+depends:
+  - package: info
+    version: ">=1.9"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/info/
+      branch: main
+  - package: census
+    version: ">=1.2"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/census/
+      branch: main
+  - package: finger
+    version: ">=1.5"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/finger/
+      branch: main
+
+# softcode.themes.staff looks after every theme. Each theme with a page also has a permission of its own, themes.t<id>,
+# made with it: its holders have it, and the page asks for it before anyone edits.
+categories:
+  permissions:
+    - name: Themes
+      description: Looking after themes and editing their wiki pages.
+permissions:
+  - name: softcode.themes.staff
+    category: Themes
+    description: Approve, change, lock, retire and delete any theme, and choose who belongs to it.
+grants:
+  wizard: [softcode.themes.staff]
+
+# What readers can filter a wiki category of themes by.
+wiki_properties:
+  theme:category:
+    type: text
+    label: Kind of theme
+    description: Original, canon and so on, from the themes package's list of categories.
+  theme:spireway:
+    type: text
+    label: Spireway link
+    description: The Spire a theme's world is reached by.
+  theme:holder:
+    type: text
+    label: Theme holder
+    description: The character who looks after the theme.
+  theme:status:
+    type: keyword
+    values: [approved, retired]
+    label: Status
+    description: Whether the game takes new characters from the theme.
+
+# A character's theme, as its id. Only this package writes it.
+attributes:
+  THEMES:
+    flags: [wizard, no_command]
+    retroactive: true
+
+contributes:
+  - slot: info/kinds
+    object: info_files
+    attribute: KIND`THEMES
+  - slot: census/kinds
+    object: census_kind
+    attribute: KIND`THEMES
+
+commands:
+  - name: "+theme"
+    object: themes
+    attribute: CMD`THEME
+  - name: "+world"
+    object: themes
+    attribute: CMD`THEME
+  - name: "+origin"
+    object: themes
+    attribute: CMD`THEME
+  - name: "+cast"
+    object: themes
+    attribute: CMD`CAST
+  - name: "+tinfo"
+    object: info_files
+    attribute: CMD`THEMES`TINFO
+
+objects:
+  # The command object, in the master room. It needs staff reach because it makes wiki pages and permissions, and writes
+  # THEMES on characters it does not own.
+  #
+  # A theme is THEME`<id> on the store, its value the name, with leaves:
+  #   STATUS     waiting, approved or retired
+  #   HOLDER     the objid of the character who looks after it, and HELPERS those they let in
+  #   CATEGORY, SPIREWAY
+  #   PAGE       the title of its wiki page, where its description is kept, and LOCKED: only staff edit that page
+  #   AT, BY     when it was made and by whom
+  #   TINFO      its +tinfo files, which the info package keeps
+  # The text of the page is never read here: `@wiki <page>` shows it to the reader, so the wiki decides who may see it.
+  # A character's theme is THEMES`MEMBER, the id. +census counts characters by the approved themes, and the others
+  # as retired or waiting.
+  #
+  # Trees: CMD` the commands, INC`COMMAND` the parse and dispatch, INC`DO` one routine per switch, INC`PAGE` the wiki page,
+  # FUN`THEME` reads a theme, DATA`CONFIG` the settings, DATA`ROUTE` the switches.
+  - ref: themes
+    type: thing
+    name: Themes
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      DATA: |-
+        Settings and constants.
+      DATA`CONFIG: |-
+        The settings of themes.
+      DATA`CONFIG`LABEL: |-
+        Themes
+      DATA`CONFIG`WIKI-CATEGORY: |-
+        Themes
+      DATA`CONFIG`WIKI-CATEGORY`TYPE: |-
+        text
+      DATA`CONFIG`WIKI-CATEGORY`MIN: |-
+        1
+      DATA`CONFIG`WIKI-CATEGORY`MAX: |-
+        40
+      DATA`CONFIG`WIKI-CATEGORY`DEFAULT: |-
+        Themes
+      DATA`CONFIG`WIKI-CATEGORY`LABEL: |-
+        Wiki category
+      DATA`CONFIG`WIKI-CATEGORY`DESCRIPTION: |-
+        The wiki category every theme's page is in. Changing it moves the pages.
+      DATA`CONFIG`LOCK-APPROVED: |-
+        1
+      DATA`CONFIG`LOCK-APPROVED`TYPE: |-
+        boolean
+      DATA`CONFIG`LOCK-APPROVED`DEFAULT: |-
+        1
+      DATA`CONFIG`LOCK-APPROVED`LABEL: |-
+        Lock on approval
+      DATA`CONFIG`LOCK-APPROVED`DESCRIPTION: |-
+        Whether approving a theme locks its page, so only staff edit it. Staff lock or unlock one with +theme/lock and +theme/unlock.
+      DATA`CONFIG`CATEGORIES: |-
+        Original|What If|Canon
+      DATA`CONFIG`CATEGORIES`TYPE: |-
+        text
+      DATA`CONFIG`CATEGORIES`DEFAULT: |-
+        Original|What If|Canon
+      DATA`CONFIG`CATEGORIES`LABEL: |-
+        Kinds of theme
+      DATA`CONFIG`CATEGORIES`DESCRIPTION: |-
+        What +theme/category takes, separated by |.
+      DATA`CONFIG`NAME-LENGTH: |-
+        60
+      DATA`CONFIG`NAME-LENGTH`TYPE: |-
+        integer
+      DATA`CONFIG`NAME-LENGTH`MIN: |-
+        10
+      DATA`CONFIG`NAME-LENGTH`MAX: |-
+        100
+      DATA`CONFIG`NAME-LENGTH`DEFAULT: |-
+        60
+      DATA`CONFIG`NAME-LENGTH`LABEL: |-
+        Longest name
+      DATA`CONFIG`NAME-LENGTH`DESCRIPTION: |-
+        The longest name of a theme, in characters.
+      DATA`CONFIG`LOG-CHANNEL: |-
+
+      DATA`CONFIG`LOG-CHANNEL`TYPE: |-
+        text
+      DATA`CONFIG`LOG-CHANNEL`DEFAULT: |-
+
+      DATA`CONFIG`LOG-CHANNEL`LABEL: |-
+        Staff channel
+      DATA`CONFIG`LOG-CHANNEL`DESCRIPTION: |-
+        The channel told when a theme is made or an approved one is changed. Empty tells nobody.
+      ACONFIG:
+        value: |-
+          @@ Runs when staff change a setting. A change of the wiki category moves every theme's page to it.
+             %<setting> the name of the setting;
+          @assert strmatch(%<setting>,wiki-category);
+          @dolist/inline iter(lattr({{store}}/THEME`*`PAGE),extract(%i0,2,1,`))={
+            @include/nobreak/args %!/INC`PAGE`FILE=id,##}
+        flags: [cmdsyntax]
+
+      # What each switch runs, then who may: ANYONE, HOLDER (the holder, those they let in, and staff), OWNER (the holder
+      # and staff) or STAFF. The switch's routine is INC`DO`<SWITCH>.
+      DATA`SWITCH: |-
+        Who may use each switch.
+      DATA`SWITCH`CAST: |-
+        ANYONE
+      DATA`SWITCH`GET: |-
+        ANYONE
+      DATA`SWITCH`DESCRIBE: |-
+        HOLDER
+      DATA`SWITCH`RENAME: |-
+        HOLDER
+      DATA`SWITCH`SPIREWAY: |-
+        HOLDER
+      DATA`SWITCH`GRANT: |-
+        OWNER
+      DATA`SWITCH`REVOKE: |-
+        OWNER
+      DATA`SWITCH`TRANSFER: |-
+        OWNER
+      DATA`SWITCH`CATEGORY: |-
+        STAFF
+      DATA`SWITCH`ADD: |-
+        STAFF
+      DATA`SWITCH`REMOVE: |-
+        STAFF
+      DATA`SWITCH`APPROVE: |-
+        STAFF
+      DATA`SWITCH`UNAPPROVE: |-
+        STAFF
+      DATA`SWITCH`RETIRE: |-
+        STAFF
+      DATA`SWITCH`UNRETIRE: |-
+        STAFF
+      DATA`SWITCH`LOCK: |-
+        STAFF
+      DATA`SWITCH`UNLOCK: |-
+        STAFF
+      DATA`SWITCH`DELETE: |-
+        STAFF
+      # The switches that list themes, +theme alone being SHOW. Each has the status of the themes it lists; GROUP is the leaf
+      # they are put together by, and NONE the heading of those without one.
+      DATA`LIST: |-
+        The switches that list themes.
+      DATA`LIST`SHOW: |-
+        approved
+      DATA`LIST`SHOW`TITLE: |-
+        Themes
+      DATA`LIST`CATEGORIES: |-
+        approved
+      DATA`LIST`CATEGORIES`TITLE: |-
+        Themes by kind
+      DATA`LIST`CATEGORIES`GROUP: |-
+        CATEGORY
+      DATA`LIST`CATEGORIES`NONE: |-
+        No kind yet
+      DATA`LIST`LINKS: |-
+        approved
+      DATA`LIST`LINKS`TITLE: |-
+        Themes by Spireway link
+      DATA`LIST`LINKS`GROUP: |-
+        SPIREWAY
+      DATA`LIST`LINKS`NONE: |-
+        No Spireway link
+      DATA`LIST`RETIRED: |-
+        retired
+      DATA`LIST`RETIRED`TITLE: |-
+        Retired themes
+      DATA`LIST`UNAPPROVED: |-
+        waiting
+      DATA`LIST`UNAPPROVED`TITLE: |-
+        Themes that wait for approval
+      PALETTE`THEME: |-
+        {"label":"Themes","line":"+theme","icon":"Public","keywords":"theme world origin cast canon"}
+
+      # ---- the commands ---------------------------------------------------------
+      CMD`THEME:
+        value: |-
+          $(?is)^\+(?\:themes?|worlds?|origins?)(/\S*)?(?\: +(.*))?$:
+          @@ +theme and its switches, also as +world and +origin.
+             %1 the switches
+             %2 the rest, exactly as typed;
+          @include/args %!/INC`COMMAND`RUN=switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+      CMD`CAST:
+        value: |-
+          $(?is)^\+casts?(?\: +(.*))?$:
+          @@ +cast <words>: who comes from the themes with those words in their name.
+             %1 the words. With a / before them it is what +theme/cast takes;
+          @assert strlen(trim(%1))=
+            @pemit %#=notice(THEME,Whose cast? +cast <theme> takes any part of its name.,warn);
+          @assert not(pos(/,%1))=@include/args %!/INC`COMMAND`RUN=switches,/cast,argument,%1;
+          @include/args %!/INC`SHOW`CASTS=words,trim(%1)
+        flags: [regexp, cmdsyntax]
+      INC`COMMAND`RUN:
+        value: |-
+          @@ Reads the command. Runs a list, or finds the theme named, checks that the player may, and runs
+             INC`DO`<SWITCH>.
+             %<switches> the switches as typed
+             %<argument> the rest as typed;
+          @@ FUN`COMMAND`PARSE lists the registers it sets. Every routine reads them.;
+          think u(%!/FUN`COMMAND`PARSE,%<switches>,%<argument>);
+          @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(THEME,Use one switch at a time.,warn);
+          @@ A switch that lists themes, or +theme alone.;
+          @break cand(%q<cmd_plain>,not(strlen(%q<cmd_argument>)),hasattr(%!,DATA`LIST`%q<cmd_switch>))=
+            @include %!/INC`SHOW`LIST;
+          @break strmatch(%q<cmd_switch>,CREATE)=@include %!/INC`DO`CREATE;
+          @include %!/INC`COMMAND`KNOWN;
+          @include %!/INC`NEED`THEME;
+          @assert u(%!/FUN`MAY`%q<cmd_need>,%q<theme_id>)=@pemit %#=notice(THEME,u(%!/FUN`MAY`REFUSAL),error);
+          @include %!/INC`DO`%q<cmd_switch>
+        flags: [cmdsyntax]
+      INC`COMMAND`KNOWN:
+        value: |-
+          @@ Stops on a switch +theme does not have, and on a list with a name after it.;
+          @assert cor(strlen(%q<cmd_need>),cand(%q<cmd_plain>,hasattr(%!,DATA`LIST`%q<cmd_switch>)))=
+            @pemit %#=notice(THEME,+theme has no /[lcstr(%q<cmd_switch>)] switch. +help theme lists them.,warn);
+          @assert strlen(%q<cmd_need>)=
+            @pemit %#=notice(THEME,+theme/[lcstr(%q<cmd_switch>)] takes no name.,warn)
+        flags: [cmdsyntax]
+      FUN`COMMAND`PARSE:
+        value: |-
+          @@(Reads what was typed into the registers every routine uses.
+             %0 the switches as typed
+             %1 the rest as typed
+             %q<cmd_switch_list> the switches in capitals
+             %q<cmd_switch> the first of them, or SHOW for none
+             %q<cmd_plain> 1 when it has only letters, so it can be part of an attribute's name
+             %q<cmd_need> who may use it: ANYONE, HOLDER, OWNER or STAFF, or nothing for a list
+             %q<cmd_argument> the rest without the spaces around it
+             %q<cmd_has_equals> 1 when it has an =
+             %q<cmd_name> the text before the first =
+             %q<cmd_text> the text after it
+             %q<theme_staff> 1 when the player is staff for themes)[
+          setqm(
+            cmd_switch_list,ucstr(trim(edit(%0,/,%b))),
+            cmd_switch,firstof(first(%q<cmd_switch_list>),SHOW),
+            cmd_plain,regmatch(%q<cmd_switch>,^%[A-Z%]+$),
+            cmd_need,if(strmatch(%q<cmd_switch>,SHOW),
+              ANYONE,
+              if(%q<cmd_plain>,get(%!/DATA`SWITCH`%q<cmd_switch>))),
+            cmd_argument,trim(%1),
+            cmd_has_equals,t(pos(=,%1)),
+            cmd_name,trim(before(%1,=)),
+            cmd_text,trim(after(%1,=)),
+            theme_staff,permission(%#,softcode.themes.staff))]
+        flags: [funsyntax]
+      INC`NEED`THEME:
+        value: |-
+          @@ Finds the theme %q<cmd_name> names, or stops. Puts its id in %q<theme_id> and loads the facts
+             about it. A waiting theme is known only to its cast, those who look after it, and staff.;
+          @assert strlen(%q<cmd_name>)=@pemit %#=notice(THEME,Which theme? +theme lists them.,warn);
+          think setq(theme_id,u(%!/FUN`THEME`FIND,%q<cmd_name>));
+          @assert strlen(%q<theme_id>)=
+            @pemit %#=notice(THEME,if(gt(words(%q<theme_matches>),1),
+                More than one theme has '%q<cmd_name>' in its name: [
+                itemize(iter(%q<theme_matches>,u(%!/FUN`THEME`NAME,%i0),,|),|)].,
+                There is no theme called '%q<cmd_name>'. +theme lists them.),warn);
+          think u(%!/FUN`THEME`LOAD,%q<theme_id>)
+        flags: [cmdsyntax]
+      INC`NEED`PLAYER:
+        value: |-
+          @@ Finds the character %q<cmd_text> names, or stops. Puts their objid in %q<theme_player>.;
+          @assert strlen(%q<cmd_text>)=
+            @pemit %#=notice(THEME,Name a character: +theme/[lcstr(%q<cmd_switch>)] <theme>=<character>.,warn);
+          think setq(theme_player,if(strmatch(%q<cmd_text>,me),
+              %:,
+              if(isdbref(setr(theme_player,pmatch(%q<cmd_text>))),objid(%q<theme_player>))));
+          @assert strlen(%q<theme_player>)=
+            @pemit %#=notice(THEME,There is no character called '%q<cmd_text>'.,warn)
+        flags: [cmdsyntax]
+
+      # ---- who may ----------------------------------------------------------------
+      FUN`MAY`ANYONE:
+        value: |-
+          @@(1 for everyone. FUN`MAY`<WHO> is 1 when the player may use a switch that DATA`SWITCH gives to
+             WHO.
+             %0 the theme's id
+          )1
+        flags: [funsyntax]
+      FUN`MAY`STAFF:
+        value: |-
+          @@(1 for staff.
+             %0 the theme's id
+          )%q<theme_staff>
+        flags: [funsyntax]
+      FUN`MAY`OWNER:
+        value: |-
+          @@(1 for the theme's holder and for staff.
+             %0 the theme's id)[
+          cor(%q<theme_staff>,not(comp(%:,u(%!/FUN`THEME`LEAF,%0,HOLDER))))]
+        flags: [funsyntax]
+      FUN`MAY`HOLDER:
+        value: |-
+          @@(1 for the holder, those they let in, and staff. Only staff change a locked theme.
+             %0 the theme's id)[
+          cor(%q<theme_staff>,cand(not(u(%!/FUN`THEME`LEAF,%0,LOCKED)),u(%!/FUN`THEME`HOLDS,%0,%:)))]
+        flags: [funsyntax]
+      FUN`MAY`REFUSAL:
+        value: |-
+          @@(Why the player may not use the switch %q<cmd_switch> on the theme.
+          )Permission denied. [cond(strmatch(%q<cmd_need>,STAFF),Only staff do that to a theme.,
+            cand(strmatch(%q<cmd_need>,HOLDER),u(%!/FUN`THEME`HOLDS,%q<theme_id>,%:)),{%q<theme_name> is locked, so only staff change it.},
+            You don't look after %q<theme_name>.)]
+        flags: [funsyntax]
+
+      # ---- reading a theme --------------------------------------------------------
+      FUN`THEME`IDS:
+        value: |-
+          @@(The ids of all themes.)[
+          iter(lattr({{store}}/THEME`*),last(%i0,`))]
+        flags: [funsyntax]
+      FUN`THEME`NAME:
+        value: |-
+          @@(The name of a theme.
+             %0 its id)[
+          get({{store}}/THEME`%0)]
+        flags: [funsyntax]
+      FUN`THEME`LEAF:
+        value: |-
+          @@(One fact about a theme.
+             %0 its id
+             %1 the fact, such as STATUS, HOLDER or PAGE)[
+          get({{store}}/THEME`%0`%1)]
+        flags: [funsyntax]
+      FUN`THEME`LOAD:
+        value: |-
+          @@(Puts the facts about a theme that the routines read most in registers.
+             %0 its id)[
+          setqm(
+            theme_name,u(%!/FUN`THEME`NAME,%0),
+            theme_status,u(%!/FUN`THEME`LEAF,%0,STATUS),
+            theme_page,u(%!/FUN`THEME`LEAF,%0,PAGE),
+            theme_locked,t(u(%!/FUN`THEME`LEAF,%0,LOCKED)))]
+        flags: [funsyntax]
+      FUN`THEME`HOLDS:
+        value: |-
+          @@(1 when a character looks after a theme: its holder, and those the holder let in.
+             %0 the theme's id
+             %1 the character's objid)[
+          t(member([u(%!/FUN`THEME`LEAF,%0,HOLDER)] [u(%!/FUN`THEME`LEAF,%0,HELPERS)],%1))]
+        flags: [funsyntax]
+      FUN`THEME`HAS:
+        value: |-
+          @@(1 when a character comes from a theme.
+             %0 the theme's id
+             %1 the character's objid)[
+          strmatch(get(%1/THEMES`MEMBER),%0)]
+        flags: [funsyntax]
+      FUN`THEME`SEEN:
+        value: |-
+          @@(1 when a character may know of a theme. Only a waiting theme is kept back.
+             %0 the theme's id
+             %1 the character's objid
+             %2 whether they are staff, 1 or 0)[
+          cor(%2,
+            not(strmatch(u(%!/FUN`THEME`LEAF,%0,STATUS),waiting)),
+            u(%!/FUN`THEME`HAS,%0,%1),
+            u(%!/FUN`THEME`HOLDS,%0,%1))]
+        flags: [funsyntax]
+      FUN`CAST`NAME:
+        value: |-
+          @@(What the cast is sorted by.
+             %0 a character)[
+          name(%0)]
+        flags: [funsyntax]
+      FUN`THEME`CAST:
+        value: |-
+          @@(The characters who come from a theme, by name.
+             %0 the theme's id)[
+          sortkey(%!/FUN`CAST`NAME,lsearch(all,type,player,elock,THEMES`MEMBER:%0),i)]
+        flags: [funsyntax]
+      FUN`THEME`FIND:
+        value: |-
+          @@(The theme a text names, among those the player may know of: the one with that name, else the only
+             one that starts with it, else the only one that has it anywhere in its name.
+             %0 the text)[
+          if(strlen(%0),
+            firstof(u(%!/FUN`THEME`EXACT,%0),u(%!/FUN`THEME`ONLY,STARTS,%0),u(%!/FUN`THEME`ONLY,HOLDING,%0)))]
+        flags: [funsyntax]
+      FUN`THEME`KNOWN:
+        value: |-
+          @@(The ids of the themes the player may know of.)[
+          squish(iter(u(%!/FUN`THEME`IDS),
+            if(u(%!/FUN`THEME`SEEN,%i0,%:,permission(%#,softcode.themes.staff)),%i0)))]
+        flags: [funsyntax]
+      FUN`THEME`EXACT:
+        value: |-
+          @@(The theme with exactly this name, in capitals or not.
+             %0 the name)[
+          first(filterbool(%!/FUN`NAMED`EXACT,u(%!/FUN`THEME`KNOWN),,,lcstr(%0)))]
+        flags: [funsyntax]
+      FUN`THEME`ONLY:
+        value: |-
+          @@(The theme whose name matches a text, when there is only one. Leaves every match in
+             %q<theme_matches>.
+             %0 how to match: STARTS or HOLDING, for FUN`NAMED`<HOW>
+             %1 the text)[
+          if(eq(words(setr(theme_matches,filterbool(%!/FUN`NAMED`%0,u(%!/FUN`THEME`KNOWN),,,lcstr(%1)))),1),
+            %q<theme_matches>)]
+        flags: [funsyntax]
+      FUN`NAMED`EXACT:
+        value: |-
+          @@(1 when a theme has exactly this name.
+             %0 the theme's id
+             %1 the name in lower case)[
+          not(comp(lcstr(u(%!/FUN`THEME`NAME,%0)),%1))]
+        flags: [funsyntax]
+      FUN`NAMED`STARTS:
+        value: |-
+          @@(1 when a theme's name starts with a text.
+             %0 the theme's id
+             %1 the text in lower case)[
+          not(comp(lcstr(left(u(%!/FUN`THEME`NAME,%0),strlen(%1))),%1))]
+        flags: [funsyntax]
+      FUN`NAMED`HOLDING:
+        value: |-
+          @@(1 when a theme's name has a text in it.
+             %0 the theme's id
+             %1 the text in lower case)[
+          t(pos(%1,lcstr(u(%!/FUN`THEME`NAME,%0))))]
+        flags: [funsyntax]
+      FUN`NAME`PROBLEM:
+        value: |-
+          @@(Why a name cannot be a theme's, or nothing when it can.
+             %0 the name
+             %1 the id of the theme that has it now, or nothing for a new theme)[
+          cond(not(strlen(%0)),Give the theme a name.,
+            gt(strlen(%0),get(%!/DATA`CONFIG`NAME-LENGTH)),Keep a theme's name to [
+            get(%!/DATA`CONFIG`NAME-LENGTH)] characters.,
+            regmatch(%0,%[/|=*?#%]),A theme's name cannot hold / | = * ? or #.,
+            not(regmatch(%0,%[A-Za-z0-9%])),A theme's name needs a letter or a digit.,
+            words(remove(filterbool(%!/FUN`NAMED`EXACT,u(%!/FUN`THEME`IDS),,,lcstr(%0)),%1)),There is a theme called '%0' already.,)]
+        flags: [funsyntax]
+
+      # ---- its wiki page ------------------------------------------------------------
+      FUN`PAGE`TITLE:
+        value: |-
+          @@(The title of a new theme's wiki page. A colon would name a namespace, so it becomes a dash. When
+             the wiki has a page of that title, the word theme goes after it.
+             %0 the theme's name
+          )[setq(page_title,squish(edit(%0,:,%b-)))][
+          if(strmatch(wiki(%q<page_title>,revision),#-*),%q<page_title>,%q<page_title> %(theme%))]
+        flags: [funsyntax]
+      INC`PAGE`CREATE:
+        value: |-
+          @@ Makes a theme's wiki page. It is private to those who look after the theme, its cast and staff
+             until the theme is approved. This object writes it, for players who may not write on the wiki
+             themselves.
+             %<id> the theme's id
+             %q<page_text> the page's text;
+          think setq(page_new,u(%!/FUN`PAGE`TITLE,u(%!/FUN`THEME`NAME,%<id>)));
+          @@ As the package manager, so the page belongs to the game and not to a player.;
+          @force/inline [num(config(package_manager))]={
+            @wiki/create/private/quiet [escape(%q<page_new>)]=[escape(%q<page_text>)]};
+          @assert not(strmatch(wiki(%q<page_new>,revision),#-*))=
+            @pemit %#=notice(THEME,The wiki did not take a page called '%q<page_new>'. The theme has no description yet.,error);
+          &THEME`%<id>`PAGE {{store}}=%q<page_new>;
+          @include %!/INC`PAGE`SETUP
+        flags: [cmdsyntax]
+      INC`PAGE`SETUP:
+        value: |-
+          @@ Gives a new page its category, rights, readers and facts.
+             %<id> the theme's id;
+          @include/nobreak/args %!/INC`PAGE`FILE=id,%<id>;
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%<id>;
+          @include/nobreak/args %!/INC`PAGE`READERS=id,%<id>;
+          @include/nobreak/args %!/INC`PAGE`FACTS=id,%<id>
+        flags: [cmdsyntax]
+      INC`PAGE`FILE:
+        value: |-
+          @@ Puts a theme's page in the wiki category the settings name.
+             %<id> the theme's id;
+          @assert strlen(u(%!/FUN`THEME`LEAF,%<id>,PAGE));
+          @wiki/category/quiet [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]=[get(%!/DATA`CONFIG`WIKI-CATEGORY)]
+        flags: [cmdsyntax]
+      INC`PAGE`RIGHTS:
+        value: |-
+          @@ Sets who may edit and delete a theme's page. Editing needs the theme's own permission, or staff's
+             while the page is locked. Deleting needs wiki.admin.
+             %<id> the theme's id;
+          @assert strlen(u(%!/FUN`THEME`LEAF,%<id>,PAGE));
+          @if strmatch(permission(%!,themes.t%<id>),#-*)={
+            @permission/define themes.t%<id>=Themes/Edit the wiki page of one theme.};
+          @wiki/require [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]={edit [
+            if(u(%!/FUN`THEME`LEAF,%<id>,LOCKED),softcode.themes.staff,themes.t%<id>)], delete wiki.admin};
+          @dolist/inline [u(%!/FUN`THEME`LEAF,%<id>,HOLDER)] [u(%!/FUN`THEME`LEAF,%<id>,HELPERS)]={
+            @permission/allow ##=themes.t%<id>}
+        flags: [cmdsyntax]
+      INC`PAGE`READERS:
+        value: |-
+          @@ Lets those who look after a waiting theme and its cast read its private page.
+             %<id> the theme's id;
+          @assert cand(strlen(u(%!/FUN`THEME`LEAF,%<id>,PAGE)),
+              strmatch(u(%!/FUN`THEME`LEAF,%<id>,STATUS),waiting));
+          @dolist/inline setunion([u(%!/FUN`THEME`LEAF,%<id>,HOLDER)] [u(%!/FUN`THEME`LEAF,%<id>,HELPERS)],
+              iter(u(%!/FUN`THEME`CAST,%<id>),objid(%i0)))={
+            @wiki/member/quiet [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]=##/[
+              if(u(%!/FUN`THEME`HOLDS,%<id>,##),contributor,reader)]}
+        flags: [cmdsyntax]
+      INC`PAGE`FACTS:
+        value: |-
+          @@ Writes the theme's facts on its page. The wiki's category page filters by them.
+             %<id> the theme's id;
+          @assert strlen(setr(fact_page,u(%!/FUN`THEME`LEAF,%<id>,PAGE)));
+          @wiki/fact/quiet %q<fact_page>/theme:category=[u(%!/FUN`THEME`LEAF,%<id>,CATEGORY)];
+          @wiki/fact/quiet %q<fact_page>/theme:spireway=[u(%!/FUN`THEME`LEAF,%<id>,SPIREWAY)];
+          @wiki/fact/quiet %q<fact_page>/theme:holder=[
+            if(isobjid(u(%!/FUN`THEME`LEAF,%<id>,HOLDER)),name(u(%!/FUN`THEME`LEAF,%<id>,HOLDER)))];
+          @wiki/fact/quiet %q<fact_page>/theme:status=[
+            if(strmatch(u(%!/FUN`THEME`LEAF,%<id>,STATUS),waiting),,u(%!/FUN`THEME`LEAF,%<id>,STATUS))]
+        flags: [cmdsyntax]
+
+      # ---- for other packages ------------------------------------------------------------
+      API`FIND:
+        value: |-
+          @@(For other packages: the id of a theme a character may know of, or nothing.
+             %0 the theme's name, or nothing for the character's own theme
+             %1 the character)[
+          localize(if(strlen(%0),
+            setq(api_found,u(%!/FUN`THEME`FIND,%0)),
+            setq(api_found,get(%1/THEMES`MEMBER)))[
+          if(cand(strlen(%q<api_found>),
+              u(%!/FUN`THEME`SEEN,%q<api_found>,objid(%1),permission(%1,softcode.themes.staff))),
+            %q<api_found>)])]
+        flags: [funsyntax]
+      API`HOLDS:
+        value: |-
+          @@(For other packages: 1 when a character may change a theme's files.
+             %0 the theme's id
+             %1 the character)[
+          localize(cor(permission(%1,softcode.themes.staff),u(%!/FUN`THEME`HOLDS,%0,objid(%1))))]
+        flags: [funsyntax]
+      API`OF:
+        value: |-
+          @@(For other packages: the id of a character's theme.
+             %0 the character)[
+          get(%0/THEMES`MEMBER)]
+        flags: [funsyntax]
+      API`LEAF:
+        value: |-
+          @@(For other packages: one fact about a theme.
+             %0 the theme's id
+             %1 NAME, STATUS, CATEGORY, SPIREWAY, HOLDER or PAGE)[
+          if(member(NAME STATUS CATEGORY SPIREWAY HOLDER PAGE,ucstr(%1)),
+            if(strmatch(%1,NAME),u(%!/FUN`THEME`NAME,%0),u(%!/FUN`THEME`LEAF,%0,%1)))]
+        flags: [funsyntax]
+
+      # ---- shared steps ------------------------------------------------------------
+      INC`LOG:
+        value: |-
+          @@ Says something on the staff channel the settings name, if they name one.
+             %<text> what to say;
+          @if strlen(get(%!/DATA`CONFIG`LOG-CHANNEL))={
+            @cemit/noisy [get(%!/DATA`CONFIG`LOG-CHANNEL)]=notice(THEME,%<text>)}
+        flags: [cmdsyntax]
+      INC`DONE:
+        value: |-
+          @@ Tells the player that a change is made, and the staff channel too unless the theme is waiting.
+             %<text> what changed;
+          @pemit %#=notice(THEME,%<text>,ok);
+          @if not(strmatch(u(%!/FUN`THEME`LEAF,%q<theme_id>,STATUS),waiting))={
+            @include/nobreak/args %!/INC`LOG=text,[name(%#)]: %<text>}
+        flags: [cmdsyntax]
+      INC`JOIN:
+        value: |-
+          @@ Makes a character come from a theme.
+             %<id> the theme's id
+             %<who> the character;
+          &THEMES`MEMBER %<who>=%<id>;
+          @include/nobreak/args %!/INC`PAGE`READERS=id,%<id>
+        flags: [cmdsyntax]
+      INC`PAGE`LEAVE:
+        value: |-
+          @@ Takes a character off the readers of a waiting theme's private page, unless they look after the
+             theme or come from it.
+             %<id> the theme's id
+             %<who> the character;
+          @if cand(strlen(u(%!/FUN`THEME`LEAF,%<id>,PAGE)),
+              strmatch(u(%!/FUN`THEME`LEAF,%<id>,STATUS),waiting),
+              not(u(%!/FUN`THEME`HOLDS,%<id>,%<who>)),
+              not(u(%!/FUN`THEME`HAS,%<id>,%<who>)))={
+            @wiki/member/quiet [u(%!/FUN`THEME`LEAF,%<id>,PAGE)]=%<who>}
+        flags: [cmdsyntax]
+      INC`STATUS:
+        value: |-
+          @@ Gives the theme %q<theme_id> another status, and opens or closes its page to match.
+             %<status> waiting, approved or retired;
+          &THEME`%q<theme_id>`STATUS {{store}}=%<status>;
+          @@ A waiting theme's page is private, with the package manager as its first member.;
+          @if strlen(%q<theme_page>)={
+            @switch/inline %<status>=waiting,{
+              @wiki/member/quiet %q<theme_page>=[objid(num(config(package_manager)))]/lead;
+              @include/nobreak/args %!/INC`PAGE`READERS=id,%q<theme_id>},{@wiki/public/quiet %q<theme_page>}};
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`PAGE`FACTS=id,%q<theme_id>
+        flags: [cmdsyntax]
+
+      # ---- one routine per switch ----------------------------------------------------
+      INC`DO`SHOW:
+        value: |-
+          @@ +theme <name>: the wiki page, then what the game knows about the theme.;
+          @@ The player's own @wiki shows the page, so the wiki decides who may read it.;
+          @if strlen(%q<theme_page>)={@force/inline %#={@wiki [escape(%q<theme_page>)]}};
+          @pemit %#=u(%!/FUN`SHOW`CARD,%q<theme_id>,1)
+        flags: [cmdsyntax]
+      INC`DO`CAST:
+        value: |-
+          @@ +theme/cast <name>: who comes from the theme.;
+          @pemit %#=u(%!/FUN`SHOW`CARD,%q<theme_id>,0)
+        flags: [cmdsyntax]
+      INC`DO`GET:
+        value: |-
+          @@ +theme/get <name>: the page as it was written, to copy.;
+          @assert strlen(%q<theme_page>)=@pemit %#=notice(THEME,%q<theme_name> has no description yet.,warn);
+          @force/inline %#={@wiki/view/md [escape(%q<theme_page>)]}
+        flags: [cmdsyntax]
+      INC`DO`CREATE:
+        value: |-
+          @@ +theme/create <name>=<description>. For staff, and for a character who is not approved yet and
+             has no theme. The description may be left out.
+             %q<cmd_name> the new theme's name
+             %q<cmd_text> its description;
+          @include %!/INC`DO`CREATE`CHECK;
+          @include %!/INC`DO`CREATE`STORE;
+          @include/nobreak/args %!/INC`PAGE`CREATE=id,%q<theme_id>;
+          @pemit %#=notice(THEME,%q<cmd_name> is made and waits for staff. +theme/describe %q<cmd_name>=<text> writes its description.,ok);
+          @include/nobreak/args %!/INC`LOG=text,{[name(%#)] made the theme %q<cmd_name>, which waits for approval.}
+        flags: [cmdsyntax]
+      INC`DO`CREATE`CHECK:
+        value: |-
+          @@ Stops unless the player may make a theme and its name can be used.;
+          @assert not(haspower(%#,guest))=@pemit %#=notice(THEME,Guests cannot make themes.,error);
+          @assert cor(%q<theme_staff>,not(hasrole(%#,approved)))=
+            @pemit %#=notice(THEME,Permission denied. An approved character has a theme already. Ask staff.,error);
+          @assert cor(%q<theme_staff>,not(strlen(get(%#/THEMES`MEMBER))))=
+            @pemit %#=notice(THEME,You come from [u(%!/FUN`THEME`NAME,get(%#/THEMES`MEMBER))] already.,warn);
+          @assert not(strlen(setr(name_problem,u(%!/FUN`NAME`PROBLEM,%q<cmd_name>))))=
+            @pemit %#=notice(THEME,%q<name_problem>,warn)
+        flags: [cmdsyntax]
+      INC`DO`CREATE`STORE:
+        value: |-
+          @@ Takes the next id and stores the new theme, which waits for approval. A player who is not staff
+             looks after it and comes from it. Puts its id in %q<theme_id> and its page's text in
+             %q<page_text>.;
+          think setqm(
+            theme_id,inc(firstof(get({{store}}/NEXT),0)),
+            page_text,firstof(%q<cmd_text>,v(DATA`BLANK)));
+          &NEXT {{store}}=%q<theme_id>;
+          &THEME`%q<theme_id> {{store}}=%q<cmd_name>;
+          &THEME`%q<theme_id>`STATUS {{store}}=waiting;
+          &THEME`%q<theme_id>`AT {{store}}=secs();
+          &THEME`%q<theme_id>`BY {{store}}=%:;
+          @if not(%q<theme_staff>)={
+            &THEME`%q<theme_id>`HOLDER {{store}}=%:;
+            &THEMES`MEMBER %#=%q<theme_id>}
+        flags: [cmdsyntax]
+      # What a page says until somebody writes it.
+      DATA`BLANK: |-
+        Nobody has described this theme yet.
+      INC`DO`DESCRIBE:
+        value: |-
+          @@ +theme/describe <name>=<text>: writes the theme's description, which is its wiki page.
+             %q<cmd_text> the text;
+          @assert strlen(%q<cmd_text>)=@pemit %#=notice(THEME,Give the description after an equals sign.,warn);
+          @@ A theme without a page gets one.;
+          @break not(strlen(%q<theme_page>))={
+            think setq(page_text,%q<cmd_text>);
+            @include/nobreak/args %!/INC`PAGE`CREATE=id,%q<theme_id>;
+            @if not(strmatch(%q<theme_status>,waiting))={
+              @wiki/public/quiet [u(%!/FUN`THEME`LEAF,%q<theme_id>,PAGE)]};
+            @include/args %!/INC`DONE=text,The description of %q<theme_name> is saved.};
+          think setq(page_before,wiki(%q<theme_page>,revision));
+          @@ The player writes it when the wiki lets them, so the page's history has their name. Otherwise
+             this object does.;
+          @if wikiaccess(%q<theme_page>,edit,%#)={
+            @force/inline %#={@wiki/edit [escape(%q<theme_page>)]=[escape(%q<cmd_text>)]}},{
+            @wiki/edit %q<theme_page>=%q<cmd_text>};
+          @assert neq(wiki(%q<theme_page>,revision),%q<page_before>)=
+            @pemit %#=notice(THEME,Nothing was saved. The page may say that already.,warn);
+          @include/args %!/INC`DONE=text,The description of %q<theme_name> is saved.
+        flags: [cmdsyntax]
+      INC`DO`RENAME:
+        value: |-
+          @@ +theme/rename <name>=<new name>. The wiki keeps the page's title, which staff change on the web.
+             %q<cmd_text> the new name;
+          @assert not(strlen(setr(name_problem,u(%!/FUN`NAME`PROBLEM,%q<cmd_text>,%q<theme_id>))))=
+            @pemit %#=notice(THEME,%q<name_problem>,warn);
+          &THEME`%q<theme_id> {{store}}=%q<cmd_text>;
+          @include/args %!/INC`DONE=text,%q<theme_name> is called %q<cmd_text> now.[
+            if(strlen(%q<theme_page>),
+              {%bIts wiki page is still titled %q<theme_page>, which staff change on the web.})]
+        flags: [cmdsyntax]
+      INC`DO`SPIREWAY:
+        value: |-
+          @@ +theme/spireway <name>=<text>: how the theme is reached from the Spireway. No text clears it.
+             %q<cmd_text> the text;
+          &THEME`%q<theme_id>`SPIREWAY {{store}}=%q<cmd_text>;
+          @include/nobreak/args %!/INC`PAGE`FACTS=id,%q<theme_id>;
+          @include/args %!/INC`DONE=text,%q<theme_name> [
+            if(strlen(%q<cmd_text>),is reached by %q<cmd_text>,has no Spireway link)] now.
+        flags: [cmdsyntax]
+      INC`DO`CATEGORY:
+        value: |-
+          @@ +theme/category <name>=<kind>. The start of the kind's name is enough.
+             %q<cmd_text> the kind as typed;
+          @include %!/INC`DO`CATEGORY`FIND;
+          &THEME`%q<theme_id>`CATEGORY {{store}}=%q<category_new>;
+          @include/nobreak/args %!/INC`PAGE`FACTS=id,%q<theme_id>;
+          @include/args %!/INC`DONE=text,%q<theme_name> is one of the [%q<category_new>] themes now.
+        flags: [cmdsyntax]
+      INC`DO`CATEGORY`FIND:
+        value: |-
+          @@ Finds the kind %q<cmd_text> names among those the settings list, and puts it in %q<category_new>.
+             Stops when there is none.;
+          think setq(category_all,get(%!/DATA`CONFIG`CATEGORIES));
+          @assert strlen(%q<cmd_text>)=
+            @pemit %#=notice(THEME,Which kind? Use [itemize(%q<category_all>,|,or)].,warn);
+          think setq(category_new,trim(first(iter(%q<category_all>,
+                if(not(comp(lcstr(left(trim(%i0),strlen(%q<cmd_text>))),lcstr(%q<cmd_text>))),%i0|),|,),|)));
+          @assert strlen(%q<category_new>)=
+            @pemit %#=notice(THEME,There is no kind '%q<cmd_text>'. Use [itemize(%q<category_all>,|,or)].,warn)
+        flags: [cmdsyntax]
+      INC`DO`GRANT:
+        value: |-
+          @@ +theme/grant <name>=<character>: lets a character help look after the theme.
+             %q<theme_player> the character;
+          @include %!/INC`NEED`PLAYER;
+          @assert not(u(%!/FUN`THEME`HOLDS,%q<theme_id>,%q<theme_player>))=
+            @pemit %#=notice(THEME,[name(%q<theme_player>)] looks after %q<theme_name> already.,warn);
+          &THEME`%q<theme_id>`HELPERS {{store}}=setunion(u(%!/FUN`THEME`LEAF,%q<theme_id>,HELPERS),
+              %q<theme_player>);
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`PAGE`READERS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] helps look after %q<theme_name> now.;
+          @pemit %q<theme_player>=notice(THEME,You help look after the theme %q<theme_name> now.)
+        flags: [cmdsyntax]
+      INC`DO`REVOKE:
+        value: |-
+          @@ +theme/revoke <name>=<character>: ends their help.
+             %q<theme_player> the character;
+          @include %!/INC`NEED`PLAYER;
+          @assert member(u(%!/FUN`THEME`LEAF,%q<theme_id>,HELPERS),%q<theme_player>)=
+            @pemit %#=notice(THEME,[name(%q<theme_player>)] doesn't help look after %q<theme_name>.,warn);
+          &THEME`%q<theme_id>`HELPERS {{store}}=setdiff(u(%!/FUN`THEME`LEAF,%q<theme_id>,HELPERS),
+              %q<theme_player>);
+          @permission/clear %q<theme_player>=themes.t%q<theme_id>;
+          @include/nobreak/args %!/INC`PAGE`LEAVE=id,%q<theme_id>,who,%q<theme_player>;
+          @include/nobreak/args %!/INC`PAGE`READERS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] no longer helps look after %q<theme_name>.;
+          @pemit %q<theme_player>=notice(THEME,You no longer help look after the theme %q<theme_name>.)
+        flags: [cmdsyntax]
+      INC`DO`TRANSFER:
+        value: |-
+          @@ +theme/transfer <name>=<character>: gives the theme another holder.
+             %q<theme_before> the holder until now
+             %q<theme_player> the new holder;
+          @include %!/INC`NEED`PLAYER;
+          think setq(theme_before,u(%!/FUN`THEME`LEAF,%q<theme_id>,HOLDER));
+          @assert comp(%q<theme_before>,%q<theme_player>)=
+            @pemit %#=notice(THEME,[name(%q<theme_player>)] holds %q<theme_name> already.,warn);
+          @include %!/INC`DO`TRANSFER`STORE;
+          @include %!/INC`DO`TRANSFER`PAGE;
+          @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] holds %q<theme_name> now.;
+          @pemit %q<theme_player>=notice(THEME,You hold the theme %q<theme_name> now.)
+        flags: [cmdsyntax]
+      INC`DO`TRANSFER`STORE:
+        value: |-
+          @@ Stores the new holder, who is no longer listed as a helper, and takes the old holder's permission
+             and place on the page away.;
+          &THEME`%q<theme_id>`HOLDER {{store}}=%q<theme_player>;
+          &THEME`%q<theme_id>`HELPERS {{store}}=setdiff(u(%!/FUN`THEME`LEAF,%q<theme_id>,HELPERS),
+              %q<theme_player>);
+          @if isobjid(%q<theme_before>)={
+            @permission/clear %q<theme_before>=themes.t%q<theme_id>;
+            @include/nobreak/args %!/INC`PAGE`LEAVE=id,%q<theme_id>,who,%q<theme_before>}
+        flags: [cmdsyntax]
+      INC`DO`TRANSFER`PAGE:
+        value: |-
+          @@ Updates the rights, readers and facts of the theme's page.;
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`PAGE`READERS=id,%q<theme_id>;
+          @include/nobreak/args %!/INC`PAGE`FACTS=id,%q<theme_id>
+        flags: [cmdsyntax]
+      INC`DO`ADD:
+        value: |-
+          @@ +theme/add <name>=<character>: makes a character come from the theme. They leave the one they
+             came from.
+             %q<theme_player> the character
+             %q<theme_before> the id of the theme they came from, or nothing;
+          @include %!/INC`NEED`PLAYER;
+          think setq(theme_before,get(%q<theme_player>/THEMES`MEMBER));
+          @assert not(strmatch(%q<theme_before>,%q<theme_id>))=
+            @pemit %#=notice(THEME,[name(%q<theme_player>)] comes from %q<theme_name> already.,warn);
+          @include/nobreak/args %!/INC`JOIN=id,%q<theme_id>,who,%q<theme_player>;
+          @if strlen(%q<theme_before>)={
+            @include/nobreak/args %!/INC`PAGE`LEAVE=id,%q<theme_before>,who,%q<theme_player>};
+          @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] comes from %q<theme_name> now[
+            if(strlen(%q<theme_before>),{, not [u(%!/FUN`THEME`NAME,%q<theme_before>)]})].;
+          @pemit %q<theme_player>=notice(THEME,You come from the theme %q<theme_name> now.)
+        flags: [cmdsyntax]
+      INC`DO`REMOVE:
+        value: |-
+          @@ +theme/remove <name>=<character>: the character no longer comes from the theme.
+             %q<theme_player> the character;
+          @include %!/INC`NEED`PLAYER;
+          @assert u(%!/FUN`THEME`HAS,%q<theme_id>,%q<theme_player>)=
+            @pemit %#=notice(THEME,[name(%q<theme_player>)] doesn't come from %q<theme_name>.,warn);
+          &THEMES`MEMBER %q<theme_player>;
+          @include/nobreak/args %!/INC`PAGE`LEAVE=id,%q<theme_id>,who,%q<theme_player>;
+          @include/nobreak/args %!/INC`DONE=text,[name(%q<theme_player>)] doesn't come from %q<theme_name> any more.;
+          @pemit %q<theme_player>=notice(THEME,You don't come from the theme %q<theme_name> any more.)
+        flags: [cmdsyntax]
+      INC`DO`APPROVE:
+        value: |-
+          @@ +theme/approve <name>: puts a waiting theme on the public list, and locks its page when the
+             settings say so.;
+          @assert strmatch(%q<theme_status>,waiting)=
+            @pemit %#=notice(THEME,%q<theme_name> is approved already.,warn);
+          @if get(%!/DATA`CONFIG`LOCK-APPROVED)={&THEME`%q<theme_id>`LOCKED {{store}}=1};
+          @include/nobreak/args %!/INC`STATUS=status,approved;
+          @include/nobreak/args %!/INC`DONE=text,%q<theme_name> is approved[
+            if(u(%!/FUN`THEME`LEAF,%q<theme_id>,LOCKED),{, and its page is locked})].;
+          @if isobjid(setr(theme_player,u(%!/FUN`THEME`LEAF,%q<theme_id>,HOLDER)))={
+            @pemit %q<theme_player>=notice(THEME,Your theme %q<theme_name> is approved.,ok)}
+        flags: [cmdsyntax]
+      INC`DO`UNAPPROVE:
+        value: |-
+          @@ +theme/unapprove <name>: makes a theme wait for approval again.;
+          @assert not(strmatch(%q<theme_status>,waiting))=
+            @pemit %#=notice(THEME,%q<theme_name> waits for approval already.,warn);
+          &THEME`%q<theme_id>`LOCKED {{store}};
+          @include/nobreak/args %!/INC`STATUS=status,waiting;
+          @include/args %!/INC`DONE=text,%q<theme_name> waits for approval again. Its page is private and unlocked.
+        flags: [cmdsyntax]
+      INC`DO`RETIRE:
+        value: |-
+          @@ +theme/retire <name>: takes an approved theme off the list.;
+          @assert strmatch(%q<theme_status>,approved)=
+            @pemit %#=notice(THEME,Only an approved theme can be retired. %q<theme_name> is %q<theme_status>.,warn);
+          @include/nobreak/args %!/INC`STATUS=status,retired;
+          @include/args %!/INC`DONE=text,{%q<theme_name> is retired. +theme leaves it out, and +theme/retired lists it.}
+        flags: [cmdsyntax]
+      INC`DO`UNRETIRE:
+        value: |-
+          @@ +theme/unretire <name>: puts a retired theme back on the list.;
+          @assert strmatch(%q<theme_status>,retired)=
+            @pemit %#=notice(THEME,%q<theme_name> is not retired.,warn);
+          @include/nobreak/args %!/INC`STATUS=status,approved;
+          @include/args %!/INC`DONE=text,%q<theme_name> is back on the list.
+        flags: [cmdsyntax]
+      INC`DO`LOCK:
+        value: |-
+          @@ +theme/lock <name>: lets only staff change the theme.;
+          @assert not(%q<theme_locked>)=@pemit %#=notice(THEME,%q<theme_name> is locked already.,warn);
+          &THEME`%q<theme_id>`LOCKED {{store}}=1;
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%q<theme_id>;
+          @include/args %!/INC`DONE=text,%q<theme_name> is locked: only staff change it.
+        flags: [cmdsyntax]
+      INC`DO`UNLOCK:
+        value: |-
+          @@ +theme/unlock <name>: lets its holder change it again.;
+          @assert %q<theme_locked>=@pemit %#=notice(THEME,%q<theme_name> is not locked.,warn);
+          &THEME`%q<theme_id>`LOCKED {{store}};
+          @include/nobreak/args %!/INC`PAGE`RIGHTS=id,%q<theme_id>;
+          @include/args %!/INC`DONE=text,%q<theme_name> is unlocked: its holder may edit it again.
+        flags: [cmdsyntax]
+      INC`DO`DELETE:
+        value: |-
+          @@ +theme/delete <name>=<name>: deletes the theme with its page, its files and its permission. Its
+             cast has no theme afterwards.
+             %q<cmd_text> the name again;
+          @assert not(comp(lcstr(%q<cmd_text>),lcstr(%q<theme_name>)))=
+            @pemit %#=notice(THEME,{This deletes %q<theme_name>, its page and its files, for good. To do it, type +theme/delete %q<theme_name>=%q<theme_name>},warn);
+          @include %!/INC`DO`DELETE`WIPE;
+          @pemit %#=notice(THEME,%q<theme_name> is deleted. [words(%q<delete_cast>)] [
+            if(eq(words(%q<delete_cast>),1),character has,characters have)] no theme now.,ok);
+          @include/nobreak/args %!/INC`LOG=text,[name(%#)] deleted the theme %q<theme_name>.
+        flags: [cmdsyntax]
+      INC`DO`DELETE`WIPE:
+        value: |-
+          @@ Deletes everything the theme %q<theme_id> has, and leaves its cast in %q<delete_cast>.;
+          think setq(delete_cast,u(%!/FUN`THEME`CAST,%q<theme_id>));
+          @dolist/inline %q<delete_cast>={&THEMES`MEMBER ##};
+          @if strlen(%q<theme_page>)={@wiki/delete %q<theme_page>};
+          @permission/undefine themes.t%q<theme_id>;
+          think [wipe({{store}}/THEME`%q<theme_id>)]
+        flags: [cmdsyntax]
+
+      # ---- screens ---------------------------------------------------------------------
+      FUN`SHOW`OPTIONS:
+        value: |-
+          @@(The options of the cast table. Every list in them is split by a new line.)[
+          json_fill(v(DATA`TEMPLATE`SHOW),/delim,%r,/nowrap,3,/priority,1%r3%r2,/grow,2%r3%r)]
+        flags: [funsyntax]
+      DATA`TEMPLATE`SHOW: |-
+        {"rule":"","delim":"","nowrap":"","priority":"","grow":""}
+      INC`SHOW`LIST:
+        value: |-
+          @@ A list of themes, for +theme alone and the switches in DATA`LIST.
+             %q<cmd_switch> which list
+             %q<list_ids> the themes on it;
+          @include %!/INC`SHOW`LIST`READ;
+          @@ A theme's id for each character who comes from it, so the size of a cast is a count.;
+          think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER)));
+          @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`TABLE,%q<list_ids>)),
+              %q<list_title>,
+              tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] · +theme <name> shows one))
+        flags: [cmdsyntax]
+      INC`SHOW`LIST`READ:
+        value: |-
+          @@ Reads what DATA`LIST says about the list %q<cmd_switch>, and finds its themes. Stops when there
+             are none.
+             %q<list_status> the status of its themes
+             %q<list_group> what they are put together by, or nothing
+             %q<list_none> the heading of those without one
+             %q<list_title> the list's title;
+          think setqm(
+            list_status,get(%!/DATA`LIST`%q<cmd_switch>),
+            list_group,get(%!/DATA`LIST`%q<cmd_switch>`GROUP),
+            list_none,get(%!/DATA`LIST`%q<cmd_switch>`NONE),
+            list_title,get(%!/DATA`LIST`%q<cmd_switch>`TITLE))[
+          setq(list_ids,sortkey(%!/FUN`THEME`NAME,filterbool(%!/FUN`LIST`WANTED,u(%!/FUN`THEME`KNOWN)),i))];
+          @assert words(%q<list_ids>)=
+            @pemit %#=notice(THEME,switch(%q<list_status>,
+                approved,There are no themes yet.,
+                retired,No theme is retired.,
+                No theme you may see waits for approval.))
+        flags: [cmdsyntax]
+      FUN`LIST`WANTED:
+        value: |-
+          @@(1 when a theme has the status the list asks for.
+             %0 the theme's id)[
+          strmatch(u(%!/FUN`THEME`LEAF,%0,STATUS),%q<list_status>)]
+        flags: [funsyntax]
+      FUN`LIST`TABLE:
+        value: |-
+          @@(A table of themes with the size of each one's cast, in as many sets side by side as fit.
+             %0 the themes' ids)[
+          datacolumns(json_fill(v(DATA`TEMPLATE`LIST),/delim,%r,/max,29%r4),
+            tone(strong,Theme)%r[iter(%0,u(%!/FUN`LIST`LINK,%i0),%b,%r)],
+            >[tone(strong,Cast)]%r[iter(%0,u(%!/FUN`LIST`SIZE,%i0),%b,%r)])]
+        flags: [funsyntax]
+      DATA`TEMPLATE`LIST: |-
+        {"rule":"","delim":"","max":"","sets":2}
+      FUN`LIST`LINK:
+        value: |-
+          @@(A theme's name, which shows the theme when clicked.
+             %0 the theme's id)[
+          cmdlink(setr(list_name,u(%!/FUN`THEME`NAME,%0)),+theme %q<list_name>,Show the theme)]
+        flags: [funsyntax]
+      FUN`LIST`SIZE:
+        value: |-
+          @@(How many characters come from a theme.
+             %0 the theme's id)[
+          words(matchall(%q<list_members>,%0))]
+        flags: [funsyntax]
+      FUN`LIST`GROUPS:
+        value: |-
+          @@(The themes of a list put together by %q<list_group>: each value under a rule, by name, then the
+             themes without one.
+          )[setq(list_values,setunion(squish(iter(%q<list_ids>,u(%!/FUN`THEME`LEAF,%i0,%q<list_group>),%b,|),|),,|,i))][
+          squish([iter(%q<list_values>,
+              rule(%i0)%r[u(%!/FUN`LIST`TABLE,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,%i0))],|,%r)]%r[
+            if(words(setr(list_rest,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,))),
+              rule(%q<list_none>)%r[u(%!/FUN`LIST`TABLE,%q<list_rest>)])],%r)]
+        flags: [funsyntax]
+      FUN`LIST`IN:
+        value: |-
+          @@(1 when a theme has a value of %q<list_group>.
+             %0 the theme's id
+             %1 the value, or nothing for a theme without one)[
+          not(comp(lcstr(u(%!/FUN`THEME`LEAF,%0,%q<list_group>)),lcstr(%1)))]
+        flags: [funsyntax]
+      FUN`SHOW`CARD:
+        value: |-
+          @@(One theme in a box.
+             %0 the theme's id
+             %1 whether to show its files and what the game keeps about it, 1, or the cast alone, 0)[
+          card([if(%1,
+              [if(strlen(setr(show_about,u(%!/FUN`SHOW`ABOUT,%0))),%q<show_about>%r)][u(%!/FUN`SHOW`FILES)])][
+            rule(Cast)]%r[u(%!/FUN`SHOW`CAST,%0)],
+            %q<theme_name>,
+            if(%1,u(%!/FUN`SHOW`FOOTER)))]
+        flags: [funsyntax]
+      FUN`SHOW`FILES:
+        value: |-
+          @@(The +tinfo files of the theme %q<theme_name>, in columns. Nothing when it has none.)[
+          if(words(setr(show_files,u({{info/info}}/API`FILES,tinfo,%q<theme_name>))),
+            [rule(Files)]%r[grid(iter(%q<show_files>,u(%!/FUN`SHOW`FILE,%i0),%b,%*<^>),%*<^>)]%r)]
+        flags: [funsyntax]
+      FUN`SHOW`CAST:
+        value: |-
+          @@(A row for each character who comes from a theme: name, job and when they were last on.
+             %0 the theme's id)[
+          if(words(setr(show_cast,u(%!/FUN`THEME`CAST,%0))),
+            datacolumns(u(%!/FUN`SHOW`OPTIONS),
+              tone(strong,Name)%r[iter(%q<show_cast>,
+                cmdlink(name(%i0),+finger [name(%i0)],Read their profile),%b,%r)],
+              tone(strong,Job)%r[iter(%q<show_cast>,u(%!/FUN`SHOW`FIELD,%i0,JOB),%b,%r)],
+              tone(strong,Last on)%r[iter(%q<show_cast>,u(%!/FUN`SHOW`FIELD,%i0,LASTON),%b,%r)]),
+            tone(muted,Nobody comes from it yet.))]
+        flags: [funsyntax]
+      INC`SHOW`CASTS:
+        value: |-
+          @@ +cast <words>: the cast of every theme the player may know of with the words in its name.
+             %<words> the words;
+          think setq(cast_themes,sortkey(%!/FUN`THEME`NAME,
+              filterbool(%!/FUN`NAMED`HOLDING,u(%!/FUN`THEME`KNOWN),,,lcstr(%<words>)),i));
+          @assert words(%q<cast_themes>)=
+            @pemit %#=notice(THEME,There is no theme with '%<words>' in its name. +theme lists them.,warn);
+          @pemit %#=card(iter(%q<cast_themes>,rule(u(%!/FUN`LIST`LINK,%i0))%r[u(%!/FUN`SHOW`CAST,%i0)],%b,%r),
+              Cast)
+        flags: [cmdsyntax]
+      FUN`SHOW`FIELD:
+        value: |-
+          @@(A +finger field of a character as +finger shows it to the player, on one line.
+             %0 the character
+             %1 the field, such as JOB)[
+          firstof(squish(edit(uargs({{finger/finger}}/FUN`FIELD`VALUE,target,%0,viewer,%#,key,%1),%r,%b)),-)]
+        flags: [funsyntax]
+      FUN`SHOW`FILE:
+        value: |-
+          @@(The name of a +tinfo file, which reads it when clicked.
+             %0 the file)[
+          cmdlink(setr(show_file,u({{info/info}}/API`LEAF,tinfo,%q<theme_name>,%0,NAME)),+tinfo %q<theme_name>/%q<show_file>,Read it)]
+        flags: [funsyntax]
+      FUN`SHOW`ABOUT:
+        value: |-
+          @@(What the wiki page does not say about a theme. The page has the kind, the holder and the Spireway
+             link as facts, so the kind and the link are here only when there is no page.
+             %0 the theme's id)[
+          fields(,
+            Status,[%q<theme_status>][
+            if(%q<theme_locked>,{, locked})][
+            if(not(strlen(%q<theme_page>)),{, not described yet})][
+            if(not(strlen(%q<theme_page>)),
+              %rKind: [firstof(u(%!/FUN`THEME`LEAF,%0,CATEGORY),-)]%rSpireway: [
+              firstof(u(%!/FUN`THEME`LEAF,%0,SPIREWAY),-)])],
+            Looked after by,u(%!/FUN`SHOW`PEOPLE,
+              [u(%!/FUN`THEME`LEAF,%0,HOLDER)] [u(%!/FUN`THEME`LEAF,%0,HELPERS)]))]
+        flags: [funsyntax]
+      FUN`SHOW`PEOPLE:
+        value: |-
+          @@(The names of characters who still exist, as a sentence reads them.
+             %0 their objids)[
+          firstof(itemize(squish(iter(%0,if(isobjid(%i0),name(%i0)),%b,|),|),|),-)]
+        flags: [funsyntax]
+      FUN`SHOW`FOOTER:
+        value: |-
+          @@(The line below a theme: the command that changes its description for those who may, or the one
+             that lists its files.)[
+          tone(muted,if(cor(%q<theme_staff>,cand(not(%q<theme_locked>),u(%!/FUN`THEME`HOLDS,%q<theme_id>,%:))),
+            +theme/describe %q<theme_name>=<text> changes the description,
+            +tinfo %q<theme_name> lists its files))]
+        flags: [funsyntax]
+
+  - ref: themes_help
+    type: thing
+    name: Themes Help
+    location: "{{themes}}"
+    attributes:
+      HELP: |-
+        The worlds characters come from: +theme, +cast and +tinfo.
+      HELP`THEME: |-
+        A theme is the world a character comes from. `+world` and `+origin` do the same as `+theme`.
+
+        - `+theme` lists the themes and how many characters come from each. A name opens that theme.
+        - `+theme <name>` shows one: its wiki page, its files and its cast. Part of the name is enough when only one theme has it.
+        - `+theme/cast <name>` shows the cast alone, and `+cast <words>` lists the characters from every theme with those words in its name.
+        - `+theme/get <name>` shows its description as it was written, to copy.
+        - `+theme/categories` and `+theme/links` list the themes by kind and by Spireway link. `+theme/retired` lists the retired ones.
+
+        Every approved theme also has a page on the wiki, where they are listed together.
+
+        Example:
+
+        `+theme glass`
+
+        Output: the wiki page of Glass Harbour, then a box with a link for each file and a row for each character, with their job and when they were last on.
+
+        `+help theme making` explains how to make one and look after it.
+      HELP`THEME`MAKING: |-
+        A character who isn't approved yet can make the theme they come from. It waits until staff approve it, and until then only its cast, its holder and staff see it.
+
+        - `+theme/create <name>=<description>` makes one. You hold it, and your character comes from it.
+        - `+theme/describe <name>=<description>` writes its wiki page again.
+        - `+theme/rename <name>=<new name>` and `+theme/spireway <name>=<place>` change its name and its Spireway link.
+        - `+theme/grant <name>=<character>` lets someone help you, and `+theme/revoke <name>=<character>` ends that.
+        - `+theme/transfer <name>=<character>` gives them the theme.
+        - `+tinfo <name>/<file>=<text>` writes a file about it, see `+help tinfo`.
+
+        The description is Markdown, and a picture is `!\[what it shows\]\(address\)`. Once you are approved you can also edit the page on the wiki. When staff have locked a theme, only they change it.
+
+        Example:
+
+        ```
+        > +theme/create Glass Harbour=A harbour town of blown glass.
+        ```
+
+        Output: a line saying Glass Harbour is made and waits for staff.
+      LOCK`THEME`STAFF: |-
+        perm^softcode.themes.staff
+      HELP`THEME`STAFF: |-
+        Staff with the softcode.themes.staff permission change any theme and choose who comes from it.
+
+        - `+theme/unapproved` lists the themes that wait. `+theme/approve <name>` lists a theme and makes its wiki page public. `+theme/unapprove <name>` takes that back.
+        - `+theme/retire <name>` takes a theme off the list, and `+theme/unretire <name>` puts it back. Its cast keeps it.
+        - `+theme/lock <name>` keeps the holder from changing it, and `+theme/unlock <name>` lets them again.
+        - `+theme/add <name>=<character>` and `+theme/remove <name>=<character>` change the cast.
+        - `+theme/category <name>=<kind>` says what kind of theme it is.
+        - `+theme/delete <name>=<name>` deletes a theme, its page and its files for good.
+
+        `+config themes` has the settings: the wiki category the pages are in, whether approval locks a theme, the kinds of theme, and a channel that is told about changes. Deleting a theme's page on the wiki takes the wiki.admin permission.
+
+        Example:
+
+        `+theme/approve glass`
+
+        Output: a line saying Glass Harbour is approved, and whether its page is locked.
+      HELP`TINFO: |-
+        `+tinfo` keeps files about a theme, such as its history or its places. It takes every switch `+info` does.
+
+        - `+tinfo <theme>` lists a theme's files, and `+tinfo` your own theme's.
+        - `+tinfo <theme>/<file>` reads one.
+        - `+tinfo <theme>/<file>=<text>` writes one. Its holder, those they let in, and staff may.
+
+        Example:
+
+        ```
+        > +tinfo glass/Moons=Two of them, and neither keeps time.
+        ```
+
+        Output: a line saying the file is saved. `+help info` explains the switches.
+      HELP`CAST: |-
+        `+cast <words>` lists the characters from every theme with those words in its name, with their theme. `+theme/cast <name>` shows one theme's cast with their jobs.
+
+        Example:
+
+        `+cast harbour`
+
+        Output: a box with a row for each character.
+
+  # The themes. Inside the command object, so no player can reach it, and no_command, so nothing kept on it is ever
+  # matched as a command.
+  - ref: store
+    type: thing
+    name: Theme Store
+    location: "{{themes}}"
+    flags: [no_command]
+    attributes:
+      THEME: |-
+        One branch per theme, by id.
+
+  # +tinfo: a theme's own files, kept by the info package under THEME`<id>`TINFO on the store.
+  - ref: info_files
+    target: "{{info/info}}"
+    attributes:
+      KIND`THEMES: |-
+        The files of a theme.
+      KIND`THEMES`TINFO: |-
+        Theme files
+      KIND`THEMES`TINFO`NOUN: |-
+        theme file
+      KIND`THEMES`TINFO`ORDER: |-
+        20
+      KIND`THEMES`TINFO`ON: |-
+        theme
+      KIND`THEMES`TINFO`ON`FIND:
+        value: |-
+          @@(Where the files of a theme are kept, or nothing when the reader may not know of it.
+             %0 the theme's name, or nothing for the reader's own
+             %1 the reader)[
+          if(strlen(setr(tinfo_id,u({{themes}}/API`FIND,%0,%1))),{{store}}/THEME`%q<tinfo_id>`TINFO)]
+        flags: [funsyntax]
+      KIND`THEMES`TINFO`ON`NAME:
+        value: |-
+          @@(The name of the theme whose files are kept somewhere.
+             %0 where, as FIND gives it)[
+          get(before(%0,/)/THEME`[extract(%0,2,1,`)])]
+        flags: [funsyntax]
+      KIND`THEMES`TINFO`ON`MAY:
+        value: |-
+          @@(1 when the reader may change the files: the theme's holder, those they let in, and staff.
+             %0 where the files are, as FIND gives it
+             %1 the reader)[
+          u({{themes}}/API`HOLDS,extract(%0,2,1,`),%1)]
+        flags: [funsyntax]
+      CMD`THEMES: |-
+        The command of the theme files.
+      CMD`THEMES`TINFO:
+        value: |-
+          $(?is)^\+tinfos?(/\S*)?(?\: +(.*))?$:
+          @@ +tinfo: the files of a theme. info's own API`COMMAND does the work, with tinfo as its word.
+             %1 the switches
+             %2 the rest, as +info takes it;
+          @include/args %!/API`COMMAND=word,tinfo,switches,%1,argument,%2
+        flags: [regexp, cmdsyntax]
+
+  # The census reads a character's theme: %0 the characters, %1 NAME, CATEGORY or SPIREWAY. A retired
+  # theme and one that waits for approval are counted, but not named.
+  - ref: census_kind
+    target: "{{census/census}}"
+    attributes:
+      KIND`THEMES: |-
+        iter(%0,if(strlen(setr(theme_of,get(%i0/THEMES`MEMBER))),switch(get({{store}}/THEME`%q<theme_of>`STATUS),approved,get({{store}}/THEME`%q<theme_of>[if(not(strmatch(%1,NAME)),`%1)]),retired,Retired theme,Waiting theme)),,%r)
+  - ref: census_dimensions
+    target: "{{census/store}}"
+    attributes:
+      DIM`THEME: |-
+        Theme
+      DIM`THEME`KIND: |-
+        themes
+      DIM`THEME`PATH: |-
+        NAME
+      DIM`THEME`COMPARE: |-
+        text
+      DIM`THEME`ACCESS: |-
+        everyone
+      DIM`THEME`ORDER: |-
+        5
+      DIM`CATEGORY: |-
+        Kind of theme
+      DIM`CATEGORY`KIND: |-
+        themes
+      DIM`CATEGORY`PATH: |-
+        CATEGORY
+      DIM`CATEGORY`COMPARE: |-
+        text
+      DIM`CATEGORY`ACCESS: |-
+        everyone
+      DIM`CATEGORY`ORDER: |-
+        6
+      DIM`SPIREWAY: |-
+        Spireway link
+      DIM`SPIREWAY`KIND: |-
+        themes
+      DIM`SPIREWAY`PATH: |-
+        SPIREWAY
+      DIM`SPIREWAY`COMPARE: |-
+        text
+      DIM`SPIREWAY`ACCESS: |-
+        everyone
+      DIM`SPIREWAY`ORDER: |-
+        7

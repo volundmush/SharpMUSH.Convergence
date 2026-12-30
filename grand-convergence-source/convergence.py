@@ -44,9 +44,7 @@ world.set('LAND', 'The land as it was drawn, one leaf per level, as @world/paint
 for o in land: world.set(f'LAND`{o["z"]}', o['rows'])
 assert not [v['name'] for v in room.values() if re.search(r'[|=,\[\]{};%\\]', v['name'])]
 world.set('ROOMS', '|'.join(f'{x},{y},{z}={room[k]["name"]}' for k, (x, y, z) in at.items()), comment="Where the game's rooms stand: <x>,<y>,<level>=<name of the room>, with | between.")
-world.set('ROOMS`FIND', '[setq(gc_found,matchall(%q<gc_names>,%0,|))][if(eq(words(%q<gc_found>),1),elements(%q<gc_refs>,%q<gc_found>))]', comment='%0 a name: the one room called that, or nothing when no room or more than one is.')
-world.set('ROOMS`PLACE', 'think setqm(gc_missing,,gc_refs,squish(iter(lsearch(all,type,room),if(strmatch(worldplace(%i0,permanent),0),,num(%i0))))); think setq(gc_names,iter(%q<gc_refs>,name(%i0),,|)); @dolist/inline/delimit | [v(ROOMS)]=@include me/ROOMS`PUT=##; @pemit %#=if(strlen(%q<gc_missing>),notice(MAP,These are not on the map%, because no room or more than one has the name: [edit(%q<gc_missing>,|,%,%b)]. Place them with @world/room.,warn),notice(MAP,Every room of the game is on the map.,ok))', 'cmdsyntax', "Puts each room on its place, and tells you which it could not. Run it again for rooms made or renamed later: @trigger/inline <map>/ROOMS`PLACE")
-world.set('ROOMS`PUT', "think setqm(gc_at,first(%0,=),gc_room,u(me/ROOMS`FIND,rest(%0,=))); think setq(gc_zones,lzone(%q<gc_room>)); @if strlen(%q<gc_room>)={@world/room me/%q<gc_at>=%q<gc_room>; @dolist/inline remove(%q<gc_zones>,num(me))=@chzone/add/preserve %q<gc_room>=##},{think setq(gc_missing,trim(%q<gc_missing>|[rest(%0,=)],|))}", 'cmdsyntax', "%0 one entry of ROOMS. The map becomes the room's first zone, and the zones it was in follow.")
-world.set('AINSTALL', f"@world/create me=hex; @dolist/inline lnum(0,4)=@world/paint/rows me/0,{LOW + 127},##=v(LAND`##); @include me/ROOMS`PLACE", 'cmdsyntax', 'Once, after the install. An update leaves the land alone, because a game may have painted over it.')
+code = yaml.safe_load(open('code.yaml'))
+for n, v in code.items(): world.set(n, v.replace('TOPROW', str(LOW + 127)), None if n == 'ROOMS`FIND' else 'cmdsyntax')
 s = open('head.yaml').read() + 'objects:\n' + world.yaml(); yaml.safe_load(s); open(f'{OUT}/package.yaml', 'w').write(s)
 print(len(at), 'rooms', len(s), 'bytes; types', len(types))

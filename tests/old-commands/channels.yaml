@@ -1,0 +1,165 @@
+# The old +channel switches work on @channel and its locks.
+install: [old-commands]
+players:
+  staff: { room: inn, roles: [wizard] }
+  ann: { room: inn }
+unique: [club, spare]
+steps:
+  - as: staff
+    run: +channel/create ${club}
+    sees: created
+  - as: staff
+    run: "+channel/lock ${club}/TalkLock=flag^wizard|role^x"
+  - as: staff
+    run: +channel/memadd ${club}=${ann.name}
+  - eval: "clock(${club}/speak)"
+    sees: "|=${ann}"
+  - as: staff
+    run: +channel/restrict ${club}=${ann.name}/1h 30m
+    sees: "${ann.name} can't speak on ${club} for 1h 30m."
+  - eval: "clock(${club}/speak)"
+    sees: "&!=${ann}"
+  - as: staff
+    run: +channel/restrict ${club}=${ann.name}/1h
+    sees: is shut out of ${club} already.
+  - as: ann
+    run: +channel/unrestrict ${club}=${ann.name}
+    sees: Permission denied.
+  - as: staff
+    run: +channel/unrestrict ${club}=${ann.name}
+  - eval: "t(pos(!=,clock(${club}/speak)))"
+    is: "0"
+  - as: staff
+    run: +channel/memrem ${club}=${ann.name}
+  - eval: "t(pos(${ann},clock(${club}/speak)))"
+    is: "0"
+  - as: staff
+    run: +channel/unlock ${club}/TalkLock
+  - as: staff
+    run: +channel/memadd ${club}=${ann.name}
+    sees: Everyone may join ${club} and speak on it already.
+  - as: staff
+    run: +channel/modadd ${club}=${ann.name}
+  - eval: "clock(${club}/mod)"
+    is: "=${ann}"
+  - as: staff
+    run: +channel/modrem ${club}=${ann.name}
+  - eval: "clock(${club}/mod)"
+    is: "#FALSE"
+    because: an empty lock would mean something else
+  - as: ann
+    run: +channel/category ${club}=Official
+    sees: "Permission denied. Only staff"
+  - as: staff
+    run: +channel/create ${spare}
+  - as: staff
+    run: +channel/category ${club}=Official
+    sees: "${club} is listed under Official now."
+  - as: ann
+    run: +channel/color ${club}=hg
+  - as: ann
+    run: +chan
+    sees: ["Official", "Uncategorized", "${club}", "${spare}"]
+  - as: ann
+    run: +channel/list
+    sees: Official
+  - as: ann
+    run: +channel/list ${club}
+    sees: ${club}
+    not_sees: Official
+  - as: staff
+    run: +channel/rename ${club}=${club}-two
+  - eval: "hasattr(${ann},CHANCOLOR`${club}-two)"
+    is: "1"
+  - as: ann
+    run: +channel
+    sees: ["Official", "${club}-two"]
+  - as: staff
+    run: +channel/rename ${club}-two=${club}
+  - as: staff
+    run: +channel/category ${club}=
+    sees: "${club} has no category now."
+  - as: ann
+    run: +channel
+    sees: ${club}
+    not_sees: Official
+  - as: ann
+    run: +channel/alias ${club}=zq
+    sees: zq
+  - as: ann
+    run: zq hello there
+    sees: hello there
+  - as: ann
+    run: +channel/alias ${club}=none
+    sees: deleted
+  - as: ann
+    run: +channel/color ${club}=#5e4dff
+    sees: "You see ${club} in this colour now."
+  - eval: "get(${ann}/CHANCOLOR`${club})"
+    is: "#5e4dff"
+  - as: ann
+    run: +channel/colour ${club}=mauvish
+    sees: "'mauvish' is not a colour."
+  - as: ann
+    run: +channel/color ${club}
+    sees: "Name the channel"
+  - as: ann
+    run: +channel/color Nowhere${club}=hg
+    sees: There is no channel called
+  - as: ann
+    run: +channel/color ${club}=
+    sees: in its own colour now
+  - eval: "hasattr(${ann},CHANCOLOR`${club})"
+    is: "0"
+  - as: ann
+    run: +channel/alterego ${club}=The Fox, 50% real
+    sees: "You speak on ${club} as The Fox, 50% real now."
+  - eval: "get(${ann}/CHANALTEREGO`${club})"
+    is: "The Fox, 50% real"
+  - as: ann
+    run: +channel/alterego ${club}=
+    sees: under your own name now
+  - eval: "hasattr(${ann},CHANALTEREGO`${club})"
+    is: "0"
+  - as: ann
+    run: +channel/options ${club}
+    sees: "@channel/privs"
+  - as: ann
+    run: +channel
+    sees: ${club}
+  - as: staff
+    run: +chan/delete ${club}=other
+    sees: The two names differ
+  - as: staff
+    run: +chan/delete ${club}=${club}
+    sees: deleted
+  - as: staff
+    run: +channel/create ${club}-big-room
+    sees: created
+  - as: ann
+    run: +channel/join ${club} big room
+    sees: ${club}-big-room
+  - as: ann
+    run: +channel/alias ${club} big room=zr
+    sees: zr
+  - as: ann
+    run: zr hello again
+    sees: hello again
+  - as: staff
+    run: +channel/lock ${club} big room/speak=flag^wizard
+  - eval: "clock(${club}-big-room/speak)"
+    sees: FLAG^WIZARD
+  - as: ann
+    run: +channel/join ${club} no such room
+    because: a name that fits no channel is left as typed
+    not_sees: ${club}-no-such-room
+  - as: staff
+    run: +channel/create ${club}-hidden
+    sees: created
+  - as: staff
+    run: +channel/lock ${club}-hidden/join=flag^wizard
+  - as: staff
+    run: +channel/lock ${club}-hidden/see=flag^wizard
+  - as: ann
+    run: +channel/color ${club}-hidden=hg
+    sees: There is no channel called ${club}-hidden.

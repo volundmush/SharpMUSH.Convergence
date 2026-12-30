@@ -1,7 +1,7 @@
 format: "1.28"
 package: shortdescs
 title: "Short descriptions"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
 license: MIT
@@ -57,116 +57,213 @@ objects:
         {"rule":"","delim":"\n","nowrap":"1","min":"\n16","grow":"\n1"}
       DATA`LISTTABLE: |-
         {"delim":"\n","nowrap":"1\n3","min":"\n16","grow":"\n1"}
-      # The Ancestor Room's @conformat is used by every room that has none of its own. One that staff
-      # wrote is kept; one from an earlier install of this package is replaced.
       AINSTALL: |-
-        @if cor(not(hasattr(config(ancestor_room),CONFORMAT)),strmatch(get(config(ancestor_room)/CONFORMAT),*/ROOMLIST*))={&CONFORMAT [config(ancestor_room)]=[edit(get({{shortdescs}}/DATA`CONFORMAT),<object>,{{shortdescs}})]}
+        @@ The Ancestor Room's @conformat draws the contents of every room that has none of its own. A
+           @conformat that staff wrote is kept. One from an earlier install of this package is replaced.;
+        @if cor(not(hasattr(config(ancestor_room),CONFORMAT)),
+            strmatch(get(config(ancestor_room)/CONFORMAT),*/ROOMLIST*))={
+          &CONFORMAT [config(ancestor_room)]=[
+            edit(get({{shortdescs}}/DATA`CONFORMAT),<object>,{{shortdescs}})]}
       PALETTE`OUTFITDESC: |-
         {"label":"My outfits' short descriptions","line":"+outfitdesc","icon":"ShortText","keywords":"outfitdesc shortdesc desc description line outfit"}
 
       # ---- the command ------------------------------------------------------------
-      # Registers: sd_who the character, sd_name and sd_text around the first =, sd_ref a piece or outfit, PIECE`<id> or
-      # OUTFIT`<id>, and sd_worn the ids of the pieces worn, in the order they were put on.
       CMD`OUTFITDESC:
         value: |-
-          $(?is)^\+outfitdesc(/\S*)?(?\: +(.*))?$:@assert hastype(%#,player)=@pemit %#=notice(OUTFITDESC,Only players have outfits.,warn); @assert not(strlen(%1))=@pemit %#=notice(OUTFITDESC,+outfitdesc has no switches.,warn); think setqm(sd_who,%#,sd_worn,get(%#/MULTIDESC`WORN),sd_argument,trim(%2)); @break not(strlen(%q<sd_argument>))=@include %!/INC`SHOW; @assert pos(=,%q<sd_argument>)=@pemit %#=notice(OUTFITDESC,Say which outfit and what others see%, such as +outfitdesc ballgown=A tall woman in a red ball gown.,warn); @include %!/INC`ENTRY
+          $(?is)^\+outfitdesc(/\S*)?(?\: +(.*))?$:
+          @@ +outfitdesc shows the player's short descriptions, and +outfitdesc <name>=<text> sets one.
+             %1 the switch, which +outfitdesc does not have
+             %2 the rest, <name>=<text> or nothing
+             %q<sd_who> the player
+             %q<sd_worn> the ids of the pieces they wear, in the order they put them on
+             %q<sd_argument> %2 without the spaces around it;
+          @assert hastype(%#,player)=@pemit %#=notice(OUTFITDESC,Only players have outfits.,warn);
+          @assert not(strlen(%1))=@pemit %#=notice(OUTFITDESC,+outfitdesc has no switches.,warn);
+          think setqm(sd_who,%#,sd_worn,get(%#/MULTIDESC`WORN),sd_argument,trim(%2));
+          @break not(strlen(%q<sd_argument>))=@include %!/INC`SHOW;
+          @assert pos(=,%q<sd_argument>)=
+            @pemit %#=notice(OUTFITDESC,{Say which outfit and what others see, such as +outfitdesc ballgown=A tall woman in a red ball gown.},warn);
+          @include %!/INC`ENTRY
         flags: [regexp, cmdsyntax]
-      # +outfitdesc <name>=<text>, where no text clears the line.
       INC`ENTRY:
         value: |-
-          think setqm(sd_name,trim(before(%q<sd_argument>,=)),
-          sd_text,u(%!/FUN`LINE`CLEAN,after(%q<sd_argument>,=))); @include %!/INC`NEED; @include %!/INC`CHECK; &SHORTDESC`%q<sd_ref> %#=%q<sd_text>; @pemit %#=notice(OUTFITDESC,if(strlen(%q<sd_text>),While you wear '%q<sd_name>'%, your short description is: %q<sd_text>,'%q<sd_name>' has no short description of its own now.),ok)
+          @@ +outfitdesc <name>=<text>. No text clears the short description.
+             %q<sd_argument> what was typed
+             %q<sd_name> the piece or outfit
+             %q<sd_text> its short description, on one line
+             %q<sd_ref> where it is kept, as PIECE`<id> or OUTFIT`<id>;
+          think setqm(
+            sd_name,trim(before(%q<sd_argument>,=)),
+            sd_text,u(%!/FUN`LINE`CLEAN,after(%q<sd_argument>,=)));
+          @include %!/INC`NEED;
+          @include %!/INC`CHECK;
+          &SHORTDESC`%q<sd_ref> %#=%q<sd_text>;
+          @pemit %#=notice(OUTFITDESC,if(strlen(%q<sd_text>),
+              {While you wear '%q<sd_name>', your short description is: %q<sd_text>},
+              '%q<sd_name>' has no short description of its own now.),ok)
         flags: [cmdsyntax]
-      # Finds the piece or outfit called %q<sd_name>, and stops the command when there is none.
       INC`NEED:
         value: |-
-          think setq(sd_ref,u(%!/FUN`ENTRY`FIND,%q<sd_name>)); @assert strlen(%q<sd_ref>)=@pemit %#=notice(OUTFITDESC,You have no piece or outfit called '%q<sd_name>'. +desc lists yours.,warn); think setq(sd_name,u(%!/FUN`ENTRY`NAME,%q<sd_ref>))
+          @@ Finds a piece or outfit by its name, and stops the command when the player has none by that name.
+             Puts PIECE`<id> or OUTFIT`<id> in %q<sd_ref>, and its full name in %q<sd_name>.
+             %q<sd_name> the name as typed;
+          think setq(sd_ref,u(%!/FUN`ENTRY`FIND,%q<sd_name>));
+          @assert strlen(%q<sd_ref>)=
+            @pemit %#=notice(OUTFITDESC,You have no piece or outfit called '%q<sd_name>'. +desc lists yours.,warn);
+          think setq(sd_name,u(%!/FUN`ENTRY`NAME,%q<sd_ref>))
         flags: [cmdsyntax]
-      # multidescer's setting for the longest short description holds here too.
       INC`CHECK:
         value: |-
-          think setq(sd_max,get({{multidescer/multidescer}}/DATA`CONFIG`SHORT-LENGTH)); @assert lte(strlen(%q<sd_text>),%q<sd_max>)=@pemit %#=notice(OUTFITDESC,Keep a short description to %q<sd_max> characters. That one is [strlen(%q<sd_text>)].,warn)
+          @@ Stops a text longer than multidescer's setting for the longest short description.
+             %q<sd_text> the text;
+          think setq(sd_max,get({{multidescer/multidescer}}/DATA`CONFIG`SHORT-LENGTH));
+          @assert lte(strlen(%q<sd_text>),%q<sd_max>)=
+            @pemit %#=notice(OUTFITDESC,Keep a short description to %q<sd_max> characters. That one is [
+              strlen(%q<sd_text>)].,warn)
         flags: [cmdsyntax]
-      # +outfitdesc: the lines the player has, with the one others see marked.
       INC`SHOW:
         value: |-
-          think setqm(list_refs,u(%!/FUN`LINE`REFS),
-          list_usual,u(%!/FUN`LINE`CLEAN,get(%#/SHORTDESC)),
-          list_from,u(%!/FUN`LINE`FROM)); @assert cor(strlen(%q<list_usual>),words(%q<list_refs>))=@pemit %#=notice(OUTFITDESC,You have no short description. +shortdesc <text> sets your usual one%, and +outfitdesc <name>=<text> one for an outfit.); @pemit %#=box(u(%!/FUN`LIST`TABLE)%r[rule()]%r[tone(muted,+shortdesc <text> sets the usual one · +outfitdesc <name>=<text> sets the one for a piece or outfit)],Your short descriptions)
+          @@ +outfitdesc with nothing after it: the short descriptions the player has, and which one others
+             see.
+             %q<list_refs> the pieces and outfits that have one
+             %q<list_usual> the usual one, from +shortdesc
+             %q<list_from> the piece or outfit whose short description shows, or nothing when the usual one
+               does;
+          think setqm(
+            list_refs,u(%!/FUN`LINE`REFS),
+            list_usual,u(%!/FUN`LINE`CLEAN,get(%#/SHORTDESC)),
+            list_from,u(%!/FUN`LINE`FROM));
+          @assert cor(strlen(%q<list_usual>),words(%q<list_refs>))=
+            @pemit %#=notice(OUTFITDESC,{You have no short description. +shortdesc <text> sets your usual one, and +outfitdesc <name>=<text> one for an outfit.});
+          @pemit %#=box(u(%!/FUN`LIST`TABLE)%r[rule()]%r[
+              tone(muted,+shortdesc <text> sets the usual one · +outfitdesc <name>=<text> sets the one for a piece or outfit)],
+              Your short descriptions)
         flags: [cmdsyntax]
       FUN`LIST`TABLE:
         value: |-
-          datacolumns(v(DATA`LISTTABLE),tone(strong,For)%r[tone(muted,usual)][iter(%q<list_refs>,%r[u(%!/FUN`ENTRY`NAME,%i0)],%b,)],tone(strong,Short description)%r[firstof(%q<list_usual>,-)][iter(%q<list_refs>,%r[u(%!/FUN`LINE`OF,%i0)],%b,)],tone(strong,Now)%r[if(cor(strlen(%q<list_from>),not(strlen(%q<list_usual>))),-,tone(success,shown))][iter(%q<list_refs>,%r[if(comp(%i0,%q<list_from>),-,tone(success,shown))],%b,)])
+          @@(The table of +outfitdesc. Each column is one text with a line for each row: the heading, the
+             usual short description, then a line for each entry of %q<list_refs>.)[
+          datacolumns(v(DATA`LISTTABLE),u(%!/FUN`LIST`NAMES),u(%!/FUN`LIST`TEXTS),u(%!/FUN`LIST`MARKS))]
+        flags: [funsyntax]
+      FUN`LIST`NAMES:
+        value: |-
+          @@(The first column: the name of each piece and outfit in %q<list_refs>.
+          )[tone(strong,For)]%r[tone(muted,usual)][iter(%q<list_refs>,%r[u(%!/FUN`ENTRY`NAME,%i0)],%b,)]
+        flags: [funsyntax]
+      FUN`LIST`TEXTS:
+        value: |-
+          @@(The second column: the short descriptions.
+          )[tone(strong,Short description)]%r[firstof(%q<list_usual>,-)][
+          iter(%q<list_refs>,%r[u(%!/FUN`LINE`OF,%i0)],%b,)]
+        flags: [funsyntax]
+      FUN`LIST`MARKS:
+        value: |-
+          @@(The third column: marks the short description others see.
+          )[tone(strong,Now)]%r[if(cor(strlen(%q<list_from>),not(strlen(%q<list_usual>))),
+            -,
+            tone(success,shown))][iter(%q<list_refs>,
+            %r[if(comp(%i0,%q<list_from>),-,tone(success,shown))],%b,)]
         flags: [funsyntax]
 
       # ---- pieces and outfits ---------------------------------------------------------
-      # %0 PIECE`<id> or OUTFIT`<id>: its name.
       FUN`ENTRY`NAME:
         value: |-
-          get(%q<sd_who>/MULTIDESC`%0`NAME)
+          @@(The name of a piece or outfit.
+             %0 PIECE`<id> or OUTFIT`<id>)[
+          get(%q<sd_who>/MULTIDESC`%0`NAME)]
         flags: [funsyntax]
       FUN`ENTRY`REFS:
         value: |-
-          iter(lattr(%q<sd_who>/MULTIDESC`*`*`NAME),extract(%i0,2,2,`))
+          @@(Every piece and outfit of the character %q<sd_who>, as PIECE`<id> and OUTFIT`<id>.)[
+          iter(lattr(%q<sd_who>/MULTIDESC`*`*`NAME),extract(%i0,2,2,`))]
         flags: [funsyntax]
-      # %0 a name as typed: the piece or outfit with that name, or the only one whose name starts with it.
       FUN`ENTRY`FIND:
         value: |-
-          setqm(find_refs,if(strlen(%0),u(%!/FUN`ENTRY`REFS)),
-          find_exact,squish(iter(%q<find_refs>,if(not(comp(lcstr(u(%!/FUN`ENTRY`NAME,%i0)),lcstr(%0))),%i0))),
-          find_starts,squish(iter(%q<find_refs>,if(not(comp(lcstr(left(u(%!/FUN`ENTRY`NAME,%i0),strlen(%0))),lcstr(%0))),%i0))))[firstof(first(%q<find_exact>),if(eq(words(%q<find_starts>),1),%q<find_starts>))]
+          @@(The piece or outfit with a name, or the only one whose name starts with it.
+             %0 the name as typed
+          )[setqm(
+            find_refs,if(strlen(%0),u(%!/FUN`ENTRY`REFS)),
+            find_exact,squish(iter(%q<find_refs>,if(not(comp(lcstr(u(%!/FUN`ENTRY`NAME,%i0)),lcstr(%0))),%i0))),
+            find_starts,squish(iter(%q<find_refs>,
+              if(not(comp(lcstr(left(u(%!/FUN`ENTRY`NAME,%i0),strlen(%0))),lcstr(%0))),%i0))))][
+          firstof(first(%q<find_exact>),if(eq(words(%q<find_starts>),1),%q<find_starts>))]
         flags: [funsyntax]
 
       # ---- lines ------------------------------------------------------------------------
-      # %0 text: plain and on one line.
       FUN`LINE`CLEAN:
         value: |-
-          trim(squish(edit(stripansi(%0),%r,%b)))
+          @@(A text without colour, on one line.
+             %0 the text)[
+          trim(squish(edit(stripansi(%0),%r,%b)))]
         flags: [funsyntax]
-      # The pieces and outfits that have a line and have not been deleted.
       FUN`LINE`REFS:
         value: |-
-          squish(iter(lattr(%q<sd_who>/SHORTDESC`*`*),if(strlen(u(%!/FUN`ENTRY`NAME,after(%i0,`))),after(%i0,`))))
+          @@(The pieces and outfits of %q<sd_who> that have a short description and have not been deleted.)[
+          squish(iter(lattr(%q<sd_who>/SHORTDESC`*`*),
+            if(strlen(u(%!/FUN`ENTRY`NAME,after(%i0,`))),after(%i0,`))))]
         flags: [funsyntax]
-      # %0 a piece or outfit: its line.
       FUN`LINE`OF:
         value: |-
-          u(%!/FUN`LINE`CLEAN,get(%q<sd_who>/SHORTDESC`%0))
+          @@(The short description of a piece or outfit.
+             %0 PIECE`<id> or OUTFIT`<id>)[
+          u(%!/FUN`LINE`CLEAN,get(%q<sd_who>/SHORTDESC`%0))]
         flags: [funsyntax]
-      # The piece or outfit whose line shows: the one put on last. Nothing when the usual line shows.
       FUN`LINE`FROM:
         value: |-
-          setq(from_best,0)[setq(from_ref,)][null(iter(u(%!/FUN`LINE`REFS),if(gt(setr(from_rank,u(%!/FUN`LINE`RANK,%i0)),%q<from_best>),setqm(from_best,%q<from_rank>,from_ref,%i0))))]%q<from_ref>
+          @@(The piece or outfit whose short description shows: the one put on last. Empty when the usual one
+             shows.
+          )[setq(from_best,0)][setq(from_ref,)][
+          null(iter(u(%!/FUN`LINE`REFS),
+            if(gt(setr(from_rank,u(%!/FUN`LINE`RANK,%i0)),%q<from_best>),
+              setqm(from_best,%q<from_rank>,from_ref,%i0))))]%q<from_ref>
         flags: [funsyntax]
-      # %0 a piece or outfit: how late it was put on, or 0 when it is not worn. An outfit counts as put on with its
-      # last piece, and comes before that piece. A larger outfit comes before a smaller one.
       FUN`LINE`RANK:
         value: |-
-          if(strmatch(%0,PIECE`*),mul(1000,match(%q<sd_worn>,after(%0,`))),u(%!/FUN`LINE`RANK`OUTFIT,get(%q<sd_who>/MULTIDESC`%0`PIECES)))
+          @@(How late a piece or outfit was put on, as a number, or 0 when it is not worn. An outfit counts as
+             put on with its last piece and ranks above that piece. A larger outfit ranks above a smaller one.
+             %0 PIECE`<id> or OUTFIT`<id>)[
+          if(strmatch(%0,PIECE`*),
+            mul(1000,match(%q<sd_worn>,after(%0,`))),
+            u(%!/FUN`LINE`RANK`OUTFIT,get(%q<sd_who>/MULTIDESC`%0`PIECES)))]
         flags: [funsyntax]
-      # %0 the ids of an outfit's pieces.
       FUN`LINE`RANK`OUTFIT:
         value: |-
-          if(cand(words(%0),not(words(setdiff(%0,%q<sd_worn>)))),add(mul(1000,lmath(max,iter(%0,match(%q<sd_worn>,%i0)))),500,words(%0)),0)
+          @@(The number FUN`LINE`RANK gives an outfit, or 0 unless every piece of it is worn.
+             %0 the ids of the outfit's pieces)[
+          if(cand(words(%0),not(words(setdiff(%0,%q<sd_worn>)))),
+            add(mul(1000,lmath(max,iter(%0,match(%q<sd_worn>,%i0)))),500,words(%0)),
+            0)]
         flags: [funsyntax]
-      # %0 a character or thing: the line others see beside its name.
       FUN`LINE`SHOWN:
         value: |-
-          setqm(sd_who,%0,sd_worn,get(%0/MULTIDESC`WORN))[left(firstof(if(strlen(setr(shown_ref,u(%!/FUN`LINE`FROM))),u(%!/FUN`LINE`OF,%q<shown_ref>)),u(%!/FUN`LINE`CLEAN,get(%0/SHORTDESC))),400)]
+          @@(The short description others see beside a name in a room, up to 400 characters.
+             %0 the character or thing
+          )[setqm(sd_who,%0,sd_worn,get(%0/MULTIDESC`WORN))][
+          left(firstof(if(strlen(setr(shown_ref,u(%!/FUN`LINE`FROM))),u(%!/FUN`LINE`OF,%q<shown_ref>)),
+              u(%!/FUN`LINE`CLEAN,get(%0/SHORTDESC))),
+            400)]
         flags: [funsyntax]
 
       # ---- look -------------------------------------------------------------------------
-      # %0 what the person looking (%#) sees in the room: names on the left, short descriptions on the right. The names
-      # alone when nobody there has a short description. PUBLIC and VISUAL because a room's @conformat calls it as the
-      # room, and not in a tree, where the branches above it would have to be VISUAL too.
       ROOMLIST:
         value: |-
-          setq(room_lines,iter(%0,u(%!/FUN`LINE`SHOWN,%i0),%b,%r))[setq(room_names,iter(%0,u(%!/FUN`ROOM`NAME,%i0),%b,%r))][if(strlen(edit(%q<room_lines>,%r,)),datacolumns(v(DATA`TABLE),Contents:%r%q<room_names>,%r[tone(muted,%q<room_lines>)]),Contents:%r%q<room_names>)]
+          @@(The contents of a room: names on the left, short descriptions on the right. Only the names when
+             nobody there has a short description. PUBLIC and VISUAL because a room's @conformat calls it as
+             the room. It is not in a tree, where the branches above it would have to be VISUAL too.
+             %0 what the person looking sees in the room
+          )[setq(room_lines,iter(%0,u(%!/FUN`LINE`SHOWN,%i0),%b,%r))][
+          setq(room_names,iter(%0,u(%!/FUN`ROOM`NAME,%i0),%b,%r))][
+          if(strlen(edit(%q<room_lines>,%r,)),
+            datacolumns(v(DATA`TABLE),Contents:%r%q<room_names>,%r[tone(muted,%q<room_lines>)]),
+            Contents:%r%q<room_names>)]
         flags: [public, visual, funsyntax]
-      # %0 a character or thing: its name, which looks at it when clicked. Staff see its dbref and flags, as in any look.
       FUN`ROOM`NAME:
         value: |-
-          [cmdlink(moniker(%0),look [name(%0)],Look at [name(%0)])][if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),%([num(%0)][flags(%0)]%))]
+          @@(A name that looks at its owner when clicked. Staff see the dbref and flags after it, as in any
+             look.
+             %0 the character or thing
+          )[cmdlink(moniker(%0),look [name(%0)],Look at [name(%0)])][
+          if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),%([num(%0)][flags(%0)]%))]
         flags: [funsyntax]
 
   - ref: shortdescs_help

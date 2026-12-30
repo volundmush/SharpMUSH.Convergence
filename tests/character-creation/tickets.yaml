@@ -1,0 +1,22 @@
+# The old game's ticket buckets, and the old way to ask for approval.
+install: [info, finger, census, multidescer, chargen, jobs, chargen-jobs, onboarding, themes, sheet-files, character-creation, plus-config, character-creation-config, plus-help, character-creation-help]
+players:
+  ann: { room: hall }
+  bo: { room: hall, roles: [approved] }
+  staff: { room: hall, roles: [wizard] }
+steps:
+  - { as: ann, run: "+buckets", sees: [Apps, Request, Grid, Bugs, Plots, Code, Drops, Faction, Wiki] }
+  - { as: ann, run: "+bucket Apps", sees: "14 days" }
+  - { as: ann, run: "+request Apps/Approval Request=Hello there.", sees: "Your character still needs: species" }
+  - { as: bo, run: "+request Apps/Upgrade=More glass.", not_sees: "still needs" }
+  - { as: staff, run: "+config creation/needed=SPECIES BLOOD", sees: "There is no blood to need." }
+  - { as: staff, run: "+config creation/needed=SPECIES", sees: "SPECIES" }
+  - { as: staff, run: "+config creation", sees: "Settings: Character creation" }
+  - { as: ann, run: "+finger/set species=Human" }
+  - { as: ann, run: "+request Apps/Approval Request=Hello again.", sees: "Submitted." }
+  - { as: staff, run: "+app ${ann.name}", sees: "Hello again." }
+  - { as: ann, run: "+job 3", sees: "The application is ticket 4 now." }
+  - { as: staff, run: "+job 4", sees: "Has everything that is needed." }
+  - { as: ann, run: "+help ready", sees: "+ready/submit <note>" }
+  - { as: ann, run: "+help ready staff", not_sees: "Takes the ticket" }
+  - { as: staff, run: "+help ready staff", sees: "Takes the ticket" }

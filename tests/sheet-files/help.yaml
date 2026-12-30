@@ -1,0 +1,14 @@
+# The help topics reach +help through the bridge.
+install: [info, sheet-files, plus-help, sheet-files-help]
+players:
+  ann: { room: hall }
+steps:
+  - as: ann
+    run: +help sheet
+    sees: lists everything on a character's sheet
+  - as: ann
+    run: +help list
+    sees: shows what each file on a sheet is about
+  - as: ann
+    run: +help sheet files
+    sees: Each category has a command of its own

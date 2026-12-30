@@ -1,0 +1,10 @@
+# The help topics reach +help through the bridge.
+install: [info, finger, census, themes, plus-help, themes-help]
+players:
+  ann: { room: hall }
+steps:
+  - { as: ann, run: "+help theme", sees: "A theme is the world a character comes from" }
+  - { as: ann, run: "+help theme making", sees: "![what it shows](address)" }
+  - { as: ann, run: "+help theme staff", not_sees: "+theme/approve" }
+  - { as: ann, run: "+help tinfo", sees: "keeps files about a theme" }
+  - { as: ann, run: "+help cast", sees: "+theme/cast" }
