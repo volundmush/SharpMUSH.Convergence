@@ -2,13 +2,13 @@
 
 # shortdescs
 
-Shows each character's short description beside their name when somebody looks at the room. Players set it with
+Shows each character's short description and idle time beside their name when somebody looks at the room. Players set it with
 `+shortdesc`, from SharpMUSH's `multidescer` package. This package adds `+outfitdesc`, which gives an outfit a short
 description of its own.
 
 ![A room where each name has a short description beside it](shots/look.webp)
 
-*What `look` shows.*
+*What `look` shows. The line with the regions and the table of exits come from [`room-look`](../room-look/).*
 
 ```
 > +shortdesc a tall woman with ink-stained fingers

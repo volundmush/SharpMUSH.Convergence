@@ -1,7 +1,7 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "look names the region a room is in, and shows where each exit leads."
 license: MIT
