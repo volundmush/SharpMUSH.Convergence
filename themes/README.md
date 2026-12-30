@@ -2,7 +2,7 @@
 
 # themes
 
-Convergence's themes: the worlds its characters come from. `+theme` shows a theme's wiki page, its files and its cast,
+Convergence's themes: the worlds its characters come from. `+theme` shows a theme's description, its files and its cast,
 and `+theme` alone lists them all with the size of each cast. `+census theme` counts them too.
 
 ![The list of themes, with `+theme`](shots/list.webp)
@@ -14,7 +14,7 @@ and `+theme` alone lists them all with the size of each cast. `+census theme` co
 | Command | Shows |
 |---|---|
 | `+theme` | Every approved theme, with how many characters come from it. A name is a link to `+theme <name>` |
-| `+theme <name>` | Its wiki page, then its kind, holder, files and cast. Part of the name is enough when only one theme has it |
+| `+theme <name>` | Its description, files, cast, holder, Spireway link and kind. Part of the name is enough when only one theme has it |
 | `+theme/cast <name>` | The same without the page |
 | `+cast <words>` | The characters from every theme with those words in its name |
 | `+theme/categories`, `+theme/links` | The themes by kind, and by Spireway link |
@@ -26,7 +26,7 @@ and `+theme` alone lists them all with the size of each cast. `+census theme` co
 
 ![A theme, with `+theme glass`](shots/page.webp)
 
-*A theme, with `+theme glass`: its wiki page, then its files and its cast.*
+*A theme, with `+theme glass`: its description, its files and its cast.*
 
 `+census theme` counts the characters of each approved theme that somebody comes from.
 

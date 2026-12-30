@@ -34,6 +34,12 @@ depends:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/finger-profile/
       branch: main
+  - package: themes
+    version: ">=1.1"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: themes/
+      branch: main
 
 contributes:
   - slot: finger/profile-fields
@@ -79,13 +85,30 @@ objects:
         value: |-
           @@(A list with one faction to a line.
              %0 the factions' keys
-             %1 the attribute that writes one of them)[
-          if(words(%0),bullets(iter(%0,u(%!/%1,%i0),,%r),%r))]
+             %1 the attribute that writes one of them
+             %2 who is reading, passed on to it)[
+          if(words(%0),bullets(iter(%0,u(%!/%1,%i0,%2),,%r),%r))]
         flags: [funsyntax]
       FUN`FACTIONS`COMMAND: |-
         cmdlink(u({{groups/groups}}/FUN`API`NAME,%0),+group %0,Show this faction)
-      FUN`FACTIONS`NAME: |-
-        u({{groups/groups}}/FUN`API`NAME,%0)
+      FUN`FACTIONS`WEBPAGE: |-
+        u(%!/FUN`WEB`PAGELINK,u({{groups/groups}}/FUN`API`NAME,%0),u({{groups/groups}}/FUN`GROUP`PAGE,%0,%1),%1)
+      FUN`WEB`PAGELINK:
+        value: |-
+          @@(A name for the website, linked to a wiki page the reader may open. Without such a page, the name alone.
+             The address is counted from the site's front page.
+             %0 the name
+             %1 the page's title, or nothing
+             %2 who is reading, or nothing for a visitor)[
+          if(cand(strlen(%1),strmatch(wikiaccess(before(%1,#),read,firstof(%2,#-1)),1)),
+            setq(web_space,wiki(before(%1,#),namespace),
+              web_title,before(%1,#))[
+            tagwrap(a,
+              href="wiki/%q<web_space>/[
+                urlencode(edit(lcstr(if(strmatch(%q<web_space>,main),%q<web_title>,after(%q<web_title>,:))),%b,_))]",
+              %0)],
+            %0)]
+        flags: [funsyntax]
       # The key stays SEX, the name of the attribute, so +finger/set takes sex as well as gender.
       FIELD`SEX: |-
         Gender
@@ -187,19 +210,53 @@ objects:
             %0)]
         flags: [funsyntax]
 
-  # The website's profile page cannot run a command, so the factions are plain names there. finger-profile puts the field on
-  # the profile through a slot, and an attribute set beside the slots runs after them.
+  # The website's profile page cannot run a command, so there the factions and the origin are links to their wiki pages. The
+  # section has three columns; the long fields take all of them. finger-profile fills the profile's slots with +finger's
+  # fields, and an attribute set beside the slots runs after them.
   - ref: faction_profile
     target: "{{$http_handler}}"
     attributes:
-      TRANSFORM`PROFILE`DATA`ZFACTIONS:
+      TRANSFORM`PROFILE`DATA`ZLINKS:
         value: |-
-          @@(The profile with its factions as plain names.
+          @@(The profile with links to wiki pages.
              %0 the profile, as JSON
              %1 the character
              %2 who is reading, or nothing for a visitor)[
-          if(words(setr(profile_factions,u({{faction_field}}/FUN`FACTIONS`SHOWN,%1,%2))),
-            json_mod(%0,set,$.fields.finger_factions.value,
-              json(markupstring,u({{faction_field}}/FUN`FACTIONS`LIST,%q<profile_factions>,FUN`FACTIONS`NAME))),
+          setq(links_origin,u({{themes/themes}}/API`OF,%1),
+            links_factions,u({{faction_field}}/FUN`FACTIONS`SHOWN,%1,%2))[
+          u(me/FUN`PROFILE`LINKED,
+            u(me/FUN`PROFILE`LINKED,%0,factions,
+              if(words(%q<links_factions>),u({{faction_field}}/FUN`FACTIONS`LIST,%q<links_factions>,FUN`FACTIONS`WEBPAGE,%2))),
+            origin,
+            if(strlen(%q<links_origin>),u({{faction_field}}/FUN`WEB`PAGELINK,
+              u({{themes/themes}}/API`LEAF,%q<links_origin>,NAME),
+              u({{themes/themes}}/API`LEAF,%q<links_origin>,PAGE),%2)))]]
+        flags: [funsyntax]
+      FUN`PROFILE`LINKED:
+        value: |-
+          @@(The profile with another value for one field, or as it was when there is no value.
+             %0 the profile, as JSON
+             %1 the field
+             %2 the value)[
+          if(strlen(%2),json_mod(%0,set,$.fields.finger_%1.value,json(markupstring,%2)),%0)]
+        flags: [funsyntax]
+      TRANSFORM`PROFILE`SCHEMA`ZCOLUMNS:
+        value: |-
+          @@(The profile's layout: +finger's section in three columns, with each long field over all of them, and an
+             origin that may hold a link.
+             %0 the layout, as JSON)[
+          json_mod(
+            fold(me/FUN`PROFILE`WIDE,
+              setdiff(u(me/FUN`FINGER`FIELD`ALL),FIELD`ORIGIN),
+              json_mod(%0,set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].columns,3)),
+            set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].elements\[?\(@.key=="finger_origin"\)\].type,"mstring")]
+        flags: [funsyntax]
+      FUN`PROFILE`WIDE:
+        value: |-
+          @@(The layout with a field over all three columns, when the field is a long one.
+             %0 the layout, as JSON
+             %1 the field, FIELD`<KEY>)[
+          if(u(me/FUN`FINGER`FIELD`LONG,%1),
+            json_mod(%0,set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].elements\[?\(@.key=="[u(me/FUN`FINGER`FIELD`KEY,%1)]"\)\].span,3),
             %0)]
         flags: [funsyntax]
