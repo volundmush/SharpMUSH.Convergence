@@ -33,13 +33,13 @@ steps:
   - { as: staff, run: "+group/add Moles/${ann.name}" }
   - as: bo
     run: +finger ${ann.name}
-    sees: ["Origin", "Salt Orchard", "Factions", "* Lamplighters", "* Moles"]
+    sees: ["Origin", "Salt Orchard", "Factions", "Lamplighters", "Moles"]
   - { as: staff, run: "+group/set Moles/hidden=yes" }
   - as: bo
     run: +finger ${ann.name}
     sees: Lamplighters
     not_sees: Moles
-  - { as: ann, run: "+finger ${ann.name}", sees: ["* Lamplighters", "* Moles"] }
+  - { as: ann, run: "+finger ${ann.name}", sees: ["Lamplighters", "Moles"] }
   - { as: staff, run: "+group/delete Moles=confirm" }
   - { as: staff, run: "+group/delete Lamplighters=confirm" }
   - { as: staff, run: "+theme/delete Salt Orchard=Salt Orchard" }

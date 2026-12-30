@@ -106,7 +106,7 @@ objects:
             tagwrap(a,
               href="wiki/%q<web_space>/[
                 urlencode(edit(lcstr(if(strmatch(%q<web_space>,main),%q<web_title>,after(%q<web_title>,:))),%b,_))]",
-              %0)],
+              tone(accent,%0))],
             %0)]
         flags: [funsyntax]
       # The key stays SEX, the name of the attribute, so +finger/set takes sex as well as gender.
