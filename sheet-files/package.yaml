@@ -343,11 +343,11 @@ objects:
         flags: [funsyntax]
       FUN`SHEET`HINT:
         value: |-
-          @@(Two commands for the whole category, each a link that runs the command it shows: the first lists
-             the files with their summaries, the second shows every file in full.
+          @@(Two commands for the whole category, each a link that runs the command it shows: the first shows
+             the summary of each file, the second shows every file in full.
              %0 the category's command word
           )[flex(,
-            item(tone(muted,cmdlink(+%0 [name(%q<sheet_player>)],+%0 [name(%q<sheet_player>)],List them with their summaries)),50%%),
+            item(tone(muted,cmdlink(+list [name(%q<sheet_player>)]/%0,+list [name(%q<sheet_player>)]/%0,Read their summaries)),50%%),
             item(tone(muted,cmdlink(+list/full [name(%q<sheet_player>)]/%0,+list/full [name(%q<sheet_player>)]/%0,Read them all in full)),50%%))]
         flags: [funsyntax]
       FUN`SHEET`FILE:
@@ -408,12 +408,12 @@ objects:
         ==== Abilities ====
         +2 Archery   -1 Stage Fright
 
-          +abi Ann      +list/full Ann/abi
+          +list Ann/abi      +list/full Ann/abi
         ```
 
         Output: a box with a line of names for each category that has files.
 
-        Under each category are two commands, which are links too: the first lists its files with their summaries, the second shows them in full. To read one file, click its name or type `+abi Ann/Archery`.
+        Under each category are two commands, which are links too: the first shows the summary of each file, the second the whole text. To read one file, click its name or type `+abi Ann/Archery`.
 
         `+list` shows each file's summary. See `+help list`. `+help sheet files` explains the commands that write them.
       HELP`LIST: |-
