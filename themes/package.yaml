@@ -1,7 +1,7 @@
 format: "1.28"
 package: themes
 title: "Themes"
-version: 1.1.0
+version: 1.1.1
 authors: [SharpMUSH]
 description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
 license: MIT
@@ -1121,7 +1121,7 @@ objects:
             datacolumns(u(%!/FUN`SHOW`OPTIONS),
               tone(strong,Name)%r[iter(%q<show_cast>,
                 cmdlink(name(%i0),+finger [name(%i0)],Read their profile),%b,%r)],
-              tone(strong,Job)%r[iter(%q<show_cast>,u(%!/FUN`SHOW`FIELD,%i0,JOB),%b,%r)],
+              tone(strong,Job)%r[iter(%q<show_cast>,u(%!/FUN`SHOW`FIELD,%i0,OCCUPATION),%b,%r)],
               tone(strong,Last on)%r[iter(%q<show_cast>,u(%!/FUN`SHOW`FIELD,%i0,LASTON),%b,%r)]),
             tone(muted,Nobody comes from it yet.))]
         flags: [funsyntax]
@@ -1140,7 +1140,7 @@ objects:
         value: |-
           @@(A +finger field of a character as +finger shows it to the player, on one line.
              %0 the character
-             %1 the field, such as JOB)[
+             %1 the field, such as OCCUPATION)[
           firstof(squish(edit(uargs({{finger/finger}}/FUN`FIELD`VALUE,target,%0,viewer,%#,key,%1),%r,%b)),-)]
         flags: [funsyntax]
       FUN`SHOW`FILE:
