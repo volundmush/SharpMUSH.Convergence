@@ -1,7 +1,7 @@
 format: "1.28"
 package: shortdescs
 title: "Short descriptions"
-version: 1.1.0
+version: 1.1.1
 authors: [SharpMUSH]
 description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
 license: MIT
@@ -260,7 +260,7 @@ objects:
             datacolumns(v(DATA`LISTTABLE),
               Contents:%r%q<room_names>,
               %r[tone(muted,%q<room_lines>)],
-              if(strlen(edit(%q<room_idle>,%r,)),tone(muted,Idle))%r[tone(muted,%q<room_idle>)]),
+              >[if(strlen(edit(%q<room_idle>,%r,)),tone(muted,Idle))]%r[tone(muted,%q<room_idle>)]),
             Contents:%r%q<room_names>)]
         flags: [public, visual, funsyntax]
       FUN`ROOM`IDLE:

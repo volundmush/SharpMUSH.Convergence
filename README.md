@@ -24,8 +24,11 @@ Packages for Convergence MUSH on [SharpMUSH](https://github.com/SharpMUSH/SharpM
 <td align="center" valign="top" width="33%"><a href="roomdesc/"><img src="roomdesc/shots/roomdesc.webp" alt="Room descriptions" width="100%" /><br><img src="roomdesc/logo.svg" alt="" width="24" /> <b>Room descriptions</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="room-look/"><img src="room-look/shots/look.webp" alt="The look of a room" width="100%" /><br><img src="room-look/logo.svg" alt="" width="24" /> <b>The look of a room</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-grand-convergence/"><img src="tiles-grand-convergence/shots/first-shell.webp" alt="Grand Convergence Tiles" width="100%" /><br><img src="tiles-grand-convergence/logo.svg" alt="" width="24" /> <b>Grand Convergence Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-umiwa/"><img src="theme-umiwa/shots/home.webp" alt="Umiwa" width="100%" /><br><img src="theme-umiwa/logo.svg" alt="" width="24" /> <b>Umiwa</b></a></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="theme-convergence/"><img src="theme-convergence/shots/cover.webp" alt="Convergence" width="100%" /><br><img src="theme-convergence/logo.svg" alt="" width="24" /> <b>Convergence</b></a></td>
 </tr>
 </table>
@@ -51,10 +54,10 @@ What players keep about their characters.
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
 | <img src="character-creation/logo.svg" alt="" width="20" /> [Character creation](character-creation/)<br><sub>`character-creation`</sub> | 1.0.0 | From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check. | [+config](character-creation-config/) · [+help](character-creation-help/) |
-| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.1.1 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
+| <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.1.2 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
 | <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.0.1 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say. | [+help](sheet-files-help/) |
-| <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.1.0 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
-| [Factions on +finger](faction-finger/)<br><sub>`faction-finger`</sub> | 1.0.0 | Shows the factions a character is in on their +finger. |  |
+| <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.1.1 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
+| [Factions and sex on +finger](faction-finger/)<br><sub>`faction-finger`</sub> | 1.1.0 | Shows a character's sex and the factions they are in on their +finger. |  |
 
 ### Roleplay
 
@@ -82,7 +85,7 @@ Commands for the people who describe and build rooms.
 |---|---|---|---|
 | <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 | <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.1 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
-| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 1.0.0 | look names the region a room is in, and shows where each exit leads. |  |
+| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 1.0.1 | look names the region a room is in, and shows where each exit leads. |  |
 
 ### Tile Maps
 

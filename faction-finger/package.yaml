@@ -1,9 +1,9 @@
 format: "1.28"
 package: faction-finger
-title: "Factions on +finger"
-version: 1.0.0
+title: "Factions and sex on +finger"
+version: 1.1.0
 authors: [SharpMUSH]
-description: "Shows the factions a character is in on their +finger."
+description: "Shows a character's sex and the factions they are in on their +finger."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [faction, group, finger, profile, bridge]
@@ -12,7 +12,8 @@ bridge: true
 requires_server: ">=1.2.0"
 verified_server: "1.4.0"
 
-# A factions field for +finger. It is worked out each time it is read, so it follows who joins and leaves.
+# Two fields for +finger, worked out each time they are read: the factions follow who joins and leaves, and the sex is
+# the SEX attribute, which players set with @sex.
 depends:
   - package: groups
     version: ">=1.0"
@@ -55,4 +56,16 @@ objects:
                   u({{groups/groups}}/FUN`GROUP`SHOWSMEMBERS,%i0,%<viewer>)),
                 %i0))),
             cmdlink(u({{groups/groups}}/FUN`API`NAME,%i0),+group %i0,Show this faction),%b,chr(44)%b)]
+        flags: [funsyntax]
+      FIELD`SEX: |-
+        Sex
+      FIELD`SEX`VIEW: |-
+        IC
+      FIELD`SEX`ORDER: |-
+        35
+      FIELD`SEX`SHOW:
+        value: |-
+          @@(The character's SEX attribute as they wrote it.
+             %<target> the character)[
+          get(%<target>/SEX)]
         flags: [funsyntax]
