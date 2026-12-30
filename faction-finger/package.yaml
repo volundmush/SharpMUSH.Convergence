@@ -252,7 +252,7 @@ objects:
         value: |-
           @@(One section of the layout: +finger's gets its columns, and the others stay as they are.
              %1 the section, as JSON)[
-          if(strmatch(json_query(%1,unescape,key),finger-ic),
+          if(strmatch(json_query(%1,extract,$.key),finger-ic),
             json_mod(json_mod(%1,set,$.columns,3),set,$.elements,
               json_array(json_map(me/FUN`PROFILE`ELEMENT,json_query(%1,get,elements),%r),%r)),
             %1)]
@@ -262,7 +262,7 @@ objects:
           @@(One field of +finger's section.
              %1 the field, as JSON)[
           cond(
-            strmatch(json_query(%1,unescape,key),finger_origin),json_mod(%1,set,$.type,"mstring"),
-            strmatch(json_query(%1,unescape,type),mstring),json_mod(%1,set,$.span,3),
+            strmatch(json_query(%1,extract,$.key),finger_origin),json_mod(%1,set,$.type,"mstring"),
+            strmatch(json_query(%1,extract,$.type),mstring),json_mod(%1,set,$.span,3),
             1,%1)]
         flags: [funsyntax]
