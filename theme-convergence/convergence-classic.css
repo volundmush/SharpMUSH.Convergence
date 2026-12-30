@@ -37,3 +37,8 @@ svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) > * {
 img[src$="/assets/Logo.svg"] {
 	content: var(--conv-logo);
 }
+
+/* Table headings are green, as on telnet. */
+.tone-heading {
+	--tone-ink: var(--accent-2);
+}
