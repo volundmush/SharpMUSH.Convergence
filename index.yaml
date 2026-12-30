@@ -39,8 +39,8 @@ packages:
   - path: sheet-files/
     name: "Character sheet files"
     package: sheet-files
-    version: 1.0.1
-    description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
+    version: 1.1.0
+    description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text."
   - path: sheet-files-help/
     name: "Character sheet files: +help topics"
     package: sheet-files-help
@@ -137,10 +137,10 @@ packages:
     version: 1.0.0
     description: "+radio/chown, a +radio switch from before SharpMUSH."
   - path: faction-finger/
-    name: "Factions and sex on +finger"
+    name: "The +finger card"
     package: faction-finger
-    version: 1.1.0
-    description: "Shows a character's sex and the factions they are in on their +finger."
+    version: 1.2.0
+    description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
   - path: convergence-help/
     name: "Convergence help"
     package: convergence-help

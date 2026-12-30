@@ -37,7 +37,8 @@ Staff set an ability's modifier with `+abi/value <player>/<name>=<number>`, and 
 
 - `+sheet` shows your own sheet, and `+sheet <player>` someone else's. A name is a link that reads the file.
 - `+sheet <player>/<category>` shows one category. `/all` adds the place of each file in its list.
-- `+list <player>` shows what the files say: the summary, or the text of a file that has none.
+- Under each category are the command that reads one file and the command that reads them all. A click runs them.
+- `+list <player>` shows each file's summary, or its text when it has none.
 - `+list <player>/<category>` shows one category, and `/full` shows the summary and the text.
 
 ![The abilities of a character, with `+list`](shots/list.webp)

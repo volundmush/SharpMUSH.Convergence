@@ -1,9 +1,9 @@
 format: "1.28"
 package: sheet-files
 title: "Character sheet files"
-version: 1.0.1
+version: 1.1.0
 authors: [SharpMUSH]
-description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +application and +cop keep files as +info does, +sheet lists them all, and +list shows what they say."
+description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +application and +cop keep files as +info does, +sheet lists them all, and +list shows each file's summary or text."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [sheet, abilities, resources, character]
@@ -319,16 +319,36 @@ objects:
         value: |-
           @@ +sheet: the files of %q<sheet_player> by category, in one box.
              %q<sheet_kinds> the categories to show;
-          @pemit %#=card(iter(%q<sheet_kinds>,u(%!/FUN`SHEET`KIND,%i0),%b,%r),
-              name(%q<sheet_player>) · sheet,
-              tone(muted,+list [name(%q<sheet_player>)] shows what they say))
+          think setq(sheet_columns,max(1,div(width(%#),39)));
+          @pemit %#=card(iter(%q<sheet_kinds>,u(%!/FUN`SHEET`KIND,%i0),%b,%r),name(%q<sheet_player>) · sheet)
         flags: [cmdsyntax]
       FUN`SHEET`KIND:
         value: |-
-          @@(One category of +sheet: its title, then the names of its files in columns.
+          @@(One category of +sheet: its title, the names of its files in columns, and how to read them.
              %0 the category's command word
           )[rule(u({{info/info}}/API`TITLE,%0))]%r[
-          grid(iter(u({{info/info}}/API`FILES,%0,%q<sheet_player>),u(%!/FUN`SHEET`FILE,%i0,%0),%b,%*<^>),%*<^>)]
+          setq(sheet_files,u({{info/info}}/API`FILES,%0,%q<sheet_player>))][
+          iter(lnum(1,words(%q<sheet_files>),%b,%q<sheet_columns>),
+            u(%!/FUN`SHEET`ROW,extract(%q<sheet_files>,%i0,%q<sheet_columns>),%0),%b,%r)]%r%r[
+          u(%!/FUN`SHEET`HINT,%0)]
+        flags: [funsyntax]
+      # %q<sheet_columns> columns share the whole width: two on an ordinary screen, one on a narrow one, more on a wide one.
+      FUN`SHEET`ROW:
+        value: |-
+          @@(One line of +sheet, its files spread over the width.
+             %0 the files
+             %1 the category's command word
+          )[lflex(,iter(lnum(1,%q<sheet_columns>),
+            item(if(lte(%i0,words(%0)),u(%!/FUN`SHEET`FILE,extract(%0,%i0,1),%1)),div(100,%q<sheet_columns>)%%),%b,%*<^>),%*<^>)]
+        flags: [funsyntax]
+      FUN`SHEET`HINT:
+        value: |-
+          @@(The two commands that read a category's files. A click on the first lists the files
+             with their summaries, and one on the second shows every file in full.
+             %0 the category's command word
+          )[flex(,
+            item(tone(muted,cmdlink(+%0 [name(%q<sheet_player>)]/<entry>,+%0 [name(%q<sheet_player>)],List them)),50%%),
+            item(tone(muted,cmdlink(+list/full [name(%q<sheet_player>)]/%0,+list/full [name(%q<sheet_player>)]/%0,Read them all)),50%%))]
         flags: [funsyntax]
       FUN`SHEET`FILE:
         value: |-
@@ -387,11 +407,15 @@ objects:
         Ann · sheet
         ==== Abilities ====
         +2 Archery   -1 Stage Fright
+
+          +abi Ann/<entry>      +list/full Ann/abi
         ```
 
         Output: a box with a line of names for each category that has files.
 
-        `+list` shows what the files say. See `+help list`. `+help sheet files` explains the commands that write them.
+        Under each category are two commands: one reads a single file, the other every file in the category. A click runs them.
+
+        `+list` shows each file's summary. See `+help list`. `+help sheet files` explains the commands that write them.
       HELP`LIST: |-
         `+list <player>` shows what each file on a sheet is about: its summary, or its text when it has none.
 

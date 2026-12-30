@@ -55,9 +55,9 @@ What players keep about their characters.
 |---|---|---|---|
 | <img src="character-creation/logo.svg" alt="" width="20" /> [Character creation](character-creation/)<br><sub>`character-creation`</sub> | 1.0.0 | From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check. | [+config](character-creation-config/) · [+help](character-creation-help/) |
 | <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.1.2 | Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) |
-| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.0.1 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say. | [+help](sheet-files-help/) |
+| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.1.0 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text. | [+help](sheet-files-help/) |
 | <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.1.1 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
-| [Factions and sex on +finger](faction-finger/)<br><sub>`faction-finger`</sub> | 1.1.0 | Shows a character's sex and the factions they are in on their +finger. |  |
+| [The +finger card](faction-finger/)<br><sub>`faction-finger`</sub> | 1.2.0 | Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own. |  |
 
 ### Roleplay
 

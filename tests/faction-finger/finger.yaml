@@ -1,5 +1,5 @@
-# +finger shows a character's sex, theme and factions, and keeps a hidden faction from those who may not know of it.
-install: [info, finger, census, themes, groups, faction-finger]
+# +finger shows a character's alias, gender, online time, theme and factions, and keeps a hidden faction from those who may not know of it.
+install: [info, finger, profile-handler, finger-profile, census, themes, groups, faction-finger]
 players:
   ann: { room: hall }
   bo: { room: hall }
@@ -7,11 +7,17 @@ players:
 steps:
   - as: bo
     run: +finger ${ann.name}
-    not_sees: ["Origin", "Factions"]
+    sees: ["Gender", "Species", "Online", "Idle: "]
+    not_sees: ["Factions", "Alias"]
   - { as: ann, run: "@sex me=Female" }
   - as: bo
     run: +finger ${ann.name}
-    sees: ["Sex", "Female"]
+    sees: "Gender:  Female"
+  - { as: ann, run: "@alias me=fgkeeper" }
+  - { as: bo, run: "+finger ${ann.name}", sees: "(fgkeeper)", not_sees: "Alias" }
+  - { as: ann, run: "+finger/set gender=Lamp", sees: "Your Gender: Lamp" }
+  - { as: ann, run: "+finger/set sex=Female", sees: "Your Gender: Female" }
+  - { as: bo, run: "+finger ${ann.name}", sees: "Female" }
   - { as: staff, run: "+theme/create Salt Orchard" }
   - { as: staff, run: "+theme/add Salt=${ann.name}" }
   - as: bo
@@ -27,13 +33,13 @@ steps:
   - { as: staff, run: "+group/add Moles/${ann.name}" }
   - as: bo
     run: +finger ${ann.name}
-    sees: ["Origin", "Salt Orchard", "Factions", "Lamplighters, Moles"]
+    sees: ["Origin", "Salt Orchard", "Factions", "* Lamplighters", "* Moles"]
   - { as: staff, run: "+group/set Moles/hidden=yes" }
   - as: bo
     run: +finger ${ann.name}
     sees: Lamplighters
     not_sees: Moles
-  - { as: ann, run: "+finger ${ann.name}", sees: "Lamplighters, Moles" }
+  - { as: ann, run: "+finger ${ann.name}", sees: ["* Lamplighters", "* Moles"] }
   - { as: staff, run: "+group/delete Moles=confirm" }
   - { as: staff, run: "+group/delete Lamplighters=confirm" }
   - { as: staff, run: "+theme/delete Salt Orchard=Salt Orchard" }
