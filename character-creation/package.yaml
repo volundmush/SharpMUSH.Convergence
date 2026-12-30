@@ -349,7 +349,7 @@ objects:
              %2 the heading)[
           if(words(setr(part_items,u(%!/FUN`ITEMS,%1))),
             ldatatable(
-              json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,~,/nowrap,1%r2,/min,7%r17,/grow,%r%r1),
+              json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,~,/nowrap,1~2,/min,7~17,/grow,~~1),
               %b~%2~What to write%, and the command,
               iter(%q<part_items>,u(%!/FUN`SCREEN`ROW,%0,%i0,%1),%b,|),
               |))]

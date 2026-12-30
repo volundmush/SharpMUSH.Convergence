@@ -1,7 +1,7 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 2.0.1
+version: 2.1.0
 authors: [SharpMUSH]
 description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
 license: MIT
@@ -138,7 +138,7 @@ objects:
           setq(room_things,sort(setdiff(%2,%q<room_people>),namei))][
           box(
             trim(
-              [if(strlen(%q<room_text>),%r[u(%!/FUN`SECTION,Description[u(%!/FUN`SAVED,%0)])]%r%q<room_text>)][
+              [if(strlen(%q<room_text>),[u(%!/FUN`SAVED,%0)]%r%q<room_text>)][
               if(words(%q<room_people>),%r[u(%!/FUN`SECTION,PCs)]%r[u(%!/FUN`PEOPLE,%q<room_people>)])][
               if(words(%q<room_things>),%r[u(%!/FUN`SECTION,Objects)]%r[u(%!/FUN`PEOPLE,%q<room_things>)])][
               if(words(%1),%r[u(%!/FUN`SECTION,Exits)]%r[u(%!/FUN`EXITS,%1)])],%r),
@@ -152,9 +152,9 @@ objects:
         rule(%0,,v(DATA`SECTION))
       FUN`SAVED:
         value: |-
-          @@(The name of the +rdesc description a room shows, after a dash, or nothing.
+          @@(A line across the box with the name of the +rdesc description a room shows, or nothing.
              %0 the room)[
-          if(strlen(setr(saved_id,get(%0/ROOMDESC`SHOWN))),%b-%b[get(%0/ROOMDESC`ENTRY`%q<saved_id>`NAME)])]
+          if(strlen(setr(saved_id,get(%0/ROOMDESC`SHOWN))),%r[u(%!/FUN`SECTION,get(%0/ROOMDESC`ENTRY`%q<saved_id>`NAME))])]
         flags: [funsyntax]
       FUN`PEOPLE:
         value: |-
