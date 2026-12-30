@@ -1,6 +1,8 @@
 # An Ancestor Room that already has formats of the staff's keeps them, and they can call the package's lines.
-install: [zone-building]
+install: [zone-building, multidescer, shortdescs]
 cleanup:
+  - "&CONFORMAT [config(ancestor_room)]"
+  - "&DESCFORMAT [config(ancestor_room)]=[localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)])]"
   - "&EXITFORMAT [config(ancestor_room)]"
   - "&NAMEFORMAT [config(ancestor_room)]=[rule(stripansi(%1),,json(object,title,json(string,left)))]"
 players:

@@ -1,0 +1,27 @@
+format: "1.28"
+package: page-look
+title: "The look of a page"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Pages read as they always have here: PAGE, who it went to, and what was said, the same for whoever sent it and whoever gets it."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [page, look, color]
+category: Community
+requires_server: ">=1.2.0"
+verified_server: "1.4.0"
+
+# Players without a format of their own use the Ancestor Player's. It runs as the player who reads the line.
+objects:
+  - ref: ancestor
+    target: "{{$ancestor_player}}"
+    attributes:
+      # %# the player who pages, %<recipients> who gets it, %<type> a quote, colon or semicolon, %<message> the words.
+      PAGEFORMAT:
+        value: |-
+          [tone(success,PAGE)] [tone(error,%()][iter(%<recipients>,cmdlink(name(%i0),+finger [name(%i0)],About [name(%i0)]),,{,%b})][tone(error,%))]: [speak(&[moniker(%#)],%<type>%<message>)]
+        flags: [no_command, funsyntax]
+      OUTPAGEFORMAT:
+        value: |-
+          [tone(success,PAGE)] [tone(error,%()][iter(%<recipients>,cmdlink(name(%i0),+finger [name(%i0)],About [name(%i0)]),,{,%b})][tone(error,%))]: [speak(&[moniker(%#)],%<type>%<message>)]
+        flags: [no_command, funsyntax]

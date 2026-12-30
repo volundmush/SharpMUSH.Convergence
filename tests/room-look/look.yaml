@@ -1,12 +1,15 @@
-# look names the regions a room is in and where its exits lead, and leaves a format of the staff's alone.
-install: [zone-building, room-look]
+# look draws a room as one box: its name, regions, description, people and exits. Staff see dbrefs, and a room with a
+# format of its own shows each part by itself.
+install: [zone-building, multidescer, shortdescs, room-look, roomdesc]
 cleanup:
+  - "&CONFORMAT [config(ancestor_room)]"
+  - "&DESCFORMAT [config(ancestor_room)]=[localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)])]"
   - "&EXITFORMAT [config(ancestor_room)]"
   - "&NAMEFORMAT [config(ancestor_room)]=[rule(stripansi(%1),,json(object,title,json(string,left)))]"
 players:
   staff: { room: site, roles: [wizard] }
   ann: { room: site }
-unique: [town, dock, quay, pier]
+unique: [town, dock, quay, pier, storm, box, own]
 steps:
   - { as: ann, run: look, not_sees: ["Location:", "#-1"] }
   - { as: staff, run: "+region/create ${town}", sees: "Made ${town}" }
@@ -15,8 +18,22 @@ steps:
   - { as: staff, run: "@dig ${quay}=${pier};${pier}x" }
   - as: ann
     run: look
-    sees: ["${town} > ${dock}", "Obvious exits:", "${pier}", "${pier}x", "${quay}"]
+    sees: ["${town} > ${dock}", "┤ PCs ├", "Short-Desc", "Idle", "${ann.name}", "${staff.name}", "┤ Exits ├", "Alias", "Destination", "${pier}", "${pier}x", "${quay}"]
+    not_sees: ["#-1", "Dbref", "Contents:", "Obvious exits:", "┤ Objects ├"]
+  - { as: staff, run: "+rdesc Storm=${storm} on the glass." }
+  - { as: staff, run: "+rdesc/switch Storm" }
+  - { as: staff, run: "@create ${box}" }
+  - { as: staff, run: "drop ${box}" }
+  - as: staff
+    run: look
+    sees: ["┤ Description - Storm ├", "${storm} on the glass.", "Dbref", "${staff}", "┤ Objects ├", "${box}"]
     not_sees: "#-1"
+  - { as: staff, run: "@exitformat here=${own}" }
+  - as: ann
+    run: look
+    sees: ["${town} > ${dock}", "${storm} on the glass.", "Contents:", "${own}"]
+    not_sees: ["┤ PCs ├", "#-1"]
+  - { as: staff, run: "@exitformat here" }
   - uninstall: room-look
   - as: ann
     run: look

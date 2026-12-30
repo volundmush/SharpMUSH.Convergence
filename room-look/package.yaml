@@ -1,9 +1,9 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 1.1.0
+version: 2.0.0
 authors: [SharpMUSH]
-description: "look names the region a room is in at the right of its header, and shows where each exit leads."
+description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [look, room, region, exit]
@@ -18,11 +18,20 @@ depends:
       repo: https://github.com/volundmush/SharpMUSH.Convergence
       path: zone-building/
       branch: main
+  - package: shortdescs
+    version: ">=1.2"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: shortdescs/
+      branch: main
 
 objects:
-  # Reads the regions and the exits for a room. It needs staff reach because a room can't read the REGION mark of a zone
-  # it doesn't control, nor the name of every place an exit leads to. NAMELINES and EXITLIST are PUBLIC and VISUAL
-  # because a room's @nameformat and @exitformat call them as the room.
+  # Draws a room. look runs four formats, one after the other, and registers set in one are there in the next: LOOKNAME,
+  # LOOKDESC and LOOKCONTENTS keep what they are given, and LOOKEXITS, which runs last, draws the box. A room with a
+  # format of its own among the four gets each part on its own instead (FUN`WHOLE).
+  #
+  # The object needs staff reach because a room can't read the REGION mark of a zone it doesn't control, nor the name of
+  # every place an exit leads to. What the formats call is PUBLIC and VISUAL because they call it as the room.
   - ref: room_look
     type: thing
     name: Room Look
@@ -32,45 +41,163 @@ objects:
       # The Ancestor Room's formats, with this object's dbref in place of <object>. When this package has been removed,
       # a room looks as it does without them.
       DATA`NAMEFORMAT: |-
-        if(cand(hasattr(<object>,NAMELINES),not(hasflag(<object>,GOING))),u(<object>/NAMELINES,%!,stripansi(%<name>)),rule(stripansi(%<name>),,json(object,title,json(string,left))))
+        if(cand(hasattr(<object>,LOOKNAME),not(hasflag(<object>,GOING))),u(<object>/LOOKNAME,%!,stripansi(%<name>)),rule(stripansi(%<name>),,json(object,title,json(string,left))))
+      DATA`DESCFORMAT: |-
+        [setq(room_text,localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)]))][if(cand(hasattr(<object>,LOOKDESC),not(hasflag(<object>,GOING))),u(<object>/LOOKDESC,%!,%q<room_text>),%q<room_text>)]
+      DATA`CONFORMAT: |-
+        if(cand(hasattr(<object>,LOOKCONTENTS),not(hasflag(<object>,GOING))),u(<object>/LOOKCONTENTS,%!,%<contents>),if(words(%<contents>),Contents:%r[iter(%<contents>,moniker(%i0),%b,%r)]))
       DATA`EXITFORMAT: |-
-        if(words(%<exits>),if(cand(hasattr(<object>,EXITLIST),not(hasflag(<object>,GOING))),u(<object>/EXITLIST,%<exits>),Obvious exits:%r[iter(%<exits>,name(%i0),%b,%b%b)]))
+        if(cand(hasattr(<object>,LOOKEXITS),not(hasflag(<object>,GOING))),u(<object>/LOOKEXITS,%!,%<exits>),if(words(%<exits>),Obvious exits:%r[iter(%<exits>,name(%i0),%b,%b%b)]))
       DATA`HEADER: |-
         {"title":"left","titles":[{"text":"","side":"right"}]}
-      # The name format of a new game, which this package's own takes the place of.
+      # The formats of a new game, which this package's own take the place of.
       DATA`NEWGAME`NAMEFORMAT: |-
         [rule(stripansi(%1),,json(object,title,json(string,left)))]
+      DATA`NEWGAME`DESCFORMAT: |-
+        [localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)])]
       DATA`EXITTABLE: |-
         {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n\n1"}
+      DATA`TABLE`PCS: |-
+        {"rule":"","delim":"\n","nowrap":"1\n3","min":"\n16","grow":"\n1"}
+      DATA`TABLE`PCS`STAFF: |-
+        {"rule":"","delim":"\n","nowrap":"1\n2\n4","min":"\n\n16","grow":"\n\n1"}
+      DATA`SECTION: |-
+        {"border":"single"}
       AINSTALL: |-
-        @@ Puts both formats on the Ancestor Room, whose formats every room without its own uses. One that staff
-           wrote is kept. The one of a new game and one from an earlier install of this package are replaced.;
-        @include/args me/INC`FORMAT=name,NAMEFORMAT,calls,NAMELINES;
-        @include/args me/INC`FORMAT=name,EXITFORMAT,calls,EXITLIST
+        @@ Puts the four formats on the Ancestor Room, whose formats every room without its own uses. One that staff
+           wrote is kept. Those of a new game, of shortdescs and of an earlier install of this package are replaced.;
+        @include/args me/INC`FORMAT=name,NAMEFORMAT,calls,NAMELINES LOOKNAME;
+        @include/args me/INC`FORMAT=name,DESCFORMAT,calls,LOOKDESC;
+        @include/args me/INC`FORMAT=name,CONFORMAT,calls,ROOMLIST LOOKCONTENTS;
+        @include/args me/INC`FORMAT=name,EXITFORMAT,calls,EXITLIST LOOKEXITS
       AUPDATE: |-
         @include me/AINSTALL
       INC`FORMAT:
         value: |-
           @@ Sets one format on the Ancestor Room.
              %<name> the format
-             %<calls> the attribute here that it asks, which tells the package's own format from another;
+             %<calls> the attributes a format of ours asks, which tell it from one that staff wrote;
           @if cor(not(hasattr(config(ancestor_room),%<name>)),
-              strmatch(get(config(ancestor_room)/%<name>),*/%<calls>*),
+              t(squish(iter(%<calls>,if(strmatch(get(config(ancestor_room)/%<name>),*/%i0*),1)))),
               not(comp(get(config(ancestor_room)/%<name>),get({{room_look}}/DATA`NEWGAME`%<name>))))={
             &%<name> [config(ancestor_room)]=[edit(get({{room_look}}/DATA`%<name>),<object>,{{room_look}})]}
         flags: [cmdsyntax]
+      # ---- what the formats call ----
+      LOOKNAME:
+        value: |-
+          @@(Keeps the room's name for LOOKEXITS, or draws its header when the room has a format of its own.
+             %0 the room
+             %1 its name as the person looking sees it)[
+          setqm(room_whole,u(%!/FUN`WHOLE,%0),room_name,%1,room_text,,room_inside,)][
+          if(not(%q<room_whole>),u(%!/NAMELINES,%0,%1))]
+        flags: [public, visual, funsyntax]
+      LOOKDESC:
+        value: |-
+          @@(Keeps the room's description, or gives it back. NAMEFORMAT does not run for somebody who looks at the room
+             from somewhere else, so this asks again.
+             %0 the room
+             %1 the description, with the room's picture)[
+          setqm(room_whole,u(%!/FUN`WHOLE,%0),room_text,if(u(%!/FUN`WHOLE,%0),%1))][
+          if(not(%q<room_whole>),%1)]
+        flags: [public, visual, funsyntax]
+      LOOKCONTENTS:
+        value: |-
+          @@(Keeps what the person looking sees in the room, or lists it.
+             %0 the room
+             %1 the contents)[
+          setq(room_inside,%1)][
+          if(cand(not(u(%!/FUN`WHOLE,%0)),words(%1)),u({{shortdescs/shortdescs}}/ROOMLIST,%1))]
+        flags: [public, visual, funsyntax]
+      LOOKEXITS:
+        value: |-
+          @@(The whole room in one box, or the exits alone when the room has a format of its own.
+             %0 the room
+             %1 the exits the person looking sees)[
+          if(u(%!/FUN`WHOLE,%0),
+            u(%!/FUN`ROOM,%0,%1,if(strmatch(loc(%#),num(%0)),setunion(%q<room_inside>,num(%#)),%q<room_inside>)),
+            if(words(%1),u(%!/EXITLIST,%1)))][
+          setqm(room_name,,room_text,,room_inside,)]
+        flags: [public, visual, funsyntax]
+      FUN`WHOLE:
+        value: |-
+          @@(1 when all four formats of a room are this package's.
+             %0 the room)[
+          cand(strmatch(get(%0/NAMEFORMAT),*/LOOKNAME*),strmatch(get(%0/DESCFORMAT),*/LOOKDESC*),
+            strmatch(get(%0/CONFORMAT),*/LOOKCONTENTS*),strmatch(get(%0/EXITFORMAT),*/LOOKEXITS*))]
+        flags: [funsyntax]
+
+      # ---- the box ----
+      FUN`ROOM:
+        value: |-
+          @@(The box: the name at the left of its top edge and the regions at the right, then the sections that have
+             something in them.
+             %0 the room
+             %1 its exits
+             %2 who and what is in it)[
+          setq(room_people,sort(filter(%!/FUN`IS`PLAYER,%2),namei))][
+          setq(room_things,sort(setdiff(%2,%q<room_people>),namei))][
+          box(
+            trim(
+              [if(strlen(%q<room_text>),%r[u(%!/FUN`SECTION,Description[u(%!/FUN`SAVED,%0)])]%r%q<room_text>)][
+              if(words(%q<room_people>),%r[u(%!/FUN`SECTION,PCs)]%r[u(%!/FUN`PEOPLE,%q<room_people>)])][
+              if(words(%q<room_things>),%r[u(%!/FUN`SECTION,Objects)]%r[u(%!/FUN`PEOPLE,%q<room_things>)])][
+              if(words(%1),%r[u(%!/FUN`SECTION,Exits)]%r[u(%!/FUN`EXITS,%1)])],%r),
+            %q<room_name>,,
+            json_fill(v(DATA`HEADER),/titles/0/text,u(%!/FUN`PLACE,%0)))]
+        flags: [funsyntax]
+      FUN`IS`PLAYER: |-
+        hastype(%0,PLAYER)
+      # %0 a section's title: the line across the box over it.
+      FUN`SECTION: |-
+        rule(%0,,v(DATA`SECTION))
+      FUN`SAVED:
+        value: |-
+          @@(The name of the +rdesc description a room shows, after a dash, or nothing.
+             %0 the room)[
+          if(strlen(setr(saved_id,get(%0/ROOMDESC`SHOWN))),%b-%b[get(%0/ROOMDESC`ENTRY`%q<saved_id>`NAME)])]
+        flags: [funsyntax]
+      FUN`PEOPLE:
+        value: |-
+          @@(A table of names, short descriptions and idle times. Staff get a column of dbrefs first.
+             %0 the players or the things)[
+          setqm(
+            people_names,tone(success,Name)%r[iter(%0,cmdlink(moniker(%i0),look [name(%i0)],Look at [name(%i0)]),%b,%r)],
+            people_lines,tone(success,Short-Desc)%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`LINE`SHOWN,%i0),%b,%r)],
+            people_idle,>[if(hastype(first(%0),PLAYER),tone(success,Idle))]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
+          if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),
+            datacolumns(v(DATA`TABLE`PCS`STAFF),
+              tone(success,Dbref)%r[iter(%0,tone(muted,[num(%i0)][flags(%i0)]),%b,%r)],
+              %q<people_names>,%q<people_lines>,%q<people_idle>),
+            datacolumns(v(DATA`TABLE`PCS),%q<people_names>,%q<people_lines>,%q<people_idle>))]
+        flags: [funsyntax]
+      FUN`EXITS:
+        value: |-
+          @@(A table of exits: the short name to type, the name, which goes there when clicked, and where it leads.
+             %0 the exits)[
+          datacolumns(v(DATA`EXITTABLE),
+            tone(success,Alias)%r[iter(%0,first(fullalias(%i0),;),%b,%r)],
+            tone(success,Name)%r[iter(%0,cmdlink(name(%i0),goto [name(%i0)],Go [name(%i0)]),%b,%r)],
+            tone(success,Destination)%r[iter(%0,if(hastype(loc(%i0),ROOM THING),name(loc(%i0)),-),%b,%r)])]
+        flags: [funsyntax]
+      FUN`PLACE:
+        value: |-
+          @@(The regions a room is in, the largest first, such as Old Town > The Docks, or nothing.
+             %0 the room)[
+          iter(revwords(u(%!/FUN`REGIONS,first(squish(iter(lzone(%0),
+            if(u({{zone-building/zone_building}}/FUN`REGION`IS,%i0),%i0)))))),name(%i0),%b,%b>%b)]
+        flags: [funsyntax]
+
+      # ---- one part at a time, for a format that staff write ----
       NAMELINES:
         value: |-
           @@(The header of a room: its name at the left, and its regions at the right, the largest first. Without a
              name, the regions alone on a line of their own, for a room format that draws its own header.
              %0 the room
              %1 its name as the person looking sees it)[
-          setq(look_regions,u(%!/FUN`REGIONS,first(squish(iter(lzone(%0),
-            if(u({{zone-building/zone_building}}/FUN`REGION`IS,%i0),%i0))))))][
-          setq(look_place,iter(revwords(%q<look_regions>),name(%i0),%b,%b>%b))][
+          setq(look_place,u(%!/FUN`PLACE,%0))][
           cond(
-            not(strlen(%1)),if(words(%q<look_regions>),%r[tone(muted,Location: %q<look_place>)]),
-            words(%q<look_regions>),rule(%1,,json_fill(v(DATA`HEADER),/titles/0/text,%q<look_place>)),
+            not(strlen(%1)),if(strlen(%q<look_place>),%r[tone(muted,Location: %q<look_place>)]),
+            strlen(%q<look_place>),rule(%1,,json_fill(v(DATA`HEADER),/titles/0/text,%q<look_place>)),
             1,rule(%1,,json(object,title,json(string,left))))]
         flags: [public, visual, funsyntax]
       FUN`REGIONS:

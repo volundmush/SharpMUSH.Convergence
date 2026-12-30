@@ -13,11 +13,11 @@ and `+theme` alone lists them all with the size of each cast. `+census theme` co
 
 | Command | Shows |
 |---|---|
-| `+theme` | Every approved theme, with how many characters come from it. A name is a link to `+theme <name>` |
+| `+theme` | Every approved theme, by kind, with how many characters come from it. A name is a link to `+theme <name>` |
 | `+theme <name>` | Its description, files, cast, holder, Spireway link and kind. Part of the name is enough when only one theme has it |
 | `+theme/cast <name>` | The same without the page |
 | `+cast <words>` | The characters from every theme with those words in its name |
-| `+theme/categories`, `+theme/links` | The themes by kind, and by Spireway link |
+| `+theme/links` | The themes by Spireway link |
 | `+theme/retired` | The themes that take no new characters |
 | `+theme/get <name>` | The description as it was written, to copy |
 | `+tinfo <name>/<file>` | A file about the theme |
