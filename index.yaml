@@ -64,7 +64,7 @@ packages:
   - path: themes/
     name: "Themes"
     package: themes
-    version: 1.0.1
+    version: 1.1.0
     description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
   - path: themes-help/
     name: "Themes: +help topics"
@@ -129,13 +129,18 @@ packages:
   - path: old-commands/
     name: "Old command names"
     package: old-commands
-    version: 1.0.1
+    version: 1.0.2
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
   - path: old-commands-radio/
     name: "Old command names: radio"
     package: old-commands-radio
     version: 1.0.0
     description: "+radio/chown, a +radio switch from before SharpMUSH."
+  - path: faction-finger/
+    name: "Factions on +finger"
+    package: faction-finger
+    version: 1.0.0
+    description: "Shows the factions a character is in on their +finger."
   - path: convergence-help/
     name: "Convergence help"
     package: convergence-help

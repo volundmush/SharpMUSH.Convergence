@@ -1,7 +1,7 @@
 format: "1.28"
 package: themes
 title: "Themes"
-version: 1.0.1
+version: 1.1.0
 authors: [SharpMUSH]
 description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
 license: MIT
@@ -24,7 +24,7 @@ depends:
       path: examples/packages/census/
       branch: main
   - package: finger
-    version: ">=1.5"
+    version: ">=1.10"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/finger/
@@ -76,6 +76,9 @@ contributes:
   - slot: census/kinds
     object: census_kind
     attribute: KIND`THEMES
+  - slot: finger/profile-fields
+    object: finger_origin
+    attribute: FIELD`ORIGIN
 
 commands:
   - name: "+theme"
@@ -95,6 +98,28 @@ commands:
     attribute: CMD`THEMES`TINFO
 
 objects:
+  # The theme on +finger. %<target> is the character and %<viewer> who is reading. A theme that waits for staff shows to
+  # those who may know of it.
+  - ref: finger_origin
+    target: "{{finger/finger}}"
+    attributes:
+      FIELD`ORIGIN: |-
+        Origin
+      FIELD`ORIGIN`VIEW: |-
+        IC
+      FIELD`ORIGIN`ORDER: |-
+        52
+      FIELD`ORIGIN`SHOW:
+        value: |-
+          @@(The name of a character's theme, as a link to it.
+             %<target> the character
+             %<viewer> who is reading)[
+          setqm(
+            origin_theme,u({{themes}}/API`OF,%<target>),
+            origin_name,if(strlen(%q<origin_theme>),u({{themes}}/API`LEAF,%q<origin_theme>,NAME)))[
+          if(u({{themes}}/API`SEES,%q<origin_theme>,%<viewer>),
+            cmdlink(%q<origin_name>,+theme %q<origin_name>,Show this theme))]]
+        flags: [funsyntax]
   # The command object, in the master room. It needs staff reach because it makes wiki pages and permissions, and writes
   # THEMES on characters it does not own.
   #
@@ -615,6 +640,13 @@ objects:
           if(cand(strlen(%q<api_found>),
               u(%!/FUN`THEME`SEEN,%q<api_found>,objid(%1),permission(%1,softcode.themes.staff))),
             %q<api_found>)])]
+        flags: [funsyntax]
+      API`SEES:
+        value: |-
+          @@(For other packages: 1 when a character may know of a theme.
+             %0 the theme's id
+             %1 the character)[
+          localize(cand(strlen(%0),u(%!/FUN`THEME`SEEN,%0,objid(%1),permission(%1,softcode.themes.staff))))]
         flags: [funsyntax]
       API`HOLDS:
         value: |-

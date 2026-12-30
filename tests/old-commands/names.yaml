@@ -43,14 +43,20 @@ steps:
     run: +mdesc Coat
     sees: "coat, 50% wool."
     because: +mdesc <name> shows a description
-  - eval: strmatch(get(${ann}/DESCRIBE),*coat*)
-    capture: wore
   - as: ann
     run: +mdesc Scarf
     sees: "scarf, 50% wool; warm."
-  - eval: strmatch(get(${ann}/DESCRIBE),*coat*)
-    is: ${wore}
+    not_sees: You now wear
     because: and doesn't put it on
+  - as: ann
+    run: +mdesc/switch Scarf
+    sees: You now wear Scarf
+    because: +mdesc/switch puts it on
+  - as: ann
+    run: "|The lamp, at last, goes out; %b[ucstr(dark)]."
+  - heard: bo
+    containing: "The lamp, at last, goes out;"
+    count: 1
   - as: ann
     run: +mdesc/noisy Coat
   - heard: bo
@@ -242,6 +248,12 @@ steps:
   - as: staff
     run: +faction/mkrank 8=Corporal
     sees: "Corporal. +group/rank"
+  - as: staff
+    run: +faction/options
+    sees: Setting
+  - as: staff
+    run: "+faction/options description=A watch of the night, twice."
+    sees: The description of Watch is saved
   - as: staff
     run: +faction/title Night captain
     sees: Night captain

@@ -1,7 +1,7 @@
 format: "1.28"
 package: old-commands
 title: "Old command names"
-version: 1.0.1
+version: 1.0.2
 authors: [SharpMUSH]
 description: "The command names Convergence used before SharpMUSH, such as +mdesc, +faction and bread. Each runs the command that does that work now."
 license: MIT
@@ -278,6 +278,8 @@ objects:
         GROUP`DELETE
       DATA`DO`GROUP`RENAME: |-
         GROUP`NAME
+      DATA`DO`GROUP`SETTINGS: |-
+        GROUP`SETTINGS
       DATA`DO`GROUP`DESCRIPTION: |-
         GROUP`DESCRIPTION
       DATA`DO`DESC`SUMMARY: |-
@@ -402,6 +404,13 @@ objects:
              %1 what is said;
           @include/args %!/INC`RUN=command,ooc,argument,%1
         flags: [regexp, cmdsyntax]
+      CMD`EMIT:
+        value: |-
+          $(?s)^\|(.+)$:
+          @@ |text: shows the text to the room, as @emit does.
+             %1 the text;
+          @include/args %!/INC`RUN=command,@emit,argument,%1
+        flags: [regexp, cmdsyntax]
       CMD`ACCOUNT:
         value: |-
           $(?is)^\+acc(?\:ount)?(?\:/\S*)?(?\: +.*)?$:
@@ -421,12 +430,14 @@ objects:
              %q<old_switches> its switches;
           @include %!/INC`OLD`READ;
           @break strlen(%q<old_note>)=@pemit %#=notice(%q<old_name>,%q<old_note>,info);
-          @@ The routine gets the text whole, both sides of its first =, and the switch.;
+          @@ The routine gets the text whole, both sides of its first =, the new first switch, and the switches
+             as typed.;
           @break strlen(%q<old_do>)={
             @include/args %!/INC`%q<old_do>=argument,%q<old_text>,
               left,trim(before(%q<old_text>,=)),
               right,trim(after(%q<old_text>,=)),
-              switch,%q<old_first>};
+              switch,%q<old_first>,
+              switches,%<switches>};
           @include/args %!/INC`RUN=command,%q<old_new>%q<old_switches>,argument,%q<old_text>
         flags: [cmdsyntax]
       INC`OLD`READ:
@@ -505,6 +516,13 @@ objects:
              %<right> the text;
           @include/args %!/INC`RUN=command,+group/set,argument,%<left>/description=%<right>
         flags: [cmdsyntax]
+      INC`GROUP`SETTINGS:
+        value: |-
+          @@ /options <setting>=<value> changes a setting, of the group chosen with /select unless one is named.
+             Without an = it shows the settings.
+             %<argument> the text as typed;
+          @include/args %!/INC`RUN=command,+group/[if(strmatch(%<argument>,*=*),set,settings)],argument,%<argument>
+        flags: [cmdsyntax]
       INC`GROUP`MKRANK:
         value: |-
           @@ /mkrank <group>/<number>=<name>, or without the group. A new rank goes last, so the number is
@@ -537,10 +555,12 @@ objects:
         flags: [cmdsyntax]
       INC`DESC`SHOW:
         value: |-
-          @@ +mdesc <name> shows a description, and +mdesc <name>=<text> saves one.
-             %<argument> the text as typed;
+          @@ +mdesc <name> shows a description, and +mdesc <name>=<text> saves one. With a switch that +desc
+             does without, such as /switch, it puts the description on.
+             %<argument> the text as typed
+             %<switches> the switches as typed;
           @include/args %!/INC`RUN=command,+desc[
-            if(cand(strlen(%<argument>),not(strmatch(%<argument>,*=*))),/view)],
+            if(cand(not(strlen(%<switches>)),strlen(%<argument>),not(strmatch(%<argument>,*=*))),/view)],
             argument,%<argument>
         flags: [cmdsyntax]
       INC`SCENE`ROLE:

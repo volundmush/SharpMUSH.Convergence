@@ -1,0 +1,34 @@
+# +finger shows a character's theme and factions, and keeps a hidden faction from those who may not know of it.
+install: [info, finger, census, themes, groups, faction-finger]
+players:
+  ann: { room: hall }
+  bo: { room: hall }
+  staff: { room: hall, roles: [wizard] }
+steps:
+  - as: bo
+    run: +finger ${ann.name}
+    not_sees: ["Origin", "Factions"]
+  - { as: staff, run: "+theme/create Salt Orchard" }
+  - { as: staff, run: "+theme/add Salt=${ann.name}" }
+  - as: bo
+    run: +finger ${ann.name}
+    not_sees: Origin
+    because: the theme waits for staff
+  - { as: ann, run: "+finger ${ann.name}", sees: "Salt Orchard" }
+  - { as: staff, run: "+theme/approve salt" }
+  - { as: staff, run: "+group/create Lamplighters" }
+  - { as: staff, run: "+group/create Moles" }
+  - { as: staff, run: "+group/add Lamplighters/${ann.name}" }
+  - { as: staff, run: "+group/add Moles/${ann.name}" }
+  - as: bo
+    run: +finger ${ann.name}
+    sees: ["Origin", "Salt Orchard", "Factions", "Lamplighters, Moles"]
+  - { as: staff, run: "+group/set Moles/hidden=yes" }
+  - as: bo
+    run: +finger ${ann.name}
+    sees: Lamplighters
+    not_sees: Moles
+  - { as: ann, run: "+finger ${ann.name}", sees: "Lamplighters, Moles" }
+  - { as: staff, run: "+group/delete Moles=confirm" }
+  - { as: staff, run: "+group/delete Lamplighters=confirm" }
+  - { as: staff, run: "+theme/delete Salt Orchard=Salt Orchard" }

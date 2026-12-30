@@ -1,0 +1,58 @@
+format: "1.28"
+package: faction-finger
+title: "Factions on +finger"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Shows the factions a character is in on their +finger."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [faction, group, finger, profile, bridge]
+category: Characters
+bridge: true
+requires_server: ">=1.2.0"
+verified_server: "1.4.0"
+
+# A factions field for +finger. It is worked out each time it is read, so it follows who joins and leaves.
+depends:
+  - package: groups
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/groups/
+      branch: main
+  - package: finger
+    version: ">=1.10"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/finger/
+      branch: main
+
+contributes:
+  - slot: finger/profile-fields
+    object: faction_field
+    attribute: FIELD`FACTIONS
+
+objects:
+  - ref: faction_field
+    target: "{{finger/finger}}"
+    attributes:
+      FIELD`FACTIONS: |-
+        Factions
+      FIELD`FACTIONS`VIEW: |-
+        IC
+      FIELD`FACTIONS`ORDER: |-
+        58
+      FIELD`FACTIONS`SHOW:
+        value: |-
+          @@(The character's factions, each a link to it. A hidden faction, or one that keeps its members to
+             itself, shows only to those who may see its members.
+             %<target> the character
+             %<viewer> who is reading)[
+          iter(
+            squish(iter(u({{groups/groups}}/FUN`API`GROUPS,%<target>),
+              if(cand(
+                  u({{groups/groups}}/FUN`GROUP`VISIBLE,%i0,%<viewer>),
+                  u({{groups/groups}}/FUN`GROUP`SHOWSMEMBERS,%i0,%<viewer>)),
+                %i0))),
+            cmdlink(u({{groups/groups}}/FUN`API`NAME,%i0),+group %i0,Show this faction),%b,chr(44)%b)]
+        flags: [funsyntax]
