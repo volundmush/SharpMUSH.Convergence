@@ -185,7 +185,7 @@ objects:
       DATA`ITEM`THEME: |-
         Theme
       DATA`ITEM`THEME`WHAT: |-
-        The setting they come from. If +theme lists it, ask its holder to add you. If not, create it.
+        The setting they come from. Ask the holder of one on +theme to add you, or create your own.
       DATA`ITEM`THEME`HOW: |-
         +theme/create <setting>=<what it is about>
       DATA`ITEM`ABILITIES: |-
