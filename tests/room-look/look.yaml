@@ -20,7 +20,7 @@ steps:
   - eval: "num(loc(${ann}))"
     capture: site
   - { as: ann, run: look, not_sees: "(${site}" }
-  - { as: staff, run: look, sees: "(${site}" }
+  - { as: staff, run: look, sees: "(${site})", because: the number has no flags after it }
   - as: ann
     run: look
     sees: ["${town} > ${dock}", "┤ PCs ├", "Short-Desc", "Idle", "${ann.name}", "${staff.name}", "┤ Exits ├", "Alias", "Destination", "${pier}", "${pier}x", "${quay}"]
@@ -31,7 +31,7 @@ steps:
   - { as: staff, run: "drop ${box}" }
   - as: staff
     run: look
-    sees: ["┤ Storm ├", "${storm} on the glass.", "Dbref", "${staff}", "┤ Objects ├", "${box}"]
+    sees: ["┤ Storm ├", "${storm} on the glass.", "Dbref", "║ ${staff}  ", "┤ Objects ├", "${box}"]
     not_sees: "#-1"
   - { as: staff, run: "@exitformat here=${own}" }
   - as: ann

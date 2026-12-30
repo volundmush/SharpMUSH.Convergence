@@ -166,7 +166,7 @@ objects:
             people_idle,>[if(hastype(first(%0),PLAYER),tone(success,Idle))]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
           if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),
             datacolumns(v(DATA`TABLE`PCS`STAFF),
-              tone(success,Dbref)%r[iter(%0,tone(muted,[num(%i0)][flags(%i0)]),%b,%r)],
+              tone(success,Dbref)%r[iter(%0,tone(muted,num(%i0)),%b,%r)],
               %q<people_names>,%q<people_lines>,%q<people_idle>),
             datacolumns(v(DATA`TABLE`PCS),%q<people_names>,%q<people_lines>,%q<people_idle>))]
         flags: [funsyntax]
@@ -202,11 +202,11 @@ objects:
         flags: [public, visual, funsyntax]
       FUN`NAME:
         value: |-
-          @@(A room's name. Staff, and whoever controls the room, see its number and flags after it. The game gives
-             them to everybody for a room that anyone may link or teleport to, and players have no use for them.
+          @@(A room's name. Staff, and whoever controls the room, see its number after it. The game gives that
+             number to everybody for a room that anyone may link or teleport to, and players have no use for it.
              %0 the room
              %1 its name as the person looking sees it)[
-          if(cor(orflags(%#,Wr),controls(%#,%0)),%1,name(%0))]
+          if(cand(strmatch(%1,*%([num(%0)]*%)),cor(orflags(%#,Wr),controls(%#,%0))),[name(%0)]%([num(%0)]%),name(%0))]
         flags: [funsyntax]
       FUN`REGIONS:
         value: |-
