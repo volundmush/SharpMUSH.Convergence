@@ -31,8 +31,8 @@ steps:
   - { as: staff, run: "drop ${box}" }
   - as: staff
     run: look
-    sees: ["┤ Storm ├", "${storm} on the glass.", "Dbref", "║ ${staff}  ", "┤ Objects ├", "${box}"]
-    not_sees: "#-1"
+    sees: ["┤ Storm ├", "${storm} on the glass.", "Dbref", " ${staff}  ", "┤ Objects ├", "${box}"]
+    not_sees: ["#-1", " > "]
   - { as: staff, run: "@exitformat here=${own}" }
   - as: ann
     run: look

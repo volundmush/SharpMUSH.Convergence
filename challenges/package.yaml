@@ -340,8 +340,8 @@ objects:
         flags: [funsyntax]
       FUN`ROLL`ADDED:
         value: |-
-          @@(A number that is added to the dice, with its sign, such as + Archery(4) or - 1. Nothing for a 0 that has
-             no name.
+          @@(A number that is added to the dice, with its sign and the name of the ability it comes from. Nothing
+             for a 0 that has no name.
              %0 the name of the ability it comes from, or nothing
              %1 the number)[
           if(cor(strlen(%0),%1),%b[if(strlen(%0),

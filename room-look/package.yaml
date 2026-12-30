@@ -163,7 +163,7 @@ objects:
           setqm(
             people_names,tone(success,Name)%r[iter(%0,cmdlink(moniker(%i0),look [name(%i0)],Look at [name(%i0)]),%b,%r)],
             people_lines,tone(success,Short-Desc)%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`LINE`SHOWN,%i0),%b,%r)],
-            people_idle,>[if(hastype(first(%0),PLAYER),tone(success,Idle))]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
+            people_idle,[if(hastype(first(%0),PLAYER),>[tone(success,Idle)])]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
           if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),
             datacolumns(v(DATA`TABLE`PCS`STAFF),
               tone(success,Dbref)%r[iter(%0,tone(muted,num(%i0)),%b,%r)],

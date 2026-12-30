@@ -675,10 +675,10 @@ objects:
              %<left> the channel
              %<right> how many lines
              %<argument> all of what was typed;
-          think setqm(old_channel,cinfo(%<left>,name),
+          think setqm(old_channel,objeval(%#,cinfo(%<left>,name)),
             recall_lines,objeval(%#,crecall(%<left>,firstof(%<right>,50),,chr(31),1)));
           @@ With nothing to show, @channel/recall says why.;
-          @break cor(not(strlen(%q<recall_lines>)),strmatch(%q<recall_lines>,#-*))=
+          @break cor(not(strlen(%q<recall_lines>)),strmatch(%q<recall_lines>,#-*),strmatch(%q<old_channel>,#-*))=
             @include/args %!/INC`RUN=command,@channel/recall,argument,%<argument>;
           @pemit %#=[rule(Recall: %q<old_channel>)]%r[
             iter(%q<recall_lines>,u(%!/FUN`CHANNEL`SAID,%q<old_channel>,%i0),chr(31),%r)]%r[

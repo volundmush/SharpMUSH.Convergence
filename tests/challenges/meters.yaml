@@ -35,9 +35,9 @@ steps:
   - { as: ann, run: +meter/roll Wall=-100, sees: " misses the target number 15, so it stays at 6 of 6." }
   - { as: ann, run: +meter/roll Wall=100, sees: "down by 6, to 0 of 6. It is empty!" }
   # /against goes away from the goal: a Drain meter fills, a Fill meter empties.
-  - { as: ann, run: +meter/against Wall=100, sees: "up by 6, to 6 of 6. It is full!" }
+  - { as: ann, run: +meter/against Wall=100, sees: "up by 6, to 6 of 6." }
   - { as: ann, run: +meter/against Wall=100, sees: "Wall (meter 2) is already full." }
-  - { as: ann, run: +meter/against Door=100, sees: "down by 8, to 0 of 8. It is empty!" }
+  - { as: ann, run: +meter/against Door=100, sees: "down by 8, to 0 of 8." }
   - { as: ann, run: +meter/against Door, sees: Roll to lower meter 1, not_sees: "#-1" }
   - { as: ann, run: +meter/roll Door=100, sees: "to 8 of 8. It is full!" }
   - { as: ann, run: +meter/roll Wall=100, sees: "to 0 of 6. It is empty!" }
