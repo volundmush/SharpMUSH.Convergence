@@ -1,7 +1,7 @@
 format: "1.28"
 package: sheet-files
 title: "Character sheet files"
-version: 1.1.0
+version: 1.1.1
 authors: [SharpMUSH]
 description: "Convergence's character sheets: +abi, +res, +npc, +com, +ext, +application and +cop keep files as +info does, +sheet lists them all, and +list shows each file's summary or text."
 license: MIT
@@ -343,12 +343,12 @@ objects:
         flags: [funsyntax]
       FUN`SHEET`HINT:
         value: |-
-          @@(The two commands that read a category's files. A click on the first lists the files
-             with their summaries, and one on the second shows every file in full.
+          @@(Two commands for the whole category, each a link that runs the command it shows: the first lists
+             the files with their summaries, the second shows every file in full.
              %0 the category's command word
           )[flex(,
-            item(tone(muted,cmdlink(+%0 [name(%q<sheet_player>)]/<entry>,+%0 [name(%q<sheet_player>)],List them)),50%%),
-            item(tone(muted,cmdlink(+list/full [name(%q<sheet_player>)]/%0,+list/full [name(%q<sheet_player>)]/%0,Read them all)),50%%))]
+            item(tone(muted,cmdlink(+%0 [name(%q<sheet_player>)],+%0 [name(%q<sheet_player>)],List them with their summaries)),50%%),
+            item(tone(muted,cmdlink(+list/full [name(%q<sheet_player>)]/%0,+list/full [name(%q<sheet_player>)]/%0,Read them all in full)),50%%))]
         flags: [funsyntax]
       FUN`SHEET`FILE:
         value: |-
@@ -408,12 +408,12 @@ objects:
         ==== Abilities ====
         +2 Archery   -1 Stage Fright
 
-          +abi Ann/<entry>      +list/full Ann/abi
+          +abi Ann      +list/full Ann/abi
         ```
 
         Output: a box with a line of names for each category that has files.
 
-        Under each category are two commands: one reads a single file, the other every file in the category. A click runs them.
+        Under each category are two commands, which are links too: the first lists its files with their summaries, the second shows them in full. To read one file, click its name or type `+abi Ann/Archery`.
 
         `+list` shows each file's summary. See `+help list`. `+help sheet files` explains the commands that write them.
       HELP`LIST: |-
