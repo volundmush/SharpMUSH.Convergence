@@ -1,7 +1,7 @@
 format: "1.28"
 package: challenges
 title: "Challenges and meters"
-version: 1.2.0
+version: 1.2.1
 authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
@@ -1544,7 +1544,9 @@ objects:
 
         - `Fill` starts empty, and filling it is the goal. `/roll` adds points.
         - `Drain` starts full, and emptying it is the goal. `/roll` takes points away.
-        - `Balance` starts in the middle, for two sides who each want one end. Its size must be odd. Use `/raise` or `/lower`, because `/roll` can't tell which side you are on.
+        - `Balance` starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd. Use `/raise` or `/lower`, because `/roll` can't tell which way you want it to go.
+
+        To roll against a meter's goal, as a GM may want to, go the other way: `/lower` for Fill and `/raise` for Drain.
 
         `Positive` and `Negative` are other names for `Fill` and `Drain`.
       HELP`METER`RUNNING: |-

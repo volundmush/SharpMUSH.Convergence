@@ -35,7 +35,7 @@ A meter belongs to the scene running in the room, or to the room itself while no
 
 - **Fill** starts empty, and filling it is the goal.
 - **Drain** starts full, and emptying it is the goal.
-- **Balance** starts in the middle, for two sides who each want one end. Its size must be odd.
+- **Balance** starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd.
 
 A roll that reaches the target number is worth one point, and one more for every five over it. The room sees the roll
 and the meter's bar, with the points that changed marked.
