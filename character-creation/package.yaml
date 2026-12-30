@@ -364,7 +364,7 @@ objects:
           get(%!/DATA`ITEM`%1)]~[
           if(%q<row_done>,
             tone(muted,get(%!/DATA`ITEM`%1`HOW)),
-            [get(%!/DATA`ITEM`%1`WHAT)]%r[tone(accent,get(%!/DATA`ITEM`%1`HOW))])]
+            [get(%!/DATA`ITEM`%1`WHAT)]%r[tone(primary,get(%!/DATA`ITEM`%1`HOW))])]
         flags: [funsyntax]
       FUN`SCREEN`STAFF:
         value: |-
