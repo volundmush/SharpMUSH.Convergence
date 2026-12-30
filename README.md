@@ -84,7 +84,7 @@ Commands for the people who describe and build rooms.
 |---|---|---|---|
 | <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 | <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.1 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
-| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.1.0 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
+| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.2.0 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
 
 ### Tile Maps
 
@@ -101,7 +101,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 | Package | Version | What it does |
 |---|---|---|
 | <img src="theme-umiwa/logo.svg" alt="" width="20" /> [Umiwa](theme-umiwa/)<br><sub>`theme-umiwa` · theme</sub> | 1.0.0 | Two portal themes for Umiwa, Convergence MUSH's virtual idol singer. Umiwa is a light theme in peach, plum and knitted sage green. Umiwa Live is a dark theme where a concert plays behind the page, with stage lights and an audience waving light sticks. |
-| <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.0.0 | Two portal themes in the colours of the Convergence MUSH website: Convergence, a dark red banner over cream blocks, and Convergence Night, a deep blue banner over near-black blocks. Both show Grand Convergence, its shells of hexagonal plates and its Spires, and put Umiwa in place of the SharpMUSH logo. |
+| <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.1.0 | Four portal themes for Convergence MUSH. Convergence Classic and Convergence Classic Light have the colours of the old telnet game: magenta lines, green headings, and white titles on black or black titles on white. Convergence and Convergence Night have the colours of its website: a dark red banner over cream blocks, and a deep blue banner over near-black blocks. Umiwa takes the place of the SharpMUSH logo in all four. |
 
 ### Administration
 

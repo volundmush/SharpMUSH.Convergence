@@ -2,7 +2,8 @@
 
 # Convergence
 
-A theme package: two portal themes in the colours of the Convergence MUSH website, one light and one dark.
+A theme package: four portal themes. Convergence Classic and Convergence Classic Light have the colours of the old
+telnet game. Convergence and Convergence Night have the colours of its website.
 
 ![Convergence on the portal home page](shots/home.webp)
 
@@ -22,10 +23,12 @@ A theme package: two portal themes in the colours of the Convergence MUSH websit
 
 | Theme | Mode | Look |
 |---|---|---|
+| Convergence Classic | dark | Black, magenta lines, green table headings, white titles in the terminal's font |
+| Convergence Classic Light | light | The same on white, with black titles |
 | Convergence | light | Cream blocks behind the page, dark red banner, pale cards with a dotted edge |
 | Convergence Night | dark | Near-black blocks behind the page, deep blue banner, navy cards with a dotted edge |
 
-Both themes use Oswald for titles, square corners, and pictures of Grand Convergence: the planetoid beside page
+Convergence and Convergence Night use Oswald for titles, square corners, and pictures of Grand Convergence: the planetoid beside page
 titles and on the home banner, and a pile of blocks at the foot of the sidebar. The colour of the blocks
 slowly shifts, between cream, rose and gold in the light theme and between navy, teal and violet in the dark one.
 It stays still when the device or the player asks for less motion.
@@ -38,13 +41,25 @@ If the game has a home banner picture of its own, the portal shows that picture 
 
 ## Installing
 
-Admin → Packages, find **Convergence**, review and apply. Both themes appear in every character's theme menu
+Admin → Packages, find **Convergence**, review and apply. All four themes appear in every character's theme menu
 without a reload, and in Admin → Themes with a **Package** tag. To make one the game's default, choose it there.
 
-A new version of the package replaces both themes. Uninstalling removes them; it is refused while either is the
+A new version of the package replaces the themes. Uninstalling removes them; it is refused while one of them is the
 game's default for its mode. Characters who chose a removed theme see the game's default.
 
 Needs SharpMUSH 1.2.4 or later.
+
+## The same colours on telnet
+
+A portal theme does not reach a telnet client. To give telnet the same look, a wizard types these two lines:
+
+```
+@theme/add convergence={{"mode":"dark","colors":{"background":0,"foreground":7,"primary":5,"secondary":15,"heading":2,"tertiary":2,"muted":7,"subtle":8,"success":2,"warning":11,"error":9,"info":14,"link":14},"look":{"border":"double","side":""}}}
+@config/set layout_theme=convergence
+```
+
+`"side":""` draws boxes without sides, as the old game did, and `heading` colours table headings. Both need a
+SharpMUSH release after 1.4.0. `room-look` and `faction-finger` keep the sides of rooms, `+finger` and `+oocfinger`.
 
 ## Changing it
 
