@@ -41,8 +41,9 @@ descriptions there too, use this in it:
 [u(<Short Descriptions object>/ROOMLIST,%<contents>)]
 ```
 
-A room where nobody has a short description lists its contents as names only. When the package is removed, the
-`@conformat` stays and does the same. Clear it with `&CONFORMAT [config(ancestor_room)]`.
+The list also shows how long each player has been idle, and `off` for one who is not connected. Contents with no player
+and no short description among them are listed as names only. When the package is removed, the `@conformat` stays and
+lists the names. Clear it with `&CONFORMAT [config(ancestor_room)]`.
 
 The people list on the portal's Play page doesn't show short descriptions.
 
