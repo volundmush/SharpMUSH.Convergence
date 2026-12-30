@@ -55,7 +55,7 @@ What players keep about their characters.
 |---|---|---|---|
 | <img src="themes/logo.svg" alt="" width="20" /> [Themes](themes/)<br><sub>`themes`</sub> | 1.3.0 | Convergence's themes: +theme shows the world a character comes from, with its description, its +tinfo files and its cast. +census counts them. | [+config](themes-config/) · [+help](themes-help/) · [The +finger card](faction-finger/) |
 | <img src="character-creation/logo.svg" alt="" width="20" /> [Character creation](character-creation/)<br><sub>`character-creation`</sub> | 1.2.0 | From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check. | [+config](character-creation-config/) · [+help](character-creation-help/) |
-| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.1.0 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text. | [+help](sheet-files-help/) |
+| <img src="sheet-files/logo.svg" alt="" width="20" /> [Character sheet files](sheet-files/)<br><sub>`sheet-files`</sub> | 1.1.1 | +abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text. | [+help](sheet-files-help/) |
 | <img src="shortdescs/logo.svg" alt="" width="20" /> [Short descriptions](shortdescs/)<br><sub>`shortdescs`</sub> | 1.2.0 | Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own. | [+help](shortdescs-help/) |
 
 ### Roleplay
@@ -84,7 +84,7 @@ Commands for the people who describe and build rooms.
 |---|---|---|---|
 | <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
 | <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.1 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
-| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.2.0 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
+| <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.2.1 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
 
 ### Tile Maps
 
