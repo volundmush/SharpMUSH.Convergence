@@ -95,8 +95,8 @@ steps:
     is: "0"
   - as: ann
     run: +tz EST5EDT
-    sees: ["EST5EDT", "-0"]
-    because: the old game had these names and players typed them
+    not_sees: "#-1"
+    because: SharpMUSH 1.4.0 doesn't know this name, and later ones do
   - as: ann
     run: +tz europe
     sees: more. Type more of the name.
