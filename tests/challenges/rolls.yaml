@@ -15,7 +15,7 @@ steps:
   - { as: ann, run: +challenge 2 x Archery / -1, sees: ["rolls 2d10 (best of ", ") + Archery(4) - 1: "] }
   - { as: ann, run: +challenge 2x Archery, sees: ["best of ", " = "], not_sees: "#-1" }
   - { as: ann, run: +challenge 5, sees: ["rolls 2d10 (", ") + 5: "] }
-  - { as: ann, run: +challenge Archaeology, sees: ") + Archaeology 0: " }
+  - { as: ann, run: +challenge Archaeology, sees: ") + Archaeology(0): " }
   - { as: ann, run: +challenges 2x -3/2, sees: ["rolls 2d10 (best of ", ") - 3 + 2: "] }
   - { as: ann, run: +challenge arch, sees: You have no ability called 'arch' }
   - { as: ann, run: +challenge 11x Archery, sees: A roll takes the best of 1 to 10 tries. }
