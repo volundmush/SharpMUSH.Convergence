@@ -340,9 +340,10 @@ objects:
           )[lflex(,iter(lnum(1,%q<sheet_columns>),
             item(if(lte(%i0,words(%0)),u(%!/FUN`SHEET`FILE,extract(%0,%i0,1),%1)),div(100,%q<sheet_columns>)%%),%b,%*<^>),%*<^>)]
         flags: [funsyntax]
-      # The line above a category: its title at the left, and at the right the commands for the whole category.
+      # The line above a category: its title at the left, and at the right the commands for the whole category. The commands
+      # are rule()'s own title, because only that one keeps its links.
       DATA`SHEET`HEADER: |-
-        {"title":"left","titles":[{"text":"","side":"right"}]}
+        {"title":"right","titles":[{"text":"","side":"left"}]}
       FUN`SHEET`HEADER:
         value: |-
           @@(The line above a category: its title, and links for its summaries and for its files in full, each
@@ -354,7 +355,7 @@ objects:
             sheet_hint,cmdlink(+list/full %q<sheet_of>,+list/full %q<sheet_of>,Read them all in full))][
           if(lte(add(strlen(%1),mul(2,strlen(%q<sheet_of>)),30),width(%#)),
             setq(sheet_hint,[cmdlink(+list %q<sheet_of>,+list %q<sheet_of>,Read their summaries)] · %q<sheet_hint>))][
-          rule(%1,,json_fill(v(DATA`SHEET`HEADER),/titles/0/text,%q<sheet_hint>))]
+          rule(%q<sheet_hint>,,json_fill(v(DATA`SHEET`HEADER),/titles/0/text,%1))]
         flags: [funsyntax]
       FUN`SHEET`FILE:
         value: |-
