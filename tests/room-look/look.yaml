@@ -16,6 +16,11 @@ steps:
   - { as: staff, run: "+region/create ${dock}=${town}", sees: "Made ${dock}" }
   - { as: staff, run: "@chzone here=[lsearch(all,TYPE,THING,NAME,${dock})]" }
   - { as: staff, run: "@dig ${quay}=${pier};${pier}x" }
+  - { as: staff, run: "@set here=JUMP_OK" }
+  - eval: "num(loc(${ann}))"
+    capture: site
+  - { as: ann, run: look, not_sees: "(${site}" }
+  - { as: staff, run: look, sees: "(${site}" }
   - as: ann
     run: look
     sees: ["${town} > ${dock}", "┤ PCs ├", "Short-Desc", "Idle", "${ann.name}", "${staff.name}", "┤ Exits ├", "Alias", "Destination", "${pier}", "${pier}x", "${quay}"]

@@ -134,7 +134,7 @@ packages:
   - path: old-commands/
     name: "Old command names"
     package: old-commands
-    version: 1.0.2
+    version: 1.0.3
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
   - path: old-commands-radio/
     name: "Old command names: radio"
@@ -154,7 +154,7 @@ packages:
   - path: room-look/
     name: "The look of a room"
     package: room-look
-    version: 2.0.0
+    version: 2.0.1
     description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
   - path: shortdescs/
     name: "Short descriptions"
