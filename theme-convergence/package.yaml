@@ -1,7 +1,7 @@
 format: "1.22"
 package: theme-convergence
 title: Convergence
-version: 1.1.0
+version: 1.1.1
 kind: theme
 authors: [SharpMUSH]
 description: "Four portal themes for Convergence MUSH. Convergence Classic and Convergence Classic Light have the colours of the old telnet game: magenta lines, green headings, and white titles on black or black titles on white. Convergence and Convergence Night have the colours of its website: a dark red banner over cream blocks, and a deep blue banner over near-black blocks. Umiwa takes the place of the SharpMUSH logo in all four."
