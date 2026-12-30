@@ -28,7 +28,7 @@ steps:
   - { as: bo, run: "+theme Glass", sees: "green glass" }
   - { as: bo, run: "+theme Glass", sees: "North Spire" }
   - { as: bo, run: "+census theme", sees: "Glass Harbour" }
-  - { as: bo, run: "+theme", sees: "Glass Harbour" }
+  - { as: bo, run: "+theme", sees: ["Original", "Glass Harbour"] }
   - { as: bo, run: "+theme/categories", sees: "Original" }
   - { as: bo, run: "+theme/categories", sees: "Glass Harbour" }
   - { as: bo, run: "+theme/links", sees: "North Spire" }
@@ -48,7 +48,7 @@ steps:
   - { as: bo, run: "+theme/nothing Glass", sees: "+theme has no /nothing switch." }
   - { as: staff, run: "+theme/retire Glass", sees: "Glass Harbour is retired." }
   - { as: bo, run: "+theme", sees: "There are no themes yet." }
-  - { as: bo, run: "+theme/retired", sees: "Glass Harbour" }
+  - { as: bo, run: "+theme/retired", sees: ["Original", "Glass Harbour"] }
   - { as: bo, run: "+cast harb", sees: "${ann.name}" }
   - { as: bo, run: "+census theme", sees: "Retired theme" }
   - { as: staff, run: "+theme/unretire Glass", sees: "back on the list" }

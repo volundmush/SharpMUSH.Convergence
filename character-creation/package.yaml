@@ -1,7 +1,7 @@
 format: "1.28"
 package: character-creation
 title: "Character creation"
-version: 1.0.0
+version: 1.1.0
 authors: [SharpMUSH]
 description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
 license: MIT
@@ -318,7 +318,7 @@ objects:
         flags: [funsyntax]
       FUN`SCREEN`PART:
         value: |-
-          @@(A table with a row for each thing: a mark, the name, and how to do it while it is open.
+          @@(A table with a row for each thing: a mark, the name, and how to do it, which is dim once it is done.
              %0 the character
              %1 needed or suggested
              %2 the heading)[
@@ -337,7 +337,7 @@ objects:
           setq(row_done,t(u(%!/CHECK`%1,%0)))][
           cond(%q<row_done>,badge(Done,ok),strmatch(%2,needed),badge(To do,warn),1,badge(Open,info))]%r[
           get(%!/DATA`ITEM`%1)]%r[
-          if(not(%q<row_done>),get(%!/DATA`ITEM`%1`HOW))]
+          if(%q<row_done>,tone(muted,get(%!/DATA`ITEM`%1`HOW)),get(%!/DATA`ITEM`%1`HOW))]
         flags: [funsyntax]
       FUN`SCREEN`STAFF:
         value: |-

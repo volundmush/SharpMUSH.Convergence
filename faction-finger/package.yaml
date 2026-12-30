@@ -1,9 +1,9 @@
 format: "1.28"
 package: faction-finger
-title: "Factions and sex on +finger"
-version: 1.1.0
+title: "The +finger card"
+version: 1.2.0
 authors: [SharpMUSH]
-description: "Shows a character's sex and the factions they are in on their +finger."
+description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [faction, group, finger, profile, bridge]
@@ -12,8 +12,9 @@ bridge: true
 requires_server: ">=1.2.0"
 verified_server: "1.4.0"
 
-# Two fields for +finger, worked out each time they are read: the factions follow who joins and leaves, and the sex is
-# the SEX attribute, which players set with @sex.
+# Three fields for +finger, worked out each time they are read: the factions follow who joins and leaves, the gender is
+# the SEX attribute, and online is how long the character has been connected, or when they were last on. The card is drawn
+# again with the alias beside the name and the short fields in two fixed columns.
 depends:
   - package: groups
     version: ">=1.0"
@@ -27,11 +28,29 @@ depends:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/finger/
       branch: main
+  - package: finger-profile
+    version: ">=1.1"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/finger-profile/
+      branch: main
+  - package: themes
+    version: ">=1.1"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: themes/
+      branch: main
 
 contributes:
   - slot: finger/profile-fields
     object: faction_field
     attribute: FIELD`FACTIONS
+  - slot: finger/fields
+    object: faction_field
+    attribute: TRANSFORM`FIELDS`COLUMNS
+  - slot: finger/card
+    object: faction_field
+    attribute: TRANSFORM`CARD`ALIAS
 
 objects:
   - ref: faction_field
@@ -45,20 +64,54 @@ objects:
         58
       FIELD`FACTIONS`SHOW:
         value: |-
-          @@(The character's factions, each a link to it. A hidden faction, or one that keeps its members to
+          @@(The character's factions, one to a line, each a link to it. A hidden faction, or one that keeps its members to
              itself, shows only to those who may see its members.
              %<target> the character
              %<viewer> who is reading)[
-          iter(
-            squish(iter(u({{groups/groups}}/FUN`API`GROUPS,%<target>),
-              if(cand(
-                  u({{groups/groups}}/FUN`GROUP`VISIBLE,%i0,%<viewer>),
-                  u({{groups/groups}}/FUN`GROUP`SHOWSMEMBERS,%i0,%<viewer>)),
-                %i0))),
-            cmdlink(u({{groups/groups}}/FUN`API`NAME,%i0),+group %i0,Show this faction),%b,chr(44)%b)]
+          u(%!/FUN`FACTIONS`LIST,u(%!/FUN`FACTIONS`SHOWN,%<target>,%<viewer>),FUN`FACTIONS`COMMAND)]
         flags: [funsyntax]
+      FUN`FACTIONS`SHOWN:
+        value: |-
+          @@(The keys of a character's factions that the reader may know of.
+             %0 the character
+             %1 who is reading, or nothing for a visitor)[
+          squish(iter(u({{groups/groups}}/FUN`API`GROUPS,%0),
+            if(cand(
+                u({{groups/groups}}/FUN`GROUP`VISIBLE,%i0,%1),
+                u({{groups/groups}}/FUN`GROUP`SHOWSMEMBERS,%i0,%1)),
+              %i0)))]
+        flags: [funsyntax]
+      FUN`FACTIONS`LIST:
+        value: |-
+          @@(A list with one faction to a line.
+             %0 the factions' keys
+             %1 the attribute that writes one of them
+             %2 who is reading, passed on to it)[
+          if(words(%0),bullets(iter(%0,u(%!/%1,%i0,%2),,%r),%r))]
+        flags: [funsyntax]
+      FUN`FACTIONS`COMMAND: |-
+        cmdlink(u({{groups/groups}}/FUN`API`NAME,%0),+group %0,Show this faction)
+      FUN`FACTIONS`WEBPAGE: |-
+        u(%!/FUN`WEB`PAGELINK,u({{groups/groups}}/FUN`API`NAME,%0),u({{groups/groups}}/FUN`GROUP`PAGE,%0,%1),%1)
+      FUN`WEB`PAGELINK:
+        value: |-
+          @@(A name for the website, linked to a wiki page the reader may open. Without such a page, the name alone.
+             The address is counted from the site's front page.
+             %0 the name
+             %1 the page's title, or nothing
+             %2 who is reading, or nothing for a visitor)[
+          if(cand(strlen(%1),strmatch(wikiaccess(before(%1,#),read,firstof(%2,#-1)),1)),
+            setq(web_space,wiki(before(%1,#),namespace),
+              web_title,before(%1,#))[
+            tagwrap(a,
+              href="wiki/%q<web_space>/[
+                urlencode(edit(lcstr(if(strmatch(%q<web_space>,main),%q<web_title>,after(%q<web_title>,:))),%b,_))]",
+              tone(link,%0))],
+            %0)]
+        flags: [funsyntax]
+      # The key stays SEX, the name of the attribute, so +finger/set takes sex as well as gender.
       FIELD`SEX: |-
-        Sex
+        Gender
       FIELD`SEX`VIEW: |-
         IC
       FIELD`SEX`ORDER: |-
@@ -68,4 +121,148 @@ objects:
           @@(The character's SEX attribute as they wrote it.
              %<target> the character)[
           get(%<target>/SEX)]
+        flags: [funsyntax]
+      # +finger/set gender=<text> sets the same attribute as @sex.
+      SET`SEX:
+        value: |-
+          @assert cor(strlen(%q<cmd_right_side>),hasattr(%q<set_target>,SEX))=@pemit %#=notice(FINGER,capstr(%q<set_whose>) %q<set_label> is not set.,warn);
+          &SEX %q<set_target>=%q<cmd_right_side>;
+          @pemit %#=notice(FINGER,capstr(%q<set_whose>) %q<set_label>[if(strlen(%q<cmd_right_side>),: %q<cmd_right_side>,%bis cleared.)],ok);
+          @include %!/INC`DO`TELL
+        flags: [cmdsyntax]
+      FIELD`ONLINE: |-
+        Online
+      FIELD`ONLINE`VIEW: |-
+        IC
+      FIELD`ONLINE`ORDER: |-
+        56
+      FIELD`ONLINE`SHOW:
+        value: |-
+          @@(How long the character has been connected and idle when the reader can see them on, else when they were last on,
+             in the reader's time zone: when they left, or when they came for someone the game has not seen leave.
+             %<target> the character
+             %<viewer> who is reading)[
+          if(member(lwho(%<viewer>),num(%<target>)),
+            [u(%!/FUN`DISPLAY`DURATION,conn(%<target>))]%, Idle: [u(%!/FUN`DISPLAY`DURATION,idle(%<target>))],
+            if(isint(setr(online_left,convtime(firstof(get(%<target>/LASTLOGOUT),get(%<target>/LAST))))),
+              u(%!/FUN`ONLINE`DATE,%q<online_left>,if(strlen(%<viewer>),timezone(%<viewer>))) %([etime(max(0,sub(secs(),%q<online_left>)),1)] ago%)))]
+        flags: [funsyntax]
+      FUN`ONLINE`DATE:
+        value: |-
+          @@(A time as a short date.
+             %0 the time, in seconds
+             %1 a time zone, or nothing for the game's)[
+          if(strlen(%1),timefmt($b $d $I:$M$p,%0,%1),timefmt($b $d $I:$M$p,%0))]
+        flags: [funsyntax]
+
+      # The two columns of +finger, the same for every character: these keys at the right, and at the left every other
+      # field but the alias, which is beside the name.
+      DATA`COLUMNS`RIGHT: |-
+        OCCUPATION ORIGIN ONLINE
+      # These keep their place when they are empty. Any other empty field is left out.
+      DATA`COLUMNS`ALWAYS: |-
+        SEX SPECIES OCCUPATION ORIGIN
+      TRANSFORM`FIELDS`COLUMNS:
+        value: |-
+          @@(The fields at the top of +finger, in two columns. +oocfinger is left as it is.
+             %0 the fields so far
+             %3 the view, IC or OOC)[
+          if(strmatch(%3,IC),
+            setq(columns_shown,filterbool(%!/FUN`COLUMNS`SHOWN,u(%!/FUN`FIELD`IN,IC)))[
+            flex(json(object),
+              item(u(%!/FUN`COLUMNS`DRAW,filterbool(%!/FUN`COLUMNS`LEFT,%q<columns_shown>)),50%%),
+              item(u(%!/FUN`COLUMNS`DRAW,filterbool(%!/FUN`COLUMNS`RIGHT,%q<columns_shown>)),50%%))],
+            %0)]
+        flags: [funsyntax]
+      FUN`COLUMNS`SHOWN:
+        value: |-
+          @@(1 when a field has a place at the top: it is no section and not the alias, and holds something or always shows.
+             %0 the field, <object>/FIELD`<KEY>)[
+          cand(
+            not(u(%!/FUN`CARD`SECTION,%0)),
+            not(strmatch(last(%0,`),ALIAS)),
+            cor(member(v(DATA`COLUMNS`ALWAYS),last(%0,`)),strlen(u(%!/FUN`CARD`VALUE,%0))))]
+        flags: [funsyntax]
+      FUN`COLUMNS`RIGHT: |-
+        t(member(v(DATA`COLUMNS`RIGHT),last(%0,`)))
+      FUN`COLUMNS`LEFT: |-
+        not(u(%!/FUN`COLUMNS`RIGHT,%0))
+      FUN`COLUMNS`DRAW:
+        value: |-
+          @@(One column of fields.
+             %0 the fields)[
+          lfields(,
+            iter(%0,get(%i0),,%*<|>),
+            iter(%0,unmark(u(%!/FUN`CARD`SHOW,%i0)),,%*<|>),
+            %*<|>)]
+        flags: [funsyntax]
+      TRANSFORM`CARD`ALIAS:
+        value: |-
+          @@(The card of a character with an alias, drawn with it beside the name. Every other card is left as it is.
+             %0 the card so far
+             %1 the character
+             %3 the view, IC or OOC)[
+          if(cand(strmatch(%3,IC),strlen(alias(%1))),
+            box(
+              %q<card_top>[iter(%q<card_sections>,%r[rule(get(%i0))]%r[u(%!/FUN`CARD`SHOW,%i0)],,)]%r[rule()]%r[tone(muted,u(%!/FUN`CARD`FOOTER))],
+              name(%1) %([alias(%1)]%),,
+              u(%!/FUN`DISPLAY`FRAME)),
+            %0)]
+        flags: [funsyntax]
+
+  # The website's profile page cannot run a command, so there the factions and the origin are links to their wiki pages. The
+  # section has three columns; the long fields take all of them. finger-profile fills the profile's slots with +finger's
+  # fields, and an attribute set beside the slots runs after them.
+  - ref: faction_profile
+    target: "{{$http_handler}}"
+    attributes:
+      TRANSFORM`PROFILE`DATA`ZLINKS:
+        value: |-
+          @@(The profile with links to wiki pages.
+             %0 the profile, as JSON
+             %1 the character
+             %2 who is reading, or nothing for a visitor)[
+          setq(links_origin,u({{themes/themes}}/API`OF,%1),
+            links_factions,u({{faction_field}}/FUN`FACTIONS`SHOWN,%1,%2))[
+          u(me/FUN`PROFILE`LINKED,
+            u(me/FUN`PROFILE`LINKED,%0,factions,
+              if(words(%q<links_factions>),u({{faction_field}}/FUN`FACTIONS`LIST,%q<links_factions>,FUN`FACTIONS`WEBPAGE,%2))),
+            origin,
+            if(strlen(%q<links_origin>),u({{faction_field}}/FUN`WEB`PAGELINK,
+              u({{themes/themes}}/API`LEAF,%q<links_origin>,NAME),
+              u({{themes/themes}}/API`LEAF,%q<links_origin>,PAGE),%2)))]]
+        flags: [funsyntax]
+      FUN`PROFILE`LINKED:
+        value: |-
+          @@(The profile with another value for one field, or as it was when there is no value.
+             %0 the profile, as JSON
+             %1 the field
+             %2 the value)[
+          if(strlen(%2),json_mod(%0,set,$.fields.finger_%1.value,json(markupstring,%2)),%0)]
+        flags: [funsyntax]
+      TRANSFORM`PROFILE`SCHEMA`ZCOLUMNS:
+        value: |-
+          @@(The profile's layout: +finger's section in three columns, with each long field over all of them, and an
+             origin that may hold a link.
+             %0 the layout, as JSON)[
+          json_mod(%0,set,$.pages\[0\].sections,
+            json_array(json_map(me/FUN`PROFILE`SECTION,json_query(%0,get,pages,0,sections),%r),%r))]
+        flags: [funsyntax]
+      FUN`PROFILE`SECTION:
+        value: |-
+          @@(One section of the layout: +finger's gets its columns, and the others stay as they are.
+             %1 the section, as JSON)[
+          if(strmatch(json_query(%1,extract,$.key),finger-ic),
+            json_mod(json_mod(%1,set,$.columns,3),set,$.elements,
+              json_array(json_map(me/FUN`PROFILE`ELEMENT,json_query(%1,get,elements),%r),%r)),
+            %1)]
+        flags: [funsyntax]
+      FUN`PROFILE`ELEMENT:
+        value: |-
+          @@(One field of +finger's section.
+             %1 the field, as JSON)[
+          cond(
+            strmatch(json_query(%1,extract,$.key),finger_origin),json_mod(%1,set,$.type,"mstring"),
+            strmatch(json_query(%1,extract,$.type),mstring),json_mod(%1,set,$.span,3),
+            1,%1)]
         flags: [funsyntax]

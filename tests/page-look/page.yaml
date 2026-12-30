@@ -1,0 +1,23 @@
+# A page reads the same for whoever sends it and everyone who gets it, and a player's own format comes first.
+install: [page-look]
+players:
+  ann: { room: hall }
+  bo: { room: cellar }
+  cy: { room: attic }
+unique: [tonight, own]
+steps:
+  - as: ann
+    run: page ${bo.name}=Free ${tonight}?
+    sees: 'PAGE (${bo.name}): ${ann.name} says, "Free ${tonight}?"'
+  - heard: bo
+    containing: Free ${tonight}?
+    lines: ['PAGE (${bo.name}): ${ann.name} says, "Free ${tonight}?"']
+  - as: ann
+    run: page ${bo.name} ${cy.name}=:waves ${tonight}.
+    sees: 'PAGE (${bo.name}, ${cy.name}): ${ann.name} waves ${tonight}.'
+  - { as: cy, run: "@pageformat me=${own} %0" }
+  - as: ann
+    run: page ${cy.name}=again
+  - heard: cy
+    containing: ${own}
+    lines: ["${own} again"]

@@ -1,9 +1,9 @@
 format: "1.28"
 package: themes
 title: "Themes"
-version: 1.1.2
+version: 1.3.0
 authors: [SharpMUSH]
-description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
+description: "Convergence's themes: +theme shows the world a character comes from, with its description, its +tinfo files and its cast. +census counts them."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [theme, world, origin, cast, wiki]
@@ -131,7 +131,7 @@ objects:
   #   PAGE       the title of its wiki page, where its description is kept, and LOCKED: only staff edit that page
   #   AT, BY     when it was made and by whom
   #   TINFO      its +tinfo files, which the info package keeps
-  # The text of the page is never read here: `@wiki <page>` shows it to the reader, so the wiki decides who may see it.
+  # +theme shows the text of the page to those the wiki lets read it.
   # A character's theme is THEMES`MEMBER, the id. +census counts characters by the approved themes, and the others
   # as retired or waiting.
   #
@@ -264,6 +264,10 @@ objects:
         approved
       DATA`LIST`SHOW`TITLE: |-
         Themes
+      DATA`LIST`SHOW`GROUP: |-
+        CATEGORY
+      DATA`LIST`SHOW`NONE: |-
+        Uncategorized
       DATA`LIST`CATEGORIES: |-
         approved
       DATA`LIST`CATEGORIES`TITLE: |-
@@ -271,7 +275,7 @@ objects:
       DATA`LIST`CATEGORIES`GROUP: |-
         CATEGORY
       DATA`LIST`CATEGORIES`NONE: |-
-        No kind yet
+        Uncategorized
       DATA`LIST`LINKS: |-
         approved
       DATA`LIST`LINKS`TITLE: |-
@@ -284,10 +288,18 @@ objects:
         retired
       DATA`LIST`RETIRED`TITLE: |-
         Retired themes
+      DATA`LIST`RETIRED`GROUP: |-
+        CATEGORY
+      DATA`LIST`RETIRED`NONE: |-
+        Uncategorized
       DATA`LIST`UNAPPROVED: |-
         waiting
       DATA`LIST`UNAPPROVED`TITLE: |-
         Themes that wait for approval
+      DATA`LIST`UNAPPROVED`GROUP: |-
+        CATEGORY
+      DATA`LIST`UNAPPROVED`NONE: |-
+        Uncategorized
       PALETTE`THEME: |-
         {"label":"Themes","line":"+theme","icon":"Public","keywords":"theme world origin cast canon"}
 
@@ -724,9 +736,7 @@ objects:
       # ---- one routine per switch ----------------------------------------------------
       INC`DO`SHOW:
         value: |-
-          @@ +theme <name>: the wiki page, then what the game knows about the theme.;
-          @@ The player's own @wiki shows the page, so the wiki decides who may read it.;
-          @if strlen(%q<theme_page>)={@force/inline %#={@wiki [escape(%q<theme_page>)]}};
+          @@ +theme <name>: its description, files and cast, and what the game keeps about it.;
           @pemit %#=u(%!/FUN`SHOW`CARD,%q<theme_id>,1)
         flags: [cmdsyntax]
       INC`DO`CAST:
@@ -1028,9 +1038,9 @@ objects:
           @include %!/INC`SHOW`LIST`READ;
           @@ A theme's id for each character who comes from it, so the size of a cast is a count.;
           think setq(list_members,iter(lsearch(all,type,player,elock,THEMES`MEMBER:*),get(%i0/THEMES`MEMBER)));
-          @pemit %#=card(if(strlen(%q<list_group>),u(%!/FUN`LIST`GROUPS),u(%!/FUN`LIST`TABLE,%q<list_ids>)),
-              %q<list_title>,
-              tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] · +theme <name> shows one))
+          @pemit %#=box(u(%!/FUN`LIST`GROUPS)%r[rule()]%r[
+              tone(muted,words(%q<list_ids>) [if(eq(words(%q<list_ids>),1),theme,themes)] · +theme <name> shows one)],
+              %q<list_title>)
         flags: [cmdsyntax]
       INC`SHOW`LIST`READ:
         value: |-
@@ -1082,9 +1092,13 @@ objects:
         flags: [funsyntax]
       FUN`LIST`GROUPS:
         value: |-
-          @@(The themes of a list put together by %q<list_group>: each value under a rule, by name, then the
-             themes without one.
-          )[setq(list_values,setunion(squish(iter(%q<list_ids>,u(%!/FUN`THEME`LEAF,%i0,%q<list_group>),%b,|),|),,|,i))][
+          @@(The themes of a list put together by %q<list_group>: each value under a rule, then the themes
+             without one. Kinds are in the order the settings list them, and any other value is by name.
+          )[setqm(
+            list_found,setunion(squish(iter(%q<list_ids>,u(%!/FUN`THEME`LEAF,%i0,%q<list_group>),%b,|),|),,|,i),
+            list_first,if(strmatch(%q<list_group>,CATEGORY),
+              squish(iter(get(%!/DATA`CONFIG`CATEGORIES),if(member(%q<list_found>,%i0,|),%i0),|,|),|)),
+            list_values,squish(%q<list_first>|[setdiff(%q<list_found>,%q<list_first>,|)],|))][
           squish([iter(%q<list_values>,
               rule(%i0)%r[u(%!/FUN`LIST`TABLE,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,%i0))],|,%r)]%r[
             if(words(setr(list_rest,filterbool(%!/FUN`LIST`IN,%q<list_ids>,,,))),
@@ -1102,11 +1116,20 @@ objects:
           @@(One theme in a box.
              %0 the theme's id
              %1 whether to show its files and what the game keeps about it, 1, or the cast alone, 0)[
-          card([if(%1,
-              [if(strlen(setr(show_about,u(%!/FUN`SHOW`ABOUT,%0))),%q<show_about>%r)][u(%!/FUN`SHOW`FILES)])][
-            rule(Cast)]%r[u(%!/FUN`SHOW`CAST,%0)],
-            %q<theme_name>,
-            if(%1,u(%!/FUN`SHOW`FOOTER)))]
+          box([
+            if(%1,[u(%!/FUN`SHOW`TEXT)]%r[u(%!/FUN`SHOW`FILES)])][
+            rule(Cast)]%r[u(%!/FUN`SHOW`CAST,%0)][
+            if(%1,%r[rule(Details)]%r[u(%!/FUN`SHOW`ABOUT,%0)]%r[rule()]%r[u(%!/FUN`SHOW`FOOTER)])],
+            %q<theme_name>)]
+        flags: [funsyntax]
+      FUN`SHOW`TEXT:
+        value: |-
+          @@(The description of the theme: the text of its wiki page %q<theme_page>, for a reader the wiki lets see it.)[
+          if(cand(strlen(%q<theme_page>),strmatch(wikiaccess(%q<theme_page>,read,%#),1)),
+            setq(show_text,wiki(%q<theme_page>,markdown)))][
+          if(cand(strlen(%q<show_text>),not(strmatch(%q<show_text>,#-*))),
+            trim(rendermarkdown(%q<show_text>),b,%r),
+            tone(muted,No description.))]
         flags: [funsyntax]
       FUN`SHOW`FILES:
         value: |-
@@ -1152,18 +1175,14 @@ objects:
         flags: [funsyntax]
       FUN`SHOW`ABOUT:
         value: |-
-          @@(What the wiki page does not say about a theme. The page has the kind, the holder and the Spireway
-             link as facts, so the kind and the link are here only when there is no page.
+          @@(What the game keeps about a theme: who looks after it, its Spireway link, its kind and its status.
              %0 the theme's id)[
           fields(,
-            Status,[%q<theme_status>][
-            if(%q<theme_locked>,{, locked})][
-            if(not(strlen(%q<theme_page>)),{, not described yet})][
-            if(not(strlen(%q<theme_page>)),
-              %rKind: [firstof(u(%!/FUN`THEME`LEAF,%0,CATEGORY),-)]%rSpireway: [
-              firstof(u(%!/FUN`THEME`LEAF,%0,SPIREWAY),-)])],
             Looked after by,u(%!/FUN`SHOW`PEOPLE,
-              [u(%!/FUN`THEME`LEAF,%0,HOLDER)] [u(%!/FUN`THEME`LEAF,%0,HELPERS)]))]
+              [u(%!/FUN`THEME`LEAF,%0,HOLDER)] [u(%!/FUN`THEME`LEAF,%0,HELPERS)]),
+            Spireway link,firstof(u(%!/FUN`THEME`LEAF,%0,SPIREWAY),-),
+            Kind,firstof(u(%!/FUN`THEME`LEAF,%0,CATEGORY),-),
+            Status,%q<theme_status>[if(%q<theme_locked>,{, locked})])]
         flags: [funsyntax]
       FUN`SHOW`PEOPLE:
         value: |-
@@ -1190,11 +1209,11 @@ objects:
       HELP`THEME: |-
         A theme is the world a character comes from. `+world` and `+origin` do the same as `+theme`.
 
-        - `+theme` lists the themes and how many characters come from each. A name opens that theme.
-        - `+theme <name>` shows one: its wiki page, its files and its cast. Part of the name is enough when only one theme has it.
+        - `+theme` lists the themes by kind, and how many characters come from each. A name opens that theme.
+        - `+theme <name>` shows one: its description, its files and its cast. Part of the name is enough when only one theme has it.
         - `+theme/cast <name>` shows the cast alone, and `+cast <words>` lists the characters from every theme with those words in its name.
         - `+theme/get <name>` shows its description as it was written, to copy.
-        - `+theme/categories` and `+theme/links` list the themes by kind and by Spireway link. `+theme/retired` lists the retired ones.
+        - `+theme/links` lists the themes by Spireway link, and `+theme/retired` the retired ones.
 
         Every approved theme also has a page on the wiki, where they are listed together.
 
@@ -1202,7 +1221,7 @@ objects:
 
         `+theme glass`
 
-        Output: the wiki page of Glass Harbour, then a box with a link for each file and a row for each character, with their job and when they were last on.
+        Output: a box with the description of Glass Harbour, a link for each file, a row for each character with their job and when they were last on, and who looks after the theme.
 
         `+help theme making` explains how to make one and look after it.
       HELP`THEME`MAKING: |-

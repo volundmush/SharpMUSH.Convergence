@@ -1,7 +1,7 @@
 format: "1.28"
 package: challenges
 title: "Challenges and meters"
-version: 1.1.1
+version: 1.2.0
 authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
@@ -257,7 +257,7 @@ objects:
             @pemit %#=notice(CHALLENGE,{A roll is an ability or a number, such as Archery, 3x Archery or 3x Archery/+2.},warn);
           @assert cand(gte(%q<roll_tries>,1),lte(%q<roll_tries>,get(%!/DATA`CONFIG`MAX-TRIES)))=
             @pemit %#=notice(CHALLENGE,A roll takes the best of 1 to [get(%!/DATA`CONFIG`MAX-TRIES)] tries.,warn);
-          @assert strlen(%q<roll_label>)=
+          @assert strlen(%q<roll_label>%q<roll_flat>)=
             @pemit %#=notice(CHALLENGE,You have no ability called '%q<roll_name>'. +abi lists yours.,warn)
         flags: [cmdsyntax]
       INC`ROLL`THROW:
@@ -274,12 +274,14 @@ objects:
              %0 the roll as typed
              %q<roll_tries> how many tries, 1 when not typed
              %q<roll_name> the ability or number as typed
-             %q<roll_label> the ability's full name, or nothing when the player has no such ability
+             %q<roll_label> the ability's full name, or nothing when it is a number or no ability of the player's
+             %q<roll_flat> 1 when it is a number
              %q<roll_value> what the ability or number adds
              %q<roll_modifier> the modifier, 0 when not typed
           )[setqm(
             roll_name,,
             roll_label,,
+            roll_flat,,
             roll_value,0,
             roll_read,regmatch(%0,
               ^%(?:%(%\\d+%)%\\s*x%\\s+%)?%(%[^/%]+?%)%(?:%\\s*/%\\s*%(%[+-%]?%\\d+%)%)?$,
@@ -292,7 +294,7 @@ objects:
       FUN`ROLL`PARSE`NUMBER:
         value: |-
           @@(A roll with a number in place of an ability.)[
-          setqm(roll_value,add(%q<roll_name>,0),roll_label,a flat %q<roll_value>)]
+          setqm(roll_value,add(%q<roll_name>,0),roll_label,,roll_flat,1)]
         flags: [funsyntax]
       FUN`ROLL`PARSE`ABILITY:
         value: |-
@@ -325,31 +327,56 @@ objects:
         flags: [funsyntax]
       FUN`ROLL`LINE:
         value: |-
-          @@(A roll as the room reads it: who rolled, what, the dice, the total, and the number that rollinfo
-             shows it by.
+          @@(A roll as the room reads it: who rolled, the dice, what was added, and the total. The total is a link to
+             rollinfo, which shows the roll again.
           )[name(%#)] rolls [u(%!/FUN`ROLL`TEXT)]
         flags: [funsyntax]
       FUN`ROLL`TEXT:
         value: |-
           @@(FUN`ROLL`LINE without the player's name.
-          )[if(gt(%q<roll_tries>,1),%q<roll_tries>x%b)]%q<roll_label>[
-          if(%q<roll_modifier>,/[if(gt(%q<roll_modifier>,0),+)]%q<roll_modifier>)]: [u(%!/FUN`ROLL`DICE)][
-          u(%!/FUN`SIGNED,%q<roll_value>)][u(%!/FUN`SIGNED,%q<roll_modifier>)] = [tone(strong,%q<roll_total>)] [
-          tone(muted,%(roll %q<roll_id>%))]
+          )[tone(strong,get(%!/DATA`CONFIG`DICE))] %([u(%!/FUN`ROLL`DICE)]%)[
+          u(%!/FUN`ROLL`ADDED,%q<roll_label>,%q<roll_value>)][u(%!/FUN`ROLL`ADDED,,%q<roll_modifier>)]: [
+          cmdlink(tone(strong,%q<roll_total>),think rollinfo%(%q<roll_id>%),Show roll %q<roll_id> again)]
+        flags: [funsyntax]
+      FUN`ROLL`ADDED:
+        value: |-
+          @@(A number that is added to the dice, with its sign, such as + Archery 4 or - 1. Nothing for a 0 that has
+             no name.
+             %0 the name of the ability it comes from, or nothing
+             %1 the number)[
+          if(cor(strlen(%0),%1),%b[tone(success,if(strlen(%0),+ %0 %1,trim(u(%!/FUN`SIGNED,%1))))])]
         flags: [funsyntax]
       FUN`ROLL`DICE:
         value: |-
-          @@(What the dice came to: the total of one try, or the total of each. The last dice in the record
-             are the tries themselves.)[
+          @@(What each die came to. With several tries, the dice of each try, the one that counts highlighted, and
+             its total. The record lists the dice of every try in turn, and then the tries themselves.)[
           if(eq(%q<roll_tries>,1),
-            sub(%q<roll_total>,%q<roll_value>,%q<roll_modifier>),
-            best of [itemize(json_map(%!/FUN`ROLL`TRY,
-                json_query(%q<roll_record>,extract,$.dice%[-1%].results),|),|)])]
+            json_map(%!/FUN`ROLL`THROWN,json_query(%q<roll_record>,extract,$.dice),%b),
+            [setq(roll_share,div(dec(json_query(json_query(%q<roll_record>,extract,$.dice),size)),%q<roll_tries>))]best of [
+            iter(lnum(%q<roll_tries>),u(%!/FUN`ROLL`TRY,%i0),%b,{,%b})] = [
+            json_query(%q<roll_record>,extract,$.dice%[-1%].total)])]
         flags: [funsyntax]
       FUN`ROLL`TRY:
         value: |-
-          @@(The total of one try.
-             %1 the try, as json_map gives it)[
+          @@(The dice of one try, highlighted when it is the one that counts.
+             %0 the try, from 0
+             %q<roll_share> how many kinds of dice a try has)[
+          setq(roll_faces,iter(lnum(%q<roll_share>),
+            json_map(%!/FUN`ROLL`DIE,json_query(%q<roll_record>,extract,$.dice%[[add(mul(%0,%q<roll_share>),%i0)]%].results),%b)))][
+          if(strmatch(json_query(%q<roll_record>,extract,$.dice%[-1%].results%[%0%].active),true),
+            ansi(hu,tone(warning,%q<roll_faces>)),
+            tone(muted,%q<roll_faces>))]
+        flags: [funsyntax]
+      FUN`ROLL`THROWN:
+        value: |-
+          @@(What the dice of one kind came to.
+             %1 the dice, as json_map gives them)[
+          json_map(%!/FUN`ROLL`DIE,json_query(%1,extract,$.results),%b)]
+        flags: [funsyntax]
+      FUN`ROLL`DIE:
+        value: |-
+          @@(What one die came to.
+             %1 the die, as json_map gives it)[
           json_query(%1,extract,$.result)]
         flags: [funsyntax]
 
@@ -635,18 +662,24 @@ objects:
       # ---- checks -----------------------------------------------------------------------------
       INC`NEED`SCENE:
         value: |-
-          @@ Each INC`NEED` stops the command with a message when it fails. This one needs a scene running in
-             the room, and puts it in %q<scene_id>.;
-          think setq(scene_id,u({{challenges}}/FUN`SCENE`HERE));
-          @assert strlen(%q<scene_id>)=
-            @pemit %#=notice(METER,No scene is running in this room. A meter belongs to a running scene.,warn)
+          @@ Puts in %q<scene_id> what the meters of this room belong to: the scene running in it, or the room itself.;
+          think setq(scene_id,firstof(u({{challenges}}/FUN`SCENE`HERE),u(%!/FUN`ROOM`KEY)))
         flags: [cmdsyntax]
       INC`NEED`RUNNER:
         value: |-
-          @@ Needs whoever runs the scene: its owner, a GM of it, or staff who manage scenes.;
+          @@ Each INC`NEED` stops the command with a message when it fails. This one needs whoever runs the scene: its
+             owner, a GM of it, or staff who manage scenes. For a room it needs somebody who may pose in scenes.;
           @include %!/INC`NEED`SCENE;
-          @assert u(%!/FUN`SCENE`RUNS,%q<scene_id>)=
-            @pemit %#=notice(METER,Permission denied. Only whoever runs scene %q<scene_id> may do that.,error)
+          @assert cor(not(isint(%q<scene_id>)),u(%!/FUN`SCENE`RUNS,%q<scene_id>))=
+            @pemit %#=notice(METER,Permission denied. Only whoever runs scene %q<scene_id> may do that.,error);
+          @assert cor(isint(%q<scene_id>),u({{scene/logger}}/FUN`MAY,%#,scene.pose))=
+            @pemit %#=notice(METER,{Permission denied. You may not pose in scenes, so you can't make meters.},error)
+        flags: [cmdsyntax]
+      INC`NEED`MAKER:
+        value: |-
+          @@ Needs whoever may change the loaded meter.;
+          @assert u(%!/FUN`METER`RUNS)=
+            @pemit %#=notice(METER,Permission denied. Only whoever made [u(%!/FUN`TEXT`LABEL)] and staff may do that.,error)
         flags: [cmdsyntax]
       INC`NEED`PLAYER:
         value: |-
@@ -663,7 +696,7 @@ objects:
           think setq(meter_id,u(%!/FUN`METER`FIND,%q<scene_id>,trim(%<meter>)));
           @assert strlen(%q<meter_id>)=
             @pemit %#=notice(METER,if(strlen(trim(%<meter>)),
-                Scene %q<scene_id> has no meter '[trim(%<meter>)]'. +meter lists them.,
+                [capstr(u(%!/FUN`TEXT`PLACE))] has no meter '[trim(%<meter>)]'. +meter lists them.,
                 Which meter? +meter lists them.),warn);
           think u(%!/FUN`METER`LOAD,u(%!/FUN`STORE`LATEST,%q<scene_id>,%q<meter_id>))
         flags: [cmdsyntax]
@@ -678,6 +711,29 @@ objects:
           @@(1 when the player runs a scene.
              %0 the scene)[
           cor(u({{scene/logger}}/FUN`OWNS,%#,%0),strmatch(scenemember(%0,%#),gm))]
+        flags: [funsyntax]
+
+      FUN`METER`RUNS:
+        value: |-
+          @@(1 when the player may change the loaded meter. A scene's belong to whoever runs the scene. A room's belong
+             to whoever made them, whoever controls the room, and staff who manage scenes.)[
+          if(isint(%q<scene_id>),
+            u(%!/FUN`SCENE`RUNS,%q<scene_id>),
+            cor(strmatch(json_query(get({{store}}/METER`%q<scene_id>`%q<meter_id>`1),extract,$.by),%:),
+              controls(%#,loc(%#)),
+              permission(%#,scene.manage)))]
+        flags: [funsyntax]
+      FUN`ROOM`KEY:
+        value: |-
+          @@(What the store files this room's meters under, such as R67_1720558157000.)[
+          edit(objid(loc(%#)),#,R,:,_)]
+        flags: [funsyntax]
+      FUN`TEXT`PLACE:
+        value: |-
+          @@(What the meters belong to: scene 12, or a room's name.)[
+          if(isint(%q<scene_id>),
+            scene %q<scene_id>,
+            name(edit(before(%q<scene_id>,_),R,#)))]
         flags: [funsyntax]
 
       # ---- the store ----------------------------------------------------------------------------
@@ -759,7 +815,7 @@ objects:
              %<before> the points the meter had, so the bar can mark the ones that changed;
           think setq(tell_text,%<line>%r[uargs(%!/FUN`BAR,before,%<before>)]);
           @trigger/inline/spoof/nobreak/args {{challenges}}/INC`TELL=type,meter,
-            scene,%q<scene_id>,
+            scene,if(isint(%q<scene_id>),%q<scene_id>),
             line,%q<tell_text>,
             quiet,%q<cmd_quiet>;
           @if %q<cmd_quiet>={@pemit %#=notice(METER,The room wasn't told: %q<tell_text>,ok)}
@@ -854,7 +910,7 @@ objects:
             gt(strlen(%0),40),Keep a meter's name to 40 characters.,
             isint(%0),A meter's name can't be a number.,
             regmatch(%0,/),A meter's name can't have a / in it.,
-            strlen(u(%!/FUN`METER`NAMED,%q<scene_id>,%0)),This scene already has a meter called '%0'.)]
+            strlen(u(%!/FUN`METER`NAMED,%q<scene_id>,%0)),There is already a meter called '%0' here.)]
         flags: [funsyntax]
       FUN`PROBLEM`TARGET:
         value: |-
@@ -965,6 +1021,7 @@ objects:
           @assert %q<cmd_has_equals>=
             @pemit %#=notice(METER,{+meter/set <meter>=<points> sets it, and +meter/set <meter>/<what>=<value> changes its name, target, kind or size, or whether it is open.},warn);
           @include/args %!/INC`NEED`METER=meter,before(%q<cmd_name>,/);
+          @include %!/INC`NEED`MAKER;
           think setqm(
             set_word,firstof(trim(after(%q<cmd_name>,/)),value),
             set_field,u(%!/FUN`WORD,FIELD,%q<set_word>));
@@ -1064,6 +1121,7 @@ objects:
              %<did> opens or closes, as the lines about it say;
           @include %!/INC`NEED`RUNNER;
           @include/args %!/INC`NEED`METER=meter,%q<cmd_name>;
+          @include %!/INC`NEED`MAKER;
           @assert neq(%q<meter_open>,%<to>)=
             @pemit %#=notice(METER,[u(%!/FUN`TEXT`LABEL)] is already [if(%<to>,open,closed)].,warn);
           think setq(meter_open,%<to>);
@@ -1139,8 +1197,8 @@ objects:
           @@(What the roll did to the meter, such as: up by 2, to 5 of 6.
           )[switch(sub(%q<meter_value>,%q<roll_before>),
             0,so it stays at,
-            >0,{up by %$0, to},
-            {down by [abs(%$0)], to})] [u(%!/FUN`TEXT`LEVEL)].
+            >0,{[tone(success,up by %$0)], to},
+            {[tone(error,down by [abs(%$0)])], to})] [u(%!/FUN`TEXT`LEVEL)].
         flags: [funsyntax]
       FUN`ROLL`RESULT:
         value: |-
@@ -1154,31 +1212,40 @@ objects:
       # ---- +meter, +meter <scene>, +meter <scene>=<time> ------------------------------------------------------------
       INC`DO`SHOW:
         value: |-
-          @@ +meter, +meter <scene> and +meter <scene>=<time>: a scene's meters, as they are or as they were.
+          @@ +meter, +meter here, +meter <scene> and +meter <scene>=<time>: the meters of a scene or of this room, as
+             they are or as they were.
              %q<show_at> the time in seconds, or nothing for now;
           @include %!/INC`SHOW`READ;
           think setq(show_meters,u(%!/FUN`SCREEN`METERS,%q<scene_id>,%q<show_at>));
           @assert strlen(%q<show_meters>)=
-            @pemit %#=notice(METER,Scene %q<scene_id> has no meters[if(strlen(%q<show_at>),%bat that time)].[
-              if(cand(not(strlen(%q<cmd_name>)),u(%!/FUN`SCENE`RUNS,%q<scene_id>)),
+            @pemit %#=notice(METER,[capstr(u(%!/FUN`TEXT`PLACE))] has no meters[if(strlen(%q<show_at>),%bat that time)].[
+              if(cand(not(strlen(%q<cmd_name>)),if(isint(%q<scene_id>),u(%!/FUN`SCENE`RUNS,%q<scene_id>),u({{scene/logger}}/FUN`MAY,%#,scene.pose))),
                 %b[cmdlink(+meter/new,+meter/new)] adds one.)],warn);
-          @pemit %#=card(%q<show_meters>,Meters · scene %q<scene_id>,u(%!/FUN`SHOW`FOOTER))
+          @pemit %#=card(%q<show_meters>,Meters · [u(%!/FUN`TEXT`PLACE)],u(%!/FUN`SHOW`FOOTER))
         flags: [cmdsyntax]
       INC`SHOW`READ:
         value: |-
           @@ Puts the scene in %q<scene_id> and the time in %q<show_at>. Stops when either can't be used.;
           think setqm(
-            scene_id,if(strlen(%q<cmd_name>),
-              edit(%q<cmd_name>,#,),
-              firstof(u({{challenges}}/FUN`SCENE`HERE),scenefocus(%#))),
+            scene_id,cond(not(strlen(%q<cmd_name>)),u(%!/FUN`SHOW`HERE),
+              strmatch(%q<cmd_name>,here),u(%!/FUN`ROOM`KEY),
+              edit(edit(%q<cmd_name>,#,),_,)),
             show_at,if(strlen(%q<cmd_text>),dateparse(%q<cmd_text>,u(%!/FUN`ZONE))));
           @include/args %!/INC`NEED`NO-PROBLEM=problem,u(%!/FUN`SHOW`PROBLEM)
         flags: [cmdsyntax]
+      FUN`SHOW`HERE:
+        value: |-
+          @@(Whose meters +meter shows: those of the scene running in the room, else the room's when it has any, else
+             those of the scene the player is focused on, else the room.)[
+          firstof(u({{challenges}}/FUN`SCENE`HERE),
+            if(words(u(%!/FUN`STORE`METERS,setr(show_room,u(%!/FUN`ROOM`KEY)))),%q<show_room>),
+            if(isint(setr(show_focus,scenefocus(%#))),%q<show_focus>),
+            %q<show_room>)]
+        flags: [funsyntax]
       FUN`SHOW`PROBLEM:
         value: |-
-          @@(Why there are no meters to show, or nothing: no scene, no such scene, or no such time.)[
-          cond(cand(not(strlen(%q<cmd_name>)),not(isint(%q<scene_id>))),No scene is running in this room. +meter <scene> shows another scene's meters.,
-            not(cand(isint(%q<scene_id>),not(strmatch(scene(%q<scene_id>,status),#-*)))),There is no scene %q<scene_id>.,
+          @@(Why there are no meters to show, or nothing: no such scene, or no such time.)[
+          cond(not(cor(strmatch(%q<scene_id>,R*_*),cand(isint(%q<scene_id>),not(strmatch(scene(%q<scene_id>,status),#-*))))),There is no scene %q<scene_id>.,
             cand(strlen(%q<cmd_text>),not(isnum(%q<show_at>))),{I can't read that as a time. Give a date and time, such as 2026-12-24 20:00.})]
         flags: [funsyntax]
       FUN`SHOW`FOOTER:
@@ -1234,7 +1301,7 @@ objects:
           @@(The loaded meter on a card: what it is, what happened to it, and links to change it.)[
           card([u(%!/FUN`SCREEN`ROW)]%r[u(%!/FUN`BAR)]%r%r[u(%!/FUN`SCREEN`RULES)]%r[rule(History)]%r[
             u(%!/FUN`SCREEN`HISTORY)],
-            Meter %q<meter_id> · scene %q<scene_id>,
+            Meter %q<meter_id> · [u(%!/FUN`TEXT`PLACE)],
             u(%!/FUN`SCREEN`ACTIONS))]
         flags: [funsyntax]
       FUN`SCREEN`RULES:
@@ -1262,7 +1329,7 @@ objects:
           @@(Links that change the loaded meter, for a client that has links. For one that doesn't, the
              command to type.)[
           iflink(edit(squish([u(%!/FUN`ACTIONS`ROLL)]|[
-                if(u(%!/FUN`SCENE`RUNS,%q<scene_id>),u(%!/FUN`ACTIONS`RUN))],|),|,%b·%b),
+                if(u(%!/FUN`METER`RUNS),u(%!/FUN`ACTIONS`RUN))],|),|,%b·%b),
             +meter/roll %q<meter_id>=<roll> rolls against it.)]
         flags: [funsyntax]
       FUN`ACTIONS`ROLL:
@@ -1382,7 +1449,8 @@ objects:
             %q<bar_tone>)]
         flags: [funsyntax]
 
-  # Every meter of every scene. Inside the command object, so no player can reach it, and no_command.
+  # Every meter of every scene and room. Inside the command object, so no player can reach it, and no_command.
+  # <scene> is a scene's number, or R67_1720558157000 for the room #67:1720558157000.
   #   METER`<scene>               how many meters the scene has
   #   METER`<scene>`<meter>       the number of the meter's latest record
   #   METER`<scene>`<meter>`<n>   a record, as JSON: name, kind, target, size, value, open (1 or 0), at (seconds), by
@@ -1395,7 +1463,7 @@ objects:
     flags: [no_command]
     attributes:
       METER: |-
-        The meters of each scene.
+        The meters of each scene and room.
 
   # On the Scene Logger: the two pose types, and the meters on a scene's +scene card.
   - ref: scene_parts
@@ -1439,24 +1507,25 @@ objects:
 
         ```
         > +challenge 3x Archery/+2
-        \[CHALLENGE\] Marisol rolls 3x Archery/+2: best of 11, 8, and 15 + 4 + 2 = 21 \(roll 57\)
+        <CHALLENGE> Marisol rolls 2d10 \(best of 5 6, 1 7, 9 6 = 15\) + Archery 4 + 2: 21
         > +tchallenge 12=Archery
-        \[CHALLENGE\] Done: On job 12: Marisol rolls Archery: 13 + 4 = 17 \(roll 58\)
+        \[CHALLENGE\] Done: On job 12: Marisol rolls 2d10 \(6 7\) + Archery 4: 17
         ```
 
-        Output: what each try came to, what was added, and the total. The game keeps every roll under its number: `think rollinfo\(57\)` shows it again.
+        Output: every die, what was added, and the total. With several tries, the one that counts is highlighted. Click the total to see the game's own record of the roll.
       SEE`METER: |-
         challenge|scene
       HELP`METER: |-
         A meter shows how far a scene has come toward something, such as a door giving way or a ritual falling apart. It has a number of points, and rolls add points or take them away.
 
-        - `+meter` shows the meters of the scene running in the room. `+meters` is the same command.
+        - `+meter` shows the meters of the scene running in the room, or of the room itself when no scene is running. `+meters` is the same command.
         - `+meter/roll <meter>=<roll>` rolls toward the meter's goal.
         - `+meter/raise <meter>=<roll>` rolls to add points, and `+meter/lower <meter>=<roll>` rolls to take points away.
         - `+meter/info <meter>` shows one meter and its history.
+        - `+meter here` shows the meters of the room itself, also while a scene is running in it.
         - `+meter <scene>` shows another scene's meters, and `+meter <scene>=<date and time>` shows them as they were then.
 
-        `<meter>` is its number, its name, or the start of a word in its name. Leave it out when the scene has only one open meter. `+help challenge` explains a `<roll>`. Leave the roll out to see the abilities you can roll.
+        `<meter>` is its number, its name, or the start of a word in its name. Leave it out when there is only one open meter. `+help challenge` explains a `<roll>`. Leave the roll out to see the abilities you can roll.
 
         A roll that reaches the meter's target number is worth one point, and one more for every five over it. A roll below it changes nothing.
 
@@ -1464,12 +1533,12 @@ objects:
 
         ```
         > +meter/roll 1=Archery
-        <METER * 12> Marisol rolls Archery: 13 + 4 = 17 \(roll 58\)
+        <METER * 12> Marisol rolls 2d10 \(6 7\) + Archery 4: 17
         Barricade \(meter 1\): 17 reaches the target number 15, up by 1, to 3 of 8.
         ###############------------------------- 3/8
         ```
 
-        Output: the room sees the roll, what it did and the meter's bar. The scene keeps the same lines.
+        Output: the room sees the roll, what it did and the meter's bar. A running scene keeps the same lines in its log.
       HELP`METER`KINDS: |-
         What `+meter/roll` does depends on the meter's kind.
 
@@ -1488,6 +1557,10 @@ objects:
         - `+meter/set <meter>/<what>=<value>` changes its `name`, `target`, `kind`, `size` or `value`.
         - `+meter/set <meter>/open=no` does the same as `/close`, and `open=yes` the same as `/open`. `active` is another name for `open`, and `1` and `0` work for yes and no.
         - `+meter/close <meter>` stops rolls against it, and `+meter/open <meter>` allows them again. A closed meter keeps its history.
+
+        ## Without a scene
+
+        While no scene is running, a new meter belongs to the room. Anybody who may pose in scenes can make one and roll against it. Whoever made it can change or close it, and so can whoever controls the room and staff who manage scenes. The room hears the rolls, and no scene log keeps them, but `+meter/info` still shows the history. A scene that starts there has meters of its own. The room's come back when it ends.
 
         Add `/quiet` to `/new`, `/set`, `/close` or `/open` to leave the room out, as in `+meter/set/quiet 1=4`. The scene's log still keeps the change.
 

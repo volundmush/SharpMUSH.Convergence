@@ -21,8 +21,9 @@ the modifier in the roll. With several tries, the best one counts. A number in p
 | `+challenge 5/-1` | 2d10, plus 5, minus 1 |
 | `+tchallenge 12=Archery` | the same dice, as a reply on job 12 |
 
-The room sees what each try came to, the total and the roll's number. While a scene is running in the room, the scene
-keeps the line. `rollinfo(<number>)` shows a roll again, so nobody has to take a player's word for it.
+The room sees every die, what was added and the total, as in `Marisol rolls 2d10 (best of 5 6, 1 7, 9 6 = 15) + Archery 4
++ 2: 21`, with the try that counts highlighted. While a scene is running in the room, the scene keeps the line. The total
+is a link to the game's own record of the roll, so nobody has to take a player's word for it.
 
 ![Rolls against the meters of a scene](shots/rolls.webp)
 
@@ -30,7 +31,7 @@ keeps the line. `rollinfo(<number>)` shows a roll again, so nobody has to take a
 
 ## Meters
 
-A meter belongs to a scene. It has a target number, a size and a kind:
+A meter belongs to the scene running in the room, or to the room itself while no scene is running. It has a target number, a size and a kind:
 
 - **Fill** starts empty, and filling it is the goal.
 - **Drain** starts full, and emptying it is the goal.
@@ -41,7 +42,8 @@ and the meter's bar, with the points that changed marked.
 
 | Command | What it does | Who |
 |---|---|---|
-| `+meter` | The meters of the scene running in the room | Everyone |
+| `+meter` | The meters of the scene running in the room, or of the room | Everyone |
+| `+meter here` | The room's own meters, also while a scene is running | Everyone |
 | `+meter/info <meter>` | One meter, its history, and links to change it | Everyone |
 | `+meter <scene>` | Another scene's meters | Whoever may see the scene |
 | `+meter <scene>=<date and time>` | The meters as they were then | Whoever may see the scene |
@@ -59,6 +61,9 @@ and the meter's bar, with the points that changed marked.
 with no roll lists the player's abilities as links, and `+meter/new` alone opens a form.
 
 `/quiet` after `/new`, `/set`, `/close` or `/open` leaves the room out. The scene's log still keeps the change.
+
+Without a scene, anybody who may pose in scenes makes a meter. Whoever made it, whoever controls the room, and staff who
+manage scenes change it. The room hears the rolls and `+meter/info` keeps the history, but no scene log does.
 
 A scene is run by its owner, its GMs, and staff who manage scenes. The scene keeps every roll and every change, and
 `+scene <id>` shows its meters.

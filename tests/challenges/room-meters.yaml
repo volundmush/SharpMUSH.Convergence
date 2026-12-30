@@ -1,0 +1,29 @@
+# With no scene running, a meter belongs to the room: whoever made it runs it, anybody who may pose in scenes rolls
+# against it, and a scene that starts there has meters of its own.
+install: [info, sheet-files, scene, jobs, challenges]
+players:
+  ann: { room: yard }
+  bo: { room: yard }
+  cy: { room: shed }
+steps:
+  - god: "@role/assign ${ann}=approved"
+  - god: "@role/assign ${bo}=approved"
+  - god: "@role/assign ${cy}=approved"
+  - { as: ann, run: +meter, sees: has no meters. }
+  - { as: ann, run: +meter/new Flood=15/Fill/60, sees: ["${ann.name} adds Flood (meter 1): Fill, target number 15, 0 of 60.", 0/60], not_sees: "METER ·" }
+  - { as: bo, run: +meter/roll Flood=100, sees: ["${bo.name} rolls 2d10 (", "up by "] }
+  - { as: bo, run: +meter/set Flood=3, sees: Only whoever made Flood (meter 1) and staff may do that. }
+  - { as: bo, run: +meter/close Flood, sees: Only whoever made Flood (meter 1) and staff may do that. }
+  - { as: ann, run: +meter/set Flood=3, sees: to 3 of 60. }
+  - { as: bo, run: +meter/info Flood, sees: ["Meter 1", "to 3 of 60"], not_sees: "#-1" }
+  - { as: cy, run: +meter, not_sees: Flood }
+  - as: ann
+    run: +scene/create Siege of the yard
+  - eval: scenefocus(${ann})
+    capture: scene
+  - as: ann
+    run: +scene/start ${scene}
+  - { as: ann, run: +meter, sees: "Scene ${scene} has no meters." }
+  - { as: ann, run: +meter here, sees: [Flood, 3/60] }
+  - { as: ann, run: +meter/new Gate, sees: "Gate (meter 1)" }
+  - { as: ann, run: +meter, sees: Gate, not_sees: Flood }

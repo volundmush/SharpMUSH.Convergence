@@ -1,4 +1,4 @@
-# +sheet lists the files of every kind, and +list shows what they say.
+# +sheet lists the files of every kind, and +list shows their summary or text.
 install: [info, sheet-files]
 players:
   ann: { room: hall }
@@ -18,7 +18,7 @@ steps:
     sees: Archery
   - as: bo
     run: +sheet ${ann.name}
-    sees: Boat
+    sees: ["Boat", "+res ${ann.name}/<entry>", "+list/full ${ann.name}/res"]
   - as: bo
     run: +sheets ${ann.name}/res
     not_sees: Archery

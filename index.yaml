@@ -39,8 +39,8 @@ packages:
   - path: sheet-files/
     name: "Character sheet files"
     package: sheet-files
-    version: 1.0.1
-    description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows what they say."
+    version: 1.1.0
+    description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text."
   - path: sheet-files-help/
     name: "Character sheet files: +help topics"
     package: sheet-files-help
@@ -49,7 +49,7 @@ packages:
   - path: character-creation/
     name: "Character creation"
     package: character-creation
-    version: 1.0.0
+    version: 1.1.0
     description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
   - path: character-creation-help/
     name: "Character creation: +help topics"
@@ -64,8 +64,8 @@ packages:
   - path: themes/
     name: "Themes"
     package: themes
-    version: 1.1.2
-    description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
+    version: 1.3.0
+    description: "Convergence's themes: +theme shows the world a character comes from, with its description, its +tinfo files and its cast. +census counts them."
   - path: themes-help/
     name: "Themes: +help topics"
     package: themes-help
@@ -79,7 +79,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.1.1
+    version: 1.2.0
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
@@ -94,7 +94,7 @@ packages:
   - path: ic-calls/
     name: "In-character calls"
     package: ic-calls
-    version: 1.0.1
+    version: 1.0.2
     description: "+call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call."
   - path: ic-calls-help/
     name: "In-character calls: +help topic"
@@ -106,6 +106,11 @@ packages:
     package: ic-calls-config
     version: 1.0.0
     description: "Puts the settings for calls into +config, so staff change them with +config calls."
+  - path: page-look/
+    name: "The look of a page"
+    package: page-look
+    version: 1.0.0
+    description: "Pages read as they always have here: PAGE, who it went to, and what was said."
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep
@@ -137,10 +142,10 @@ packages:
     version: 1.0.0
     description: "+radio/chown, a +radio switch from before SharpMUSH."
   - path: faction-finger/
-    name: "Factions and sex on +finger"
+    name: "The +finger card"
     package: faction-finger
-    version: 1.1.0
-    description: "Shows a character's sex and the factions they are in on their +finger."
+    version: 1.2.0
+    description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
   - path: convergence-help/
     name: "Convergence help"
     package: convergence-help
@@ -149,12 +154,12 @@ packages:
   - path: room-look/
     name: "The look of a room"
     package: room-look
-    version: 1.0.1
-    description: "look names the region a room is in, and shows where each exit leads."
+    version: 2.0.0
+    description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
   - path: shortdescs/
     name: "Short descriptions"
     package: shortdescs
-    version: 1.1.1
+    version: 1.2.0
     description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
   - path: shortdescs-help/
     name: "Short descriptions: +help topic"
