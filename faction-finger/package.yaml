@@ -145,7 +145,7 @@ objects:
           if(member(lwho(%<viewer>),num(%<target>)),
             [u(%!/FUN`DISPLAY`DURATION,conn(%<target>))]%, Idle: [u(%!/FUN`DISPLAY`DURATION,idle(%<target>))],
             if(isint(setr(online_left,convtime(firstof(get(%<target>/LASTLOGOUT),get(%<target>/LAST))))),
-              u(%!/FUN`ONLINE`DATE,%q<online_left>,timezone(%<viewer>)) %([etime(max(0,sub(secs(),%q<online_left>)),1)] ago%)))]
+              u(%!/FUN`ONLINE`DATE,%q<online_left>,if(strlen(%<viewer>),timezone(%<viewer>))) %([etime(max(0,sub(secs(),%q<online_left>)),1)] ago%)))]
         flags: [funsyntax]
       FUN`ONLINE`DATE:
         value: |-
@@ -245,18 +245,24 @@ objects:
           @@(The profile's layout: +finger's section in three columns, with each long field over all of them, and an
              origin that may hold a link.
              %0 the layout, as JSON)[
-          json_mod(
-            fold(me/FUN`PROFILE`WIDE,
-              setdiff(u(me/FUN`FINGER`FIELD`ALL),FIELD`ORIGIN),
-              json_mod(%0,set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].columns,3)),
-            set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].elements\[?\(@.key=="finger_origin"\)\].type,"mstring")]
+          json_mod(%0,set,$.pages\[0\].sections,
+            json_array(json_map(me/FUN`PROFILE`SECTION,json_query(%0,get,pages,0,sections),%r),%r))]
         flags: [funsyntax]
-      FUN`PROFILE`WIDE:
+      FUN`PROFILE`SECTION:
         value: |-
-          @@(The layout with a field over all three columns, when the field is a long one.
-             %0 the layout, as JSON
-             %1 the field, FIELD`<KEY>)[
-          if(u(me/FUN`FINGER`FIELD`LONG,%1),
-            json_mod(%0,set,$.pages\[0\].sections\[?\(@.key=="finger-ic"\)\].elements\[?\(@.key=="[u(me/FUN`FINGER`FIELD`KEY,%1)]"\)\].span,3),
-            %0)]
+          @@(One section of the layout: +finger's gets its columns, and the others stay as they are.
+             %1 the section, as JSON)[
+          if(strmatch(json_query(%1,unescape,key),finger-ic),
+            json_mod(json_mod(%1,set,$.columns,3),set,$.elements,
+              json_array(json_map(me/FUN`PROFILE`ELEMENT,json_query(%1,get,elements),%r),%r)),
+            %1)]
+        flags: [funsyntax]
+      FUN`PROFILE`ELEMENT:
+        value: |-
+          @@(One field of +finger's section.
+             %1 the field, as JSON)[
+          cond(
+            strmatch(json_query(%1,unescape,key),finger_origin),json_mod(%1,set,$.type,"mstring"),
+            strmatch(json_query(%1,unescape,type),mstring),json_mod(%1,set,$.span,3),
+            1,%1)]
         flags: [funsyntax]
