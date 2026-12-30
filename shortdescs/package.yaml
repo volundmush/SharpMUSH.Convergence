@@ -1,7 +1,7 @@
 format: "1.28"
 package: shortdescs
 title: "Short descriptions"
-version: 1.0.1
+version: 1.1.0
 authors: [SharpMUSH]
 description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
 license: MIT
@@ -247,16 +247,32 @@ objects:
       # ---- look -------------------------------------------------------------------------
       ROOMLIST:
         value: |-
-          @@(The contents of a room: names on the left, short descriptions on the right. Only the names when
-             nobody there has a short description. PUBLIC and VISUAL because a room's @conformat calls it as
-             the room. It is not in a tree, where the branches above it would have to be VISUAL too.
+          @@(The contents of a room: names on the left, short descriptions in the middle, and how long each
+             player has been idle on the right. Only the names when there is nothing to put beside them. PUBLIC
+             and VISUAL because a room's @conformat calls it as the room. It is not in a tree, where the branches
+             above it would have to be VISUAL too.
              %0 what the person looking sees in the room
-          )[setq(room_lines,iter(%0,u(%!/FUN`LINE`SHOWN,%i0),%b,%r))][
-          setq(room_names,iter(%0,u(%!/FUN`ROOM`NAME,%i0),%b,%r))][
-          if(strlen(edit(%q<room_lines>,%r,)),
-            datacolumns(v(DATA`TABLE),Contents:%r%q<room_names>,%r[tone(muted,%q<room_lines>)]),
+          )[setqm(
+            room_names,iter(%0,u(%!/FUN`ROOM`NAME,%i0),%b,%r),
+            room_lines,iter(%0,u(%!/FUN`LINE`SHOWN,%i0),%b,%r),
+            room_idle,iter(%0,u(%!/FUN`ROOM`IDLE,%i0),%b,%r))][
+          if(strlen(edit(%q<room_lines>%q<room_idle>,%r,)),
+            datacolumns(v(DATA`LISTTABLE),
+              Contents:%r%q<room_names>,
+              %r[tone(muted,%q<room_lines>)],
+              if(strlen(edit(%q<room_idle>,%r,)),tone(muted,Idle))%r[tone(muted,%q<room_idle>)]),
             Contents:%r%q<room_names>)]
         flags: [public, visual, funsyntax]
+      FUN`ROOM`IDLE:
+        value: |-
+          @@(How long a player has been idle, as the person looking may know it, such as 5m. It says off for a
+             player who is not connected, and nothing for a thing.
+             %0 the character or thing
+          )[if(hastype(%0,PLAYER),
+            if(gte(setr(room_seconds,objeval(%#,idle(%0))),0),
+              if(lt(%q<room_seconds>,1),0s,first(etime(%q<room_seconds>))),
+              off))]
+        flags: [funsyntax]
       FUN`ROOM`NAME:
         value: |-
           @@(A name that looks at its owner when clicked. Staff see the dbref and flags after it, as in any

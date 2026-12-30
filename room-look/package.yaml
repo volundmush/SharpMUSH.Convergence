@@ -1,0 +1,84 @@
+format: "1.28"
+package: room-look
+title: "The look of a room"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "look names the region a room is in, and shows where each exit leads."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [look, room, region, exit]
+category: Building
+requires_server: ">=1.2.0"
+verified_server: "1.4.0"
+
+depends:
+  - package: zone-building
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: zone-building/
+      branch: main
+
+objects:
+  # Reads the regions and the exits for a room. It needs staff reach because a room can't read the REGION mark of a zone
+  # it doesn't control, nor the name of every place an exit leads to. NAMELINES and EXITLIST are PUBLIC and VISUAL
+  # because a room's @nameformat and @exitformat call them as the room.
+  - ref: room_look
+    type: thing
+    name: Room Look
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      # The Ancestor Room's formats, with this object's dbref in place of <object>. When this package has been removed,
+      # a room looks as it does without them.
+      DATA`NAMEFORMAT: |-
+        [rule(stripansi(%<name>),,json(object,title,json(string,left)))][if(cand(hasattr(<object>,NAMELINES),not(hasflag(<object>,GOING))),u(<object>/NAMELINES,%!))]
+      DATA`EXITFORMAT: |-
+        if(words(%<exits>),if(cand(hasattr(<object>,EXITLIST),not(hasflag(<object>,GOING))),u(<object>/EXITLIST,%<exits>),Obvious exits:%r[iter(%<exits>,name(%i0),%b,%b%b)]))
+      # The name format of a new game, which this package's own takes the place of.
+      DATA`NEWGAME`NAMEFORMAT: |-
+        [rule(stripansi(%1),,json(object,title,json(string,left)))]
+      DATA`EXITTABLE: |-
+        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n\n1"}
+      AINSTALL: |-
+        @@ Puts both formats on the Ancestor Room, whose formats every room without its own uses. One that staff
+           wrote is kept. The one of a new game and one from an earlier install of this package are replaced.;
+        @include/args me/INC`FORMAT=name,NAMEFORMAT,calls,NAMELINES;
+        @include/args me/INC`FORMAT=name,EXITFORMAT,calls,EXITLIST
+      INC`FORMAT:
+        value: |-
+          @@ Sets one format on the Ancestor Room.
+             %<name> the format
+             %<calls> the attribute here that it asks, which tells the package's own format from another;
+          @if cor(not(hasattr(config(ancestor_room),%<name>)),
+              strmatch(get(config(ancestor_room)/%<name>),*/%<calls>*),
+              not(comp(get(config(ancestor_room)/%<name>),get({{room_look}}/DATA`NEWGAME`%<name>))))={
+            &%<name> [config(ancestor_room)]=[edit(get({{room_look}}/DATA`%<name>),<object>,{{room_look}})]}
+        flags: [cmdsyntax]
+      NAMELINES:
+        value: |-
+          @@(The line under a room's name: its regions, the largest first. Nothing for a room in no region.
+             %0 the room)[
+          setq(look_regions,u(%!/FUN`REGIONS,first(squish(iter(lzone(%0),
+            if(u({{zone-building/zone_building}}/FUN`REGION`IS,%i0),%i0))))))][
+          if(words(%q<look_regions>),
+            %r[tone(muted,Location: [iter(revwords(%q<look_regions>),name(%i0),%b,%b>%b)])])]
+        flags: [public, visual, funsyntax]
+      FUN`REGIONS:
+        value: |-
+          @@(A region and those it is inside, the smallest first. Ten at most, in case two are inside each other.
+             %0 the region, or nothing
+             %1 those found so far)[
+          if(cand(strlen(%0),not(member(%1,num(%0))),lt(words(%1),10)),
+            u(%!/FUN`REGIONS,u({{zone-building/zone_building}}/FUN`REGION`UP,%0),squish(%1 [num(%0)])),
+            %1)]
+        flags: [funsyntax]
+      EXITLIST:
+        value: |-
+          @@(A room's exits: the name, which goes there when clicked, the short name to type, and where it leads.
+             %0 the exits the person looking sees)[
+          datacolumns(v(DATA`EXITTABLE),
+            Obvious exits:%r[iter(%0,cmdlink(name(%i0),goto [name(%i0)],Go [name(%i0)]),%b,%r)],
+            %r[iter(%0,first(fullalias(%i0),;),%b,%r)],
+            %r[iter(%0,if(hastype(loc(%i0),ROOM THING),name(loc(%i0)),-),%b,%r)])]
+        flags: [public, visual, funsyntax]

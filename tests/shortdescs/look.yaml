@@ -11,7 +11,7 @@ steps:
     sees: sets the one for an outfit or piece.
   - as: bo
     run: look
-    sees: ["Contents:", "${ann.name}"]
+    sees: ["Contents:", "Idle", "${ann.name}"]
     not_sees: "#-1"
     because: nobody has a short description yet
   - as: ann

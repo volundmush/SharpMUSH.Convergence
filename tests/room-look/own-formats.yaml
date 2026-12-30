@@ -1,0 +1,16 @@
+# An Ancestor Room that already has formats of the staff's keeps them, and they can call the package's lines.
+install: [zone-building]
+cleanup:
+  - "&EXITFORMAT [config(ancestor_room)]"
+  - "&NAMEFORMAT [config(ancestor_room)]=[rule(stripansi(%1),,json(object,title,json(string,left)))]"
+players:
+  staff: { room: site, roles: [wizard] }
+  ann: { room: site }
+unique: [own, quay, pier]
+steps:
+  - god: "@exitformat [config(ancestor_room)]=${own}"
+  - install: room-look
+  - { as: staff, run: "@dig ${quay}=${pier}" }
+  - { as: ann, run: look, sees: "${own}", not_sees: "${pier}" }
+  - god: "@exitformat [config(ancestor_room)]=${own}%r[u(${object:room-look/room_look}/EXITLIST,%<exits>)]"
+  - { as: ann, run: look, sees: ["${own}", "${pier}", "${quay}"], not_sees: "#-1" }

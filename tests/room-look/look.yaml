@@ -1,0 +1,24 @@
+# look names the regions a room is in and where its exits lead, and leaves a format of the staff's alone.
+install: [zone-building, room-look]
+cleanup:
+  - "&EXITFORMAT [config(ancestor_room)]"
+  - "&NAMEFORMAT [config(ancestor_room)]=[rule(stripansi(%1),,json(object,title,json(string,left)))]"
+players:
+  staff: { room: site, roles: [wizard] }
+  ann: { room: site }
+unique: [town, dock, quay, pier]
+steps:
+  - { as: ann, run: look, not_sees: ["Location:", "#-1"] }
+  - { as: staff, run: "+region/create ${town}", sees: "Made ${town}" }
+  - { as: staff, run: "+region/create ${dock}=${town}", sees: "Made ${dock}" }
+  - { as: staff, run: "@chzone here=[lsearch(all,TYPE,THING,NAME,${dock})]" }
+  - { as: staff, run: "@dig ${quay}=${pier};${pier}x" }
+  - as: ann
+    run: look
+    sees: ["Location: ${town} > ${dock}", "Obvious exits:", "${pier}", "${pier}x", "${quay}"]
+    not_sees: "#-1"
+  - uninstall: room-look
+  - as: ann
+    run: look
+    sees: ["Obvious exits:", "${pier}"]
+    not_sees: ["Location:", "#-1"]
