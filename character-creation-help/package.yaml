@@ -1,0 +1,41 @@
+format: "1.28"
+package: character-creation-help
+title: "Character creation: +help topics"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts the +ready topic into +help: registers the help of character-creation with the +help librarian."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [chargen, approval, help, bridge]
+category: Characters
+bridge: true
+requires_server: ">=0.1"
+
+# A bridge: it joins two packages that do not know about each other. character-creation keeps its topics on its own help object,
+# and plus-help reads any object registered with its librarian. This package is that registration; uninstalling it
+# takes the topics out of +help, and neither package changes.
+depends:
+  - package: character-creation
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: character-creation/
+      branch: main
+  - package: plus-help
+    version: ">=1.10"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/plus-help/
+      branch: main
+
+contributes:
+  - slot: plus-help/sources
+    object: help_registration
+    attribute: SRC`CREATION
+
+objects:
+  - ref: help_registration
+    target: "{{plus-help/librarian}}"
+    attributes:
+      SRC`CREATION: |-
+        {{character-creation/creation_help}}

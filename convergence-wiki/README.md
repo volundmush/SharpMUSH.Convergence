@@ -45,7 +45,7 @@ text to keep.
 ## Differences from the website
 
 - Commands are the ones the game has on SharpMUSH, such as `+timezone <zone>` for `+account/op timezone=<zone>`.
-- A request for approval is `+request Apps/Approval Request=<text>`, which needs a job bucket called Apps.
+- A character is sent to staff with `+ready/submit <text>`, from the `character-creation` package.
 - The guides for new players say how to register and play in the browser as well as in a MU\* client.
 - The Sex field is set with `@sex me=<text>`, because `+finger` has no field for it.
 - The `+scene` lines say what the `scene` package does.

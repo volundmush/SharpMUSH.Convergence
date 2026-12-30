@@ -358,6 +358,9 @@ objects:
              %1 the old name as typed
              %2 the switches
              %3 the rest;
+          @@ In Character Creation, "profile" alone is that room's own word: it tells what a profile is.;
+          @break cand(strmatch(%1,profile),not(strlen(%2%3)),hasattr(%l,TEXT.PROFILE))=
+            @pemit %#=box(rendermarkdown(u(%l/TEXT.PROFILE)),The Profile);
           @include/args %!/INC`OLD=word,%1,switches,%2,argument,%3
         flags: [regexp, cmdsyntax]
       CMD`SWITCH:

@@ -46,6 +46,21 @@ packages:
     package: sheet-files-help
     version: 1.0.0
     description: "Puts the +sheet and +list topics into +help: registers the character sheet package's help with the +help librarian."
+  - path: character-creation/
+    name: "Character creation"
+    package: character-creation
+    version: 1.0.0
+    description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
+  - path: character-creation-help/
+    name: "Character creation: +help topics"
+    package: character-creation-help
+    version: 1.0.0
+    description: "Puts the +ready topic into +help: registers the help of character-creation with the +help librarian."
+  - path: character-creation-config/
+    name: "Character creation: +config settings"
+    package: character-creation-config
+    version: 1.0.0
+    description: "Puts the settings of character creation into +config, so staff see and change them with +config creation."
   - path: themes/
     name: "Themes"
     package: themes

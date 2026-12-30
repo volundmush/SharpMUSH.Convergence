@@ -1,0 +1,683 @@
+format: "1.28"
+package: character-creation
+title: "Character creation"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [chargen, approval, checklist, tickets, new players]
+category: Characters
+requires_server: ">=1.3.1"
+
+# chargen keeps the applications and approves, jobs keeps the tickets, chargen-jobs gives each application its ticket.
+# finger, info, sheet-files and themes hold what a character needs before it is approved. onboarding draws +welcome.
+depends:
+  - package: chargen
+    version: ">=2.14"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/chargen/
+      branch: main
+  - package: jobs
+    version: ">=1.18"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/jobs/
+      branch: main
+  - package: chargen-jobs
+    version: ">=1.2"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/chargen-jobs/
+      branch: main
+  - package: finger
+    version: ">=1.11"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/finger/
+      branch: main
+  - package: onboarding
+    version: ">=1.5"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/onboarding/
+      branch: main
+  - package: sheet-files
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: sheet-files/
+      branch: main
+  - package: themes
+    version: ">=1.0"
+    source:
+      repo: https://github.com/volundmush/SharpMUSH.Convergence
+      path: themes/
+      branch: main
+
+commands:
+  - name: "+ready"
+    object: creation
+    attribute: CMD`READY
+
+contributes:
+  - slot: chargen/on-submit
+    object: chargen_hooks
+    attribute: ON`SUBMIT`CREATION
+  - slot: onboarding/notes
+    object: onboarding_notes
+    attribute: NOTE`APPROVAL
+
+objects:
+  # The command object, in the master room. It needs staff reach because it reads the private files of a character,
+  # changes tickets and sets the game up once.
+  #
+  # CMD` is the hooked command, INC` one routine per switch, CHECK` one test per thing a character needs, FUN` the
+  # reads and screens, EVENT` what other packages tell this one, DATA`ITEM` the things a character needs.
+  - ref: creation
+    type: thing
+    name: Character Checklist
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      # ---- settings: +config creation, with character-creation-config ----------
+      DATA`CONFIG:
+        value: |-
+          What a character needs before staff approve it, and what staff check.
+        flags: [no_command]
+      DATA`CONFIG`LABEL: |-
+        Character creation
+      DATA`CONFIG`NEEDED: |-
+        SPECIES JOB PROFILE DESC THEME ABILITIES COMPLICATIONS BACKGROUND
+      DATA`CONFIG`NEEDED`TYPE: |-
+        list
+      DATA`CONFIG`NEEDED`DEFAULT: |-
+        SPECIES JOB PROFILE DESC THEME ABILITIES COMPLICATIONS BACKGROUND
+      DATA`CONFIG`NEEDED`CHECK: |-
+        FUN`CONFIG`CHECK`ITEMS
+      DATA`CONFIG`NEEDED`LABEL: |-
+        Needed for approval
+      DATA`CONFIG`NEEDED`DESCRIPTION: |-
+        What a character must have before +ready/submit sends it to staff. The rest is only suggested. Any of: species, job, profile, desc, theme, abilities, complications, background, shortdesc, resources, personality, npcs.
+      DATA`CONFIG`NEEDED`EXAMPLE: |-
+        PERSONALITY
+      DATA`CONFIG`COOLDOWN: |-
+        14
+      DATA`CONFIG`COOLDOWN`TYPE: |-
+        integer
+      DATA`CONFIG`COOLDOWN`DEFAULT: |-
+        14
+      DATA`CONFIG`COOLDOWN`MIN: |-
+        0
+      DATA`CONFIG`COOLDOWN`LABEL: |-
+        Days between approvals
+      DATA`CONFIG`COOLDOWN`DESCRIPTION: |-
+        How many days a player waits between two approvals. Staff are told, and decide. 0 turns it off.
+      DATA`CONFIG`COOLDOWN`EXAMPLE: |-
+        14
+      DATA`CONFIG`CHARACTERS: |-
+        8
+      DATA`CONFIG`CHARACTERS`TYPE: |-
+        integer
+      DATA`CONFIG`CHARACTERS`DEFAULT: |-
+        8
+      DATA`CONFIG`CHARACTERS`MIN: |-
+        0
+      DATA`CONFIG`CHARACTERS`LABEL: |-
+        Characters per player
+      DATA`CONFIG`CHARACTERS`DESCRIPTION: |-
+        How many approved characters a player may have. Staff are told, and decide. 0 is no limit.
+      DATA`CONFIG`CHARACTERS`EXAMPLE: |-
+        8
+      DATA`CONFIG`STEPS: |-
+        Profile and description read|Fits the theme, and its holder agrees|Sheet read|Background and personality read|Follows the character rules|Waited long enough since the last approval
+      DATA`CONFIG`STEPS`TYPE: |-
+        text
+      DATA`CONFIG`STEPS`DEFAULT: |-
+        Profile and description read|Fits the theme, and its holder agrees|Sheet read|Background and personality read|Follows the character rules|Waited long enough since the last approval
+      DATA`CONFIG`STEPS`MAX: |-
+        1000
+      DATA`CONFIG`STEPS`LABEL: |-
+        What staff check
+      DATA`CONFIG`STEPS`DESCRIPTION: |-
+        The checklist on the ticket of a new character, with a | between the steps. An empty one leaves tickets without a checklist.
+      DATA`CONFIG`STEPS`EXAMPLE: |-
+        Sheet read|Background read
+      FUN`CONFIG`CHECK`ITEMS:
+        value: |-
+          @@(%0 the list as staff typed it: nothing when a character can need everything on it, or why not)[
+          setq(check_unknown,setdiff(ucstr(%0),get(%!/DATA`ITEM)))][
+          if(words(%q<check_unknown>),
+            There is no [itemize(lcstr(%q<check_unknown>),%b,or)] to need. Use [
+              itemize(lcstr(get(%!/DATA`ITEM)),%b,or)].)]
+        flags: [funsyntax]
+
+      # ---- what a character needs -----------------------------------------------
+      # DATA`ITEM lists them in the order of the screen. Each has a name, HOW says how to do it, and CHECK`<the same word>
+      # tests it.
+      DATA`ITEM: |-
+        SPECIES JOB PROFILE DESC THEME ABILITIES COMPLICATIONS BACKGROUND PERSONALITY RESOURCES SHORTDESC NPCS
+      DATA`ITEM`SPECIES: |-
+        Species
+      DATA`ITEM`SPECIES`HOW: |-
+        +finger/set species=<text>
+      DATA`ITEM`JOB: |-
+        Job
+      DATA`ITEM`JOB`HOW: |-
+        +finger/set job=<text>
+      DATA`ITEM`PROFILE: |-
+        Profile
+      DATA`ITEM`PROFILE`HOW: |-
+        +finger/set profile=<who they are, in thirty seconds>
+      DATA`ITEM`DESC: |-
+        Description
+      DATA`ITEM`DESC`HOW: |-
+        @desc me=<how they look>
+      DATA`ITEM`THEME: |-
+        Theme
+      DATA`ITEM`THEME`HOW: |-
+        +theme/create <name>=<text>, or ask the holder of a theme
+      DATA`ITEM`ABILITIES: |-
+        Abilities
+      DATA`ITEM`ABILITIES`HOW: |-
+        +abi <name>=<text>
+      DATA`ITEM`COMPLICATIONS: |-
+        Complications
+      DATA`ITEM`COMPLICATIONS`HOW: |-
+        +com <name>=<text>
+      DATA`ITEM`BACKGROUND: |-
+        Background
+      DATA`ITEM`BACKGROUND`HOW: |-
+        +pinfo Background=<their past>
+      DATA`ITEM`PERSONALITY: |-
+        Personality
+      DATA`ITEM`PERSONALITY`HOW: |-
+        +pinfo Personality=<what makes them tick>
+      DATA`ITEM`RESOURCES: |-
+        Resources
+      DATA`ITEM`RESOURCES`HOW: |-
+        +res <name>=<text>
+      DATA`ITEM`SHORTDESC: |-
+        Short description
+      DATA`ITEM`SHORTDESC`HOW: |-
+        +shortdesc <what people see beside the name>
+      DATA`ITEM`NPCS: |-
+        NPCs
+      DATA`ITEM`NPCS`HOW: |-
+        +npc <name>=<text>, if any come with them
+
+      # Each test gets %0, the character. The files are read from the character, where info keeps them, so that it does
+      # not matter who asks.
+      CHECK`SPECIES:
+        value: |-
+          strlen(get(%0/PROFILE`SPECIES))
+        flags: [funsyntax]
+      CHECK`JOB:
+        value: |-
+          strlen(get(%0/PROFILE`OCCUPATION))
+        flags: [funsyntax]
+      CHECK`PROFILE:
+        value: |-
+          strlen(get(%0/PROFILE`PROFILE))
+        flags: [funsyntax]
+      CHECK`DESC:
+        value: |-
+          strlen(xget(%0,DESCRIBE))
+        flags: [funsyntax]
+      CHECK`THEME:
+        value: |-
+          strlen(u({{themes/themes}}/API`OF,%0))
+        flags: [funsyntax]
+      CHECK`ABILITIES:
+        value: |-
+          words(lattr(%0/ABIFILE`*))
+        flags: [funsyntax]
+      CHECK`COMPLICATIONS:
+        value: |-
+          words(lattr(%0/COMFILE`*))
+        flags: [funsyntax]
+      CHECK`RESOURCES:
+        value: |-
+          words(lattr(%0/RESFILE`*))
+        flags: [funsyntax]
+      CHECK`NPCS:
+        value: |-
+          words(lattr(%0/NPCFILE`*))
+        flags: [funsyntax]
+      CHECK`SHORTDESC:
+        value: |-
+          strlen(get(%0/SHORTDESC))
+        flags: [funsyntax]
+      # Players name it Background, Backstory or History.
+      CHECK`BACKGROUND:
+        value: |-
+          u(%!/FUN`PRIVATE`HAS,%0,back|histor)
+        flags: [funsyntax]
+      CHECK`PERSONALITY:
+        value: |-
+          u(%!/FUN`PRIVATE`HAS,%0,personal)
+        flags: [funsyntax]
+      FUN`PRIVATE`HAS:
+        value: |-
+          @@(1 when one of the +pinfo files of %0 has a name with one of the words %1 in it, split by a bar)[
+          t(squish(iter(lattr(%0/PINFOFILE`*),
+            if(regmatchi(get(%0/%i0`NAME),%1),1))))]
+        flags: [funsyntax]
+
+      # ---- reads ----------------------------------------------------------------
+      FUN`ITEMS:
+        value: |-
+          @@(%0 needed or suggested: those things, in order)[
+          filterbool(%!/FUN`ITEM`IS,get(%!/DATA`ITEM),,,%0)]
+        flags: [funsyntax]
+      FUN`ITEM`IS:
+        value: |-
+          strmatch(%1,if(member(ucstr(get(%!/DATA`CONFIG`NEEDED)),%0),needed,suggested))
+        flags: [funsyntax]
+      FUN`MISSING:
+        value: |-
+          @@(%0 a character, %1 needed or suggested: what it does not have)[
+          iter(u(%!/FUN`ITEMS,%1),if(not(u(%!/CHECK`%i0,%0)),%i0),%b,%b)]
+        flags: [funsyntax]
+      FUN`NAMES:
+        value: |-
+          @@(%0 things: their names, as a list to read)[
+          itemize(iter(squish(%0),if(strmatch(%i0,NPCS),NPCs,lcstr(get(%!/DATA`ITEM`%i0))),%b,|),|)]
+        flags: [funsyntax]
+      FUN`STATE:
+        value: |-
+          @@(%0 a character: where its application stands, as chargen keeps it)[
+          u({{chargen/chargen}}/FUN`APP`STATE,u({{chargen/chargen}}/FUN`APP`KEY,%0))]
+        flags: [funsyntax]
+      FUN`OTHERS:
+        value: |-
+          @@(%0 a character: the approved characters of the same player)[
+          iter(setdiff(accountchars(%0),objid(%0)),if(isapproved(%i0),%i0),%b,%b)]
+        flags: [funsyntax]
+      FUN`LAST:
+        value: |-
+          @@(%0 characters: when the latest of them was approved, in seconds, or 0)[
+          lmax(0 [iter(%0,firstof(
+            get({{chargen/store}}/APP`[u({{chargen/chargen}}/FUN`APP`KEY,%i0)]`DECIDED),0))])]
+        flags: [funsyntax]
+
+      # ---- the screen ------------------------------------------------------------
+      FUN`SCREEN:
+        value: |-
+          @@(The list for a character.
+             %0 the character
+             %1 1 when staff read it)[
+          box(
+            [u(%!/FUN`SCREEN`PART,%0,needed,Needed)]%r%r[
+            u(%!/FUN`SCREEN`PART,%0,suggested,Suggested)][
+            if(%1,%r[u(%!/FUN`SCREEN`STAFF,%0)])]%r[
+            rule()]%r[
+            u(%!/FUN`SCREEN`NEXT,%0,%1)],
+            Is [name(%0)] ready?)]
+        flags: [funsyntax]
+      FUN`SCREEN`PART:
+        value: |-
+          @@(A table with a row for each thing: a mark, the name, and how to do it while it is open.
+             %0 the character
+             %1 needed or suggested
+             %2 the heading)[
+          if(words(setr(part_items,u(%!/FUN`ITEMS,%1))),
+            ldatatable(
+              json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,%r,/nowrap,1%r2,/min,7%r17,/grow,%r%r1),
+              %b%r%2%rHow,
+              iter(%q<part_items>,u(%!/FUN`SCREEN`ROW,%0,%i0,%1),%b,|),
+              |))]
+        flags: [funsyntax]
+      DATA`TEMPLATE`ROWS: |-
+        {"delim":"","nowrap":"","min":"","grow":""}
+      FUN`SCREEN`ROW:
+        value: |-
+          @@(%0 the character, %1 the thing, %2 needed or suggested: its row)[
+          setq(row_done,t(u(%!/CHECK`%1,%0)))][
+          cond(%q<row_done>,badge(Done,ok),strmatch(%2,needed),badge(To do,warn),1,badge(Open,info))]%r[
+          get(%!/DATA`ITEM`%1)]%r[
+          if(not(%q<row_done>),get(%!/DATA`ITEM`%1`HOW))]
+        flags: [funsyntax]
+      FUN`SCREEN`STAFF:
+        value: |-
+          @@(What only staff see about character %0: the player's other characters, the wait, the theme, and links to read)[
+          setqm(staff_others,u(%!/FUN`OTHERS,%0),
+            staff_last,u(%!/FUN`LAST,%q<staff_others>),
+            staff_theme,u({{themes/themes}}/API`OF,%0))][
+          rule(For staff)]%r[
+          fields(,
+            Theme,if(strlen(%q<staff_theme>),
+              [u({{themes/themes}}/API`LEAF,%q<staff_theme>,NAME)][
+                if(comp(lcstr(u({{themes/themes}}/API`LEAF,%q<staff_theme>,STATUS)),approved),%b%(waits for staff%))],none),
+            Other characters,u(%!/FUN`STAFF`COUNT,words(%q<staff_others>)),
+            Last approval,u(%!/FUN`STAFF`WAIT,%q<staff_last>),
+            Read,u(%!/FUN`STAFF`LINKS,name(%0)))]
+        flags: [funsyntax]
+      FUN`STAFF`COUNT:
+        value: |-
+          @@(%0 how many approved characters the player has besides this one: that, and the limit)[
+          setq(count_limit,get(%!/DATA`CONFIG`CHARACTERS))]%0 approved[
+          if(cand(gt(%q<count_limit>,0),gte(%0,%q<count_limit>)),
+            %b[tone(warning,%(the limit is %q<count_limit>%))])]
+        flags: [funsyntax]
+      FUN`STAFF`WAIT:
+        value: |-
+          @@(%0 when the player's last character was approved, or 0: that day, and whether they waited long enough)[
+          setqm(wait_days,get(%!/DATA`CONFIG`COOLDOWN),
+            wait_over,add(%0,mul(86400,%q<wait_days>)))][
+          cond(
+            not(%0),none,
+            lt(secs(),%q<wait_over>),
+              [timefmt($d $b $Y,%0)] [tone(warning,%(%q<wait_days> days are over on [timefmt($d $b $Y,%q<wait_over>)]%))],
+            1,timefmt($d $b $Y,%0))]
+        flags: [funsyntax]
+      FUN`STAFF`LINKS:
+        value: |-
+          @@(%0 a character's name: links to what there is to read)[
+          cmdlink(Profile,+finger %0)] · [
+          cmdlink(Description,look *%0)] · [
+          cmdlink(Theme,+theme %0)] · [
+          cmdlink(Sheet,+list %0)] · [
+          cmdlink(Private files,+pinfo %0)] · [
+          cmdlink(Application,+app %0)]
+        flags: [funsyntax]
+      FUN`SCREEN`NEXT:
+        value: |-
+          @@(The last line: what to do next.
+             %0 the character
+             %1 1 when staff read it)[
+          setqm(next_missing,words(u(%!/FUN`MISSING,%0,needed)),next_state,u(%!/FUN`STATE,%0))][
+          cond(
+            isapproved(%0),Approved.,
+            %1,[switch(%q<next_state>,
+              submitted,Waiting for staff.,changes,Sent back for changes.,Not sent to staff yet.)] +app/approve [name(%0)] approves\, and +app/return [name(%0)]=<what to change> sends it back.,
+            strmatch(%q<next_state>,submitted),Staff have your character. +app shows what they said.,
+            %q<next_missing>,[%q<next_missing>] to do before you can send your character to staff.,
+            1,Send your character to staff with +ready/submit <anything they should know>.)]
+        flags: [funsyntax]
+
+      FUN`WELCOME:
+        value: |-
+          @@(The line under Get approved in +welcome, for character %0)[
+          setq(welcome_missing,words(u(%!/FUN`MISSING,%0,needed)))][
+          cond(
+            strmatch(u(%!/FUN`STATE,%0),submitted),Staff have your character. +app shows what they said.,
+            strmatch(u(%!/FUN`STATE,%0),changes),Staff asked for changes. +app shows what they said.,
+            %q<welcome_missing>,+ready shows what your character needs: %q<welcome_missing> to do.,
+            1,Your character has all it needs. +ready/submit sends it to staff.)]
+        flags: [funsyntax]
+
+      # ---- the command ------------------------------------------------------------
+      CMD`READY:
+        value: |-
+          $(?is)^\+ready(?\:/(\S*))?(?\: +(.*))?$:
+          @@ +ready, +ready <name> and +ready/submit <note>.
+             %1 the switch
+             %2 a name, or the note;
+          @include/args %!/INC`READY=switch,%1,argument,trim(%2)
+        flags: [regexp, cmdsyntax]
+      INC`READY:
+        value: |-
+          @@ Runs INC`SUBMIT or INC`SHOW.
+             %<switch> submit, send or nothing. The Apps bucket itself types filed
+             %<argument> a name, or the note;
+          @break cand(strmatch(%<switch>,filed),strmatch(%:,objid({{jobs/applications}})))=
+            @include/args %!/EVENT`TICKET=job,first(%<argument>),how,extract(%<argument>,2,1),filer,last(%<argument>);
+          @assert hastype(%#,player)=
+            @pemit %#=notice(READY,Only characters are made ready.,warn);
+          @break match(submit send,lcstr(%<switch>))=
+            @include/args %!/INC`SUBMIT=note,%<argument>;
+          @assert not(strlen(%<switch>))=
+            @pemit %#=notice(READY,+ready has no /%<switch>. It takes /submit.,warn);
+          @include/args %!/INC`SHOW=argument,%<argument>
+        flags: [cmdsyntax]
+      INC`SHOW:
+        value: |-
+          @@ The list for the player, or for the character staff name.
+             %<argument> a name, or nothing;
+          think setq(show_character,if(strlen(%<argument>),pmatch(%<argument>),%#));
+          @assert isdbref(%q<show_character>)=
+            @pemit %#=notice(READY,There is no player called '%<argument>'.,warn);
+          think setq(show_staff,permission(%#,softcode.chargen.review));
+          @assert cor(%q<show_staff>,strmatch(num(%q<show_character>),%#))=
+            @pemit %#=notice(READY,Permission denied. Only staff see what another character needs.,error);
+          @pemit %#=u(%!/FUN`SCREEN,%q<show_character>,cand(%q<show_staff>,strlen(%<argument>)))
+        flags: [cmdsyntax]
+      INC`SUBMIT:
+        value: |-
+          @@ Sends the player's character to staff, once it has all it needs.
+             %<note> what staff should know, or nothing;
+          @break isapproved(%#)=
+            @pemit %#=notice(READY,Staff approved this character already.,warn);
+          @break match(submitted waitlist,u(%!/FUN`STATE,%#))=
+            @pemit %#=notice(READY,Staff have your character. +app shows what they said.,warn);
+          think setq(submit_missing,u(%!/FUN`MISSING,%#,needed));
+          @break words(%q<submit_missing>)=
+            @pemit %#=notice(READY,Your character still needs: [u(%!/FUN`NAMES,%q<submit_missing>)]. +ready says how.,warn);
+          @@ decompose keeps the note as it was typed.;
+          @force/inline %#=+app/set note=[decompose(firstof(%<note>,Ready for approval.))];
+          @force/inline %#=+app/submit
+        flags: [cmdsyntax]
+
+      # ---- told by other packages ---------------------------------------------------
+      EVENT`SUBMIT:
+        value: |-
+          @@ chargen sent an application to staff, and chargen-jobs made its ticket. This puts the checklist on the ticket
+             and a note for staff in it.
+             %<character> whose application it is;
+          think setq(event_job,u({{chargen-jobs/tracker}}/FUN`JOB,%<character>));
+          @assert strlen(%q<event_job>);
+          @if not(strlen(get(%q<event_job>/CREATION`LISTED)))={
+            &CREATION`LISTED %q<event_job>=1;
+            &JOB`CHECKLIST %q<event_job>=get(%!/DATA`CONFIG`STEPS)};
+          @trigger/inline/nobreak/args {{jobs/jobs}}/INC`API`NOTE=
+            job,get(%q<event_job>/JOB`NUM),actor,{{jobs/applications}},text,u(%!/FUN`NOTE,%<character>)
+        flags: [cmdsyntax]
+      FUN`NOTE:
+        value: |-
+          @@(The note for staff on the ticket of character %0, in Markdown)[
+          setqm(note_missing,squish(u(%!/FUN`MISSING,%0,needed)),
+            note_open,squish(u(%!/FUN`MISSING,%0,suggested)),
+            note_others,u(%!/FUN`OTHERS,%0))][
+          if(words(%q<note_missing>),
+            Still needs: [u(%!/FUN`NAMES,%q<note_missing>)].,
+            Has everything that is needed.)][
+          if(words(%q<note_open>),%bLeft open: [u(%!/FUN`NAMES,%q<note_open>)].)]%r%rThe player's other characters: [
+          stripansi(u(%!/FUN`STAFF`COUNT,words(%q<note_others>)))]. Last approval: [
+          stripansi(u(%!/FUN`STAFF`WAIT,u(%!/FUN`LAST,%q<note_others>)))].%r%r`+ready [name(%0)]` shows this as it is now, with links to read it all.
+        flags: [funsyntax]
+      EVENT`TICKET:
+        value: |-
+          @@ Somebody filed a ticket in Apps. From a character who is not approved, it is an application, as it was in the
+             old game: the character goes to staff, and the ticket that follows an application takes this one's place.
+             %<job> its number
+             %<how> how it was filed: command, portal, or api when another package did it
+             %<filer> who filed it;
+          @assert match(command portal,%<how>);
+          @break isapproved(%<filer>);
+          @break match(submitted waitlist,u(%!/FUN`STATE,%<filer>));
+          think setq(ticket_missing,u(%!/FUN`MISSING,%<filer>,needed));
+          @break words(%q<ticket_missing>)=
+            @pemit %<filer>=notice(READY,Your character still needs: [u(%!/FUN`NAMES,%q<ticket_missing>)]. +ready says how. Then +ready/submit sends it to staff.,warn);
+          @force/inline %<filer>=+app/set note=[decompose(get(get({{jobs/store}}/INDEX`%<job>)/JOB`ENTRY`1`TEXT))];
+          @force/inline %<filer>=+app/submit;
+          @@ The application's own ticket is made in the queue entries after this one.;
+          @wait 0={@include/args %!/INC`REPLACE=job,%<job>,filer,%<filer>}
+        flags: [cmdsyntax]
+      INC`REPLACE:
+        value: |-
+          @@ Closes a ticket that asked for approval, now that the application has a ticket of its own.
+             %<job> the first ticket's number
+             %<filer> whose application it is;
+          think setq(ticket_new,get(u({{chargen-jobs/tracker}}/FUN`JOB,%<filer>)/JOB`NUM));
+          @assert strlen(%q<ticket_new>);
+          @trigger/inline/nobreak/args {{jobs/jobs}}/INC`API`CLOSE=
+            job,%<job>,actor,{{jobs/applications}},outcome,canceled,quiet,1,text,The application is ticket %q<ticket_new> now.
+        flags: [cmdsyntax]
+
+      # ---- set-up, once ------------------------------------------------------------------
+      # The old game's ticket buckets and an application form of one field, as staff would type them. Later changes by
+      # staff stay: an update of this package does not run them again.
+      AINSTALL:
+        value: |-
+          @include %!/INC`SETUP`BUCKETS;
+          @include %!/INC`SETUP`FORM;
+          @trigger %!/INC`HOOK
+        flags: [cmdsyntax]
+      AUPDATE:
+        value: |-
+          @trigger %!/INC`HOOK
+        flags: [cmdsyntax]
+      INC`HOOK:
+        value: |-
+          @@ Lets the Apps bucket tell this object about new tickets, unless staff wrote a hook of their own there.;
+          @assert cor(
+            strmatch(get({{jobs/applications}}/ON`FILE),@@*),
+            strmatch(get({{jobs/applications}}/ON`FILE),+ready/filed*));
+          @set {{jobs/applications}}=ON`FILE:[lit(+ready/filed %<job> %<how> %<filer>)]
+        flags: [cmdsyntax]
+      INC`SETUP`BUCKETS:
+        value: |-
+          @@ The old game's ten buckets, less the one that was to be deleted. The four that jobs brings under another name
+             are renamed, so that what other packages file goes on arriving.;
+          +bucket/rename Applications=Apps;
+          +bucket/rename Requests=Request;
+          +bucket/rename Building=Grid;
+          +bucket/create Code=Feature requests and overhauls.;
+          +bucket/create Drops=Character drops.;
+          +bucket/create Faction=Applications to create or change a faction.;
+          +bucket/create Wiki=Anything about wiki pages.;
+          +bucket/set Apps/description=Character and upgrade applications.;
+          +bucket/set Request/description=For anything else.;
+          +bucket/set Grid/description=Theme rooms and map changes.;
+          +bucket/set Bugs/description=Code bug reports.;
+          +bucket/set Plots/description=Plot applications and questions.;
+          @dolist/inline Apps Request Grid Bugs Plots Code Drops Faction Wiki={
+            +bucket/set ##/turnaround=14};
+          @@ An upgrade is an Apps ticket too, so the checklist for a new character is not the bucket's: EVENT`SUBMIT puts
+             it on the ticket.;
+          +bucket/set Apps/checklist=;
+          +bucket/disable Feedback;
+          +config jobs/apply-bucket=Apps;
+          +config jobs/typo-bucket=Grid
+        flags: [cmdsyntax]
+      INC`SETUP`FORM:
+        value: |-
+          @@ What staff read is on the character (+finger, +pinfo and the sheet), so the application asks for a note only.
+             chargen's own form goes, and form_note below stays.;
+          @dolist/inline CONCEPT ARCHETYPE BACKGROUND PERSONALITY HOOKS={
+            think wipe({{chargen/store}}/FIELD`##)};
+          @dolist/inline CONCEPT HISTORY PERSONALITY={
+            think wipe({{chargen/store}}/SECTION`##)}
+        flags: [cmdsyntax]
+
+  - ref: creation_help
+    type: thing
+    name: Character Checklist Help
+    location: "{{creation}}"
+    attributes:
+      HELP`READY`SUMMARY: |-
+        See what your character still needs, and send it to staff
+      HELP`READY: |-
+        ## +ready
+        What a new character needs before staff approve it.
+
+        | Command | Does |
+        |---|---|
+        | `+ready` | Shows what your character has, what it still needs, and how to add it |
+        | `+ready/submit <note>` | Sends your character to staff. The note is anything they should know |
+        | `+app` | Shows where your application stands, and what staff said |
+        | `+ready <name>` | Staff: the same list for someone else, with links to what there is to read |
+
+        `+ready/submit` works once everything under Needed is done. The rest is up to you.
+
+        Example: `+ready/submit My second character, from the same theme as the first.`
+
+        Once your character is approved, staff change its species, job, quote, profile, skills and sheet for you. Ask them with `+request Apps/<title>=<what to change>`.
+      HELP`READY`STAFF: |-
+        ## +ready for staff
+        A character sent with `+ready/submit` is a ticket in the Apps bucket, with a checklist and a note that says what is filled in and when the player's last character was approved.
+
+        | Command | Does |
+        |---|---|
+        | `+job/claim <n>` | Takes the ticket |
+        | `+ready <name>` | Shows the character's list as it is now, with links to its profile, theme, sheet and private files |
+        | `+job/check <n>=<step>` | Ticks a step |
+        | `+app/approve <name>` | Approves the character. The ticket closes with it |
+        | `+app/return <name>=<text>` | Sends it back with what to change |
+
+        `+config creation` sets what is needed, the steps of the checklist, the days between approvals and the number of characters per player.
+      HELP`READY`STAFF`SUMMARY: |-
+        Read and approve new characters
+      LOCK`READY`STAFF: |-
+        perm^softcode.chargen.review
+
+  - ref: chargen_hooks
+    target: "{{chargen/chargen}}"
+    attributes:
+      ON`SUBMIT`CREATION: |-
+        @trigger/inline/nobreak/args {{creation}}/EVENT`SUBMIT=character,%<character>
+
+  # The application form: one note to staff.
+  - ref: form_note
+    target: "{{chargen/store}}"
+    attributes:
+      SECTION`APPLICATION: |-
+        Application
+      SECTION`APPLICATION`ORDER: |-
+        1
+      FIELD`NOTE: |-
+        Note to staff
+      FIELD`NOTE`SECTION: |-
+        APPLICATION
+      FIELD`NOTE`TYPE: |-
+        long
+      FIELD`NOTE`REQUIRED: |-
+        0
+      FIELD`NOTE`ORDER: |-
+        1
+      FIELD`NOTE`HELP: |-
+        Anything staff should know. +ready shows what your character needs.
+
+  # The line under Get approved in +welcome.
+  - ref: onboarding_notes
+    target: "{{onboarding/guide}}"
+    attributes:
+      NOTE`APPROVAL:
+        value: |-
+          if(not(isapproved(%0)),u({{creation}}/FUN`WELCOME,%0))
+        flags: [funsyntax]
+
+  # The profile fields staff read before they approve: only they change them afterwards. finger runs SET`<KEY> in place
+  # of its own setting of a field, in the middle of its command.
+  - ref: profile_locks
+    target: "{{finger/finger}}"
+    attributes:
+      CREATION`SET:
+        value: |-
+          @@ +finger/set on a field that staff read before they approved: only they change it afterwards. It runs in the
+             middle of finger's own command.
+             %q<set_target> whose profile it is
+             %q<viewer_is_editor> 1 for staff
+             %q<set_label> the field;
+          @assert cor(%q<viewer_is_editor>,not(isapproved(%q<set_target>)))=
+            @pemit %#=notice(FINGER,Staff change your %q<set_label> now that your character is approved. Ask them with +request Apps/<title>=<what to change>.,warn);
+          @break strlen(%q<cmd_right_side>)=
+            @include %!/INC`DO`STORE;
+          @assert hasattr(%q<set_target>,PROFILE`%q<set_key>)=
+            @pemit %#=notice(FINGER,capstr(%q<set_whose>) %q<set_label> is not set.,warn);
+          &PROFILE`%q<set_key> %q<set_target>;
+          @pemit %#=notice(FINGER,capstr(%q<set_whose>) %q<set_label> is cleared.,ok);
+          @include %!/INC`DO`TELL
+        flags: [cmdsyntax]
+      SET`SPECIES: |-
+        @include %!/CREATION`SET
+      SET`OCCUPATION: |-
+        @include %!/CREATION`SET
+      SET`QUOTE: |-
+        @include %!/CREATION`SET
+      SET`PROFILE: |-
+        @include %!/CREATION`SET
+      SET`SKILLS: |-
+        @include %!/CREATION`SET

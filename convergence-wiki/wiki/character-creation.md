@@ -60,9 +60,11 @@ Add a description to your character using `@desc me=<content>`. Even an simple i
 
 Make sure you're a member of a `+theme`. If you're creating your own theme with `+theme/create <name>=<description>`, you are automatically added to it. If you are joining an existing theme you will have to be added to it by an admin, which you can request on the guest channel on the mush.
 
-Everything filled out? Got your @desc and theme? Then use the following command to submit a ticket to notify appstaff you are ready for approval!
+Type `+ready` at any time to see what your character still needs.
 
-`+request Apps/Approval Request=<text>`
+Everything filled out? Got your @desc and theme? Then use the following command to notify appstaff you are ready for approval!
+
+`+ready/submit <text>`
 
 The text can be whatever you like. A message to appstaff or specific requests for the character are all fine!
 
