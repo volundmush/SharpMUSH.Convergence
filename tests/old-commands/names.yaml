@@ -94,6 +94,10 @@ steps:
   - eval: hasattr(${ann},TZ)
     is: "0"
   - as: ann
+    run: +tz EST5EDT
+    sees: ["EST5EDT", "-0"]
+    because: the old game had these names and players typed them
+  - as: ann
     run: +tz europe
     sees: more. Type more of the name.
   - as: ann
