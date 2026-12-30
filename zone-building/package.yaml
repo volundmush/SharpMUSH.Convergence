@@ -172,9 +172,10 @@ objects:
         flags: [funsyntax]
       FUN`NAMED:
         value: |-
-          @@(The names of rooms and exits as a sentence reads them.
+          @@(The names of rooms and exits as a sentence reads them, a room with its number, which @open and +zopen
+             ask for.
              %0 the rooms and exits)[
-          itemize(iter(%0,name(%i0),%b,|),|)]
+          itemize(iter(%0,name(%i0)[if(hastype(%i0,ROOM),%b%([num(%i0)]%))],%b,|),|)]
         flags: [funsyntax]
 
       # ---- +region: the zones people build in ------------------------------------------
@@ -446,7 +447,7 @@ objects:
         ```
         > +zdig Kitchen=North;n,South;s
         Kitchen created with room number 210.
-        %[BUILD%] Put Kitchen, North, and South in the zone Old Town. The owner is now Harbormaster.
+        %[BUILD%] Put Kitchen (#123), North, and South in the zone Old Town. The owner is now Harbormaster.
         ```
 
         Output: the room's number, the lines `@dig` shows for each exit, then the zone everything went into and who owns it.
@@ -465,7 +466,7 @@ objects:
 
         ```
         > +zopen Cellar;c=#215
-        %[BUILD%] Put Cellar in the zone Old Town. The owner is now Harbormaster.
+        %[BUILD%] Put Cellar (#124) in the zone Old Town. The owner is now Harbormaster.
         ```
 
         Output: after the lines `@open` shows, the zone the exit went into and who owns it.
