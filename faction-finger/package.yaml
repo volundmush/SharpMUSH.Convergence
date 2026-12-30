@@ -1,7 +1,7 @@
 format: "1.28"
 package: faction-finger
 title: "The +finger card"
-version: 1.2.0
+version: 1.3.0
 authors: [SharpMUSH]
 description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
 license: MIT
@@ -196,18 +196,19 @@ objects:
             iter(%0,unmark(u(%!/FUN`CARD`SHOW,%i0)),,%*<|>),
             %*<|>)]
         flags: [funsyntax]
-      TRANSFORM`CARD`ALIAS:
+      # +finger and +oocfinger are the two lists with a line at each side, as on the old game.
+      DATA`CARD`FRAME: |-
+        {"border":"double"}
+      TRANSFORM`CARD`BOX:
         value: |-
-          @@(The card of a character with an alias, drawn with it beside the name. Every other card is left as it is.
+          @@(The card, drawn again in a closed box, with the alias of a character who has one beside the name.
              %0 the card so far
              %1 the character
              %3 the view, IC or OOC)[
-          if(cand(strmatch(%3,IC),strlen(alias(%1))),
-            box(
-              %q<card_top>[iter(%q<card_sections>,%r[rule(get(%i0))]%r[u(%!/FUN`CARD`SHOW,%i0)],,)]%r[rule()]%r[tone(muted,u(%!/FUN`CARD`FOOTER))],
-              name(%1) %([alias(%1)]%),,
-              u(%!/FUN`DISPLAY`FRAME)),
-            %0)]
+          box(
+            %q<card_top>[iter(%q<card_sections>,if(cor(strlen(%q<card_top>),gt(inum(0),1)),%r)[rule(get(%i0))]%r[u(%!/FUN`CARD`SHOW,%i0)],,)]%r[rule()]%r[tone(muted,u(%!/FUN`CARD`FOOTER))],
+            if(cand(strmatch(%3,IC),strlen(alias(%1))),name(%1) %([alias(%1)]%),u(%!/FUN`CARD`TITLE)),,
+            v(DATA`CARD`FRAME))]
         flags: [funsyntax]
 
   # The website's profile page cannot run a command, so there the factions and the origin are links to their wiki pages. The

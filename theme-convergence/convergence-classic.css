@@ -1,0 +1,39 @@
+/* Convergence Classic: the colours of the old telnet game. Lines are magenta, headings green, titles plain ink.
+   Boxes drawn by the game (tables, sheets, the room) take the same three colours. Used by the dark and the light one. */
+
+:root {
+	--conv-logo: url(images/umiwa-logo.svg);
+	--font-display: var(--font-mono);
+	--card-radius: 0;
+	--card-shadow: none;
+	--card-head-rule: 3px double var(--border);
+	--title-color: var(--text);
+	--card-title-ink: var(--text);
+	--kicker-ink: var(--accent-2);
+	--title-underline: var(--accent);
+	--title-underline-height: 1px;
+	--title-underline-pad: 6px;
+	--button-shadow: none;
+	/* The game's own boxes. */
+	--ms-border: var(--accent);
+	--ms-title: var(--text);
+	--ms-heading: var(--accent-2);
+	--ms-label: var(--text);
+	--ms-bullet: var(--accent-2);
+	--ms-gauge: var(--accent-2);
+}
+
+/* Umiwa in place of the SharpMUSH logo. The portal draws its own logo as an svg whose inner strokes are filled with
+   --logo-inner. A game that has chosen a logo gets an img, which this rule doesn't match, so its logo stays. */
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) {
+	background: var(--conv-logo) center / contain no-repeat;
+}
+
+svg:has(> path[fill="var(--accent)"] + g[fill="var(--logo-inner)"]) > * {
+	display: none;
+}
+
+/* The starter wiki pages show the SharpMUSH logo as a picture. */
+img[src$="/assets/Logo.svg"] {
+	content: var(--conv-logo);
+}
