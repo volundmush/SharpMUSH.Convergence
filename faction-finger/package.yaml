@@ -50,7 +50,7 @@ contributes:
     attribute: TRANSFORM`FIELDS`COLUMNS
   - slot: finger/card
     object: faction_field
-    attribute: TRANSFORM`CARD`ALIAS
+    attribute: TRANSFORM`CARD`BOX
 
 objects:
   - ref: faction_field
