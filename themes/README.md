@@ -22,7 +22,7 @@ and `+theme` alone lists them all with the size of each cast. `+census theme` co
 | `+theme/get <name>` | The description as it was written, to copy |
 | `+tinfo <name>/<file>` | A file about the theme |
 
-`+world` and `+origin` do the same as `+theme`.
+`+world` and `+origin` do the same as `+theme`. A character's `+finger` shows their theme under Origin.
 
 ![A theme, with `+theme glass`](shots/page.webp)
 
