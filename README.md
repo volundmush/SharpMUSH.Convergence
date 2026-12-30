@@ -101,7 +101,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 | Package | Version | What it does |
 |---|---|---|
 | <img src="theme-umiwa/logo.svg" alt="" width="20" /> [Umiwa](theme-umiwa/)<br><sub>`theme-umiwa` · theme</sub> | 1.0.0 | Two portal themes for Umiwa, Convergence MUSH's virtual idol singer. Umiwa is a light theme in peach, plum and knitted sage green. Umiwa Live is a dark theme where a concert plays behind the page, with stage lights and an audience waving light sticks. |
-| <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.1.0 | Four portal themes for Convergence MUSH. Convergence Classic and Convergence Classic Light have the colours of the old telnet game: magenta lines, green headings, and white titles on black or black titles on white. Convergence and Convergence Night have the colours of its website: a dark red banner over cream blocks, and a deep blue banner over near-black blocks. Umiwa takes the place of the SharpMUSH logo in all four. |
+| <img src="theme-convergence/logo.svg" alt="" width="20" /> [Convergence](theme-convergence/)<br><sub>`theme-convergence` · theme</sub> | 1.1.1 | Four portal themes for Convergence MUSH. Convergence Classic and Convergence Classic Light have the colours of the old telnet game: magenta lines, green headings, and white titles on black or black titles on white. Convergence and Convergence Night have the colours of its website: a dark red banner over cream blocks, and a deep blue banner over near-black blocks. Umiwa takes the place of the SharpMUSH logo in all four. |
 
 ### Administration
 
