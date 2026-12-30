@@ -324,13 +324,12 @@ objects:
         flags: [cmdsyntax]
       FUN`SHEET`KIND:
         value: |-
-          @@(One category of +sheet: its title, the names of its files in columns, and how to read them.
+          @@(One category of +sheet: its title and commands, then the names of its files in columns.
              %0 the category's command word
-          )[rule(u({{info/info}}/API`TITLE,%0))]%r[
+          )[u(%!/FUN`SHEET`HEADER,%0,u({{info/info}}/API`TITLE,%0))]%r[
           setq(sheet_files,u({{info/info}}/API`FILES,%0,%q<sheet_player>))][
           iter(lnum(1,words(%q<sheet_files>),%b,%q<sheet_columns>),
-            u(%!/FUN`SHEET`ROW,extract(%q<sheet_files>,%i0,%q<sheet_columns>),%0),%b,%r)]%r%r[
-          u(%!/FUN`SHEET`HINT,%0)]
+            u(%!/FUN`SHEET`ROW,extract(%q<sheet_files>,%i0,%q<sheet_columns>),%0),%b,%r)]
         flags: [funsyntax]
       # %q<sheet_columns> columns share the whole width: two on an ordinary screen, one on a narrow one, more on a wide one.
       FUN`SHEET`ROW:
@@ -341,14 +340,21 @@ objects:
           )[lflex(,iter(lnum(1,%q<sheet_columns>),
             item(if(lte(%i0,words(%0)),u(%!/FUN`SHEET`FILE,extract(%0,%i0,1),%1)),div(100,%q<sheet_columns>)%%),%b,%*<^>),%*<^>)]
         flags: [funsyntax]
-      FUN`SHEET`HINT:
+      # The line above a category: its title at the left, and at the right the commands for the whole category.
+      DATA`SHEET`HEADER: |-
+        {"title":"left","titles":[{"text":"","side":"right"}]}
+      FUN`SHEET`HEADER:
         value: |-
-          @@(Two commands for the whole category, each a link that runs the command it shows: the first shows
-             the summary of each file, the second shows every file in full.
+          @@(The line above a category: its title, and links for its summaries and for its files in full, each
+             showing the command it runs. A line too short for both keeps the second.
              %0 the category's command word
-          )[flex(,
-            item(tone(muted,cmdlink(+list [name(%q<sheet_player>)]/%0,+list [name(%q<sheet_player>)]/%0,Read their summaries)),50%%),
-            item(tone(muted,cmdlink(+list/full [name(%q<sheet_player>)]/%0,+list/full [name(%q<sheet_player>)]/%0,Read them all in full)),50%%))]
+             %1 its title
+          )[setqm(
+            sheet_of,[name(%q<sheet_player>)]/%0,
+            sheet_hint,cmdlink(+list/full %q<sheet_of>,+list/full %q<sheet_of>,Read them all in full))][
+          if(lte(add(strlen(%1),mul(2,strlen(%q<sheet_of>)),30),width(%#)),
+            setq(sheet_hint,[cmdlink(+list %q<sheet_of>,+list %q<sheet_of>,Read their summaries)] · %q<sheet_hint>))][
+          rule(%1,,json_fill(v(DATA`SHEET`HEADER),/titles/0/text,%q<sheet_hint>))]
         flags: [funsyntax]
       FUN`SHEET`FILE:
         value: |-
@@ -405,15 +411,13 @@ objects:
         ```
         > +sheet Ann/abilities
         Ann · sheet
-        ==== Abilities ====
+        == Abilities ============ +list Ann/abi · +list/full Ann/abi ==
         +2 Archery   -1 Stage Fright
-
-          +list Ann/abi      +list/full Ann/abi
         ```
 
         Output: a box with a line of names for each category that has files.
 
-        Under each category are two commands, which are links too: the first shows the summary of each file, the second the whole text. To read one file, click its name or type `+abi Ann/Archery`.
+        At the right of each category's title are two commands, which are links too: `+list` shows the summary of each file, `+list/full` the whole text. To read one file, click its name or type `+abi Ann/Archery`.
 
         `+list` shows each file's summary. See `+help list`. `+help sheet files` explains the commands that write them.
       HELP`LIST: |-
