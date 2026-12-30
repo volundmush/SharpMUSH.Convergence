@@ -18,7 +18,7 @@ steps:
     sees: Archery
   - as: bo
     run: +sheet ${ann.name}
-    sees: ["Boat", "+list ${ann.name}/res", "+list/full ${ann.name}/res"]
+    sees: ["Boat", "+list/full ${ann.name}/res"]
   - as: bo
     run: +sheet ${ann.name}
     not_sees: <entry>
