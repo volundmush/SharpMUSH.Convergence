@@ -27,7 +27,7 @@ steps:
   - { as: staff, run: "+jobs", sees: "Application: ${ann.name}" }
   - { as: staff, run: "+job/next", sees: ["Follows the character rules", "Has everything that is needed.", "Left open: personality", "Last approval: none"] }
   - { as: ann, run: +job 1, not_sees: "Left open" }
-  - { as: staff, run: "+approve ${ann.name}", sees: approved }
+  - { as: staff, run: "+approve ${ann.name}", sees: "pproved ${ann.name}" }
   - { as: ann, run: "+finger/set species=Cat", sees: "Staff change your Species now that your character is approved." }
   - { as: staff, run: "+finger/set ${ann.name}/species=Cat", sees: "Cat" }
   - { as: staff, run: "+finger ${ann.name}", sees: "Cat" }
