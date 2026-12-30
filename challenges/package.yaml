@@ -353,7 +353,7 @@ objects:
           @@(The number of an ability, as it stands right after the ability's name: in brackets, and in a colour of
              its own.
              %0 the number
-          )%([tone(highlight,%0)]%)
+          )%([tone(info,tone(strong,%0))]%)
         flags: [funsyntax]
       FUN`ROLL`DICE:
         value: |-
