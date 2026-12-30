@@ -1,7 +1,7 @@
 format: "1.28"
 package: faction-finger
 title: "The +finger card"
-version: 1.3.0
+version: 1.3.1
 authors: [SharpMUSH]
 description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
 license: MIT
@@ -140,13 +140,17 @@ objects:
         value: |-
           @@(How long the character has been connected and idle when the reader can see them on, else when they were last on,
              in the reader's time zone: when they left, or when they came for someone the game has not seen leave.
+             The time online is green, and the idle time has the colours it has in a room.
              %<target> the character
              %<viewer> who is reading)[
           if(member(lwho(%<viewer>),num(%<target>)),
-            [u(%!/FUN`DISPLAY`DURATION,conn(%<target>))]%, Idle: [u(%!/FUN`DISPLAY`DURATION,idle(%<target>))],
+            [tone(success,u(%!/FUN`DISPLAY`DURATION,conn(%<target>)))]%, Idle: [tone(u(%!/FUN`ONLINE`TONE,idle(%<target>)),u(%!/FUN`DISPLAY`DURATION,idle(%<target>)))],
             if(isint(setr(online_left,convtime(firstof(get(%<target>/LASTLOGOUT),get(%<target>/LAST))))),
               u(%!/FUN`ONLINE`DATE,%q<online_left>,if(strlen(%<viewer>),timezone(%<viewer>))) %([etime(max(0,sub(secs(),%q<online_left>)),1)] ago%)))]
         flags: [funsyntax]
+      # The colour of an idle time, %0 in seconds: the same steps as in a room (shortdescs).
+      FUN`ONLINE`TONE: |-
+        cond(lt(%0,600),success,lt(%0,3600),warning,1,muted)
       FUN`ONLINE`DATE:
         value: |-
           @@(A time as a short date.
