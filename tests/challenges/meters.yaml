@@ -71,7 +71,7 @@ steps:
   # Switch names.
   - { as: ann, run: +meter/ra 3=100, sees: up by 1 }
   - { as: ann, run: +meter/e 3, sees: "'e' could be /set or /close." }
-  - { as: ann, run: +meter/twist Door, sees: There is no /twist switch. Use /close }
+  - { as: ann, run: +meter/twist Door, sees: "There is no /twist switch. Use /against, /close" }
   - { as: ann, run: +meter/open/close Door, sees: Use one switch at a time. }
   - { as: ann, run: +meter/info/quiet Door, sees: /quiet goes with another switch }
   # The old game's switches, their starts and its fields.
