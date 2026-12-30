@@ -123,6 +123,11 @@ steps:
     is: "0"
   - as: ann
     run: +channel/options ${club}
+    sees: "@channel/what"
+    not_sees: "@channel/privs"
+    because: ann may not change the channel
+  - as: staff
+    run: +channel/options ${club}
     sees: "@channel/privs"
   - as: ann
     run: +channel

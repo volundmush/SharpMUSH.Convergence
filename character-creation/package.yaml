@@ -1,7 +1,7 @@
 format: "1.28"
 package: character-creation
 title: "Character creation"
-version: 1.2.0
+version: 1.2.1
 authors: [SharpMUSH]
 description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
 license: MIT
@@ -329,9 +329,11 @@ objects:
       # ---- the screen ------------------------------------------------------------
       FUN`SCREEN:
         value: |-
-          @@(The list for a character.
+          @@(The list for a character. The commands are left out for staff, whose own character they would change, and once
+             the character is approved, when staff keep its files.
              %0 the character
              %1 1 when staff read it)[
+          setq(ready_commands,cand(not(%1),not(isapproved(%0))))][
           box(
             [u(%!/FUN`SCREEN`PART,%0,needed,Needed)]%r%r[
             u(%!/FUN`SCREEN`PART,%0,suggested,Suggested)][
@@ -343,14 +345,14 @@ objects:
       FUN`SCREEN`PART:
         value: |-
           @@(A table with a row for each thing: a mark, the name, and what to write with the command for it. Once a thing
-             is done, only its command is left, dimmed.
+             is done, only its command is left, dimmed, where the reader can use it.
              %0 the character
              %1 needed or suggested
              %2 the heading)[
           if(words(setr(part_items,u(%!/FUN`ITEMS,%1))),
             ldatatable(
               json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,~,/nowrap,1~2,/min,7~17,/grow,~~1),
-              %b~%2~What to write%, and the command,
+              %b~%2~What to write[if(%q<ready_commands>,%, and the command)],
               iter(%q<part_items>,u(%!/FUN`SCREEN`ROW,%0,%i0,%1),%b,|),
               |))]
         flags: [funsyntax]
@@ -363,8 +365,8 @@ objects:
           cond(%q<row_done>,badge(Done,ok),strmatch(%2,needed),badge(To do,warn),1,badge(Open,info))]~[
           get(%!/DATA`ITEM`%1)]~[
           if(%q<row_done>,
-            tone(muted,get(%!/DATA`ITEM`%1`HOW)),
-            [get(%!/DATA`ITEM`%1`WHAT)]%r[tone(primary,get(%!/DATA`ITEM`%1`HOW))])]
+            if(%q<ready_commands>,tone(muted,get(%!/DATA`ITEM`%1`HOW))),
+            [get(%!/DATA`ITEM`%1`WHAT)][if(%q<ready_commands>,%r[tone(primary,get(%!/DATA`ITEM`%1`HOW))])])]
         flags: [funsyntax]
       FUN`SCREEN`STAFF:
         value: |-
