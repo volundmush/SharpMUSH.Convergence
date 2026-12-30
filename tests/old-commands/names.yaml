@@ -4,7 +4,7 @@ players:
   ann: { room: inn }
   bo: { room: inn }
   staff: { room: inn, roles: [wizard] }
-unique: [cup, crew]
+unique: [cup]
 steps:
   - as: staff
     run: "@create ${cup}"
@@ -227,13 +227,13 @@ steps:
     sees: Groups keep their files on the wiki now.
     not_sees: +group/set
   - as: staff
-    run: +group/create ${crew}
-    sees: ${crew}
+    run: +group/create Kettlecrew
+    sees: Kettlecrew
   - as: staff
-    run: +finfo ${crew}/Shifts
+    run: +finfo Kettlecrew/Shifts
     sees: +group/set <group>/wiki=<page>
   - as: ann
-    run: +finfo ${crew}/Shifts
+    run: +finfo Kettlecrew/Shifts
     sees: +group <group> shows the page of a group.
     not_sees: +group/set
   - as: ann
