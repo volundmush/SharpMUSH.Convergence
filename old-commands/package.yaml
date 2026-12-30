@@ -798,15 +798,28 @@ objects:
             &CHANCOLOR`[ucstr(%q<old_channel>)] %#};
           @pemit %#=notice(CHANNEL,if(strlen(%<right>),You see [ansi(%<right>,%q<old_channel>)] in this colour now.,You see %q<old_channel> in its own colour now.),ok)
         flags: [cmdsyntax]
+      MOGRIFY`PLAYERNAME:
+        value: |-
+          @@(The name a speaker has on a channel this object is the mogrifier of: their alterego there and their own
+             name, or their own name alone.
+             %<channel> the channel
+             %<value> the speaker's name)[
+          if(hasattr(%#,CHANALTEREGO`%<channel>),
+            get(%#/CHANALTEREGO`%<channel>)%b%(%<value>%),
+            %<value>)]
+        flags: [funsyntax]
       INC`CHANNEL`ALTEREGO:
         value: |-
           @@ /alterego <channel>=<name>: the name the player speaks under there.
              %<left> the channel
              %<right> the name, or nothing for the player's own;
+          @@ A channel's mogrifier puts the name in. One without a mogrifier, such as a new one, gets this object.;
           @include/args %!/INC`CHANNEL`SEEN=left,%<left>,argument,%<argument>,example,+channel/alterego Public=Nightingale;
           @assert lte(strlen(%<right>),40)=@pemit %#=notice(CHANNEL,An alterego is up to 40 characters.,warn);
           @ifelse strlen(%<right>)={
-            &CHANALTEREGO`[ucstr(%q<old_channel>)] %#=%<right>},{
+            &CHANALTEREGO`[ucstr(%q<old_channel>)] %#=%<right>;
+            @if not(isdbref(cmogrifier(%q<old_channel>)))={
+              @channel/mogrifier %q<old_channel>=%!}},{
             &CHANALTEREGO`[ucstr(%q<old_channel>)] %#};
           @pemit %#=notice(CHANNEL,if(strlen(%<right>),You speak on %q<old_channel> as %<right> now.,You speak on %q<old_channel> under your own name now.),ok)
         flags: [cmdsyntax]
