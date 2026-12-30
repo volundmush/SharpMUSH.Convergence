@@ -134,7 +134,7 @@ packages:
   - path: old-commands/
     name: "Old command names"
     package: old-commands
-    version: 1.0.3
+    version: 1.1.0
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
   - path: old-commands-radio/
     name: "Old command names: radio"

@@ -1,7 +1,7 @@
 format: "1.28"
 package: old-commands
 title: "Old command names"
-version: 1.0.3
+version: 1.1.0
 authors: [SharpMUSH]
 description: "The command names Convergence used before SharpMUSH, such as +mdesc, +faction and bread. Each runs the command that does that work now."
 license: MIT
@@ -292,6 +292,8 @@ objects:
         CHANNEL`DELETE
       DATA`DO`CHANNEL`LIST: |-
         CHANNEL`LIST
+      DATA`DO`CHANNEL`RECALL: |-
+        CHANNEL`RECALL
       DATA`DO`CHANNEL`CATEGORY: |-
         CHANNEL`CATEGORY
       DATA`DO`CHANNEL`RENAME: |-
@@ -667,6 +669,40 @@ objects:
             @pemit %#=notice(CHANNEL,You have no alias for that channel.,warn);
           @include/args %!/INC`RUN=command,delcom,argument,%q<old_alias>
         flags: [cmdsyntax]
+      INC`CHANNEL`RECALL:
+        value: |-
+          @@ /recall <channel>=<lines>: what was said last and when, 50 lines unless asked for another number.
+             %<left> the channel
+             %<right> how many lines
+             %<argument> all of what was typed;
+          think setqm(old_channel,cinfo(%<left>,name),
+            recall_lines,objeval(%#,crecall(%<left>,firstof(%<right>,50),,chr(31),1)));
+          @@ With nothing to show, @channel/recall says why.;
+          @break cor(not(strlen(%q<recall_lines>)),strmatch(%q<recall_lines>,#-*))=
+            @include/args %!/INC`RUN=command,@channel/recall,argument,%<argument>;
+          @pemit %#=[rule(Recall: %q<old_channel>)]%r[
+            iter(%q<recall_lines>,u(%!/FUN`CHANNEL`SAID,%q<old_channel>,%i0),chr(31),%r)]%r[
+            rule(End of recall)]
+        flags: [cmdsyntax]
+      FUN`CHANNEL`SAID:
+        value: |-
+          @@(One line of a recall: when it was said, and the line without the channel's name in front.
+             %0 the channel's full name
+             %1 the line as crecall gives it, with a 26 character time and a space before it)[
+          setqm(said_text,delete(%1,0,27),said_length,add(strlen(%0),2))][
+          u(%!/FUN`CHANNEL`WHEN,convtime(mid(%1,1,24)))] [
+          if(not(comp(stripansi(left(%q<said_text>,%q<said_length>)),<%0>)),
+            delete(%q<said_text>,0,inc(%q<said_length>)),%q<said_text>)]
+        flags: [funsyntax]
+      FUN`CHANNEL`WHEN:
+        value: |-
+          @@(%0 a time in seconds: that day and time, in the player's own time zone when they have set one)[
+          setq(said_zone,timezone(%#))][
+          tone(muted,%[[if(
+            cand(strlen(%q<said_zone>),not(strmatch(timefmt($Z,0,%q<said_zone>),#-1*))),
+            timefmt($b $d $H:$M,%0,%q<said_zone>),
+            timefmt($b $d $H:$M,%0))]%])]
+        flags: [funsyntax]
       # Staff file each channel under a category, one word or a few. It is only a heading in the list below, kept in
       # CATEGORY`<CHANNEL> on this object with the channel's full name. The package sets none, so an update keeps them.
       INC`CHANNEL`LIST:
