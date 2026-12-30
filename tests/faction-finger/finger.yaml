@@ -1,4 +1,4 @@
-# +finger shows a character's theme and factions, and keeps a hidden faction from those who may not know of it.
+# +finger shows a character's sex, theme and factions, and keeps a hidden faction from those who may not know of it.
 install: [info, finger, census, themes, groups, faction-finger]
 players:
   ann: { room: hall }
@@ -8,12 +8,17 @@ steps:
   - as: bo
     run: +finger ${ann.name}
     not_sees: ["Origin", "Factions"]
+  - { as: ann, run: "@sex me=Female" }
+  - as: bo
+    run: +finger ${ann.name}
+    sees: ["Sex", "Female"]
   - { as: staff, run: "+theme/create Salt Orchard" }
   - { as: staff, run: "+theme/add Salt=${ann.name}" }
   - as: bo
     run: +finger ${ann.name}
-    not_sees: Origin
-    because: the theme waits for staff
+    sees: ["Origin", "Salt Orchard"]
+    because: the name shows while the theme waits for staff
+  - { as: bo, run: "+theme Salt Orchard", not_sees: "Waiting" }
   - { as: ann, run: "+finger ${ann.name}", sees: "Salt Orchard" }
   - { as: staff, run: "+theme/approve salt" }
   - { as: staff, run: "+group/create Lamplighters" }

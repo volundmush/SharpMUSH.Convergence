@@ -1,7 +1,7 @@
 format: "1.28"
 package: themes
 title: "Themes"
-version: 1.1.1
+version: 1.1.2
 authors: [SharpMUSH]
 description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
 license: MIT
@@ -98,8 +98,8 @@ commands:
     attribute: CMD`THEMES`TINFO
 
 objects:
-  # The theme on +finger. %<target> is the character and %<viewer> who is reading. A theme that waits for staff shows to
-  # those who may know of it.
+  # The theme on +finger. %<target> is the character and %<viewer> who is reading. The name shows to everyone, and is a
+  # link for those who may read about the theme: one that waits for staff has no +theme yet for the rest.
   - ref: finger_origin
     target: "{{finger/finger}}"
     attributes:
@@ -111,14 +111,15 @@ objects:
         52
       FIELD`ORIGIN`SHOW:
         value: |-
-          @@(The name of a character's theme, as a link to it.
+          @@(The name of a character's theme, as a link to it for those who may read about it.
              %<target> the character
              %<viewer> who is reading)[
           setqm(
             origin_theme,u({{themes}}/API`OF,%<target>),
             origin_name,if(strlen(%q<origin_theme>),u({{themes}}/API`LEAF,%q<origin_theme>,NAME)))[
           if(u({{themes}}/API`SEES,%q<origin_theme>,%<viewer>),
-            cmdlink(%q<origin_name>,+theme %q<origin_name>,Show this theme))]]
+            cmdlink(%q<origin_name>,+theme %q<origin_name>,Show this theme),
+            %q<origin_name>)]]
         flags: [funsyntax]
   # The command object, in the master room. It needs staff reach because it makes wiki pages and permissions, and writes
   # THEMES on characters it does not own.
