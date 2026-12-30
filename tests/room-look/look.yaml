@@ -15,7 +15,7 @@ steps:
   - { as: staff, run: "@dig ${quay}=${pier};${pier}x" }
   - as: ann
     run: look
-    sees: ["Location: ${town} > ${dock}", "Obvious exits:", "${pier}", "${pier}x", "${quay}"]
+    sees: ["${town} > ${dock}", "Obvious exits:", "${pier}", "${pier}x", "${quay}"]
     not_sees: "#-1"
   - uninstall: room-look
   - as: ann

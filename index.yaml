@@ -94,7 +94,7 @@ packages:
   - path: ic-calls/
     name: "In-character calls"
     package: ic-calls
-    version: 1.0.1
+    version: 1.0.2
     description: "+call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call."
   - path: ic-calls-help/
     name: "In-character calls: +help topic"
@@ -149,12 +149,12 @@ packages:
   - path: room-look/
     name: "The look of a room"
     package: room-look
-    version: 1.0.1
-    description: "look names the region a room is in, and shows where each exit leads."
+    version: 1.1.0
+    description: "look names the region a room is in at the right of its header, and shows where each exit leads."
   - path: shortdescs/
     name: "Short descriptions"
     package: shortdescs
-    version: 1.1.1
+    version: 1.2.0
     description: "Shows each character's +shortdesc beside their name when somebody looks at the room. +outfitdesc gives an outfit a line of its own."
   - path: shortdescs-help/
     name: "Short descriptions: +help topic"

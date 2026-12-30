@@ -1,9 +1,9 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 1.0.1
+version: 1.1.0
 authors: [SharpMUSH]
-description: "look names the region a room is in, and shows where each exit leads."
+description: "look names the region a room is in at the right of its header, and shows where each exit leads."
 license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [look, room, region, exit]
@@ -32,9 +32,11 @@ objects:
       # The Ancestor Room's formats, with this object's dbref in place of <object>. When this package has been removed,
       # a room looks as it does without them.
       DATA`NAMEFORMAT: |-
-        [rule(stripansi(%<name>),,json(object,title,json(string,left)))][if(cand(hasattr(<object>,NAMELINES),not(hasflag(<object>,GOING))),u(<object>/NAMELINES,%!))]
+        if(cand(hasattr(<object>,NAMELINES),not(hasflag(<object>,GOING))),u(<object>/NAMELINES,%!,stripansi(%<name>)),rule(stripansi(%<name>),,json(object,title,json(string,left))))
       DATA`EXITFORMAT: |-
         if(words(%<exits>),if(cand(hasattr(<object>,EXITLIST),not(hasflag(<object>,GOING))),u(<object>/EXITLIST,%<exits>),Obvious exits:%r[iter(%<exits>,name(%i0),%b,%b%b)]))
+      DATA`HEADER: |-
+        {"title":"left","titles":[{"text":"","side":"right"}]}
       # The name format of a new game, which this package's own takes the place of.
       DATA`NEWGAME`NAMEFORMAT: |-
         [rule(stripansi(%1),,json(object,title,json(string,left)))]
@@ -45,6 +47,8 @@ objects:
            wrote is kept. The one of a new game and one from an earlier install of this package are replaced.;
         @include/args me/INC`FORMAT=name,NAMEFORMAT,calls,NAMELINES;
         @include/args me/INC`FORMAT=name,EXITFORMAT,calls,EXITLIST
+      AUPDATE: |-
+        @include me/AINSTALL
       INC`FORMAT:
         value: |-
           @@ Sets one format on the Ancestor Room.
@@ -57,12 +61,17 @@ objects:
         flags: [cmdsyntax]
       NAMELINES:
         value: |-
-          @@(The line under a room's name: its regions, the largest first. Nothing for a room in no region.
-             %0 the room)[
+          @@(The header of a room: its name at the left, and its regions at the right, the largest first. Without a
+             name, the regions alone on a line of their own, for a room format that draws its own header.
+             %0 the room
+             %1 its name as the person looking sees it)[
           setq(look_regions,u(%!/FUN`REGIONS,first(squish(iter(lzone(%0),
             if(u({{zone-building/zone_building}}/FUN`REGION`IS,%i0),%i0))))))][
-          if(words(%q<look_regions>),
-            %r[tone(muted,Location: [iter(revwords(%q<look_regions>),name(%i0),%b,%b>%b)])])]
+          setq(look_place,iter(revwords(%q<look_regions>),name(%i0),%b,%b>%b))][
+          cond(
+            not(strlen(%1)),if(words(%q<look_regions>),%r[tone(muted,Location: %q<look_place>)]),
+            words(%q<look_regions>),rule(%1,,json_fill(v(DATA`HEADER),/titles/0/text,%q<look_place>)),
+            1,rule(%1,,json(object,title,json(string,left))))]
         flags: [public, visual, funsyntax]
       FUN`REGIONS:
         value: |-
