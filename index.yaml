@@ -39,7 +39,7 @@ packages:
   - path: sheet-files/
     name: "Character sheet files"
     package: sheet-files
-    version: 1.1.0
+    version: 1.1.1
     description: "+abi, +res, +npc, +com, +ext, +application and +cop keep a character's sheet as files, +sheet lists them, and +list shows each file's summary or text."
   - path: sheet-files-help/
     name: "Character sheet files: +help topics"
@@ -144,7 +144,7 @@ packages:
   - path: faction-finger/
     name: "The +finger card"
     package: faction-finger
-    version: 1.3.0
+    version: 1.3.1
     description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
   - path: convergence-help/
     name: "Convergence help"
@@ -154,7 +154,7 @@ packages:
   - path: room-look/
     name: "The look of a room"
     package: room-look
-    version: 2.2.0
+    version: 2.2.1
     description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
   - path: shortdescs/
     name: "Short descriptions"

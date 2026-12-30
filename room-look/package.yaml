@@ -1,7 +1,7 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 2.2.0
+version: 2.2.1
 authors: [SharpMUSH]
 description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
 license: MIT
@@ -59,7 +59,10 @@ objects:
       DATA`NEWGAME`DESCFORMAT: |-
         [localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)])]
       DATA`EXITTABLE: |-
-        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n\n1"}
+        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n1\n1"}
+      # The same for EXITLIST, whose first column is the name.
+      DATA`EXITTABLE`LIST: |-
+        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"1\n\n1"}
       DATA`TABLE`PCS: |-
         {"rule":"","delim":"\n","nowrap":"1\n3","min":"\n16","grow":"\n1"}
       DATA`TABLE`PCS`STAFF: |-
@@ -224,7 +227,7 @@ objects:
         value: |-
           @@(A room's exits: the name, which goes there when clicked, the short name to type, and where it leads.
              %0 the exits the person looking sees)[
-          datacolumns(v(DATA`EXITTABLE),
+          datacolumns(v(DATA`EXITTABLE`LIST),
             Obvious exits:%r[iter(%0,cmdlink(name(%i0),goto [name(%i0)],Go [name(%i0)]),%b,%r)],
             %r[iter(%0,first(fullalias(%i0),;),%b,%r)],
             %r[iter(%0,if(hastype(loc(%i0),ROOM THING),name(loc(%i0)),-),%b,%r)])]
