@@ -1,7 +1,7 @@
 format: "1.28"
 package: old-commands
 title: "Old command names"
-version: 1.1.0
+version: 1.1.1
 authors: [SharpMUSH]
 description: "The command names Convergence used before SharpMUSH, such as +mdesc, +faction and bread. Each runs the command that does that work now."
 license: MIT
@@ -233,7 +233,8 @@ objects:
         alterego
       DATA`SWITCH`CHANNEL`STOPLOG: |-
         log
-      # Per new command: what the game says for an old switch that has no match, or for an old command with none.
+      # Per new command: what the game says for an old switch that has no match, or for an old command with none. Each is
+      # evaluated, with %0 what the player typed before any =.
       DATA`NOTE: |-
         What the game says for the old commands and switches that nothing replaces.
       DATA`NOTE`DESC`ORDER: |-
@@ -246,16 +247,18 @@ objects:
         The settings of the staff list are in +config staff now.
       DATA`NOTE`TRAVEL`CONFIG: |-
         The settings of the idle sweep are in +config travel now.
+      # %0 is the channel. Only its owner and channel staff hear how to change it.
       DATA`NOTE`CHANNEL`OPTIONS: |-
-        Channels have privileges instead of options now. @channel/what <channel> shows them, and @channel/privs <channel>=<privilege> sets one.
+        Channels have privileges instead of options now. @channel/what <channel> shows them.[if(cor(strmatch(cowner(%0),%#),permission(%#,chat.admin)),%b@channel/privs <channel>=<privilege> sets one.)]
       DATA`NOTE`CHANNEL`LOG: |-
         Channels are not recorded in scenes now. @channel/recall <channel> shows what was said.
       DATA`NOTE`PLOT: |-
         Plots are not kept apart from scenes now. Put the scenes of a story in one of your own with +scene/tag, or write the story on the wiki.
       DATA`NOTE`ID: |-
         Everything has its number from the start now, so there is nothing to scan or reassign.
+      # %0 is the group and the file. Only those who manage the group hear how to link its page.
       DATA`NOTE`FINFO: |-
-        Groups keep their files on the wiki now. +group/set <group>/wiki=<page> links a page to a group.
+        Groups keep their files on the wiki now. +group <group> shows the page of a group.[if(strmatch(permission(%#,group.[lcstr(edit(trim(before(%0,/)),%b,-))].manage),1),%b+group/set <group>/wiki=<page> links one.)]
       # Per new command: the INC` routine for an old switch that takes its text in another form than the new one.
       DATA`DO: |-
         Which routine runs an old switch whose text has to change.
@@ -462,7 +465,8 @@ objects:
             old_text,if(strmatch(%q<old_name>,CHANNEL),u(%!/FUN`CHANNEL`TEXT,%<argument>),%<argument>),
             old_first,ucstr(first(trim(%q<old_switches>,/),/)),
             old_key,if(regmatch(%q<old_first>,^%[A-Z%]+$),%q<old_name>`%q<old_first>,%q<old_name>),
-            old_note,firstof(get(%!/DATA`NOTE`%q<old_key>),get(%!/DATA`NOTE`%q<old_name>)),
+            old_about,trim(before(%q<old_text>,=)),
+            old_note,firstof(udefault(%!/DATA`NOTE`%q<old_key>,,%q<old_about>),udefault(%!/DATA`NOTE`%q<old_name>,,%q<old_about>)),
             old_do,if(comp(%q<old_key>,%q<old_name>),
               get(%!/DATA`DO`%q<old_key>),
               get(%!/DATA`DO`WORD`%q<old_word>)))

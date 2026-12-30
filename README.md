@@ -107,7 +107,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.1.0 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
+| <img src="old-commands/logo.svg" alt="" width="20" /> [Old command names](old-commands/)<br><sub>`old-commands`</sub> | 1.1.1 | The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now. | [Old command names: radio](old-commands-radio/) |
 | [Convergence help](convergence-help/)<br><sub>`convergence-help`</sub> | 1.0.0 | The +help topic for the switches +channel has besides those of @channel. |  |
 
 ### Community
