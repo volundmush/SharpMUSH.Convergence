@@ -83,7 +83,7 @@ steps:
     sees: +beep has no /loud switch.
   - as: ann
     run: +help dice
-    sees: [+dice 3d6, "[DICE] Ann rolls 3d6[4, 2, 5] = 11 (roll 57)"]
+    sees: [+dice 3d6, "[DICE] Ann rolls 3d6[4, 2, 5] = 11"]
   - as: ann
     run: +help beep
     sees: +beep/off
