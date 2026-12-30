@@ -5,7 +5,7 @@ players:
   staff: { room: hall, roles: [wizard] }
 steps:
   - god: "@permission/allow ${staff}=softcode.finger.edit"
-  - { as: ann, run: "+ready", sees: ["Needed", "Species", "+finger/set species=", "Suggested", "8 to do before you can send"] }
+  - { as: ann, run: "+ready", sees: ["Needed", "Species", "What they are, such as Human", "+finger/set species=<species>", "+abi <ability>=<what it does>", "Suggested", "8 to do before you can send"] }
   - { as: ann, run: "+ready ${staff.name}", sees: "Only staff see what another character needs." }
   - { as: ann, run: "+ready/submit", sees: "Your character still needs: species, job, profile, description, theme, abilities, complications, and background." }
   - { as: ann, run: "+welcome", sees: "needs: 8 to do." }
@@ -17,7 +17,7 @@ steps:
   - { as: ann, run: "+theme/create Lantern Coast=**A harbour** of blown glass." }
   - { as: ann, run: "+abi Glass=Shapes it by hand." }
   - { as: ann, run: "+com Debt=Owes the guild." }
-  - { as: ann, run: "+ready", sees: ["1 to do before you can send", "+finger/set species="]  }
+  - { as: ann, run: "+ready", sees: ["1 to do before you can send", "+finger/set species=", "Their past, and how"], not_sees: "What they are, such as Human" }
   - { as: ann, run: "+pinfo Backstory=Born by the sea." }
   - { as: ann, run: "+ready", sees: "Send your character to staff with +ready/submit" }
   - { as: staff, run: "+ready ${ann.name}", sees: ["For staff", "Lantern Coast (waits for staff)", "0 approved", "Not sent to staff yet."] }

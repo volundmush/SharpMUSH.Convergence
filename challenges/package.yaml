@@ -1,7 +1,7 @@
 format: "1.28"
 package: challenges
 title: "Challenges and meters"
-version: 1.2.0
+version: 1.3.0
 authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
@@ -340,11 +340,20 @@ objects:
         flags: [funsyntax]
       FUN`ROLL`ADDED:
         value: |-
-          @@(A number that is added to the dice, with its sign, such as + Archery 4 or - 1. Nothing for a 0 that has
-             no name.
+          @@(A number that is added to the dice, with its sign and the name of the ability it comes from. Nothing
+             for a 0 that has no name.
              %0 the name of the ability it comes from, or nothing
              %1 the number)[
-          if(cor(strlen(%0),%1),%b[tone(success,if(strlen(%0),+ %0 %1,trim(u(%!/FUN`SIGNED,%1))))])]
+          if(cor(strlen(%0),%1),%b[if(strlen(%0),
+            tone(success,+ %0)[u(%!/FUN`ROLL`VALUE,%1)],
+            tone(success,trim(u(%!/FUN`SIGNED,%1))))])]
+        flags: [funsyntax]
+      FUN`ROLL`VALUE:
+        value: |-
+          @@(The number of an ability, as it stands right after the ability's name: in brackets, and in a colour of
+             its own.
+             %0 the number
+          )%([tone(strong,tone(info,%0))]%)
         flags: [funsyntax]
       FUN`ROLL`DICE:
         value: |-
@@ -410,6 +419,8 @@ objects:
         ROLL
       DATA`SWITCH`TRY: |-
         ROLL
+      DATA`SWITCH`AGAINST: |-
+        AGAINST
       DATA`SWITCH`RAISE: |-
         RAISE
       DATA`SWITCH`GAIN: |-
@@ -470,7 +481,9 @@ objects:
       DATA`START: |-
         Starts of words that have a meaning of their own.
       DATA`START`SWITCH: |-
-        The starts of /create, /delete, /remove and /set.
+        The starts of /add, /create, /delete, /remove and /set.
+      DATA`START`SWITCH`A: |-
+        RAISE
       DATA`START`SWITCH`C: |-
         NEW
       DATA`START`SWITCH`D: |-
@@ -1131,15 +1144,26 @@ objects:
             before,%q<meter_value>
         flags: [cmdsyntax]
 
-      # ---- +meter/roll <meter>=<roll>, /raise, /lower -------------------------------------------------------------
+      # ---- +meter/roll <meter>=<roll>, /against, /raise, /lower --------------------------------------------------
       INC`DO`ROLL:
         value: |-
           @@ +meter/roll <meter>=<roll>: rolls toward the meter's goal, up for Fill and down for Drain.;
+          @include/args %!/INC`ROLL`GOAL=sign,1
+        flags: [cmdsyntax]
+      INC`DO`AGAINST:
+        value: |-
+          @@ +meter/against <meter>=<roll>: rolls away from the meter's goal, down for Fill and up for Drain.;
+          @include/args %!/INC`ROLL`GOAL=sign,-1
+        flags: [cmdsyntax]
+      INC`ROLL`GOAL:
+        value: |-
+          @@ Rolls toward the meter's goal, or away from it. A Balance meter has no goal, so it asks which way.
+             %<sign> 1 toward the goal, -1 away from it;
           @include %!/INC`NEED`PLAYER;
           @include/args %!/INC`NEED`METER=meter,%q<cmd_name>;
           @assert strlen(get(%!/DATA`KIND`%q<meter_kind>`GOAL))=
             @pemit %#=notice(METER,{[u(%!/FUN`TEXT`LABEL)] is a Balance meter, so say which way: +meter/raise %q<meter_id>=<roll> or +meter/lower %q<meter_id>=<roll>.},warn);
-          @include/args %!/INC`ROLL=way,get(%!/DATA`KIND`%q<meter_kind>`GOAL)
+          @include/args %!/INC`ROLL=way,mul(%<sign>,get(%!/DATA`KIND`%q<meter_kind>`GOAL))
         flags: [cmdsyntax]
       INC`DO`RAISE:
         value: |-
@@ -1253,7 +1277,7 @@ objects:
           @@(The line below the meters: the time they are shown at, or what the player can type next.)[
           if(strlen(%q<show_at>),
             As they were at [timefmt($Y-$m-$d $H:$M,%q<show_at>,u(%!/FUN`ZONE))],
-            {+meter/roll <meter>=<roll> rolls against one, and +meter/info <meter> shows its history.})]
+            {+meter/roll <meter>=<roll> rolls toward a meter's goal, and +meter/info <meter> shows its history.})]
         flags: [funsyntax]
       FUN`ZONE:
         value: |-
@@ -1330,7 +1354,7 @@ objects:
              command to type.)[
           iflink(edit(squish([u(%!/FUN`ACTIONS`ROLL)]|[
                 if(u(%!/FUN`METER`RUNS),u(%!/FUN`ACTIONS`RUN))],|),|,%b·%b),
-            +meter/roll %q<meter_id>=<roll> rolls against it.)]
+            +meter/roll %q<meter_id>=<roll> rolls toward its goal.)]
         flags: [funsyntax]
       FUN`ACTIONS`ROLL:
         value: |-
@@ -1362,7 +1386,7 @@ objects:
              %1 the +abi file
           )[setq(ability_name,u({{info/info}}/API`LEAF,abi,name(%#),%1,NAME))][
           cmdlink(%q<ability_name>,+meter/%0 %q<meter_id>=%q<ability_name>)][
-          u({{challenges}}/FUN`SIGNED,firstof(u({{info/info}}/API`LEAF,abi,name(%#),%1,VALUE),0))]
+          u({{challenges}}/FUN`ROLL`VALUE,firstof(u({{info/info}}/API`LEAF,abi,name(%#),%1,VALUE),0))]
         flags: [funsyntax]
       FUN`SCREEN`NEW:
         value: |-
@@ -1507,9 +1531,9 @@ objects:
 
         ```
         > +challenge 3x Archery/+2
-        <CHALLENGE> Marisol rolls 2d10 \(best of 5 6, 1 7, 9 6 = 15\) + Archery 4 + 2: 21
+        <CHALLENGE> Marisol rolls 2d10 \(best of 5 6, 1 7, 9 6 = 15\) + Archery\(4\) + 2: 21
         > +tchallenge 12=Archery
-        \[CHALLENGE\] Done: On job 12: Marisol rolls 2d10 \(6 7\) + Archery 4: 17
+        \[CHALLENGE\] Done: On job 12: Marisol rolls 2d10 \(6 7\) + Archery\(4\): 17
         ```
 
         Output: every die, what was added, and the total. With several tries, the one that counts is highlighted. Click the total to see the game's own record of the roll.
@@ -1520,6 +1544,7 @@ objects:
 
         - `+meter` shows the meters of the scene running in the room, or of the room itself when no scene is running. `+meters` is the same command.
         - `+meter/roll <meter>=<roll>` rolls toward the meter's goal.
+        - `+meter/against <meter>=<roll>` rolls the other way, for a GM who works against the players.
         - `+meter/raise <meter>=<roll>` rolls to add points, and `+meter/lower <meter>=<roll>` rolls to take points away.
         - `+meter/info <meter>` shows one meter and its history.
         - `+meter here` shows the meters of the room itself, also while a scene is running in it.
@@ -1533,18 +1558,18 @@ objects:
 
         ```
         > +meter/roll 1=Archery
-        <METER * 12> Marisol rolls 2d10 \(6 7\) + Archery 4: 17
+        <METER * 12> Marisol rolls 2d10 \(6 7\) + Archery\(4\): 17
         Barricade \(meter 1\): 17 reaches the target number 15, up by 1, to 3 of 8.
         ###############------------------------- 3/8
         ```
 
         Output: the room sees the roll, what it did and the meter's bar. A running scene keeps the same lines in its log.
       HELP`METER`KINDS: |-
-        What `+meter/roll` does depends on the meter's kind.
+        What `+meter/roll` and `+meter/against` do depends on the meter's kind.
 
-        - `Fill` starts empty, and filling it is the goal. `/roll` adds points.
-        - `Drain` starts full, and emptying it is the goal. `/roll` takes points away.
-        - `Balance` starts in the middle, for two sides who each want one end. Its size must be odd. Use `/raise` or `/lower`, because `/roll` can't tell which side you are on.
+        - `Fill` starts empty, and filling it is the goal. `/roll` adds points and `/against` takes them away.
+        - `Drain` starts full, and emptying it is the goal. `/roll` takes points away and `/against` adds them.
+        - `Balance` starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd. Use `/raise` or `/lower`, because the game can't tell which way you want it to go.
 
         `Positive` and `Negative` are other names for `Fill` and `Drain`.
       HELP`METER`RUNNING: |-

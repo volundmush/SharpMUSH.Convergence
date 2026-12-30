@@ -163,3 +163,11 @@ steps:
   - as: ann
     run: +channel/color ${club}-hidden=hg
     sees: There is no channel called ${club}-hidden.
+  # A recall says when each line was said, and has the channel's name only at the top.
+  - as: ann
+    run: +channel/recall ${club} big room
+    sees: ["Recall: ${club}-big-room", "] ${ann.name} says, \"hello again\"", "End of recall"]
+    not_sees: ["<${club}-big-room>", "#-"]
+  - as: ann
+    run: +channel/recall Nowhere
+    not_sees: "Recall:"

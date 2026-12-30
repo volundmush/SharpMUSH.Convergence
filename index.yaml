@@ -49,7 +49,7 @@ packages:
   - path: character-creation/
     name: "Character creation"
     package: character-creation
-    version: 1.1.0
+    version: 1.2.0
     description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
   - path: character-creation-help/
     name: "Character creation: +help topics"
@@ -79,7 +79,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.2.0
+    version: 1.3.0
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
@@ -114,7 +114,7 @@ packages:
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep
-    version: 1.0.2
+    version: 1.1.0
     description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person."
   - path: dice-and-beep-help/
     name: "Dice, coins and beeps: +help topics"
@@ -134,7 +134,7 @@ packages:
   - path: old-commands/
     name: "Old command names"
     package: old-commands
-    version: 1.0.3
+    version: 1.1.0
     description: "The command names from before SharpMUSH, such as +mdesc and +faction. Each runs the command that does that work now."
   - path: old-commands-radio/
     name: "Old command names: radio"
@@ -154,7 +154,7 @@ packages:
   - path: room-look/
     name: "The look of a room"
     package: room-look
-    version: 2.0.1
+    version: 2.1.0
     description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
   - path: shortdescs/
     name: "Short descriptions"

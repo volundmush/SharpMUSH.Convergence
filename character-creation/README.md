@@ -14,7 +14,7 @@ to read.
 
 | Command | Does |
 |---|---|
-| `+ready` | Shows what the character has, what it still needs, and how to add it |
+| `+ready` | Shows what the character has, what it still needs, what to write for each, and the command |
 | `+ready/submit <note>` | Sends the character to staff, once everything under Needed is done |
 | `+app` | Shows where the application stands, and what staff said |
 
