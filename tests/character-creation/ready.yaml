@@ -31,3 +31,6 @@ steps:
   - { as: ann, run: "+finger/set species=Cat", sees: "Staff change your Species now that your character is approved." }
   - { as: staff, run: "+finger/set ${ann.name}/species=Cat", sees: "Cat" }
   - { as: staff, run: "+finger ${ann.name}", sees: "Cat" }
+  # Theme ids start over when themes is installed again, so nobody may keep one from here.
+  - god: "@permission/allow ${staff}=softcode.themes.staff"
+  - { as: staff, run: "+theme/delete Lantern=Lantern Coast", sees: "1 character has no theme now." }
