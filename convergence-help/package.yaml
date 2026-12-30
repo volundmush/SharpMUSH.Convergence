@@ -28,7 +28,7 @@ objects:
     attributes:
       # Only what `help @channel` doesn't have.
       HELP`CHANNELS: |-
-        `+channel` runs `@channel`, which `help @channel` explains, and has these switches as well.
+        `+channel` lists the channels under their categories. Its switches are those of `@channel`, which `help @channel` explains, and these:
 
         - `+channel/alterego <channel>=<name>` lets you speak there under another name.
         - `+channel/color <channel>=<colour>` colours the channel's name on your screen.
@@ -37,6 +37,7 @@ objects:
 
         ## For moderators
 
+        - `+channel/category <channel>=<category>` puts a channel under a heading of the list, for staff only. Nothing after the `=` takes it out.
         - `+channel/restrict <channel>=<player>/<time>` stops a player speaking there, for a time such as `1h 30m`. `+channel/unrestrict <channel>=<player>` lifts it.
         - `+channel/memadd` and `/memrem <channel>=<player>` put a player in the channel's join and speak locks, or take them out.
         - `+channel/modadd` and `/modrem <channel>=<player>` do the same with its moderate lock.

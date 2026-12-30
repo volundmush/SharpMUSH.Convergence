@@ -219,6 +219,10 @@ objects:
         describe
       DATA`SWITCH`CHANNEL`CONFIG: |-
         options
+      DATA`SWITCH`CHANNEL`CATEGORIES: |-
+        category
+      DATA`SWITCH`CHANNEL`NAME: |-
+        rename
       DATA`SWITCH`CHANNEL`COLORS: |-
         color
       DATA`SWITCH`CHANNEL`COLOUR: |-
@@ -244,8 +248,6 @@ objects:
         The settings of the idle sweep are in +config travel now.
       DATA`NOTE`CHANNEL`OPTIONS: |-
         Channels have privileges instead of options now. @channel/what <channel> shows them, and @channel/privs <channel>=<privilege> sets one.
-      DATA`NOTE`CHANNEL`CATEGORY: |-
-        Channels have no categories now. @channel/list lists them all.
       DATA`NOTE`CHANNEL`LOG: |-
         Channels are not recorded in scenes now. @channel/recall <channel> shows what was said.
       DATA`NOTE`PLOT: |-
@@ -260,6 +262,10 @@ objects:
       # DATA`DO`WORD`<old name>: the same for an old command without a switch.
       DATA`DO`WORD: |-
         Which routine runs an old command that did something else without a switch.
+      DATA`DO`WORD`CHANNEL: |-
+        CHANNEL`LIST
+      DATA`DO`WORD`CHAN: |-
+        CHANNEL`LIST
       DATA`DO`WORD`MDESC: |-
         DESC`SHOW
       DATA`DO`SCENE`ROLE: |-
@@ -282,6 +288,12 @@ objects:
         CHANNEL`GAG
       DATA`DO`CHANNEL`DELETE: |-
         CHANNEL`DELETE
+      DATA`DO`CHANNEL`LIST: |-
+        CHANNEL`LIST
+      DATA`DO`CHANNEL`CATEGORY: |-
+        CHANNEL`CATEGORY
+      DATA`DO`CHANNEL`RENAME: |-
+        CHANNEL`RENAME
       DATA`DO`CHANNEL`COLOR: |-
         CHANNEL`COLOR
       DATA`DO`CHANNEL`ALTEREGO: |-
@@ -628,6 +640,110 @@ objects:
           @assert cand(strlen(%q<old_alias>),not(strmatch(%q<old_alias>,#-*)))=
             @pemit %#=notice(CHANNEL,You have no alias for that channel.,warn);
           @include/args %!/INC`RUN=command,delcom,argument,%q<old_alias>
+        flags: [cmdsyntax]
+      # Staff file each channel under a category, one word or a few. It is only a heading in the list below, kept in
+      # CATEGORY`<CHANNEL> on this object with the channel's full name. The package sets none, so an update keeps them.
+      INC`CHANNEL`LIST:
+        value: |-
+          @@ +channel and /list: the channels the player can see, under their categories.
+             %<argument> the start of a name, if one was typed
+             %q<old_switches> the switches, /list or nothing;
+          @@ A name or a second switch, such as /list/on, is for the plain list.;
+          @break cor(strlen(%<argument>),gt(words(trim(%q<old_switches>,/),/),1))=
+            @include/args %!/INC`RUN=command,@channel[firstof(%q<old_switches>,/list)],argument,%<argument>;
+          think setqm(old_channels,objeval(%#,channels()),
+            old_categories,u(%!/FUN`CHANNEL`CATEGORIES,%q<old_channels>));
+          @pemit %#=box(
+            if(words(%q<old_channels>),u(%!/FUN`CHANNEL`TABLE,%q<old_channels>,%q<old_categories>),No channels.),
+            Channels)
+        flags: [cmdsyntax]
+      FUN`CHANNEL`CATEGORY:
+        value: |-
+          @@(%0 a channel's full name: its category, or nothing)[get(%!/CATEGORY`[ucstr(%0)])]
+        flags: [funsyntax]
+      FUN`CHANNEL`CATEGORIES:
+        value: |-
+          @@(%0 channels: their categories in order, split by a bar)[squish(setunion(iter(%0,u(%!/FUN`CHANNEL`CATEGORY,%i0),%b,|),,|),|)]
+        flags: [funsyntax]
+      FUN`CHANNEL`TABLE:
+        value: |-
+          @@(%0 the channels, %1 their categories: a heading for each category and its channels under it)[ldatatable(
+            lit({"delim":"^","nowrap":"1^2^3","min":"^^^16","priority":"1^1^2^1","grow":"^^^1"}),
+            Name^You^>Members^About,
+            squish(
+              [if(words(%1,|),iter(%1,u(%!/FUN`CHANNEL`SECTION,%0,%i0),|,%r))]%r[u(%!/FUN`CHANNEL`SECTION,%0,)],
+              %r),
+            %r)]
+        flags: [funsyntax]
+      FUN`CHANNEL`SECTION:
+        value: |-
+          @@(%0 the channels, %1 a category or nothing for the channels without one: its rows)[setqm(
+            section_channels,squish(iter(%0,if(not(comp(u(%!/FUN`CHANNEL`CATEGORY,%i0),%1)),%i0))))][if(
+            words(%q<section_channels>),
+            tone(strong,firstof(%1,Uncategorized))^^^%r[iter(%q<section_channels>,u(%!/FUN`CHANNEL`ROW,%i0),%b,%r)])]
+        flags: [funsyntax]
+      FUN`CHANNEL`ROW:
+        value: |-
+          @@(%0 a channel's full name: its row for the player)[setqm(
+            row_status,cstatus(%#,%0),
+            row_on,not(member(%q<row_status>,OFF)),
+            row_gag,t(member(%q<row_status>,GAG)),
+            row_color,get(%#/CHANCOLOR`[ucstr(%0)]))][cmdmenu(
+            if(u(%!/FUN`IS`COLOR,%q<row_color>),ansi(%q<row_color>,%0),cinfo(%0,name)),
+            if(%q<row_on>,@channel/recall %0),Recall,
+            if(not(%q<row_on>),@channel/on %0),Join,
+            @channel/who %0,Who,
+            @channel/what %0,About,
+            if(%q<row_on>,@channel/gag %0=[if(%q<row_gag>,no,yes)]),if(%q<row_gag>,Ungag,Gag),
+            if(%q<row_on>,@channel/off %0),Leave)]^[if(
+            %q<row_on>,if(%q<row_gag>,Gagged,On),Off)]^[cusers(%0)]^[edit(cdesc(%0),^,,%r,%b)]
+        flags: [funsyntax]
+      INC`CHANNEL`CATEGORY:
+        value: |-
+          @@ /category <channel>=<category>, for staff.
+             %<left> the channel
+             %<right> the category, or nothing to take it away;
+          @assert cor(orflags(%#,Wr),haspower(%#,Chat_Privs))=
+            @pemit %#=notice(CHANNEL,Permission denied. Only staff can set a channel's category.,error);
+          @include/args %!/INC`CHANNEL`SEEN=left,%<left>,argument,%<argument>,example,+channel/category Public=Official;
+          @assert cand(lte(strlen(%<right>),30),not(strmatch(%<right>,*|*)),not(strmatch(%<right>,*^*)))=
+            @pemit %#=notice(CHANNEL,{A category is up to 30 characters, with no | or ^.},warn);
+          @@ One that is there already keeps its spelling, so that official and Official stay one heading.;
+          think setq(old_category,firstof(
+            first(iter(iter(lattr(%!/CATEGORY`*),get(%!/%i0),%b,|),if(not(comp(lcstr(%i0),lcstr(%<right>))),%i0),|,|),|),
+            %<right>));
+          @ifelse strlen(%<right>)={
+            &CATEGORY`[ucstr(%q<old_channel>)] %!=%q<old_category>},{
+            &CATEGORY`[ucstr(%q<old_channel>)] %!};
+          @pemit %#=notice(CHANNEL,if(strlen(%<right>),%q<old_channel> is listed under %q<old_category> now.,%q<old_channel> has no category now.),ok)
+        flags: [cmdsyntax]
+      INC`CHANNEL`RENAME:
+        value: |-
+          @@ /rename <channel>=<name>: what is kept by the channel's name moves along with it.
+             %<left> the channel
+             %<right> its new name;
+          think setqm(old_channel,cinfo(%<left>,name),old_channel,ucstr(%q<old_channel>),old_renamed,ucstr(%<right>));
+          @include/args %!/INC`RUN=command,@channel/rename,argument,%<argument>;
+          @@ Only when the channel has its new name, and nothing has the old one.;
+          @assert cand(
+            comp(%q<old_channel>,%q<old_renamed>),
+            not(comp(ucstr(cinfo(%q<old_renamed>,name)),%q<old_renamed>)),
+            comp(ucstr(cinfo(%q<old_channel>,name)),%q<old_channel>));
+          @include/args %!/INC`CHANNEL`CARRY=object,%!,name,CATEGORY;
+          @dolist/inline lsearch(all,type,player,elock,CHANCOLOR`%q<old_channel>:*)={
+            @include/args %!/INC`CHANNEL`CARRY=object,##,name,CHANCOLOR};
+          @dolist/inline lsearch(all,type,player,elock,CHANALTEREGO`%q<old_channel>:*)={
+            @include/args %!/INC`CHANNEL`CARRY=object,##,name,CHANALTEREGO}
+        flags: [cmdsyntax]
+      INC`CHANNEL`CARRY:
+        value: |-
+          @@ Moves <name>`<old channel> on an object to <name>`<new channel>.
+             %<object> the object
+             %<name> the attribute above it
+             %q<old_channel> and %q<old_renamed> the channel's names;
+          @if hasattr(%<object>/%<name>`%q<old_channel>)={
+            &%<name>`%q<old_renamed> %<object>=get(%<object>/%<name>`%q<old_channel>);
+            &%<name>`%q<old_channel> %<object>}
         flags: [cmdsyntax]
       # A player's own colour for a channel and the name they speak under there. Each is an attribute on the player,
       # CHANCOLOR`<CHANNEL> and CHANALTEREGO`<CHANNEL>, which the game's channel formatting reads.
