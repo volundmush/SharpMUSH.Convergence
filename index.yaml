@@ -64,7 +64,7 @@ packages:
   - path: themes/
     name: "Themes"
     package: themes
-    version: 1.1.0
+    version: 1.1.1
     description: "Convergence's themes: +theme shows the world a character comes from, with its wiki page, its +tinfo files and its cast. +census counts them."
   - path: themes-help/
     name: "Themes: +help topics"
