@@ -1,0 +1,109 @@
+@@ What "python3 move.py game" types as #1, one line at a time, before it moves the themes, factions, channels and map.
+@@ Lines that start with @@ are remarks.
+@@
+@@ 1. Room for the old texts, with their line breaks kept as they are.
++config info/length=16000
++config info/name-length=40
++config info/summary-length=1000
++config info/markdown=no
++config multidescer/short-length=350
++config radio/alterego-length=32
+@@ The real name beside an alterego, as before.
++config radio/real-names=yes
++config roomdesc/show-name=no
+@@
+@@ 2. The fields of +finger and +oocfinger.
++config finger/length=2000
++config finger/fields/occupation/label=Job
++config/add finger/fields/skills=Skills
++config finger/fields/skills/order=80
++config/add finger/fields/profile=Profile
++config finger/fields/profile/order=70
++config/add finger/fields/discord=Discord
++config finger/fields/discord/view=OOC
++config finger/fields/discord/order=60
++config/add finger/fields/email=Email
++config finger/fields/email/view=OOC
++config finger/fields/email/order=70
++config finger/sections=FACTIONS QUOTE PROFILE SKILLS RPPREFS
+@@ Whoever had an AFINGER is told who reads their profile.
++config finger/notify=yes
+@dolist lsearch(all,type,player,elock,AFINGER:*)={&PREF`FINGER`NOTICES`READ ##=1}
+@@
+@@ 3. The old commands stop answering. Their code stays until "python3 move.py clean".
+@@ Help, Config, Account, Region, Faction, Info, Channel, Radio, Boards:
+@dolist/inline #8 #9 #11 #29 #32 #35 #37 #39 #43=@set ##=no_command
+@@ Sheet and its files, User Globals, Theme, Scene, look and get:
+@dolist/inline #51 #59 #60 #61 #62 #63 #64 #65 #75 #98 #100 #104=@set ##=no_command
+@@ Who, Finger, Where, Meetup, Port, Watch, Private-info, Tickets, Wizlist, Approval:
+@dolist/inline #178 #190 #198 #199 #200 #203 #226 #229 #367 #368=@set ##=no_command
+@@ Descriptions, Oocfinger, Colorizer, the idle sweep, Call, Room descriptions:
+@dolist/inline #564 #693 #698 #751 #790 #844=@set ##=no_command
+@@
+@@ 4. What the old code runs by itself at a start, a connect and a disconnect stops too. It stays under names that start with OLD_.
+@mvattr #21/AMOVE=#21/OLD_AMOVE
+@dolist/inline #5 #11 #13 #32 #36 #37 #39 #43 #66 #100 #176 #198 #751=@mvattr ##/STARTUP=##/OLD_STARTUP
+@dolist/inline #11 #43 #100 #203=@mvattr ##/ACONNECT=##/OLD_ACONNECT
+@dolist/inline #11 #37 #39 #203=@mvattr ##/ADISCONNECT=##/OLD_ADISCONNECT
+@dolist/inline #5 #11 #13 #32 #36 #37 #39 #43 #66 #100 #176 #198 #751=@halt ##
+@@
+@@ 5. Whoever was approved gets the role "approved", and the date for +app.
+@dolist lsearch(all,type,player)={@if gt(get(##/GAME.APPROVED),0)={@role/assign ##=approved}}
+@dolist lsearch(all,type,player)={@if gt(get(##/GAME.APPROVED),0)={think setq(0,edit(edit(objid(##),#,),:,_),1,first(lsearch(all,name,Chargen Store))); &APP`%q0`CREATED %q1=get(##/GAME.APPROVED)}}
+@dolist lsearch(all,type,player)={@if gt(get(##/GAME.APPROVED),0)={think setq(0,edit(edit(objid(##),#,),:,_),1,first(lsearch(all,name,Chargen Store))); &APP`%q0`DECIDED %q1=get(##/GAME.APPROVED)}}
+@@
+@@ 6. Whom each character last called, and who called them.
+@dolist lsearch(all,type,player)={@if hasattr(##,GAME.LASTCALL_SEND)={&CALLS`TO ##=squish(iter(get(##/GAME.LASTCALL_SEND),if(isobjid(%i0),%i0)))}}
+@dolist lsearch(all,type,player)={@if hasattr(##,GAME.LASTCALL_RECEIVE)={&CALLS`FROM ##=squish(iter(get(##/GAME.LASTCALL_RECEIVE),if(isobjid(%i0),%i0)))}}
+@@
+@@ 7. Travel: the room +ic goes back to, the rooms +port reaches, and the OOC Nexus (#68) for +ooc and the idle sweep.
+@dolist lsearch(all,type,player)={@if isdbref(get(##/GAME.SWEPT_FROM))={&TRAVEL`BACK ##=objid(get(##/GAME.SWEPT_FROM))}}
+@@ Every room in these regions. The Welcome Room (#67) and region #90 were for staff. #123 and #310 are empty rooms with
+@@ no description and no exits.
+@dolist/inline setdiff(lsearch(all,type,room),#67 #123 #310)=@if match(#70 #111 #112 #113 #114 #666 #848,first(zone(##),:))={@set ##=JUMP_OK}
+&TRAVEL`PLACE #70=OOC
++config travel/ooc-room=#68
++config travel/approved=yes
++config travel/sweep-after=4h
+@@
+@@ 8. Home. New characters start in the Welcome Room (#67), and "I Agree" makes the OOC Nexus (#68) their home. The players
+@@ whose home is Limbo (#0), which has no exits, get the OOC Nexus too.
+@config/set default_home=68
+@dolist/inline setdiff(lsearch(all,type,player),#1)={@if strmatch(num(home(##)),#0)={@link ##=#68}}
+@@
+@@ 9. The old regions, for +region.
+@dolist/inline lsearch(all,type,thing,elock,role^totem-region)={&REGION ##=1;@set ##/REGION=wizard}
+@@
+@@ 10. Groups and radio. The old game's staff run every group and frequency, as they ran every faction and channel.
++config radio/create-lock=role^approved
++config groups/show-second=yes
++config groups/leader-channels=yes
++config groups/page=yes
+@role/allow wizard=softcode.groups.admin
+@role/allow royalty=softcode.groups.admin
+@role/allow immortal=softcode.groups.admin softcode.radio.admin softcode.radio.moderate
+@@
+@@ +staff lists who holds one of these roles. The old list left out whoever only had the role guildmaster.
++config staff/roles=immortal wizard royalty councilor moderator architect helper
+@@
+@@ +scene/create makes a scene, and +scene/start begins it.
++config scene/default-status=new
+@@ Whoever poses in the room of a running scene joins it.
++config scene/join-by-posing=yes
+@@ The message about an edited pose shows the text before and after the edit.
++config scene/edit-changes=yes
+@@
+@@ The old game's colours for names, quotes and out-of-character lines, and the heading of the faction column in +who.
++config colors/me=red
++config colors/speaker=green
++config colors/quotes=cyan
++config colors/ooc=red
+@@ Boxes and tables on telnet: magenta double lines, green headings, no sides.
+@theme/add convergence={{"mode":"dark","colors":{"background":0,"foreground":7,"primary":5,"secondary":15,"heading":2,"tertiary":2,"muted":7,"subtle":8,"success":2,"warning":11,"error":9,"info":14,"link":14},"look":{"border":"double","side":""}}}
+@config/set layout_theme=convergence
+@@ The game's address on the web. A scene's card gives the address of its page, such as https://convergencemush.org/scenes/1510.
+@config/set mud_url=https://convergencemush.org
++config groups/who-heading=Fac
+@@
+@@ The old game marked its ticket bucket Debug "to be deleted".
++bucket/disable Debug
