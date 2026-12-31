@@ -27,7 +27,7 @@ steps:
   - eval: iter(lzone(${shore}),name(%i0),,|)
     is: "Grand Convergence|${oldzone}"
   - eval: worldplace(${laketown})
-    is: "13,89,3"
+    is: "2,14,3"
   - eval: worldplace(${spireways},z)
     is: "4"
 
@@ -45,7 +45,7 @@ steps:
 
   # Bin Agal and Delerath share one Spire: Istamnir is under Delerath, and Delerath under Bin Agal.
   - eval: iter(Istamnir - Midnight Sun|Delerath Spire|Bin Agal Spire|The Spireways,worldplace(first(iter(lsearch(all,elock,GCTEST:1),if(strmatch(name(%i0),%i1),%i0))),coords),|,|)
-    is: "66,29,0|66,29,1|66,29,2|66,29,4"
+    is: "19,2,0|19,2,1|19,2,2|19,4,4"
 
   # The rooms' own exits work as before.
   - god: "@tel ${ann}=${lake}"
@@ -73,15 +73,15 @@ steps:
     sees: "${laketown}"
 
   # Only rooms have names on the map. A painted place with a name would be a button in the portal.
-  - eval: strlen(worldcell(${object:grand-convergence/map},22,45,0,name))
+  - eval: strlen(worldcell(${object:grand-convergence/map},17,0,0,name))
     is: "0"
 
   # Every kind of land is closed, and a player can't have a room made on a painted place.
-  - eval: worldcell(${object:grand-convergence/map},16,89,3,closed)
+  - eval: worldcell(${object:grand-convergence/map},16,0,3,closed)
     is: "1"
   - eval: words(iter(lattr(${object:grand-convergence/map}/MAP`LEGEND`*),if(hasattr(${object:grand-convergence/map},%i0`CLOSED),,x)))
     is: "0"
-  - eval: objeval(${ann},worldroom(${object:grand-convergence/map},16,89,3))
+  - eval: objeval(${ann},worldroom(${object:grand-convergence/map},16,0,3))
     sees: "#-1"
 
   # World grid can't open direction exits on this map, because the map is not a room.

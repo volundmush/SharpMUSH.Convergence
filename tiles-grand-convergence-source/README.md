@@ -7,4 +7,4 @@ python3 pack.py ../tiles-grand-convergence                  # all four sets, in 
 python3 pack.py ../tiles-grand-convergence second third     # only these, once all four have been drawn here
 ```
 
-`outer.py`, `second.py`, `third.py` and `depths.py` draw one set each. `plates.py` has what they share: the rims of the Plates, the Spires and the Plates far off. The package's version and description are in `head.yaml`.
+`outer.py`, `second.py`, `third.py` and `depths.py` draw one set each. `plates.py` has what they share: the rims of the Plates and the Spires. The package's version and description are in `head.yaml`.

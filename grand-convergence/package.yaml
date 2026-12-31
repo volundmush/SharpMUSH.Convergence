@@ -130,22 +130,6 @@ objects:
         ~
       MAP`LEGEND`BADWATER`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`BADWATER-FALLS`LABEL: |-
-        Falls of badwater
-      MAP`LEGEND`BADWATER-FALLS`TONE: |-
-        brown
-      MAP`LEGEND`BADWATER-FALLS`CHAR: |-
-        ~
-      MAP`LEGEND`BADWATER-FALLS`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`BALL-COURT`LABEL: |-
-        Ball court
-      MAP`LEGEND`BALL-COURT`TONE: |-
-        orange
-      MAP`LEGEND`BALL-COURT`CHAR: |-
-        h
-      MAP`LEGEND`BALL-COURT`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`BALLROOM`LABEL: |-
         Ballroom
       MAP`LEGEND`BALLROOM`TONE: |-
@@ -153,14 +137,6 @@ objects:
       MAP`LEGEND`BALLROOM`CHAR: |-
         h
       MAP`LEGEND`BALLROOM`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`BANK`LABEL: |-
-        Bank
-      MAP`LEGEND`BANK`TONE: |-
-        orange
-      MAP`LEGEND`BANK`CHAR: |-
-        h
-      MAP`LEGEND`BANK`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`BARRACKS`LABEL: |-
         Barracks
@@ -177,14 +153,6 @@ objects:
       MAP`LEGEND`BAZAAR`CHAR: |-
         h
       MAP`LEGEND`BAZAAR`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`BLACK-POOL`LABEL: |-
-        Black pool
-      MAP`LEGEND`BLACK-POOL`TONE: |-
-        violet
-      MAP`LEGEND`BLACK-POOL`CHAR: |-
-        '
-      MAP`LEGEND`BLACK-POOL`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`BLANK-MEMORIAL`LABEL: |-
         The Blank Memorial
@@ -217,14 +185,6 @@ objects:
       MAP`LEGEND`BOAT`CHAR: |-
         ~
       MAP`LEGEND`BOAT`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`BORDERSTONE`LABEL: |-
-        Borderstone
-      MAP`LEGEND`BORDERSTONE`TONE: |-
-        grey
-      MAP`LEGEND`BORDERSTONE`CHAR: |-
-        !
-      MAP`LEGEND`BORDERSTONE`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`BURNT-GROUND`LABEL: |-
         Burnt ground
@@ -266,22 +226,6 @@ objects:
         h
       MAP`LEGEND`CITY-HIVE`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`COMMAND`LABEL: |-
-        Spireguard command
-      MAP`LEGEND`COMMAND`TONE: |-
-        orange
-      MAP`LEGEND`COMMAND`CHAR: |-
-        h
-      MAP`LEGEND`COMMAND`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`CORE`LABEL: |-
-        The Core
-      MAP`LEGEND`CORE`TONE: |-
-        orange
-      MAP`LEGEND`CORE`CHAR: |-
-        h
-      MAP`LEGEND`CORE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`CORRECTIONS`LABEL: |-
         Corrections
       MAP`LEGEND`CORRECTIONS`TONE: |-
@@ -313,30 +257,6 @@ objects:
       MAP`LEGEND`CRAFT-HOUSE`CHAR: |-
         h
       MAP`LEGEND`CRAFT-HOUSE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`DEAD-SECTOR`LABEL: |-
-        Dead Sector ground
-      MAP`LEGEND`DEAD-SECTOR`TONE: |-
-        grey
-      MAP`LEGEND`DEAD-SECTOR`CHAR: |-
-        _
-      MAP`LEGEND`DEAD-SECTOR`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`DEAD-STREET`LABEL: |-
-        Dead street
-      MAP`LEGEND`DEAD-STREET`TONE: |-
-        grey
-      MAP`LEGEND`DEAD-STREET`CHAR: |-
-        _
-      MAP`LEGEND`DEAD-STREET`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`DEAD-TOWER`LABEL: |-
-        Dead tower
-      MAP`LEGEND`DEAD-TOWER`TONE: |-
-        orange
-      MAP`LEGEND`DEAD-TOWER`CHAR: |-
-        h
-      MAP`LEGEND`DEAD-TOWER`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`DECO-HOUSE`LABEL: |-
         House of glass and scrap
@@ -394,30 +314,6 @@ objects:
         ~
       MAP`LEGEND`FALLS`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`FAR-PLATE`LABEL: |-
-        A Plate far off
-      MAP`LEGEND`FAR-PLATE`TONE: |-
-        blue
-      MAP`LEGEND`FAR-PLATE`CHAR: |-
-        -
-      MAP`LEGEND`FAR-PLATE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`FAR-SPIRE`LABEL: |-
-        A Spire far off
-      MAP`LEGEND`FAR-SPIRE`TONE: |-
-        blue
-      MAP`LEGEND`FAR-SPIRE`CHAR: |-
-        -
-      MAP`LEGEND`FAR-SPIRE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`FAR-TOWN`LABEL: |-
-        Towers far off
-      MAP`LEGEND`FAR-TOWN`TONE: |-
-        blue
-      MAP`LEGEND`FAR-TOWN`CHAR: |-
-        -
-      MAP`LEGEND`FAR-TOWN`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`FARM`LABEL: |-
         Farm
       MAP`LEGEND`FARM`TONE: |-
@@ -433,14 +329,6 @@ objects:
       MAP`LEGEND`FARM-STAND`CHAR: |-
         h
       MAP`LEGEND`FARM-STAND`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`FOLKTAIL-HOME`LABEL: |-
-        Folktail home
-      MAP`LEGEND`FOLKTAIL-HOME`TONE: |-
-        orange
-      MAP`LEGEND`FOLKTAIL-HOME`CHAR: |-
-        h
-      MAP`LEGEND`FOLKTAIL-HOME`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`FOREST`LABEL: |-
         Forest
@@ -498,14 +386,6 @@ objects:
         h
       MAP`LEGEND`FRACTAL-FOUNDATION`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`GANTRY`LABEL: |-
-        Iron gantry
-      MAP`LEGEND`GANTRY`TONE: |-
-        grey
-      MAP`LEGEND`GANTRY`CHAR: |-
-        +
-      MAP`LEGEND`GANTRY`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`GIGAPEDE`LABEL: |-
         Gigapede
       MAP`LEGEND`GIGAPEDE`TONE: |-
@@ -521,22 +401,6 @@ objects:
       MAP`LEGEND`GLOOM-STREET`CHAR: |-
         _
       MAP`LEGEND`GLOOM-STREET`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`GOBOS-FORUM`LABEL: |-
-        Forum of Gobos
-      MAP`LEGEND`GOBOS-FORUM`TONE: |-
-        orange
-      MAP`LEGEND`GOBOS-FORUM`CHAR: |-
-        h
-      MAP`LEGEND`GOBOS-FORUM`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`GODGRAVE-FIELD`LABEL: |-
-        Godgrave field
-      MAP`LEGEND`GODGRAVE-FIELD`TONE: |-
-        yellow
-      MAP`LEGEND`GODGRAVE-FIELD`CHAR: |-
-        .
-      MAP`LEGEND`GODGRAVE-FIELD`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`GODGRAVES`LABEL: |-
         The Godgraves
@@ -570,14 +434,6 @@ objects:
         ,
       MAP`LEGEND`GRASS`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`GREAT-WHEEL`LABEL: |-
-        Great wheel
-      MAP`LEGEND`GREAT-WHEEL`TONE: |-
-        orange
-      MAP`LEGEND`GREAT-WHEEL`CHAR: |-
-        h
-      MAP`LEGEND`GREAT-WHEEL`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`GRENDITH-CROSS`LABEL: |-
         Grendith Cross
       MAP`LEGEND`GRENDITH-CROSS`TONE: |-
@@ -593,14 +449,6 @@ objects:
       MAP`LEGEND`HELLPIT`CHAR: |-
         h
       MAP`LEGEND`HELLPIT`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`HILLS`LABEL: |-
-        Hills
-      MAP`LEGEND`HILLS`TONE: |-
-        green
-      MAP`LEGEND`HILLS`CHAR: |-
-        ,
-      MAP`LEGEND`HILLS`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`HOMESTEAD`LABEL: |-
         Homestead
@@ -618,14 +466,6 @@ objects:
         h
       MAP`LEGEND`HOSPITAL`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`HUNTING-POST`LABEL: |-
-        Hunting post
-      MAP`LEGEND`HUNTING-POST`TONE: |-
-        orange
-      MAP`LEGEND`HUNTING-POST`CHAR: |-
-        h
-      MAP`LEGEND`HUNTING-POST`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`HUSK`LABEL: |-
         Husk
       MAP`LEGEND`HUSK`TONE: |-
@@ -641,14 +481,6 @@ objects:
       MAP`LEGEND`JETTY`CHAR: |-
         ~
       MAP`LEGEND`JETTY`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`JUNGLE`LABEL: |-
-        Jungle
-      MAP`LEGEND`JUNGLE`TONE: |-
-        green
-      MAP`LEGEND`JUNGLE`CHAR: |-
-        f
-      MAP`LEGEND`JUNGLE`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`LAB-FLOOR`LABEL: |-
         Istamnir floor
@@ -682,22 +514,6 @@ objects:
         h
       MAP`LEGEND`LAKETOWN`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`LAMP`LABEL: |-
-        Lamp
-      MAP`LEGEND`LAMP`TONE: |-
-        grey
-      MAP`LEGEND`LAMP`CHAR: |-
-        !
-      MAP`LEGEND`LAMP`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`LAMP-STREET`LABEL: |-
-        Lamp street
-      MAP`LEGEND`LAMP-STREET`TONE: |-
-        grey
-      MAP`LEGEND`LAMP-STREET`CHAR: |-
-        !
-      MAP`LEGEND`LAMP-STREET`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`LANTERN-STAGE`LABEL: |-
         The Lantern Stage
       MAP`LEGEND`LANTERN-STAGE`TONE: |-
@@ -705,30 +521,6 @@ objects:
       MAP`LEGEND`LANTERN-STAGE`CHAR: |-
         h
       MAP`LEGEND`LANTERN-STAGE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`MACHINERY`LABEL: |-
-        Machinery
-      MAP`LEGEND`MACHINERY`TONE: |-
-        orange
-      MAP`LEGEND`MACHINERY`CHAR: |-
-        h
-      MAP`LEGEND`MACHINERY`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`MAST`LABEL: |-
-        Airship mast
-      MAP`LEGEND`MAST`TONE: |-
-        orange
-      MAP`LEGEND`MAST`CHAR: |-
-        h
-      MAP`LEGEND`MAST`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`MEADOW`LABEL: |-
-        Meadow
-      MAP`LEGEND`MEADOW`TONE: |-
-        green
-      MAP`LEGEND`MEADOW`CHAR: |-
-        ,
-      MAP`LEGEND`MEADOW`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`MECHA-BASE`LABEL: |-
         Mecha base
@@ -778,13 +570,13 @@ objects:
         ~
       MAP`LEGEND`MOLTEN`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`MOUNTAIN`LABEL: |-
-        Mountain
-      MAP`LEGEND`MOUNTAIN`TONE: |-
-        grey
-      MAP`LEGEND`MOUNTAIN`CHAR: |-
-        ^
-      MAP`LEGEND`MOUNTAIN`CLOSED: |-
+      MAP`LEGEND`MOLTEN-FALLS`LABEL: |-
+        Molten falls
+      MAP`LEGEND`MOLTEN-FALLS`TONE: |-
+        red
+      MAP`LEGEND`MOLTEN-FALLS`CHAR: |-
+        ~
+      MAP`LEGEND`MOLTEN-FALLS`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`MOUNTAIN-RANGE`LABEL: |-
         Mountains
@@ -946,14 +738,6 @@ objects:
         h
       MAP`LEGEND`PRECINCT`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`PYLON`LABEL: |-
-        Pylon
-      MAP`LEGEND`PYLON`TONE: |-
-        orange
-      MAP`LEGEND`PYLON`CHAR: |-
-        h
-      MAP`LEGEND`PYLON`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`RACE-TRACK`LABEL: |-
         The Golden Road
       MAP`LEGEND`RACE-TRACK`TONE: |-
@@ -961,14 +745,6 @@ objects:
       MAP`LEGEND`RACE-TRACK`CHAR: |-
         h
       MAP`LEGEND`RACE-TRACK`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`RAIL`LABEL: |-
-        Railway
-      MAP`LEGEND`RAIL`TONE: |-
-        grey
-      MAP`LEGEND`RAIL`CHAR: |-
-        +
-      MAP`LEGEND`RAIL`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`RED-FOREST`LABEL: |-
         Red forest
@@ -1018,14 +794,6 @@ objects:
         ^
       MAP`LEGEND`ROCK`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`RUINS`LABEL: |-
-        Ruins
-      MAP`LEGEND`RUINS`TONE: |-
-        orange
-      MAP`LEGEND`RUINS`CHAR: |-
-        h
-      MAP`LEGEND`RUINS`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`SANDSTONE`LABEL: |-
         Sandstone
       MAP`LEGEND`SANDSTONE`TONE: |-
@@ -1042,22 +810,6 @@ objects:
         h
       MAP`LEGEND`SCREEN-TOWER`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`SETTLING-POND`LABEL: |-
-        Settling pond
-      MAP`LEGEND`SETTLING-POND`TONE: |-
-        orange
-      MAP`LEGEND`SETTLING-POND`CHAR: |-
-        h
-      MAP`LEGEND`SETTLING-POND`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`SHARDS`LABEL: |-
-        Spikes of rock
-      MAP`LEGEND`SHARDS`TONE: |-
-        grey
-      MAP`LEGEND`SHARDS`CHAR: |-
-        ^
-      MAP`LEGEND`SHARDS`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`SILVER-HOMESTEAD`LABEL: |-
         Silver homestead
       MAP`LEGEND`SILVER-HOMESTEAD`TONE: |-
@@ -1065,14 +817,6 @@ objects:
       MAP`LEGEND`SILVER-HOMESTEAD`CHAR: |-
         h
       MAP`LEGEND`SILVER-HOMESTEAD`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`SILVERWOOD`LABEL: |-
-        Silverwood
-      MAP`LEGEND`SILVERWOOD`TONE: |-
-        grey
-      MAP`LEGEND`SILVERWOOD`CHAR: |-
-        f
-      MAP`LEGEND`SILVERWOOD`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`SIPHON-COIL`LABEL: |-
         Siphon coil
@@ -1146,14 +890,6 @@ objects:
         #
       MAP`LEGEND`SPIRE-EVER`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`SPIRE-GATE`LABEL: |-
-        Spire gate
-      MAP`LEGEND`SPIRE-GATE`TONE: |-
-        orange
-      MAP`LEGEND`SPIRE-GATE`CHAR: |-
-        #
-      MAP`LEGEND`SPIRE-GATE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`SPIRE-LOST`LABEL: |-
         Lost Spire
       MAP`LEGEND`SPIRE-LOST`TONE: |-
@@ -1185,14 +921,6 @@ objects:
       MAP`LEGEND`STAGE`CHAR: |-
         h
       MAP`LEGEND`STAGE`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`TANKS`LABEL: |-
-        Tanks
-      MAP`LEGEND`TANKS`TONE: |-
-        orange
-      MAP`LEGEND`TANKS`CHAR: |-
-        h
-      MAP`LEGEND`TANKS`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`TERRACE-GARDEN`LABEL: |-
         Terrace garden
@@ -1258,14 +986,6 @@ objects:
         .
       MAP`LEGEND`WASTELAND`CLOSED: |-
         You cannot walk across this map. The rooms on it have exits of their own.
-      MAP`LEGEND`WATERWHEEL`LABEL: |-
-        Waterwheel
-      MAP`LEGEND`WATERWHEEL`TONE: |-
-        brown
-      MAP`LEGEND`WATERWHEEL`CHAR: |-
-        ~
-      MAP`LEGEND`WATERWHEEL`CLOSED: |-
-        You cannot walk across this map. The rooms on it have exits of their own.
       MAP`LEGEND`WHITE-COURT`LABEL: |-
         White paving
       MAP`LEGEND`WHITE-COURT`TONE: |-
@@ -1293,18 +1013,18 @@ objects:
       LAND: |-
         The land as it was drawn, one leaf per level, as @world/paint/rows takes it.
       LAND`0: |-
-        a:black-pool b:catwalk c:cavern-wall d:core e:dead-sector f:dead-street g:dead-tower h:fractal-foundation i:gobos-forum j:great-wheel k:lab-floor l:laboratory m:machinery n:midnight-sun o:plating p:research-centre q:shards r:siphon-coil s:siphon-complex t:spire-drasin u:spire-ever v:spire-lost|128./128./128./128./128./128./128./36.3e89./36.4e88./37.4e87./37.4e87./38.2e88./15.e112./14.2e2o.a3.a2e102./15.5o3a3qe101./16.5o7e100./15.7oeq3e101./15.7oq4e101./14.e3ou4o2eae101./15.e2o2u3oe4a100./16.7oe4a100./17.6o2e3a100./19.3oe2q2a101./19.2e2a2e2qe100./19.3ea4eq100./21.q6eq99./21.3eq3e100./23.q2ae101./23.e3a101./24.4a75.q24./26.2a75.3q22./27.a76.2q22./128./128./128./128./128./128./128./89.jo.2o3.2o2.2o25./89.omom9omom23./88.18o22./73.e15.jm2oj9omjo22./74.e16.3om13o20./21.e70.om4ot4om2omoj19./16.9e.e2q63.6o2t10o18./16.14e63.3omom3om5om2o17./17.13e64.mj11om3o17./18.12e66.2om3oj6o19./17.e3aq10e65.6om5o19./16.e6a10e64.omom5om3om17./17.8a9e64.2oj.om2o.ojmo17./17.3a4o2a2q7e8.8c.3c45.o3.oj2.2o18./19.6o2a2q4e3q5.19c68./20.2od3oa3qe6q2.4q22c63./21.o2d9b5q2e3q23c62./21.6oa7qeq5eq24c61./22.5o2a6q8e25c60./23.3o3aeq12e27c58./21.8a13e5c2k3ck3ckmock10c57./21.e6a11eq3e3c2klkcl5koro4k9c55./23.e3a5e2q.3eq.2e4c7kh3ko2rm3k11c53./24.8e2q2.e3.8ckl3kbl2klm2o4k12c51./25.7e2q7.7c4klkb12k11c50./26.6e2q7.10c3kb14k10c49./26.8e9.8c3kb17k8c48./26.3e15.7cklklbl16kl7c47./28.e15.8c3kp18k8c21.2e23./45.6cl3k2pl18k6c21.3e14.e7./47.5c2kl18kl2k7c21.2e14.e7./49.2c2kl2k4b6kn9k7c45./51.c8kb5k2n10k6c44./52.kl4kl2kb15klk7c42./55.kl5kb16k8c41./56.3kl3kb12kl4k6c41./56.8kb6k2b7klk6c40./56.kl7k9b8k6c40./62.l11kbkl5k6c40./64.11kbs2klk7c40./64.10klb2s4k6c40./44.3e18.2kl5kl9k5c40./44.3e19.13k2ck7c39./44.3e21.3k2o3k13c39./69.2kmroklk13c38./70.ko2rmk.13c38./70.2komo4.11c38./72.l8.9c38./83.6c29.e9./40.2q43.4c29.e9./40.3q85./41.2q85./42.q85./128./63.3q62./63.4q61./64.3q61./64.4q60./65.3q60./96.f4o3.g.e.f19./97.6o.2f2gfgf17./95.2f7o2fgfg2fgf15./96.f3ov4of4g3f15./97.f2o2v3o2fg7f13./95.6f4o2fgfg6f12./95.g3f2of3of3g7f12./95.fg4fofo4f2gfg5f11./76.e20.2f4g7fg2fg2f2e10./59.m16.2e20.2f2gfg3fefgfg2fg4f9./59.3m14.2e22.f2g10f5g3f7./60.2m39.fg3fg2f2g3fgf3gf2g6./101.fgf2g3fgfg3f4gef7./101.2gf3g3fig3fg2fg3f6./103.2gf2gfg2i4fgf3g7./104.2g2fgf6g4fg7./105.f4g2fgfg3f4g6./106.f2gfg2fgfg2f2gf7./105.f3g3fg2fg2f2eg7./105.fgf3g3f6ge7./104.f6gfgf2gfgfgf7./75.e29.2ge3fg4f2g.2f7./75.2e29.g2e2g2f5g10./76.e31.ef6gf11./109.f3g2fgf11./109.2g3fg2f11./109.3gf.g2fg10./111.f16./128./128.
+        a:catwalk b:cavern-wall c:fractal-foundation d:lab-floor e:laboratory f:midnight-sun g:plating h:research-centre i:siphon-coil j:siphon-complex|40./40./40./40./40./40./40./40./40./40./40./40./40./40./11.3b2.b.b21./10.9b21./10.2b3d2bebe20./11.bdc8d18./10.3ba3de4d18./11.b2da4df2d2g16./11.2beh4d2fdgig2b13./13.d2h4dadg2igb13./14.dea4dad3gb13./16.da3dead.b14./17.da3daje.b13./17.de4a2jdb13./19.d.d.2de2b12./25.3b12./40./40./40./40./40./40./40./40./40./40./40./40.
       LAND`1: |-
-        a:arch-bridge b:badwater c:badwater-falls d:ball-court e:barracks f:blank-memorial g:boat h:chemworks i:city-hive j:corrections k:craft-house l:desert m:dock-house n:dune-hills o:falls p:far-plate q:far-spire r:far-town s:folktail-home t:forgeworks u:foundry v:foundry-floor w:four-winds x:gantry y:gigapede z:gloom-street A:godgrave-field B:godgraves C:gothic-tower D:hellpit E:jetty F:jungle G:lake H:molten I:mountain-range J:neutral-ground K:nomad-camp L:occupation-zone M:path N:pipeworks O:pylon P:rail Q:red-lamp R:sandstone S:settling-pond T:spire-dele U:spire-drasin V:spire-ever W:spire-lost X:tanks Y:terrace-garden Z:terrace-house|128./9.ZY5.4Y108./11.Z.2Z2.Z2Y108./9.Z10.Y107./7.pZ3.Z2.Z.2Z.Y9.Z.2Y94./7.p2.Z3.Z2Yd3.2Y4.2Y8.Z90./7.2pZ3.Z.3YZ3.3Y2.Z2Y.2Z3FZ91./8.Z.Y4.3Y2.Z2.Zi3.Y.Z2.4F7.C.z3Cz77./9.Z.Y3.3Y2.d2Z.2i2.2FS2.4F8.2C2z3Cz75./8.Z4.2Z3Y2.Z3.MZ4.6F5.Cz4.3zCzC75./4.G.7G2.4YZ4.M9.2F3.2Z5z2.z2C4.Cz71./4.11G2.2Y2.d.ZMZd14.Z4CQ7.zCz3C68./4.oGmGgGmg4GZ2.Y.Z2.2M.Z4.2F4.F2Z.z5C6.4Cz2Cz66./5.go7Gg2G2Z5.MY2MSZ3.2F2.3F.Z.zC4zCz2.3C3zCz3C64./7.o11G2Z3.M3Y2MSj.2F2.5F.Yz2Cz3C3.z3CQC5z63./6.ZY14G.ZM2Y.2YM2j.2F.6FY2zCz2C2z2.zC2zC4z3Cz61./7.Yog3Gg7GgG2M2ZsS2YMY.2F2.5FY2zCzCQCz3.Cz10CzC59./8.Y4G3E7GE.MS2ZsYMYZ.2F.FZ3F2Yz5CzC2.4CzC2zCzCz2C59./7.Z9G.V3GmEGsM.S.SM2YS.F5.S2Y4zC3z2.5Cz3CzC2zCz.2zCz53./7.S9G.2V2G2E2G.Ms.ZMZY2.2F2.Z.Z2Y3z6C.2C2zCzC7zC2.zCzC52./7.Z3Gg2Gg2Gg2.4Gg2G.MZ.MSs.3F5.Z2YCz2C2z2C2.4z2C3zC4zC.5z51./5.Y2.20Gs2MNZ.S.2F4.Z2.YC4z3C3.8C3zCzC2.2z2Cz50./4.2Y2.2o16Gm2GZs2NS3.FZ2.Z.Z.ZCz2Cz2CzC3.C3z2C3z2Cz2C2.Cz2Cz49./4.2Y3.Z2o10Gg6Gg3.sZSs.Y4.Y2.C7zC4.CzQ2Cz2Cz2Cz4.2z3C48./4.2Y5.Y18GZ4.2Z7.2YzCzC3z8.2C2zC2zCz7.CzC2z46./8.Z3.g18GZsZ7.Y4.Y3Cz2C4.2C5.3C2z5.zC2.C2zC2zC43./11.Y.o7Gg7GgG3.s2Zs.2F3Y3.C2zCz3.z5C4.C2z3.2zCz3C4.C45./7.Z2.Z2Y.oGg2Gg8Gm3GZ4.Z2.F2Y.2Y3.2C3.zCz2Cz4C6.Cz4CzC2z6.C41./11.3Y.2m15G.s2.Z3.2F.Z3.z5.z2Cz4C2z2C4.zCQC2zC4zCz3.z2C40./5.2ZYZ.4Y2.o8Gg6G2.Z2.Z.3FZS2.2C2z3.QzCzC2z4Cz2C.zCz3C5zQ2zC2.4C39./4.Z2.8Y2.g8Gm4Gg.Z6.2F3.zCzC2z2.CzCz4CQzCz2C2.2C2zC2zC6z2.3C2z38./7.YZ.5YZ2.Z.GZm2Gom2o3GZ6.Z.FZ.Z2z2Cz2C.zC3zC2z4CzCz.2z2Cz6CzCzC2.z3Cz37./5.2Z2.2Z3YS7.2m4.P9.Z2.Y.Z.Z2z2C2z2.z3CzCz5CzC2.C2z2CzC2zC5z2.z2CzC36./6.S2Z2.2Y3.Z.Y4.Z2YZ2.PZ.Z2.Z4.2YZ4.3CzCz.2zC2zQCz5CzC.3zCzQCz2CzCzCz2.z5C35./3.Y7.SY4.Z3Y2.Z6.P3.Z2.Z7.Z.YCz3C2.2C5zCz4CzC.2z4C2z3CzC2z2.zC3z35./3.2Y2.2Z.Z4.2Z2.2Y4.F.Z4.Z2.Z4.Z3.Z2.YCz2CzC.zC4z4CzC2zC.2z4Cz2C3z3C2.Q2C3z34./3.2Y4.Z4.Z3.Z3Y5.F2.Z2.PZ10.Z.Z3zC2z2.C2zCz2C5zCzC.2C2z2C2zCz2CzCz2.7z2.2z28./3.SY7.Z2.Z.Z.3Y3.Z2.Z5.2P6.Z5.Yz2CzC2.Cz2Cz3Cz5Cz.z2C4zC4z2Cz2.8z2.3z26./4.Y4.Z2.S2Z4.4Y4.S.2FZ3.2P.Z2.Z2.Z3.ZCzCzCz2.Cz7CzQz2C2.2CzCQCz5Cz2.11zCzC26./2.Z8.2Z2.Z.Z2.3Y2.Y.2Z3F.Z3.P3.Y4.Z2.Z3C2z2.2zC4zCz2Cz2C4.CzCzCz2Cz3.2zQzC2z2CzCzC3z25./4.Z8.2Z5.2Y7.5F4.P3.2YZ3.ZS2zCz6.z2CzCzC3z7.zCz2Cz2.z.2zJCz3C4zCz2C25./3.Z26.6FZ2.2P4.F.Z.vuez9.2C4zC3.Cz5.zCzC.3zCz2JzQ2C7zC2z23./7.YZ6.2Z.Z4.Z.Z.Z2.6F4.2P6.X2eX3.4z5.C3z3.3C2z4.z3C.CzC3z2C2zC5z2CzCz22./6.Z3Y23.2F7.P7.v3.2vzCzCz5.2C3.zC4z2C3.zC.3zC2z2C2zC6zCz2C9.4p9./5.Z.3Y4.S6.YZSZ5.Z8.2F2.2P.H7.uvub4zCz6.z2C2zC4zC4.2C2zC8zU3zCzCzC8.pr3p8./4.Z2.3Y4.Z5.6FZ5.Z4.4F.Y.2P.2H4.e2veHeQz2C3z3.2C2z2CzQ6z3.z3C2z2CzC2z2U2zCz3C8.r2pqprp6./6.Z3YZ2.Z.Z.Z2.8F5.2F2.4FZ2Y2.P.bHv2.u3vHvCz4CzC2.CzC2z3C4z2C.Cz4CzC4z2C7zCz2C6.3p2q2p6./8.Y12.7FZ.Z2.2F2.5F.3Y.P2.2H.e3vHvuC7z2.CzCz3C2z2CzCz.3z4C2z5C4zQC4z2C5.7p5./6.Z2Y.Z.S2.3Y.Y.8F2.2Z2F2.5FSZ2YH.2P.H2.2veHveX2z2CQ2z2.4Cz2C3zC4z.3z3C2z2C4z2C3z7C5.6p5./5.Z.2Y4.Z.3YZ3.7FY3.3F2.4F2.YZeu.2P.v.b2vHuv2b4Cz2C2.z2CzC2zC4z2C2.3zC4z2CzC2zC3z4Cz8.pr3p5./7.2Y.Z.Z2.3Y4.Z.3F5Y4F3.4F2Z2.ev2.P2.bu2H5vz2CzC2z.z5C6zCz2.2Cz3Cz3CzCz3C7z9.2pr6./7.2Y.S2.Z.3Y.Z4.ZS.5Y5F3.4FY2.bv2e.P2.3ve2veu2eC4z2.Cz2Cz2CzCzC3z2.3Cz2CzCz2Cz2C2z7C17./7.S2YZ.Z2.3YZ2F7.5Y4F5.4FZe2b2v.2P.e9v2bv2z.zQCz2CzQ2CzCzQ2.z4Cz2C2zC3zQ2z3Cz2C17./8.Y7.2Y.3F2.Z.Z3.4Y3F4.S.Y3F6v.2P.3veu5vuvHv2.2C3zCzC2z2CzC2.6z3CD3z2C4zC3z16./9.Z3.Z.2Z.Z3F6.Z.Z.2Y3F4.Z.Z2YF2vuvuev2.P2.eveve3vXv2H2.zC4zCz3C2zCz2.CQC2z3C2D6Cz3Cz17./11.F5.Z.4F2.2Z7.3F7.Y2.2eve2.ev2.2P.2vX2vuvu3vu.2C2zC4zCz4C2.2C.4zC4zCz2CzwzCzC16./10.ZY2F.F4.3F4.YZ.Z2.Z4F7.Ze2vev.k3.2v2P4.e2ve2ve4.zC2zCzCz2CzCz5.5z2Cz2C2zC5z.C15./12.Y3FZ2.2ZS12.4F7.ev2e2v.vk.2kuv.Pvku.HevXv8.6z3C8.z2CzCzCzC2zC2z3C16./14.3FZ7.ZF5.Z.YF5.Z4.vu2vuv.Hvu3v2k4v.Hue4.2vC4.CzCz2C3.3C8.3C2.z4.z17./9.2ZY4.F10.2F5.ZY4.Z7.2ve2.3vH2kOukv2k.He4.2vevC4.zCzC3.3z2C5.2z.z26./12.2Y4.Z2.Z.Z.Z2.2F9.3FZ2.e7.2vu3Hk2vXvu6.bevueu2z3.Cz3.Q2Cz2Cz2Cz31./10.Z.2YF13.4F6.Y5F3.vH3.u2vh3H2vkvk3v3.v2.be3vCzC5.4C2z2CzC2z30./13.Y3F10.Z2.FZ5.2YZF.Z3.2vuH.X3v2hHu2vuvuvuku.k2vk.bvevuvz2C3.2Cz5Cz3Cz29./10.Z2.Y3FY4.Z3Y2.S8.2Y.F4.Z.2vH4vu2MxXvX6v2k2vk2v.uvXe3vzC2.zCzCzCz2CzC2zC28./11.Z2.3FY6.5YZ3.Z4.Z.F2.Z3.u4vu2vMHvMx2H5vuv2kuvk.ve3vXu2v2.3C3nC2z2Cz2Cz27./13.S3FY6.ZF4Y.Z8.F2Z4.ve6vxH2vux3HuH5vkvM2.2veu5v.9n3zQCz27./13.2Z3F5.4F3Y5.2Z2.ZF6.3ve2vHuxXuX2vx2H3vHvu3vMkX.4ve2ve2.l9n3z2n26./12.Z3.2FZS2.S.3F3Y2.Z7.FZ5.2bevevuvx6vxH8vuM3v.HXe3v2H2.4n2l8n26./16.4FZ2.Z4F2Y3.S3.Z.ZF4.Z.2c6baX4vuXM9vxHkuv.I2vuveu2.l3n4l6nl25./14.Z2.Z3F4.2F4Y.Z.Z5.F4.ev2.2b.3ba2bu11vuvuMuHvk.3Ivb3v2.3n5l5nl25./15.Y2.4F2.Z.Z4Y4.Z2.Z.F2Z2.b2v.e5vM3b7vT5vHt3v2.4Iv2bv2.3n6l4nl25./16.2Y4F3.Z.4Y2.Z3.S6.3bev3.veXMve.bevX3v2T3vXH2tv2H.v3IRueu3.n7l4nlR24./16.2YZ3FZ4.4Y.Z2.2Z.Z4.Zu3bveu.3v2M2v2be2vu5v2MxM2vuvev3IR3v4.7l4nlR24./10.p6.2Y3F6.3vY11.vevevb2v.e2v.v2Me2b7vXMvHX4vHv3I2Rv8.5l3nl25./10.2prp3.2Y3F2.S3.6vue2b8.u2vu2v.2e4.Mv2b2e2veXHuM2vu3vu2e3IR4.2l4.4l3n3.R2l20./10.pr3p3.YF6.v4.5vb2.2e2ve4.veveu3.Xv.vMe5b2vevHMu7vu2I2R2.5ln2.3l2n3.3R3l10.3n5./10.3pq2p2.Y5.ve3v3.2vXv3.vuevX2ve3.v5.2ve2.Mv.3bve4vM4v2Hv5Ie2v4l2n9.4R3l8.l3nl4./10.prp2qp6.vue2veu2v7.vu3v2e2vu7.vuvue.Mv2e2beve4vMvu3HuX4IvHv4l3n6.2l5R6l3.4lnl4./11.5p5.10ve5.2eX2vu4ve2v3.ueu4vu.M2v2b8vM2v3Hv5Iuv3nl5nl2.5lRl2R6l2.5ln4./12.4p5.uX3ve5v2b2.vu3vue2vbX2bvu2.Xv2evuvbv.2ev2bve6vMvuH2v5IvX9n2l2.14l2.5ln4./13.2pr6.2vu4ve2v2be2.3ve2veu4b3v.v2X2vX2vev.ve2bevX6vL4ve4Ive9n2l2.ln13l.5l2n3./15.p7.XvevXvu3v2bv2.evue4v3beve2.2vu2vuve2v.v.2b3vX2vXv2LvXvu5I2v8n3l.l3n11l2.4l2n3./23.vuvueve2vu2HX2.4vX4ve3vH2.Xu4vHvevu.3bevX10v4I2Rve8n3l2.l3n11l2.R2l2n3./24.2vebvu3vH2ve.2vuvueuHu2vevHu2.2vHveH3ve.2c2v.v.vHvu3vHv4I2Ruv2l6n4l2.3n4l3R4l2.2R2l2n2./25.vu3vevu4v2.ue2bHvHv2euXue2.vXe3HeX2ve7.3vevb2v5I3R5l3n5l2.l2n5l4R3l2.R2ln3./26.5v2e2vuv2.b2vb3HuvX2ve2v2.2vueH7veX3.e.vuv2b4I5R7ln6l2.7l6Rl2.R3l3./26.2vevu4v2ev2.2v4H3vue2vu3.vX5vuvevuvu2.v.u3vX6I3R14l3.2lR3lRl4R2l2.3l3./27.evbv2evuvbu2.evuv2Heve6v3.e4v2evH2ve2v.ve.2ve2v5I2R16l2.8l2n3R2l2.2l3./28.2v2b4vbev2.ue5vu2eHuvHv2.2XuvXvueHuvuvu.vX.3vue5I2R15l4.9ln4l3.l3./29.Xvebe4v4.3veXveXvHvev4.4vu4vev3.Xu.veveXv4IRI12lR2l5.11l9./30.7vu6.5vuvevu7.5vu2v5.v.3vX2v6I10lnl2R8.9l4.l4./31.4vuv3.2v4.v2e3v5.2v4.eXe2v4.uvu.ueve2v6I11l3n4.2l4.6l2.5l3./32.v2ev4.veveuv2.vuv5.uveuX4.2v4.ve2ve.3vXv6I8l.3ln5.5l3.3l3.6l2./34.ve3.b3vuv2ev7.X4ve2v7.vXve2v.vevuv5IR8l9.n.Rln4l5.8l./38.uevevX3vuX4.ue2vHvu3vX2v3.vuvu3vu.2b2v6I8l.2l2.3n.2n2.3n4l3.3n5l./33.b3.ve3vuevu2vevb2.b2v2HveveHbuXu2.eve3vb2v.e2bl5I12l.8n.2n5l.2l4n3l./34.e2.evu9vuv2.2bv2HvX4v2bv2.vu4vHeve5.IR2I14l7n.l2n4l2.l6nl./37.3vXeu2vHeu4v.Xb2vH4vu2ve2b2.ve2vueueu2velR4.R14l6n.ln4.l2.3l5n./38.u2vu3vH3vevu2.u3veveveX3vub2.bu6ve2vlI4R.15l3n.2n3.3l3.5l3n./38.vevH2v2H2beX3v2.2Xu7vevev3.veveuvuvX2l3IRIl.14l3n6.5l2.6ln./40.v6Hvb2vev2.3veveve6v3.b5vbeHRl4I2R.16ln.2n2lF.4l2.6ln./41.5Heuevu3v2.uvXeuvub3vevH3.ve5vH2l3IR3.10lW6l.n3lFl.K2l3.2l3R2./42.HvevXe4vev2.5ve2vevu3v3.vXuvevuv2l2R2I3R.9l2W5l.9lKl3.2l2R2./43.6vuvu2vu2.ve3vXuvu3vuv2.eve4ve3l2R4In.15l.12l2.2l2R2./44.u2vu3vH3v3.vu3ve4ve2ve2.u4vev3lR6In.10l.3l.11ln2l.2l3./46.eveve4H3.veve2vX3bvu2v3.Xevb2v2l2R6IR.R10l4.11l3nl.n3./47.Xve4v7.4vX4bv6.vb2v2l3R6I.R10l.3l.10l3nl5./49.2vXue2.2Hu3.vXveve2b3.vev2.uXe3l2R6I.2R9l.4l.6ly3l3nl4./50.eve3.vHve4.vuvub3.uXv2e2.2v3lRl4IR2.2R2l8.5l.11l2n2l2./56.3vX2b4.2v4.eX3ve.vev2lR2l4IRf5.10l3A.15l./55.3vevb2vH7.4vb3ve.X2lR2lR4I3R12l3Al.2A13l./40.pr11.uvu3veveuvuv4.v2eu2vuevX2v.5l4I16l3A.l2A11l2./40.3pr10.2ve2vuvu3v2e2.Hu2v2e3v2H2v2l.3l4I7ly9lAl.l3A10l2./40.pr2p12.12v.HXevu8vul2.2l4I15lA4lBl3A9l2./41.3p14.Xu2veve3v2.e6vuevuvX2l.2l4I2R14lA3l2Bl2A3ly6l./59.v2HX2vubXv2.veu7vev3l.l4I3ln12l2A5l2A.l.3l.3l./61.2ve2vevu2.evev2e3vuR4l.5I2l3n12lAlA4lA8.2l./63.vu4v3.vuvuvue2vn4l.5I2l4nl.11l5Al11./66.vuev2.e2veveve2n5l4I3l6n.11l4A2l10./68.vb3.2vuX3v2n5l4Inl7n.12l3Al11./70.v2.vX5vXn5l4I9nl.2l3.11l10./74.3v2e2v2n4l3I10nl3n4.9l11./76.e4vb5l2.I.3n2l3n2l2n6.8l11./79.vub3l9.2n5l2n3.n3.8l10./80.vbe6.l3n3.n4ln4.2nl2.2l2.3l10./98.3l4.3n2l2.l3.2l10./128./128.
+        a:arch-bridge b:badwater c:barracks d:blank-memorial e:boat f:chemworks g:city-hive h:corrections i:craft-house j:desert k:dock-house l:dune-hills m:falls n:forgeworks o:foundry p:foundry-floor q:four-winds r:gigapede s:gloom-street t:godgraves u:gothic-tower v:hellpit w:jetty x:lake y:molten z:molten-falls A:mountain-range B:neutral-ground C:nomad-camp D:occupation-zone E:path F:pipeworks G:red-lamp H:sandstone I:spire-dele J:spire-drasin K:spire-ever L:spire-lost M:terrace-garden N:terrace-house O:terrace-stone P:track|3.OM35./N2M2N35./.2N5MN31./2xMOMONgMN30./4x2MO2gOM29./4xKxME2ONO28./4x2KxEONO29./3xwE2xE2MON.3p24./5xwxw2Eh2O4p23./2me3x2wMO2hN3poy22./2.e2xkxENOENM.o3p22./3.5xEOEM3.2pz22./3.NM2xMNEFNp.2py11.s11./2.4MN3M2FOpopy8.2su2s10./3.MN.3MN3O3p2yp6.su2su10./4.M4.M2po4pyo5.usu4s2us6./9.o8py.2i2.uB3s2u4s5./9.b4pf3pyop2i.s2B2uJ2su2su4./9.5b2fo2yp4i.2sus2Ju3su4./9.c3pbap2EpI2pE2i.2sGusu2s2us3./10.po2pEbopE2IoEoi5s2us2u2s3./11.pcpEp2b3pEn3pu.u4s3u2s2./13.oE2p2b2po2nops2.uvsuG2s2us./13.c2po2po2pE3p3.s2vsus4u./14.po6pEpj.A.A4u2squsu./15.pc2popcDoj4Ajs2.4s3./17.c2pcp2Dpj2lj2l3.3s3./18.pc5pj5l2j7./19.opc2.3j4l2j7./23.4j2l5j6./24.4ljL3j3Pj3./24.4lj2L2jP2jCj2./24.5l2jPlP4j2./24.2j3l3j2P4j2./27.H6P2jr2j./27.HdH4jP3j2./28.2H5jP3j./33.2jtj.j./34.j2tj2./35.3j2.
       LAND`2: |-
-        a:academy b:backrooms c:ballroom d:bazaar e:blight f:council g:courthouse h:deco-house i:falls j:far-plate k:far-spire l:far-town m:farm-stand n:fountain o:hospital p:husk q:lamp-street r:lantern-stage s:metal-corn t:neon-street u:neon-tower v:old-house w:old-street x:old-town y:orchard z:oubliette A:park B:path C:pillar-of-freedom D:pool E:precinct F:race-track G:road H:ruins I:screen-tower J:span K:spire-bin L:spire-dead M:spire-drasin N:spire-ever O:spire-lost P:stage Q:townhouse R:wasteland S:white-court T:white-house|128./128./128./7.jl119./7.3j16.y101./7.l3j15.2y4.yAT93./7.3jlj16.5yA4.2y4.T83./8.4jl10.A2Dy4.yA4.3A2y3.ST81./7.2yjlST2S6.3A3DyA7.S2AD2AyA84./6.5y2SoSTyTAD.5AD3A5.9A2S5.S4v72./7.T4yB2oS3AD.5A2D4A2.15A.ATvx2Avxt69./7.4S2yB2S4A.5AST4A2.15A2.S2v3AHu2t67./3.A3.2SoSTyBTST4A.5ASD4A2.15A.2Av3A2HR2t66./3.TA3.T2oSTB2S6AD3A2yD5A2.6A2D4A2y.DAv2H2A4R2t64./2.i3AT2S5BTSAT7AD3y.4A2.7AyDy2A2y2.Dx4A6R2t62./3.4A3STSTSBSy2Sy6ADAy.5A2.4A10y2.x4A2t6Rt61./4.2AT2A3STS2B4Sy6AD2A2.3A2.4A7yvxv2.x5Autu6R60./5.4ATAT2Sn6Sy5AD4A.2Ay.2ATA6yxvxvx2.5A5t4R60./6.5ATASB2TSN2Sy5AD4A.3A2.AD2A5y2vxvx3.5A3tu2t3R59./7.4ATATB3S2N2ST2ATAD3ADA.3A.AD2A5yx3vHv2.x5A6tuR59./8.3ATATBST7S3AD3AD2A.2A3.2A4y4vxH2x2.vH3Au4tuIR59./8.5ASB2TA3S6BD3AD2A.A6.3y3x3v2H5.4Atutu2t60./10.3ASBS3ADy5SnDATADA5.yDy3.xv2xvxv4.H5.2A3t5.u56./5.3y4.ASBT3AT2yTSTS2DB3A5.AyD2yx2.v2xvx4.Hx2H4.Atu5.6t52./4.S3ySTA.ATAS6A3ySDyABa2A3.2A4yHv8.xv2xvx2A9.2tu2tutu51./5.3yAS2A2.3AT5AyTyDyTA2a2A.3AyS2y2H2x5.3vxvxv5A4.2utu4tu2t6.t43./5.3yAT3A.2A3.5A2yD2y3ATA.3A2S2y4Hxv2.2H3vA2xv4A2v.3tu10t4.ut42./5.2y7A4.A.4A3D2Ay4A.3A3S2y2H2xvx2.2xv3A2vx3Axv.tu3t2utu2t2u3t.3tu3.t37./4.3y10A.A.4A2D4ATyTy.AT3ST2y2xvx3v.3v3Ax2vx3vx2.3tu11t2.tut2.utu36./3.4y10A2.A2.A2Di5A2y2.3ASA3yxv2xvxv2.4vAxvx2vx2vx2.u2tutu2tu4tu2.8t36./4.4y10A.3A.iA3.2A.Ay3.3AD3yAx3vx2v.vx2v2xvH2xvx3v.7tu4tu2t2.tu2.4t35./4.2A2S5A3y2A2.A2y3.yA6.A.4D2yx3Axv3x2.3vx2vxHxvxv3x.tu7tu2tut.u2t.tut2u5.t29./5.8A2yS3y.yD5y6ASA2.3Dyxv5A3v2.v2x2v2AH6vx.2tu8tu2tu2tu.7t2.ut2u27./2.A2.9Ay3Sy2.6y6ATS2.2xv3xv4Av2x2.2H2vx2AHA2xv3x2.u2tutu3tu2tu3tu2tucu2tutu4t27./.2y3.9A2SySy2.2yTSy5A3ST.vxvxv2x2v2Av3x2.H2xv4Av2xvxvA2.6tu12tG2tu4tutu27./.2yA2.9AST3y2.5yD4ATS2A2.4v3x2vx2v3x2.2vx4A3x3v2R.ututu3tIt2ututu2tut4G2tututu26./.2yA2.9AT2A3y2.3ySTD4AS2A3.2vx2vxv3xvx2vx.3x2v3A5vR3.8tut.utututI5tGud2td2td2.t21./2.yA4.2y4AS4A5.6y6A4.2vxvx3v3x6.xvxAvx3v2x5.2uRtutu3t.2dtd3tu2tutGd3tutdGdt2u19./2.A7.2y2AST2A4.y3.y3A3y2A3.vx2.2x3vxvx2.v6.vx2vxv2x9.R4tut.3tu2tu4t2uGutu2tdGdu3t18./5.2A2y4.3AS4.2Dy3.y4A2y4.3v5.2vxv.3v.vx4.2vxvxv2.xu2t5.utu2t.u3td2Gutu4tGu3tdGd4t18./3.5A3y4.A4.2D4y3.A2Sy3.AvxvAv9.2x2v.xH2x4.x4.3x4tv3.2t2.J2utd2tGt2d8tdGd5t17./3.5AyT3y6.A2D6y8.2A2v2xHvx6.4v2.3xvx6.2H2xI3tut5.2J2.u2tutG8t4Gdutu2tut15./3.7A3y2A3.5A7y6.2y2vx2v2x.4x2.xv3x2.v2.2x3.vx2A2vutu3tu2.2J2.t.tut2uGu8td2G3tud3tu13./3.S12A2.6A3yS4y2.4yAv2x3v.2xzxvx2v5x2.v2.x2.x4Ax4tu2t.2J2.3tu4tuG8tdGd2G4tu2tjl2j9./3.STS3AD6A2.7A2y3S2y3.A2yA3x2v2H.v2z2x3v6x3v3.v4A2vu5t.J2.3tu6tdG2tM4tdGd2t2Gu2t2u6j7./4.3S6A3yA2.7AyA3SyA2.4A4xv2H.2vx5v2xL3xv2x4.4Avxtu3tu.J3.tu2t3u2tu3t2M3tdGd4tF3t.l2jkjlj6./5.2ST5A5y.2AS2AS5AT2AD2.3AD3xAH2.4x4v2x2L2x3v4.2x2Avx4tu2t4.2t2u7t3G3t5Gu2t2F2t.3j2k2j6./5.T2SAy3A5y2.2S5AD2AS2AD3.2ADA3vH.3x2vx3v6xvx3vx.xvx3vu2tu5t2.5tutu2tdG3tu2tdGdtGtutdtu.8j5./6.2S4yA6y.AT5AD5ADA2.A4D2vA.xvx3v2xv2x8v3x.xvx2vt2R3tu2tu2.tu5t2utGtu2t2utud2tG3tudt2.6j5./6.2STS3ySyS3y2.6AD7A2.A3Dy2vA.x2vr3vxv4x5vxv2x2.x3vt2R2u4tI2.4tu3tIdG2tu7tdtG4tu3.ljljl5./6.ST2S3yA2S3y2.y4A2D8A2.2D2yT2xvAx2vx2v2xv3x7v3x.2xvx2.2R4tu2t.2tu2t2u2tuGtutd3tu3tuIG3t5.4j5./6.yASTS2yATSA3y2.2y12A2.2D4yv3xvxvxvxvxvx6v2xv2xv2.xv.J.R7t2.3Rt.tu3tut2u2tut2u5tu2t13./6.y3AS2yA2S2ADy2.4y11A2.D3yA2x2v3xv3xv2x2v4x3vgx3v3.J.3tu4t2.3Rtu.2t2u4tdu4tu6t14./8.6A2S2A2y4.y8AD2A4.5A4v2x2v11x3v2gx3v.2J.2u3tutut3.Rut.6t2u2.2u2tu2tu.tu14./9.6AS2Ay6.2AS4A2DAT6.3A7v2x2v2x2v2Axv5xvx2v2J2.2tu3tu8.t2.3tu3t2.t2u4t17./7.A2.8A3.2y4.T4A2DA3.AD4.2Av3xA.3vx2vxv4A8v2J3.tu4t3.u3t4.u2tu3tu2.6tut16./7.2A4.4A3.yD2yA5.2A2D3.2AD2A4.x2v4.vx2vHvx2AC2A7vJx5.tu4.5tu2t2.u4tut.2tu2tu2t.t15./8.3A4.A4.yD2y2ATS4.D3.Ty6A4.v5.3vxvwv4A6vxvxtu8.t2u2tututu3.ut3utu3tutut17./9.y2AS6.2yDy4ASTS5.yS3y5A7.v4x2vw3v2Avx3vx2vx2tIut4.u3t2R7t4.5t2ut2R2t16./9.3yAyA3.2y2Dy5A3SA2.D7y5A4.2v3xv2xwq2vw.4vx2v2xu6t2.3tu3R6tu3.8t2Rtut15./10.6y2.4yD5AT2SA3.D6y6Aw2.Qx2vx2vx5w3.v2.2Avx4tutu3.u2t3R2tutu3t2.t4u3t2R3tu14./10.7y2.A2y8AS2A2.2y3A2y6Aw2.wQ4xv.5w.A3.vxv2Avtu5t2.3tu3Ru3tu3t.u6t3Rt2ut14./11.6y2.11AS2A3.yATS5AS2AQw2.Qwv3x.wq3w.A2.vxv2xvA7tu2.tu2t2u2t2u4t2.tutRutu2Ru4t13./11.A6y2.10AT2Ay2.y2AST5A2S2w2.wQw2vA.5w.A3.2vxv2xtututu2t2.2tu3tu7t2.3t2R4e2tu2t13./11.A6yA.13A2y2.5A2D3AT2Qw2.2wQ2w.5w.2w2.2HQwx2v6tuR2.8tu2tu2t.2u2t2Re2s4R2t12./12.6yA.13A2y2.5A2D2y2AHQw8.5w6.H2wQ2Atut2u2tR2.4tu2tutu4t2.4tRsesR2p3R12./12.7y2.12A3y2.4A3D4AQ2.Q.Q3w.2wqHw.HQ3.2H2Q3A7t2.2R4tu7t2.4tRs2eR3p3R11./13.6y2.12A4y.4A2D6A.5QEw.3wQwH2JHQ2.wQ2w3Atu4t3.3Rtu3t3Ru2t2.2t2uRseR3p3R11./13.7y2.11AD3y.4A2Qw6A.2Qw3Q5wQ4JQ2.QwQ2w3A2tutut2.3Ru3tu3R4t.I3t4R5p2R10./13.2yS4y2.12A2y3.A2w3Qw6Aw3QwQw2Qw2Q5JH2.w2.Qw3A5t3.3R5t2Ru3t2.3t11p10./14.yS4y4.2S2A3wQ4w6.w2Qw5A.2Qw4QwQw2Q2JK2J3H2.w2.w3Autu7.5tu2tut5.R4pe4p12./14.y2S2w2.Sy4.2Q3w3Q9.wQ4A2.Qw7Qw2Q2J2K2J2QHQw2Q.w3At9.utu4t5.t3.3ps2e2p12./15.ST4.Q2w5.2QwQw11.w4A2.2QwQw2QwQw2Qw5JQw2Qw3Q.w3A3.2tutu3.4t5.Rp3R2.p3s3.2ps8./10.l4.yQ3.2QwQwQ5.w15.2A4.7Q2wQH2w4J8Q.2w3.8t4.t4.pR3p3R3.e3.2p2R8./9.l4j5.wQw3QwQw25.2wQH4Q2w3H4w7Q7.A4R2utut5.3e4p5R4.3p2R8./10.jl3j4.QA4QwQwQw26.HQw3Qw3HwQ2w3Q2wQ2w.w3.QAu4R3t2utu2.R2s2e2p5Rp3.R2p3R7./10.3jk2j3.wAQwQw3QwQHw25.w5QqHQ5w7Q.2w2.QAt4Rtu5tR2.p3eseRe3R2p2.6R7./10.3j2kj3.2QH2wQ7w25.Qw4QfH3Q4w5Q2wQw3.QtIu2R6tuR2.2Rs5es2R3p2.6R6./11.5j3.2wHwQw2QwQw3Q25.5Q2f2w2Q3wQwQw2Q2w2Q3.tu3tu2tu2t3R2.R2es4e2R4p.6R6./12.4jl3.2HQ5wQ2wQ2w28.w3Hw3QwQwQ2w5QwQ2.w3tu2tu3t3R2.R2e2s3e2R5p.6R5./13.3j4.2HwQwQwQw5Qw28.2wHQq10QwQ2wQ2.3Q7tu4R.Rs5e2sR5p2.2R2e2R4./14.lj5.4wQ3w2Q2wQw30.H2Qw9Qw3Q.w2.2Qwut2utut4R2.R6es2R5p.2Re3R4./23.wQwQHQ2wQw3Q30.3Q5wPQ2wQwQ2w3.3w2H2p3tu3R2.2R2esese2R5p2.6R3./24.wQw2H3Q2wQ32.Qw.2Q2w2PHQ2w3Q.w2.w2QHR2p4tRpR.4RsRes6Rp2.6R3./25.2w2H2w2Qw2Q36.4QH3wQwQ.w2.2w4p2Rtut3p2.15R2.5R3./26.wQ2w2Q3wQ35.3Qw3Q4wQ2wQ2.7p4t2p3.11R2se3.3R4./27.Qw2QwQ2wQ37.Q.4Q2w2Q2w4.6p2R2u2p6.8R2e11./27.wQwQw2Qw36.w4.3wQw3Q7.4pse2R2p7.7Re3.2e7./28.QwQ2w2Q3.2A14.wQwQ13.2pw4.w3.Q3.2J6.pes2R4.4R3.5R3.es2e2R4./30.2Qw4.5AQ10.2wQwQw11.pRpwQ5.AQ7.2J4.e2s3.8R2.3R3.e2s2e3R3./36.9A8.2wQ2wQw9.p4RpA9.3Rp3.pe7.9R6.3eRs5R2./35.A2H8A6.5Q3wQw6.2p4Rp4A6.5R3.3e4.3Rp7Rp4.2p8R2./34.4A2H7AQ3.QwQ4wQwQ2wR4.2p5R6p2.p2R5.2R6.e3R2pR2.3R3p2.p10R./35.3A2H7AQw2.Q5wQ3wQ2wR2.3p5R4pR2p5.e.R.Gb2R.2e2.e2Rep2Re.3Rsp2.11R./35.w11AQw2.3w3Qw2Q2wQweR2.3pe3Rp2e4R2.2R4eRG2bR3eRp4Rp3Re.3Rep2.10R./35.3Q7AHA2Qw.H3Q4w5Qes2.3pese2R4e3R.8eG3R2e6Rp4R.4Re2.10R./36.2Q3w6A2Qw2.HwQ2wQwQwQwQ2eR2.2p4e3R4eR3.7eG2Re13R.3Rsp2.8R2./36.2Q4w5A3wQ.w2QAQH2Q2wQwe3R2.2p2se3R2e2se3.8eGp13R2.3R2e2.7R3./37.2Q2wQ2w3A3wQw.2wA2HQ2w2Q5R2.2peRe3Rs4eR3.4eR2eRGp6R3p3R.4Rp2e.pe5R3./38.4QwQ3A2QwQw2.3QH2Q3w6R2.3p4Rs2es3R2.3e5RpG7R3p2R.6Rs2.ses3R3./38.wH2w3Qw2Qw2QwQ.2QwQwQ2w7R2.3p5R2es3R3.eRp5R2p6R4p2R.6R2.2es3R3./40.Q2wQ3wQwQ2Hw2.2wQ2w9R2.R2p6Rep4R3.p2Rp2Rp4RO5R4pR.6R2.pe2pR3./41.H3Qw2Q3wQ4.2Qw11R3.11R3.13R2O6Rp3R.4R5.2R4./44.wQwQ2wQw6.w9R6.10R4.9Rp10Rp4R.2R12./46.Qw2Qw4.2w2.5R2pR4.2R3.7R5.Rp13RG8RpR5.4R5./47.3w4.Q4w2.4R4.p4R4.4R7.14Rp10G7.4R3./49.Q3.3AQwQR3.2R3.4p4R4.R4.R.8R2p6R3pRp6R2G.GhRh.3R3./52.2Q3A2w3R5.7p4R6.2R.8R3pRe3R6p5R2s2GmRh.2R4./51.Qw3Q2AQ4R4.R7p5R2.4R.8R3pR3eR7p5RshRhRhR.R4./52.2QH2w2Q6R2.R8p5R2.2e2R.6R4pR3e2R6p5R2s2h2RhsR4./54.HQw2Q3R2p2R2.7pR2p4R.3e2R6.e3p4eRp2RpR2p5Re3s2h2s2R3./40.2j14.3Qw2R4p2.6p4Rpses2.2s8R.e3p3e3R4eRp4R3e5s3R2./40.4j13.2QA3R4p.5p6Rp3e.2e9R.e3p3e2R5e5R4eR2s5R./40.l3j14.wAes2R3p2.2pRp2R2e3Rspe2.10Re.2ep3e2R6e4R5ep6R./41.2jlj13.HA2e4R2p.2p4Res3R2p2R2.2e6Rp2e.3e.e2R.7e3R6e2RpRpe/42.2j15.A2e4R2p2.p4Rese2Rp4R.se2s4R2psR6.R3.6e4R5e3R2./60.A2e4R2p.p4R3s2Rp4R2.2e2s4Res4R2.R2.2R2.2e8R3e3Re./66.2Re2.p2R3es7R2.Re2se3Re3RpR2.6R.2e10Re3Re./67.Rs3.3R4e7R2.2ReRse3s3Rp3.5R.9R.2R2.2R2e/68.p4.pRes3e5R4.4R5e3R5.Re2R2.3R.R4.R4.e./75.6e3Rp2.R3.3R4e2R9.eRp.R14./77.es2e2R4.2R4.R2seseR2.4R22./79.seR4.5R5.2se2.5R3e19./85.9R7.5R3e19./84.10R3p2.5Rpese20./87.8R2p2.4R2p23./90.6R2p2.2R26./128.
+        a:academy b:backrooms c:ballroom d:bazaar e:blight f:council g:courthouse h:deco-house i:farm-stand j:fountain k:hospital l:husk m:lantern-stage n:metal-corn o:neon-street p:neon-tower q:old-house r:old-street s:old-town t:orchard u:oubliette v:park w:path x:pillar-of-freedom y:pool z:precinct A:race-track B:road C:screen-tower D:span E:spire-bin F:spire-dead G:spire-drasin H:spire-ever I:spire-lost J:stage K:townhouse L:wasteland M:white-court N:white-house|3.2t35./3tvt35./.2t2v2t2v31./6v2tvN30./vNv2MvN3tv29./3vMH2Mv3tN28./Mk2M2HjM3t29./v2k2wMwM2vNv.q2s24./2vM4vwNva2v2sqs23./2vN3vN3w2aNq2s2q22./2.5vw2t3v.qF2s22./3.2v2y3tsus.q2Fq22./3.Nv3y3t2u3sqsq9.op10./2.vtvt2yvN3sq4sgs5.op2oco9./3.2t.t3vsms2qs2q2gq4.2opopB9./4.t4.vrsr8s3.6opBop6./9.2r3Krs2vq.2r2.2op4opd2o5./9.r4K3rxvqs2r.po3pGod2Bpo4./9.rz5rK2vDs3r.pC2o2G2BdBAp3./9.3rK3r2KDEDsqro.2op2oBp2o2Ao2./10.K8r2EDrqr7opopopo2./11.2KrKr3K3D3rso.4op3o2p2./12.K4r5K2rKro2.3p7o./13.2rfK4r2K2rl3.op6o2p./14.r2frKJ3Krl.l.3op5opo./15.2K2r2J3r2l2LlLp2.2opo3./17.3K2r2Klb5L3.3o3./18.6rL2b6L7./19.2rK2.2LB6L7./23.4LB6L6./24.3LBLI7L3./24.4LB2I4L2lL2./24.5L2l2BwL3l2./24.5L3lLwL3l2./27.3L3lwLh3l./27.3Ll2ewn2ln2./28.3L2eweLiln./33.3e2Ln./34.2enL2./35.3L2.
       LAND`3: |-
-        a:bank b:boardwalk c:borderstone d:burnt-ground e:command f:dome-farm g:emberpelt-house h:falls i:far-plate j:far-spire k:far-town l:farm m:forest n:gold-hall o:grass p:grendith-cross q:hills r:homestead s:hunting-post t:lake u:laketown v:lamp w:mast x:meadow y:mecha-base z:mint A:mire B:mountain C:observatory D:plaza E:red-forest F:red-grass G:road H:rock I:silver-homestead J:silverwood K:snarl L:span M:spire-bin N:spire-dead O:spire-drasin P:spire-ever Q:spire-gate R:spire-lost S:spirit-river T:titanbear U:tree-of-regrets V:wizard-tower|4.d123./4.2d2.2d118./4.3dg3d117./4.4dc2od116./5.oc4oc5.d15.m94./7.6o2l2.3d2.m2.12m2q89./7.2o5trlcx5d2m.12m2q88./7.iot4o7t3dm.5m2t2mo2m2q88./9.t2xo2x3ox2o4dm2.mo2m2t5mqm87./8.xt8ox2oc4d2m.3ot8m87./9.2t2ou4ox4o4dm2.2o4m2x2m32.kik53./8.3txo2u5o2lo5d2m2.mq4mx3.3m27.4i52./8.2h2t7o4lc2dgd2m3.3m6.2m2o2m10.3m11.k3ik51./9.oh3tG4o3lf2l4d2m9.x2mtmo3m6.qo6m10.4i51./8.3oh3tG4o2l2flo4d2m6.6m2t4m5.qo3mx3m11.2i51./8.m3oh2tG4o3lGlc4d4m.m2.14m3.q2o8m10.k51./8.xmo2m2toG2D2o2lG2lo4d3m.2m.13mxt2.3q11m59./7.6mhtoG3D3oGl2o4d4m.m2.q2mq8m2tx2.2q11mo58./7.7mto2DP2D2oG2locg3d4m.m.q12mtx2.2q2o8m2o2.m55./7.q5mt2oDG2P2DoGlrlo4d4m4.12mx2m.4o8m2oT2.m54./8.4mh4oG4DoGo2lo4d7m.q14m2.m4o6moq2o.3m52./8.5mho2xG3D7G5d6m2.3m2o9m2.m5o5moq2o2.2mtm50./6.m2.6m2xGx2oG6o2G2dg7m2.2m2o10m2.2omo.o3m2oq2om.2mt2m2H47./5.2m2.7m2G2x2oGl5odG2d7m2.2mq2o9m4.3m.x2m2o2q2o2.mt2m3H46./3.2t3m2.5m2Gflxo2lG2l2o3d5G6m.mq12m2.4m.2x4oq2o2.m2tmHBHn45./3.mt4m2.3o.Gs2flo3lf2lo5d3mG6m.2q8mqm4.4m.x7om3.t2m2H46./2.2mt3m5.2o.2o2l2o2l2fcog4d4mG5m2.2mt2m2q2m6.5m.om2.3o5.2mH2.Hn11.3D29./2.4m5.o2.2o4.2o2lc2l6d5mG2o3m4.tx2m3.2L.2m.5m3.m12.Hn2H9.5D28./3.2m4.5o2.4o.lc2lo6dg6mGKo5m3.2x.2L3o3.11m11.2Hn9.2Dz3D27./8.7o3.2o.lfl8d7mo2Ko5m4.x2.7o6m2o2m11.n3H9.D2z2D27./6.2m9o4.l2fl7d8m3o5m.L6.9o3moso13.Hn.H3o5.5D27./5.4m6om2o4.3l6d8m2.m4.m3L6.8oTo3m2om15.3HnB6.3D5.nH20./6.4m4o5mx.q3.dg3d8m2.m2.2m.2L3.2x2.x2.3om4o6m15.4H2B7.H5.3H19./6.4m3o6mt2.x2m.2d10m.q6m3.m2tx2.mxq2.13m6.H7.4H3B13.nH19./7.13mt2.xm.13m.4mx7mxm2.3m.13m5.HnH7.5H2B33./7.2x11mtx.2xm.12m.12mxm2.4m.11m7.2H8.n4HB33./8.2x12m2.2xm.11m.10m3x2m2.4m.9m3.3L13.HB2H3.H30./8.3mt2q3mqmqmqm.2xmo.9m3.10m2x2m2.4mq2.2m2o4m5.L10.11HB28./9.3m2t2m7q2.m4o9m2.15m2.4mq2.m4o3m10.2L.L.4Ha7HB2oH24./9.6mo4q2om2.2m2o.9m3.q9mx3m2.m2o2m.2m5o2m14.L.3HGHv2D4HB4H22./10.4m2oxqm3o2m2.2m2o.4m2.2m.m.2q12m3.m2o2m.m2om.o.m17.2HG3Dn2D6HnH21./11.mxmoTx3mxo2m2.mq2xo2.m2.m3.m2.9mt4m2.mo3moq2m.m22.DG5DnD2HB3HB20./12.2x2o4m2x2m5.3xo2.q4m5.7m2t2m5.3m2o2q.4m19.DvG3Dv3DHB3HB4.HnH13./14.2o4mxqm8.xmxqm2qm8.5m3tm7.m3oq4m7.3o11.nDGn6D2Ha2HB2o.4H2iki8./9.3m3.6mqm2.4m3.3xt2m10.q6m4o2m3.mo4m9.4o10.3DGDO3D4G2H2Bo2n4H4i7./8.6m4.4m3.5m4.3t18.5o3m3.4m9.2oV2o8.Bv3DG2O2DGn3Hn2HBoBHnHnijiki6./7.x8m8.3mq4mx13.4q5.3oN2o4m3.m11.4o5.H.HB5DG3DG2D5H2Bo.3Hi2j2ik5./6.3xq4m2q2m5.4mq4m2xo11.5q4.3o2N2o4m15.3o3.m2on.2BDnDnDnD2GDv5H4B.k7i5./6.m3x5m2q3m2.7m2om2xoq10.6q2.2m6o6m19.2mqH.3H7DG2D5H4B2.3ik2ik5./6.qmx6m2x2mo2.2mq4m3ox3mq9.2m2q2mq.2qm5o8m17.3mqB.3HD.vn2DvDnH.H.2Hn2B3.6i5./6.9m2x2m2o2.6mT2o5m10.6m2.3m4o6m2x18.2mqmB7.3DnD7.2H4.ik2ik5./6.9mtx3mo2.7m2o6m10.5m3.4mt3mx5mq17.6m6H2.2DB23./7.7m2o2t2mom2.9mq4m12.3m3.8mx3m3q18.2mx2m5HBH.nQD23./8.4mtmoq2o2t3m.9mq5m17.8mx4m2q19.m3xm3H4Bv2QD22./8.4mt2m3q2mt2m2.14m18.m3.9m2q18.q3x2m2Hn3BH3D22./9.3mt2m7q2m.14m16.3m.2m.9mq15.2H.q3x3m2H4B2H13.2L8./10.2xtm2q3m4qm2.14m14.4m.12mq15.HnH.o2x3mH2.3B2H13.LwL7./10.2x2t4mox3qm2.14m14.15m2omq15.2H2.2x3m2.n5H3.B2H2B5.H2LH6./11.x2t2x2mo2xoqm4.8m2qm16.13m4o21.x2mq.8H2.BHCH2B6.H7./12.t4xm2oxom6.3o4m3q17.12moq2o23.3m.3H2nH3.BH2CH2B13./15.3x4o4.2m3.3o4m5.m14.10mo2qx3.2m14.m2o2.2m.2HnH5.2B3H3B12./10.2m5.3m2o3.mt3m3.3o2m3.3mt2m10.m.8m3q4.5m11.2m3o6.m4.B.5B2DB12./10.4m5.mo3.7m5.x3.4mtq2mo7.om2.6m2S5.x2q5m8.3m4o5.m2.2H2B.4BDeDB11./11.6m6.7m3t6.7m2q2o7.o.7mS7.9m5.x5mo2t2m5.3H2B.3BD2eD11./12.7m4.7m3t3o3.mt7mq3o3.2m3.7mS2m3.x2.9m2.3xo5m2t3m3.2mH3B.3B3D11./12.7mx2.9m2tm3o2.q8m5o2.3m.9mS2m3x2m.4mq3m2.m2xo2mq2mt5m2.2mo3BH.4B12./13.7m2.x9mtm4o.x9m3otx.14mS2m2x2m.2m2tq4m.mxmo12m2.3m2B2o5.H10./13.3mx4m2.x10m4o2.x9m2oto2.14mSmx6m3t4m2.2mo12m2.3m2B2oHn4H10./13.3mx4m3.2x8m2oxox.x9m4o2.15mS8m2t5m.2m2o11m2.3m4F4o2H10./13.9m2.3x8moxom2.11m3o4.6m3o3mS8m.tmq3m2.m4o2q8m.2mA5FA3o2H9./14.9m2.11mx2m2.13mq4.6moMom3S9m.2mq3m.m6o2q6m2.A6F3A2on9./14.9m2.omo2m2x7m2.13m2q3.7m2MoS11m.2m2o2m2.6oq5m3F2.4F3E5AH8./14.9mo2.4om2x3mq3m.14mq3.8m2oS11m.qm4om.m7o3m4F2.5F4E4A8./10.2i3.8mo2.4o2qx3mq3m2.9mq4m4.9mS11m.m2x4o2.2F6ot6F2.4F6E3A7./9.3ikik.8m3.3o4q7m2.7m2q4mq.11mS10m2.m3xo2m3.FJ2A3o6F4.5F4E4A6./9.6i.8m4.3ot2q6m5.9m2o3.10mS11m.m4xm6.2FA6F2A5.4FA3E2A8./10.k2ij2i.6m7.2ot3o4m2.2m3.7m2o3.10mS11m.m4xm8.7FA8.3F3E2A8./10.3i2ji2.4m10.t5om3.2m2o3.3mxmo2.2o2.x7mh12m.3x13.4F4.A3J3.F3EA9./11.k5i.2m14.2o5.2m2oTom3.mxm2.5o.x20m.x16.2F4.2A3JF3.2E10./12.ikiki2.m20.7otqm6.6o.x21m20.5A2JA2F13./13.3i22.9ot4m3.7o.x22m18.3AE2A2JA3FJ11./14.3i21.9omq3m3.4oq3o.3m3.6m2.7m18.3A2EJ4A5F10./16.k22.x4o2xomq4m2.2oqo2q3o.2m.x2.7m.mL.t2m19.3AEJE3A5F10./39.2x6o7m.2o2qoq2omo3.2m.8m3.o.2m18.3AFE3FA6F9./39.o2x5o7mo.o2q3o9m.8m2t2o3m18.FA12F9./40.2oq5o6mo2.2qoxo4mq4m2.10m2o3F17.9F2A4F8./41.7o2mq4mo.2qo2x9m2.10moF2.F18.7F3AFJ2F8./41.m8o5mo.o2qx11m2.9m2F.L.F17.7F4A3J8./42.mt7o4mo2.2mq11m2.8mA2E.L.F18.F4A2E3A2JFJ7./42.3tq6o3mo2.11mq2m3.m6A2.2E22.4A2F3A2J3F6./43.2t2qm4o3mtx2.4mx5m2q2m2.mE5A.F2.F.2L18.5A3FAFJE2F6./44.tq4m5o2t3.3m2x4mJ2Fm4.5A.3F2.FL20.3A5F3EF6./45.q2mx5m2ot5.m3x2mFJ2F7.F2A.6F2A20.2A6F2E7./43.m4.7m8.m2x2m3F10.F.6F2A3.A18.J5F4.2FA2./41.5m4.4m13.mF5.4A5.A3F2J3AFG.A19.3F3.3F3A./39.8m2t2.2m20.F4AJ2F3.3AF4AFIG2.2A21.4F2A2./39.9m2t21.3F4A3F.11AFG.4A21.3F2A2./39.6mq6m18.4F3A5F.3AU8Ab4A20.4FA3./39.q5mq7m18.3F3A3FEF.3A2U7Ab4A20.3F3A2./39.q3momq7m18.A2FAJA3FE2.3Ab9Ab4A19.2EF3A2./40.3m3o5mq2m18.A2FJA3FE.2F3Ab8Ab2A3D2A2.A14.E4A2./41.2m5o6m18.A2F2J3FJ.FI2F2A8bG2bDRD7A12.AE4A./42.m5o4mq2m18.AF3J2FEJ.4F3A2Fb4AbAb2RD7A12.3AJA./43.m5o6m18.AF3J2FEF.3E2F2AFyb5AbAb2D2A2F3A5.2E5.3A2J./43.2m5o4m2A18.A2J3FE2.3E2F2AF2yF5AbAbA2bGIF4A2.4EA4.3AJ./44.4m3o2m3A18.A2J4F.2A3EF3A3FAE3Ab2Ab3A2F5A.4E3F3.2AJ./45.5mo2m4A18.2JA4F.A3EFA2F3AEFEFAb3AbAF5AJA2.3E3F3.2A2./48.x4m5A18.2A5F.2FE3FIG2bG4Fb4Ab5F2J2A.A2E4F3.A2./51.2mAJ2A21.5F.2F2E2.2F2AFG3FG4Ab5F3JA2.3EJ2F6./52.mFJ20.J4.3FE2.F4.5AG2FG2F2AbA5F3J3A3E2JF5./53.2J3.A2F13.AJ2AF2.2F3E6.4AFGFG3FAb3A3F3J3A.2E2J6./39.k3i14.3A4F9.FAJ2AF4.A2E6.6A2G3F2IGID2AF3J4A3.J6./39.2ik2i12.F4A3F2E6.2F4A3F12.5AFI2FID2tbtDI2F2J4A2.2J6./40.3iki11.2J4A4F2E3.4F4A4FA10.5A2FAD2t2IG2tDAJ5A2.2F6./41.5i14.3A3F3E2.A4F3A4F2A11.6AI2t2DpGItD6A2.2F6./42.ik18.A5FE2.A11F3A10.7ADt2I2p2DtI2AE2A2.2F6./63.7F2.J9F4A11.F5AIhAD2IDIDhEA2E11./64.2F2J2F3.2FE6F2J3A18.3AD2AI4E2.A9./66.2J3F2.JF3E5FAJ3A17.3AJ2F9E8./70.2F2.F3E6F4A18.2AJF10E8./74.2F2E5FE5A17.2AJ2F7E10./74.2F2E5F3E3A18.4F3EJE12./77.EFAFAF3E4A18.F19./79.5A2E4A38./83.5AF39./128./128./128.
+        a:boardwalk b:burnt-ground c:dome-farm d:emberpelt-house e:falls f:farm g:forest h:gold-hall i:grass j:grendith-cross k:homestead l:lake m:laketown n:mecha-base o:mint p:mire q:mountain-range r:observatory s:plaza t:red-forest u:red-grass v:road w:rock x:silver-homestead y:snarl z:spire-bin A:spire-drasin B:spire-ever C:spire-lost D:spirit-river E:titanbear F:tree-of-regrets G:wizard-tower|3.bg35./3id2f34./.3ifcfig31./4if2cfdg30./5i3fb2g29./4iB4id2g28./4i2B3i2b29./lim2iv4ibg.3g24./li2mivf3i2b5g23./ie2i2vkf3id2i4g22./2.i2lv2f3ibg.4g22./3.l2iv4ibi.4g22./3.d3iv2i2bi6g9.qw10./2.g3b2i2v2b2i6g5.5qw9./3.2g.d3bv5i2gi2g4.2s3qw2s7./4.g4.giy3iEi4g3.qshs3qsos6./9.2i2yig2i2g.2g2.wq4s2q2oq5./9.5i6gi2g.4qsAsqvs2q4./9.4i7gi3g.3qs2Asvhsqw3./9.gigi6gz2gigw.2iqsvs2vs2qw2./10.9g2z4gqiG5vs3qw2./11.5gD9gq2iqshsvs3q2./12.4gD9g5q3sv4q./13.3gD8g9qvrw2q./14.2gD6gi11q2r2q./15.2D7gq2up8q2w2./17.7gqunup2u6q3./18.5g2pu2n4up3q4./19.4gpFpuvup3u4q3./19.4gp2Fpv2p4u3q3./20.3gq2pavtC2p2up3q2./22.2q2puvu2Cpuxup2q2./24.3pua4p2u2pq2./24.3puva3p2u2pq2./27.u2pa2puxupqp./27.u3pvsp2upq2./28.u2psjsp2uqp./31.s2js2uqu./32.3sp2q2./35.3u2.
       LAND`4: |-
-        a:forest b:grass c:rock d:spireway|128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./18.d109./19.d108./20.d107./21.d106./22.d105./22.2d104./23.2d103./24.2d102./25.2d101./26.d101./27.d100./28.d99./29.d98./30.d97./31.d96./32.d95./33.d94./34.d93./34.2d92./35.2d68.2c9.4a8./36.2d67.3c8.2ab2a7./37.2d67.2c8.a4ba6./38.d77.2a3b2a5./39.d77.a4ba5./40.d77.2ab2a5./41.d77.4a5./42.d54.2d29./43.d52.2d30./44.d50.2d31./45.d48.2d32./46.d45.3d33./46.2d43.3d34./47.2d41.2d36./48.2d39.2d37./49.2d37.2d38./50.d35.3d39./51.d33.2d41./52.d31.2d42./53.d29.2d43./54.d26.3d44./55.d24.2d46./56.d22.2d47./57.d20.2d48./58.d17.3d49./58.2d15.3d50./59.2d13.2d52./60.2d11.2d53./61.2d9.2d54./62.d7.3d55./63.d5.2d57./64.3d.2d58./64.5d59./64.5d59./65.4d59./66.3d59./69.d58./70.2d56./71.2d55./72.2d54./73.2d53./75.d52./76.d51./77.d50./78.d49./79.d48./80.d47./81.2d45./82.2d44./83.2d43./84.2d42./86.d41./87.d40./88.d39./89.d38./90.d37./91.d36./92.2d34./93.2d33./94.2d32./95.2d31./97.d30./98.d29./99.d28./100.d27./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128./128.
+        a:forest b:grass c:rock d:spireway|40./40./40./40./4.d35./5.d34./6.d33./7.d32./8.d31./9.d30./10.d29./11.d28./12.d27./13.d26./14.2d24./15.2d15.2c2.2a2./16.3d9.d3.3c.aba./17.4d2.7d3.2c2.2a./18.8d14./18.4d18./20.d19./21.d18./22.d17./23.d16./24.d15./25.d14./26.d13./27.d12./27.2d11./28.2d10./29.d10./40./40./40./40./40./40./40./40./40.
       # Where the game's rooms stand: <x>,<y>,<level>=<name of the room>, with | between.
       ROOMS: |-
-        66,29,0=Istamnir - Midnight Sun|76,21,0=Istamnir - Primary Power Siphon Complex|55,32,0=Istamnir - High-Energy Research Centre|53,39,0=Istamnir - Fractal Exploration Foundation|98,55,1=Drasin Spire|66,29,1=Delerath Spire|100,-2,1=The Skorch - Oasis|13,83,1=Apiaxtlan - Thousand Tears Lake|24,92,1=Apiaxtlan - City-Hive Entrance|24,88,1=Apiaxtlan - The Plaza|24,84,1=Apiaxtlan - Shore|31,85,1=Apiaxtlan - General Corrections|31,78,1=Apiaxtlan - Water Treatment And Pipeworks|73,29,1=Delerath - Forgeworks|55,38,1=Delerath - The Chemworks|77,19,1=Grid Occupation Zone|55,28,1=Delerath - Sheffield|73,35,1=Delerath - Craftsman's Terrace|103,51,1=Charnel - The Nameless City|89,59,1=Charnel - Neutral Ground|98,46,1=Charnel - The Hellpit|107,45,1=Charnel - Four Winds|112,-14,1=The Skorch - Godgraves|107,-5,1=The Skorch - Shifting Sands|107,2,1=The Skorch - Great Sandy Waste|115,-1,1=The Skorch - The Chorus|92,-9,1=The Skorch - Blank Memorial|73,25,1=Steelsilk Enterprises|66,29,2=Bin Agal Spire|18,81,2=Everendel Spire|98,55,2=Drasin - Grand Market Initiative HQ|100,-2,2=The Desolation - Visitor's Center|62,32,2=Bin Agal - Upper District|63,22,2=Bin Agal - Council Building|74,17,2=Bin Agal - Grand Stage|56,33,2=Bin Agal - Central Precinct|57,47,2=Anos - Old Town|57,54,2=Anos - Defunct Spire|57,51,2=Anos - Temple Circle|49,51,2=The Lantern Stage|48,56,2=Anos - The Oubliette|67,47,2=Anos - Grand Courthouse|62,44,2=Anos - Gallows Row|23,79,2=Everendel - The Roads Of Recovery|30,75,2=Everendel - Academy Of Domestic Arts|104,59,2=Drasin - Grand Bazaar|110,54,2=Drasin - The Golden Road|90,67,2=Drasin - Interplanetary Ballroom|109,-5,2=The Desolation - Broken Highway|108,-13,2=The Desolation - The Withering|118,-7,2=The Desolation - Cerise|92,6,2=The Desolation - Backrooms|62,33,2=The Duchess' Arms|60,30,2=Vale's Cafe|60,31,2=Wildrose Lodge|100,-2,3=Lost Spire|13,89,3=Aurborea - Laketown|31,76,3=Aurborea - The Hotline|40,71,3=Aurborea - The Snarl|102,52,3=Drakkenweald - Enhasa|97,71,3=Drakkenweald - The Mint|81,55,3=Drakkenweald - Nomanisan Island|110,41,3=Drakkenweald - Gapspace Observatory|86,2,3=The Quiet - Aithreachas|96,-1,3=The Quiet - Red Marsh|107,-15,3=The Quiet - Grendith Cross|91,-4,3=MEDJAI Base|66,29,4=The Spireways|106,61,4=Grand Convergence - Space|119,59,4=Vados' Garden
+        19,2,0=Istamnir - Midnight Sun|23,-3,0=Istamnir - Primary Power Siphon Complex|14,1,0=Istamnir - High-Energy Research Centre|13,5,0=Istamnir - Fractal Exploration Foundation|19,2,1=Delerath Spire|29,4,1=Drasin Spire|29,-9,1=The Skorch - Oasis|3,15,1=Apiaxtlan - Thousand Tears Lake|7,12,1=Apiaxtlan - Shore|7,15,1=Apiaxtlan - The Plaza|7,18,1=Apiaxtlan - City-Hive Entrance|10,13,1=Apiaxtlan - General Corrections|10,9,1=Apiaxtlan - Water Treatment And Pipeworks|22,0,1=Delerath - Forgeworks|14,4,1=Delerath - The Chemworks|22,-4,1=Grid Occupation Zone|14,0,1=Delerath - Sheffield|22,3,1=Delerath - Craftsman's Terrace|24,0,1=Steelsilk Enterprises|32,1,1=Charnel - The Nameless City|25,5,1=Charnel - Neutral Ground|30,-1,1=Charnel - The Hellpit|35,-2,1=Charnel - Four Winds|33,-12,1=The Skorch - Shifting Sands|33,-8,1=The Skorch - Great Sandy Waste|36,-9,1=The Skorch - The Chorus|35,-16,1=The Skorch - Godgraves|28,-13,1=The Skorch - Blank Memorial|4,16,2=Everendel Spire|19,2,2=Bin Agal Spire|29,4,2=Drasin - Grand Market Initiative HQ|29,-9,2=The Desolation - Visitor's Center|15,3,2=Bin Agal - Upper District|15,-2,2=Bin Agal - Council Building|19,-3,2=Bin Agal - Grand Stage|10,4,2=Bin Agal - Central Precinct|17,1,2=The Duchess' Arms|13,5,2=Vale's Cafe|12,1,2=Wildrose Lodge|15,7,2=Anos - Old Town|15,9,2=Anos - Temple Circle|15,11,2=Anos - Defunct Spire|11,8,2=The Lantern Stage|11,10,2=Anos - The Oubliette|18,8,2=Anos - Grand Courthouse|17,5,2=Anos - Gallows Row|7,12,2=Everendel - The Roads Of Recovery|10,13,2=Everendel - Academy Of Domestic Arts|32,5,2=Drasin - Grand Bazaar|35,3,2=Drasin - The Golden Road|29,9,2=Drasin - Interplanetary Ballroom|33,-10,2=The Desolation - Broken Highway|33,-15,2=The Desolation - The Withering|36,-14,2=The Desolation - Cerise|25,-5,2=The Desolation - Backrooms|29,-9,3=Lost Spire|2,14,3=Aurborea - Laketown|8,9,3=Aurborea - The Hotline|11,6,3=Aurborea - The Snarl|32,2,3=Drakkenweald - Enhasa|32,6,3=Drakkenweald - The Mint|27,2,3=Drakkenweald - Nomanisan Island|35,-2,3=Drakkenweald - Gapspace Observatory|28,-11,3=The Quiet - Red Marsh|24,-7,3=The Quiet - Aithreachas|26,-5,3=MEDJAI Base|32,-15,3=The Quiet - Grendith Cross|19,4,4=The Spireways|33,6,4=Grand Convergence - Space|37,6,4=Vados' Garden
       ROOMS`FIND: |-
         @@(The one room with a name, or nothing when no room or more than one has it.
            %0 the name
@@ -1345,6 +1065,6 @@ objects:
           @@ Runs once, after the install: makes the map, paints its five levels and places the rooms. An
              update leaves the land alone, because a game may have painted over it.;
           @world/create me=hex;
-          @dolist/inline lnum(0,4)=@world/paint/rows me/0,100,##=v(LAND`##);
+          @dolist/inline lnum(0,4)=@world/paint/rows me/0,22,##=v(LAND`##);
           @include me/ROOMS`PLACE
         flags: [cmdsyntax]

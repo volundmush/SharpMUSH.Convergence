@@ -10,8 +10,7 @@ road(s, 'street', 'c89c70', '7c5840', 132); road(s, 'asphalt', '54585c', '888c8c
 small_things(s, '5ca47c', [('daisy', 'ffffff', None), ('tulip', 'f48cb0', None), ('spike', '9c84e0', None)], [('bonnet', 'f0e4e0')], stone='90908c')
 s.add('trees', grove([('oak', 'f0b4cc'), ('oak', '5cac84'), ('poplar', '4c9c7c')], seed=60)); s.add('deadwood', grove([('bare', '4c4850')], 4, seed=61)); s.add('hedge', draw(34, 26, [box(0, -7, 28, 11, 0, 9, LEAF('4c9c78'))] + [Ball((x, -7, 10), (4, 4, 4), LEAF(q)) for x, q in ((-10, 'f48cb0'), (0, 'fff4f4'), (10, '9c84e0'))], 1))
 spires(s, top=False)
-for n_, k_ in (('bin', 1), ('ever', 2)): giants(s, 'giant-' + n_, 62, .018, 370, LINE[n_], seed=k_ + 10)
-far(s)
+for n_, k_ in (('bin', 1), ('ever', 2)): giants(s, 'giant-' + n_, 30, .04, 100, LINE[n_], seed=k_ + 10, cracks=4, fade_=34)
 W, IV, GOLD, STONE, BRN, DARK, IRON, RUST, SLATE = Mat('f0ece8', light=1.06), Mat('f4e8cc'), Mat('e8b448', light=1.35), Mat('b8a48c', brick(8, 4, .6)), Mat('8c6040', boards(3)), Mat('2c2838'), Mat('6c7080', rows(7, .8, 12)), Mat('94583c', rows(5, .8, 9)), Mat('4c5478', rows(3, 1)); COPPER = Mat('58a890', rows(4, .7, 6))
 NB, NP, NG, NY = 'ONE("40c8f0")', 0, 0, 0; CY, MG, YL, RD, GN = '48d0f0', 'f050b8', 'ffd860', 'f45848', '6ce8a0'
 LAMP = lambda x, y, z: [Ball((x, y, z), (2.6, 2.4, 3), G[1])]
@@ -60,7 +59,7 @@ def gmi(big=0):
     def part(x, y, i): z = 30 + (i * 7 % 4) * 6; m = (BL if i % 2 else B2).with_(panes(5, 8, 3.6, 5.6, 8, z - 2, G, None, .5, x - 6)); return [prism(x, y, 10.4, 5, z, m, 10), prism(x, y, 11, z, z + 2, W, 10)]
     a += ring(part, 0, -38 - big, 42 + big * 1.5, 27 + big * 1.6, 14 + big // 5, .2, 2 * math.pi + .2) + [box(0, -5, 20, 9, 5, 26, W), box(0, 0, 11, 1.6, 5, 18, G[1])] + neon(0, .6, 20, 14, 4, CY); return a
 spires(s, top=False, name='gmi', w=124, extra=gmi(), y=-38, foot=False)
-giants(s, 'giant-drasin', 62, .018, 370, LINE['drasin'], seed=6, extra=[q for q in gmi(30)], y=-68, foot=False)
+giants(s, 'giant-drasin', 27, .04, 78, LINE['drasin'], seed=6, extra=gmi(), y=-38, foot=False, cracks=4, fade_=30)
 def screen(w=52, h=92): return draw(w, h, tower(0, -12, 26, 16, 0, 72, Mat('4c4878', rows(9, .6, 14)), share=.6) + neon(0, -3, 40, 18, 24, CY, 'ffffff') + neon(0, -3, 26, 18, 6, MG, YL) + [prism(0, -12, 2, 72, 86, IRON, 8, r1=.4)], 1)
 s.add('screen', screen())
 # The Desolation: a dead city, Cerise with its lights on, and metal corn
@@ -83,7 +82,7 @@ def wreck(big=0):
         return [q for d in (-7, 0, 7) for q in (beam((x + d - 3, y, 3), (x + d + 3, y, 26), 2, RUST), beam((x + d + 3, y, 3), (x + d - 3, y, 24), 2, IRON))] + [box(x, y + 1, 18, 2, 8, 12, BRN)]
     a += ring(part, 0, -30 - big, 36 + big * 1.6, 25 + big * 1.7, 12 + big // 5, .55, .55 + 2 * math.pi); return a + [box(0, 3, 13, 8, 0, 14, CON), box(0, 7.4, 8, 1, 0, 11, DARK), box(0, 7.8, 22, .8, 14, 18, ONE('e0c048')), box(4, 8.4, 7, .6, 14.8, 17, DARK)]
 spires(s, top=False, name='visitors', w=110, extra=wreck(), y=-30, foot=False)
-giants(s, 'giant-lost', 62, .018, 370, LINE['lost'], seed=7, extra=wreck(30), y=-60, foot=False, cracks=18)
+giants(s, 'giant-lost', 27, .04, 92, LINE['lost'], seed=7, extra=wreck(), y=-30, foot=False, cracks=8, fade_=30)
 def corn(i, w=32, h=34):
     r = np.random.default_rng(i); M = Mat('98a4b0', light=1.4); a = []
     for k in range(7): x, y = -12 + k * 4 + r.uniform(-1, 1), -4 - (k % 3) * 5; z = r.uniform(17, 24); a += [beam((x, y, 0), (x, y, z), 1.6, M), beam((x, y, z * .5), (x + 4, y, z * .75), 1.2, M), beam((x, y, z * .4), (x - 4, y, z * .62), 1.2, M), Ball((x + 1, y + .6, z * .72), (1.6, 1.4, 3), Mat('e0b850'))]
@@ -103,7 +102,7 @@ def temples(big=0):
     a += ring(lambda x, y, i: [box(x, y, 11, 9, 5, 14, IV), hip(x, y, 14, 12, 14, 6, RF[(i + 1) % 4])], 0, -34 - big, 27 + big * 1.5, 18 + big * 1.5, 7 + big // 5, .6, .6 + 2 * math.pi)
     return a + ring(lambda x, y, i: [box(x, y, 14, 11, 5, 24, IV), box(x, y + 5.7, 4, 1, 5, 14, DARK), box(x + 5, y + 6, 3, .8, 10, 23, ONE(BN[i % 5])), hip(x, y, 18, 15, 24, 11, RF[i % 4])], 0, -34 - big, 44 + big * 1.6, 28 + big * 1.7, 9 + big // 4, .35, .35 + 2 * math.pi) + [q for x in (-9, 9) for q in flame(x, -2, 5, .8)]
 spires(s, top=False, live=False, name='dormant', w=116, extra=temples(), y=-34, foot=False)
-giants(s, 'giant-dead', 44, .018, 370, None, seed=8, extra=temples(22), y=-56, foot=False, cracks=14)
+giants(s, 'giant-dead', 23, .04, 88, None, seed=8, extra=temples(), y=-34, foot=False, cracks=7, fade_=30)
 OT = Style([Mat(q, boards(4, .7)) for q in ('8c8090', '746c7c', '9c8c84')], ['4c4458', '5c4c50', '3c4c5c'], door=('2c2430',), frame='4c4048', chimney='6c6470', upper='544854', pitch=1.05, square=True); s.add('oldtown', sheet(row(OT, 'tall gable wing tall left'.split(), 2)))
 def pillar(w=54, h=80):
     """The Pillar of Freedom: a round column of polished granite cut with names, and torches about it."""
@@ -171,7 +170,7 @@ YAML += one('sign', 'neon-tower, shops, shop, building', 'neon', c('signs', vari
 YAML += one('husk', 'husk, dead-city', 'dust', c('husks', variants=5, shadow='cast', stray=2), tags='ruined') + one('deco', 'deco-house, town, village', 'dust', c('deco', variants=4, shadow='cast', light=L(12, 60)), category='homes') + one('visitors', 'visitors-center', 'dust', c('visitors', landmark=True, frames=4, shadow='cast', light=L(12, 90))) + one('mall', 'mall, backrooms', 'dust', c('mall', landmark=True, shadow='cast')) + one('stand', 'farm-stand', 'dust', c('bazaar', variants=3, shadow='cast', light=L(12, 40)), tags='shop') + one('corn', 'metal-corn, corn, farmland', 'blight', c('corn', variants=3, shadow='cast', between=True), category='plants')
 YAML += one('lamps', 'lamp', 'brown', c('lamp', shadow='cast', light=L(22, 50)), category='objects') + one('spire', 'spire, tower', 'deck', c('spire', landmark=True, frames=4, shadow='cast', light='[[0, -60, 96], [0, -20, 90]]'), category='monuments', tags='power')
 jn = 'agal, lampstreet, spire, council, hall, neon, white, deck'
-YAML += giant_grounds(dict(bin='deck', ever='white', drasin='neon', lost='dust', dead='old'), 'bin', 'ever', 'drasin', 'lost', 'dead') + FAR()
+YAML += giant_grounds(dict(bin='deck', ever='white', drasin='neon', lost='dust', dead='old'), 'bin', 'ever', 'drasin', 'lost', 'dead')
 YAML += 'ways:\n' + way('street', 'road, street', 'asphalt', 14, 'deco, visitors, spire, mall, stand') + way('path', 'path, trail', 'path', 11, 'shellhouse, hospital, academy, basin, spire, street')
 YAML += ROOMS('square', 'path', 'park, orchard', 'agal, hall', 'agal', 'lamp') + NIGHT_ + """sky:
   - { id: ship, name: Airships, file: ship, frames: 4, speed: 0.6, height: 3 }

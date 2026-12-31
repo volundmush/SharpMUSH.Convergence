@@ -100,12 +100,4 @@ def giant(f, r0, slope, h, line, seed=1, tip=False, extra=(), y=None, foot=True,
     return p
 def giants(s, name, r0, slope, h, line, frames=4, **k): s.add(name, sheet([same([giant(f, r0, slope, h, line, **k) for f in range(frames if line else 1)])]))
 
-def far(s, tone='4c8088', lip='6ca09c', seed=900):
-    """Plates so far off that the light of Gapspace has washed them out: flat ground with a few lit windows, and a dead Spire on some."""
-    g = dirt(tone, seed, stones=60, contrast=(.86, 1.1)); r = np.random.default_rng(seed)
-    for _ in range(46): x, y = r.integers(2, 126, 2); g[y, x, :3] = hx('d8d0a0')
-    s.add('farplate', g); a = under(tone, lip, seed + 1, metal=tone); a[..., :3] = a[..., :3] * .45 + np.array(hx('3c7078')) * .55; s.add('under-farplate', a); s.add('low-farplate', edge([lip, tone], seed + 2))
-    q = giant(0, 21, .05, 300, None, 5, tip=True, foot=False, cracks=3); m = q[..., 3] > 127; q[m, :3] = q[m, :3] * .3 + np.array(hx('4c8890')) * .7; s.add('farspire', q)
-    t = draw(40, 40, [box(x, y, 5, 5, 0, z, Mat(tone)) for x, y, z in ((-13, -14, 12), (-6, -10, 20), (0, -16, 27), (5, -9, 15), (12, -13, 22), (15, -6, 9), (-11, -4, 8))], 2, shadow=False); s.add('fartown', t)
-FAR = lambda: plate('farplate', 'far-plate', category='ground') + one('fartown', 'far-town', 'farplate', c('fartown'), category='buildings') + one('farspire', 'far-spire', 'farplate', c('farspire', landmark=True), category='monuments')
 def giant_grounds(on, *who): return ''.join(one('giant-' + n, 'spire-' + n, on[n] if isinstance(on, dict) else on, c('giant-' + n, landmark=True, shadow='cast', **({'frames': 4} if n != 'dead' else {}), light='[[0, -60, 96], [0, -128, 96]]' if n != 'dead' else '[[-20, -8, 60], [20, -8, 60]]'), category='monuments', tags='power') for n in who)

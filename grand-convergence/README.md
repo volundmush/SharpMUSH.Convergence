@@ -4,14 +4,14 @@
 
 The layered world of Convergence MUSH as one map, with the game's own rooms on it. Plates of city, forest and desert float one above another, and the Spires join them.
 
-![All five levels, one above another: the Spireways, the First, Second and Third Shell, and the ground under it.](shots/levels.webp)
+![The Spireways over the First Shell, with the Second Shell below.](shots/levels.webp)
 
 You get:
 
 - a hex map with **five levels**: Gapspace, the First Shell, the Second Shell, the Third Shell and the ground under the Third Shell
 - **70 of the game's rooms**, each on its place. They keep their numbers, descriptions, exits and zones
-- painted land around the rooms: each Shell is a wide field of six-sided Plates, with more Plates far off
-- **Spires that tower over the land** and run on up through the next Shell
+- painted land around the rooms: each borough is about 12 places across, and each Shell 39 by 25
+- **four Spires**, on the same place on every Shell
 - weather and light: rain on Thousand Tears Lake, sand over the Skorch, embers over Delerath, and gloom in Charnel
 - a tile set for each level, from [Grand Convergence Tiles](../tiles-grand-convergence/)
 
@@ -25,19 +25,15 @@ People go from room to room by the exits the rooms have, as they do without the 
 
 `+map` draws the land around your room, with `@` where you stand.
 
-![Bin Agal round its Spire, with Anos to the north and the Third Shell below.](shots/bin-agal.webp)
+![The First Shell: Aurborea to the west, the mountains of Drakkenweald, and the Red Marsh inside them.](shots/first-shell.webp)
 
-![Thousand Tears Lake in the rain, round the foot of the Everendel Spire, with Charnel to the east.](shots/apiaxtlan.webp)
+![The Second Shell: Everendel, Bin Agal with Anos to the north, Drasin, and the Desolation.](shots/second-shell.webp)
 
-![Delerath: foundries and channels of molten metal, with the mountains that part it from the Skorch.](shots/delerath.webp)
+![The Third Shell: Apiaxtlan on its lake, Delerath, Charnel, and the Skorch.](shots/third-shell.webp)
 
 ![Istamnir in its cavern, under the Midnight Sun.](shots/istamnir.webp)
 
-![Drakkenweald round the Drasin Spire, with the lights of Drasin below.](shots/drakkenweald.webp)
-
-![The Skorch, with the Oasis, the Godgraves and the Lost Spire.](shots/skorch.webp)
-
-![The Spireways in Gapspace, over the jungle of the First Shell.](shots/spireways.webp)
+![The Spireways in Gapspace, over the First Shell.](shots/spireways.webp)
 
 In 3D, the levels above the one you chose are partly see-through. If they are still in the way, move **Transparency of other levels** to the right.
 
@@ -54,7 +50,7 @@ Boroughs that share a Spire stand one above another:
 
 The Bin Agal Spire and the Delerath Spire are one Spire. Its name depends on the Shell you are on, and each name has its own room.
 
-The dark Spire of Anos is dead. It stands on the Second Shell and ends above the jungle of the First. The Spires far off are painted land: they lead nowhere.
+The dark Spire of Anos is dead. It stands on the Second Shell and ends under the First.
 
 Rooms follow the directions of the game's exits. Anos is north of Bin Agal, for example, and the Blank Memorial is south-west of the Shifting Sands. The game does not say how far apart the boroughs are, so those distances were chosen for this map.
 

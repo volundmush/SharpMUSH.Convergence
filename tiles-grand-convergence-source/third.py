@@ -9,8 +9,7 @@ road(s, 'path', 'a8987c', '6c6050', 233); road(s, 'track', 'b88848', '8c6434', 2
 small_things(s, '409480', [('tulip', 'f0a848', None), ('spike', 'e86c84', None)], [('bonnet', '9ce8d8')], stone='8c8478')
 s.add('ferns', grove([('palm', '3c9c84'), ('oak', '48a88c')], seed=240)); s.add('dry', sheet([dry(i, 241, 'd8a850', 'b07c48', '7c8c5c', 'e0c878') for i in (2, 5, 6, 7)]))
 spires(s, top=False)
-for n_, k_ in (('dele', 1), ('ever', 2), ('drasin', 3)): giants(s, 'giant-' + n_, 78, .018, 370, LINE[n_], seed=k_ + 20)
-far(s)
+for n_, k_ in (('dele', 1), ('ever', 2), ('drasin', 3)): giants(s, 'giant-' + n_, 35, .04, 90, LINE[n_], seed=k_ + 20, cracks=4, fade_=34)
 W, IV, GOLD, STONE, BRN, DARK, IRON = Mat('e8ecf0', light=1.06), Mat('dcd0b4'), Mat('e8b048', light=1.35), Mat('8c8494', brick(8, 4, .6)), Mat('74543c', boards(3)), Mat('241c2c'), Mat('646c7c', rows(7, .8, 12)); TERR = Mat('c8b48c', brick(8, 4, .5)); TEAL = Mat('2c98a0', rows(3, .8)); SAND = Mat('c08c54', brick(9, 5, .7)); BLACK = Mat('38343c', brick(8, 4, .7)); RED, CY = ONE('f04848'), ONE('70dcf8')
 BLUE = Mat('5c84a8', rows(7, .6, 10))
 # Apiaxtlan: stepped terraces, green roofs and water running down them
@@ -109,7 +108,7 @@ s.add('folktail', sheet([same([folktail(f) for f in range(4)])]))
 RINGS = ring(lambda x, y, i: [box(x, y, 15, 9, 0, 22, SAND, math.atan2(x * .4, (y + 34) * 1.6) * -.6)] + ([box(x, y, 17, 10, 21, 25, SAND)] if i % 3 else [rock(x, y, 6, 8, SAND, i, z0=20)]), 0, -34, 46, 29, 13, .25, .25 + 2 * math.pi)
 spires(s, top=False, name='ringspire', w=120, extra=RINGS + [prism(0, -34, 52, 0, 3, SAND, 28), prism(0, -34, 24, 3, 7, SAND, 20), box(0, 0, 11, 9, 0, 18, DARK)], y=-34, foot=False)
 BIGR = ring(lambda x, y, i: [box(x, y, 21, 11, 0, 26, SAND, math.atan2(x * .4, (y + 84) * 1.6) * -.6)] + ([box(x, y, 23, 12, 25, 30, SAND)] if i % 3 else [rock(x, y, 8, 10, SAND, i, z0=24)]), 0, -84, 100, 76, 22, .25, .25 + 2 * math.pi)
-giants(s, 'giant-lost', 78, .018, 370, LINE['lost'], seed=24, extra=BIGR + [prism(0, -84, 108, 0, 3, SAND, 32)], y=-84, foot=False, cracks=20)
+giants(s, 'giant-lost', 31, .04, 84, LINE['lost'], seed=24, extra=RINGS + [prism(0, -34, 52, 0, 3, SAND, 28)], y=-34, foot=False, cracks=8, fade_=30)
 s.add('range', peaks('b8845c', 999, w=92, h=84, seed=77))
 BONE = Mat('ece0c4', speck(.08)); STEEL = Mat('8c94a0', rows(9, .5, 12))
 def godgraves(f, w=122, h=128):
@@ -155,7 +154,7 @@ YAML += one('barracks', 'barracks', 'iron', c('barracks', variants=3, shadow='ca
 YAML += one('corrections', 'corrections, prison', 'terrace', c('corrections', landmark=True, shadow='cast', light=L(12, 80))) + one('pond', 'settling-pond, pond', 'terrace', c('pond', frames=4, shadow='cast'), category='objects', tags='water') + one('ballcourt', 'ball-court', 'terrace', c('ballcourt', shadow='cast'), category='objects') + one('folktail', 'folktail-home, windmill', 'terrace', c('folktail', frames=4, shadow='cast', light=L(8, 46)), category='homes')
 YAML += one('ringspire', 'ring-spire', 'sand', c('ringspire', landmark=True, frames=4, shadow='cast', light='[[0, -50, 90]]'), category='monuments', tags='power') + one('godgrave', 'godgraves', 'sand', c('godgraves', landmark=True, frames=4, shadow='cast', light='[[0, -30, 96], [0, -90, 90]]'), category='monuments', tags='ruined') + one('memorial', 'blank-memorial', 'sandstone', c('memorial', shadow='cast'), category='monuments') + one('tents', 'nomad-camp, camp', 'sand', c('tents', variants=3, shadow='cast', light=L(6, 46)), category='homes') + one('gigapede', 'gigapede', 'sand', c('gigapede', frames=4, shadow='cast'), category='objects')
 YAML += one('lamps', 'lamp', 'terrace', c('lamp', shadow='cast', light=L(22, 50)), category='objects') + one('redlamps', 'red-lamp', 'gloom', c('redlamp', shadow='cast', light=L(22, 60), flame=FL('ff4858')), category='objects') + one('spire', 'spire, tower', 'deck', c('spire', landmark=True, frames=4, shadow='cast', light='[[0, -60, 96], [0, -20, 90]]'), category='monuments', tags='power')
-YAML += giant_grounds(dict(dele='iron', ever='terrace', drasin='gloom', lost='sand'), 'dele', 'ever', 'drasin', 'lost') + FAR() + ground('range', 'mountain-range, mountain, mountains', on='sandstone', category='rocks', tags='stone', cover=[c('range', variants=3, group=True, shadow='cast', soft=25), c('range', variants=3, between=True, shadow='cast', soft=25)])
+YAML += giant_grounds(dict(dele='iron', ever='terrace', drasin='gloom', lost='sand'), 'dele', 'ever', 'drasin', 'lost') + ground('range', 'mountain-range, mountain, mountains', on='sandstone', category='rocks', tags='stone', cover=[c('range', variants=3, group=True, shadow='cast', soft=25), c('range', variants=3, between=True, shadow='cast', soft=25)])
 YAML += 'ways:\n' + way('path', 'path, road, street, trail', 'path', 12, 'stepped, hive, spire, pipeworks, deck') + way('track', 'track', 'track', 12, 'ringspire, memorial, tents, sandstone, deck') + way('jetty', 'jetty, boardwalk', 'jetty', 12, 'dockhouse, path, stepped', on='lake', turn=True) + way('gantry', 'gantry, walkway', 'gantry', 10, 'foundry, crucible, spire, terraces, iron, goz', on='molten', turn=True) + way('arch', 'arch-bridge', 'arch', 12, 'path, barracks, iron, gantry', on='sheaf', turn=True) + way('rail', 'rail, railway', 'rail', 9, 'deck, spire', on='deck')
 YAML += ROOMS('terrace-stone', 'path', 'terrace-garden, jungle', 'stepped', 'stepped', 'lamp') + NIGHT_ + """sky:
   - { id: raven, name: Ravens, file: raven, frames: 2, speed: 1.4, height: 2 }
