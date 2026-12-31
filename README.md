@@ -64,7 +64,7 @@ What players roll and keep track of in a scene.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.3.2 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
+| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.4.0 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
 | <img src="ic-calls/logo.svg" alt="" width="20" /> [Calls](ic-calls/)<br><sub>`ic-calls`</sub> | 1.0.2 | +call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call. | [+config](ic-calls-config/) · [+help](ic-calls-help/) |
 | <img src="dice-and-beep/logo.svg" alt="" width="20" /> [Dice, coins and beeps](dice-and-beep/)<br><sub>`dice-and-beep`</sub> | 1.1.0 | +dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person. | [+help](dice-and-beep-help/) |
 
@@ -83,7 +83,7 @@ Commands for the people who describe and build rooms.
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
 | <img src="roomdesc/logo.svg" alt="" width="20" /> [Room descriptions](roomdesc/)<br><sub>`roomdesc`</sub> | 1.2.1 | +rdesc: save several descriptions for one room, give each a picture, switch between them, and choose who may. | [+config](roomdesc-config/) · [+help](roomdesc-help/) |
-| <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.1 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
+| <img src="zone-building/logo.svg" alt="" width="20" /> [Building in a zone](zone-building/)<br><sub>`zone-building`</sub> | 1.0.2 | +zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each. | [+help](zone-building-help/) |
 | <img src="room-look/logo.svg" alt="" width="20" /> [The look of a room](room-look/)<br><sub>`room-look`</sub> | 2.2.1 | look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads. |  |
 
 ### Tile Maps
@@ -123,6 +123,10 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 2. Choose a package and a version, look through the changes it will make, and apply them.
 
 The map does not install its tile set by itself: install **Grand Convergence Tiles** first, then **Grand Convergence**.
+
+## Move the old game
+
+[move-from-rhostmush](move-from-rhostmush/) holds the scripts that turn the RhostMUSH game into a SharpMUSH game with these packages, and a [step-by-step guide](move-from-rhostmush/README.md). [What moves](move-from-rhostmush/what-moves.md) says what each part of the old game becomes. It is not a package.
 
 ## Add a package
 

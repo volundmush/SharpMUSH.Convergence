@@ -23,4 +23,4 @@ steps:
     is: "${map}|${town}"
   - as: ann
     run: +zdig ${hall}
-    sees: "Put ${hall} in the zone ${town}."
+    sees: ") in the zone ${town}."

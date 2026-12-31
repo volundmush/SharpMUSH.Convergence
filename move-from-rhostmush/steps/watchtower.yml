@@ -1,0 +1,26 @@
+# Watchtower: installs a new SharpMUSH release by itself, within five minutes. move.py copies this file to
+# /opt/SharpMUSH/deploy/docker-compose.watchtower.yml when the release has no such file.
+# It leaves the connection server alone, because replacing that one disconnects everybody.
+services:
+  watchtower:
+    image: containrrr/watchtower:1.7.1
+    container_name: sharpmush-watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=300
+      - WATCHTOWER_TIMEOUT=60s
+      # Docker 29 refuses the version that Watchtower asks for by itself.
+      - DOCKER_API_VERSION=1.40
+    networks:
+      - sharpmush-net
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

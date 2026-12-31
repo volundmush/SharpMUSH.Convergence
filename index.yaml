@@ -79,7 +79,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.3.2
+    version: 1.4.0
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
@@ -124,7 +124,7 @@ packages:
   - path: zone-building/
     name: "Building in a zone"
     package: zone-building
-    version: 1.0.1
+    version: 1.0.2
     description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each."
   - path: zone-building-help/
     name: "Building in a zone: +help topics"
