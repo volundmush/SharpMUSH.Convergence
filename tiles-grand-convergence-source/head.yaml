@@ -1,0 +1,13 @@
+format: "1.34"
+package: tiles-grand-convergence
+title: "Grand Convergence Tiles"
+version: 1.1.0
+kind: tile_map
+authors: [SharpMUSH]
+description: "Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [tiles, map, world, pixel art, floating]
+category: Tile Maps
+requires_server: ">=1.4.1"
+

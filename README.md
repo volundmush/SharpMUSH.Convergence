@@ -45,7 +45,7 @@ The game's places as maps to walk.
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 2.1.1 | The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set. |
+| <img src="grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence](grand-convergence/)<br><sub>`grand-convergence`</sub> | 2.2.0 | The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set. |
 
 ### Characters
 
@@ -92,7 +92,7 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="tiles-grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence Tiles](tiles-grand-convergence/)<br><sub>`tiles-grand-convergence`</sub> | 1.0.0 | Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level. |
+| <img src="tiles-grand-convergence/logo.svg" alt="" width="20" /> [Grand Convergence Tiles](tiles-grand-convergence/)<br><sub>`tiles-grand-convergence`</sub> | 1.1.0 | Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level. |
 
 ### Themes
 
