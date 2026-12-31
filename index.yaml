@@ -4,12 +4,12 @@ packages:
   - path: tiles-grand-convergence/
     name: Grand Convergence Tiles
     package: tiles-grand-convergence
-    version: 1.0.0
+    version: 1.1.0
     description: "Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level."
   - path: grand-convergence/
     name: Grand Convergence
     package: grand-convergence
-    version: 2.1.1
+    version: 2.2.0
     description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
   - path: theme-umiwa/
     name: Umiwa

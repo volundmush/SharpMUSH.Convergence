@@ -4,13 +4,14 @@
 
 The layered world of Convergence MUSH as one map, with the game's own rooms on it. Plates of city, forest and desert float one above another, and the Spires join them.
 
-![All five levels, one above another: the Spireways, the First, Second and Third Shell, and the ground under it.](shots/levels.webp)
+![The Spireways over the First Shell, with the Second Shell below.](shots/levels.webp)
 
 You get:
 
 - a hex map with **five levels**: Gapspace, the First Shell, the Second Shell, the Third Shell and the ground under the Third Shell
-- **the game's own 70 rooms**, each on its place. They keep their numbers, descriptions, exits and zones
-- painted land around the rooms: cities, forests, deserts and lakes
+- **70 of the game's rooms**, each on its place. They keep their numbers, descriptions, exits and zones
+- painted land around the rooms: each borough is about 12 places across, and each Shell 39 by 25
+- **four Spires**, on the same place on every Shell
 - weather and light: rain on Thousand Tears Lake, sand over the Skorch, embers over Delerath, and gloom in Charnel
 - a tile set for each level, from [Grand Convergence Tiles](../tiles-grand-convergence/)
 
@@ -24,17 +25,17 @@ People go from room to room by the exits the rooms have, as they do without the 
 
 `+map` draws the land around your room, with `@` where you stand.
 
-![Bin Agal and its Council Building, with Anos to the north and Delerath below.](shots/bin-agal.webp)
+![The First Shell: Aurborea to the west, the mountains of Drakkenweald, and the Red Marsh inside them.](shots/first-shell.webp)
 
-![Thousand Tears Lake in the rain, below the terraces of Apiaxtlan.](shots/apiaxtlan.webp)
+![The Second Shell: Everendel, Bin Agal with Anos to the north, Drasin, and the Desolation.](shots/second-shell.webp)
 
-![Delerath: foundries, channels of molten metal, and the Grid Occupation Zone.](shots/delerath.webp)
+![The Third Shell: Apiaxtlan on its lake, Delerath, Charnel, and the Skorch.](shots/third-shell.webp)
 
-![Drakkenweald's islands round Enhasa.](shots/drakkenweald.webp)
-
-![The Skorch in a sandstorm, with the Oasis and the Godgraves.](shots/skorch.webp)
+![Istamnir in its cavern, under the Midnight Sun.](shots/istamnir.webp)
 
 ![The Spireways in Gapspace, over the First Shell.](shots/spireways.webp)
+
+In 3D, the levels above the one you chose are partly see-through. If they are still in the way, move **Transparency of other levels** to the right.
 
 ## Where things stand
 
@@ -48,6 +49,8 @@ Boroughs that share a Spire stand one above another:
 | **Under the Third Shell** | | Istamnir | | |
 
 The Bin Agal Spire and the Delerath Spire are one Spire. Its name depends on the Shell you are on, and each name has its own room.
+
+The dark Spire of Anos is dead. It stands on the Second Shell and ends under the First.
 
 Rooms follow the directions of the game's exits. Anos is north of Bin Agal, for example, and the Blank Memorial is south-west of the Shifting Sands. The game does not say how far apart the boroughs are, so those distances were chosen for this map.
 
@@ -73,4 +76,4 @@ The map becomes the first zone of each room. The zones a room was in come after 
 - To put a room on the map, give its place as column, row and level: `@world/room <map>/10,12,2=<room>`. This makes the map the room's only zone. Put the others back with `@chzone/add <room>=<zone>`.
 - A new kind of land needs ``&MAP`LEGEND`<type>`CLOSED <map>=<reason>``. Without it, the portal offers staff a **Go there** button on that land.
 - The map has the same light at every hour. To have day and night, remove that setting: ``&MAP`EFFECT`WORLD-MAP <map>=``
-- An update of this package leaves the painted land and the placed rooms as they are. To get the land of a newer version, uninstall the package and install it again.
+- An update of this package leaves the painted land and the placed rooms as they are. To get the land of a newer version, uninstall the package and install it again. Then type `@purge` twice: it removes the old map, which is still a zone of the rooms until then.
