@@ -6,6 +6,7 @@
     python3 move.py open       opening day: the same with the last files, without the old code, under the real address
     python3 move.py check      try the website and telnet
     python3 move.py backups    turn on the nightly copy to a DigitalOcean Space
+    python3 move.py update     put the newest SharpMUSH release on the server, once the game is there
 
     python3 move.py status     which steps are done
     python3 move.py undo STEP  put the game back as it was before STEP
@@ -246,6 +247,7 @@ def ready():
     """Looks for everything the move needs, and builds the tool that writes to the world."""
     if not (deploy() / ".env").exists():
         sys.exit("Do this first: python3 move.py setup")
+    hosting.right_version(image())
     if not conf["move"]["account"].strip():
         sys.exit("Fill in \"account\" in move.conf: a name for the website account that will play #1.")
     for name in ("newcomer-rooms.txt", "room-pictures.zip"):
@@ -526,6 +528,7 @@ def do(step):
 def set_up_server():
     if os.geteuid():
         sys.exit("Run this as root.")
+    version = hosting.release()
     domain = hosting.question("The game's domain", conf["move"]["domain"].strip())
     account = conf["move"]["account"].strip()
     while not (name := hosting.question("A name for the website account that will play #1", account)):
@@ -536,7 +539,7 @@ def set_up_server():
     CONF.write_text(text)
     path("old").mkdir(exist_ok=True)
     path("old").chmod(0o700)
-    hosting.set_up(deploy(), domain, record().get("opening") is not None or is_open())
+    hosting.set_up(deploy(), version, domain, record().get("opening") is not None or is_open())
     for one in ("nats:2.14-alpine", "mcr.microsoft.com/dotnet/sdk:11.0"):
         hosting.run("docker", "pull", "--quiet", one)
     print(f"\nThe server is ready. Put the old game's files in {path('old')}, then type: python3 move.py rehearse")
@@ -639,6 +642,10 @@ def main(arguments):
         sys.exit(0 if hosting.check(deploy(), conf["move"]["domain"].strip()) else 1)
     elif arguments == ["backups"]:
         hosting.backups(deploy())
+    elif arguments == ["update"]:
+        if not is_open() and not record().get("on_server"):
+            sys.exit("There is no game on the server yet.")
+        hosting.update(deploy())
     elif arguments == ["status"]:
         for one in ORDER:
             print(f"{one:10}{record().get(one, 'not yet')}")
