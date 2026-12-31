@@ -61,14 +61,17 @@ UNPACK = {".gz": gzip.open, ".bz2": bz2.open, ".xz": lzma.open}
 def old(key):
     name, what = OLD[key]
     folder = path("old")
-    found = sorted(folder.rglob(name))
     for ending, opened in UNPACK.items():
-        for packed in [] if found else sorted(folder.rglob(name + ending)):
+        for packed in sorted(folder.rglob(name + ending)):
+            whole = packed.with_suffix("")
+            if whole.exists() and whole.stat().st_mtime >= packed.stat().st_mtime:
+                continue
             print(f"Unpacking {packed.name}", flush=True)
             part = packed.with_suffix(".part")
             with opened(packed) as source, open(part, "wb") as target:
                 shutil.copyfileobj(source, target)
-            found.append(part.rename(packed.with_suffix("")))
+            part.replace(whole)
+    found = sorted(folder.rglob(name))
     if key == "config":
         whole = [one for one in found if all((one.parent / name).is_file() for name in ("codesuite.conf", "objects.conf"))]
         if found and not whole:
@@ -247,7 +250,7 @@ def ready():
         sys.exit("Fill in \"account\" in move.conf: a name for the website account that will play #1.")
     for name in ("newcomer-rooms.txt", "room-pictures.zip"):
         if not (HOME / name).is_file():
-            sys.exit(f"Put {name} beside move.py. It comes with the archive move-tools.tar.gz and is not in the public repository.")
+            sys.exit(f"{name} is missing beside move.py. Get it from the repository again: git checkout {name}")
     for key in OLD:
         old(key)
     with open(old("flatfile"), "rb") as flat:

@@ -2,8 +2,6 @@
 /move.conf
 /old/
 /work/
-/newcomer-rooms.txt
-/room-pictures.zip
 *.flat
 *.flat.*
 *.sql

@@ -8,7 +8,7 @@ The script changes nothing in the old game's files. You can rehearse the whole m
 
 You need:
 
-- The new server, with Ubuntu or Debian, 4 GB of memory and 20 GB of free disk. Type all the commands there, as `root`, in the folder this page is in.
+- The new server, with Ubuntu or Debian, 4 GB of memory and 20 GB of free disk. Type all the commands there, as `root`.
 - The domain at Cloudflare, with these DNS records and an origin certificate (**SSL/TLS > Origin Server > Create Certificate**):
 
 | Type | Name | Content | Proxy status |
@@ -16,11 +16,14 @@ You need:
 | A | `new` | The server's IPv4 address | Proxied (orange cloud) |
 | A | `telnet` | The server's IPv4 address | DNS only (grey cloud) |
 
-- `room-pictures.zip` and `newcomer-rooms.txt`, beside `move.py`. They come with the archive `move-tools.tar.gz` and are not in the public repository: the pictures are 35 MB, and the texts are the game's own.
+- The old game's files. [Step 2](#2-put-in-the-old-games-files) lists them. Everything else is in this repository.
 
 ## 1. Prepare the server
 
 ```
+apt-get install -y git
+git clone https://github.com/volundmush/SharpMUSH.Convergence.git /opt/convergence
+cd /opt/convergence/move-from-rhostmush
 python3 move.py setup
 ```
 
@@ -28,16 +31,25 @@ It asks for the domain, a name for the website account that will play #1, Caddy 
 
 ## 2. Put in the old game's files
 
-Put these in the folder `old`. They may be packed (`.gz`, `.bz2` or `.xz`) and may lie in folders of their own there. For a rehearsal, any recent copy will do.
+Put these seven files in `/opt/convergence/move-from-rhostmush/old` on the new server. `setup` makes that folder. For a rehearsal, any recent copy will do.
 
-- `netrhost.db.flat`, the database as a flatfile
-- `RhostMUSH.dump.mail` and `RhostMUSH.dump.folder`, the mail
-- `netrhost.conf`, `codesuite.conf` and `objects.conf`, all three in one folder
-- The backup of the scene database, a file that ends in `.sql`
+| File | What it is | Where it is on the old server |
+|---|---|---|
+| `netrhost.db.flat` | The database | `data` in the game's folder, after `@dump/flat` in the game |
+| `RhostMUSH.dump.mail` | The mail | `data` in the game's folder, after `wmail/unload` in the game |
+| `RhostMUSH.dump.folder` | The mail folders | The same |
+| `netrhost.conf` | The settings | The game's folder |
+| `codesuite.conf` | More settings | The game's folder |
+| `objects.conf` | More settings | The game's folder |
+| `scenes.sql` | The scene database | Make it with `mysqldump -u <user> -p <database> > scenes.sql`. `rhost_mysql.conf` in the game's folder names both: `mysql_user` and `mysql_base` |
+
+The game's folder is the one with `netrhost.conf` in it. The backup of the scene database may have any name that ends in `.sql`. The files may be packed (`.gz`, `.bz2` or `.xz`) and may lie in folders of their own in `old`, but `codesuite.conf` and `objects.conf` have to be beside `netrhost.conf`.
 
 They hold password hashes and private texts, so keep them out of repositories and shared folders.
 
 ## 3. Rehearse
+
+In `/opt/convergence/move-from-rhostmush`:
 
 ```
 python3 move.py rehearse
@@ -73,7 +85,7 @@ To change what the move does, change `settings.txt` or `packages.txt` and rehear
 
 ## 5. Open the game
 
-Stop the old game for good, and put its last files in `old` in place of the earlier ones. Then type:
+Make the files of step 2 a last time, then stop the old game for good. Put the files in `old` in place of the earlier ones, under the same names. Then type:
 
 ```
 python3 move.py open
@@ -117,8 +129,8 @@ What the server itself says during a step is in `work/server.log`. The other set
 | `move.conf.example` | The settings. `setup` makes `move.conf` from it |
 | `packages.txt` | The packages the game gets |
 | `settings.txt` | The commands that fit the packages to the old game, and stop the old code |
-| `room-pictures.zip` | The pictures for the rooms. Keep it packed. Only in the archive |
-| `newcomer-rooms.txt` | The texts of the Welcome Room and Character Creation, with the commands as they are now. Only in the archive |
+| `room-pictures.zip` | The pictures for the rooms. Keep it packed |
+| `newcomer-rooms.txt` | The texts of the Welcome Room and Character Creation, with the commands as they are now |
 | `steps` | The parts of the script, one for each kind of data |
 | `world` | The tool that writes to the game's database while the server is stopped |
 | `what-moves.md` | What becomes what |
