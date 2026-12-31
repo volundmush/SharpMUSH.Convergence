@@ -1,7 +1,7 @@
 format: "1.28"
 package: challenges
 title: "Challenges and meters"
-version: 1.3.1
+version: 1.3.2
 authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
@@ -373,7 +373,7 @@ objects:
           setq(roll_faces,iter(lnum(%q<roll_share>),
             json_map(%!/FUN`ROLL`DIE,json_query(%q<roll_record>,extract,$.dice%[[add(mul(%0,%q<roll_share>),%i0)]%].results),%b)))][
           if(strmatch(json_query(%q<roll_record>,extract,$.dice%[-1%].results%[%0%].active),true),
-            ansi(hu,tone(warning,%q<roll_faces>)),
+            tone(strong,tone(warning,%q<roll_faces>)),
             tone(muted,%q<roll_faces>))]
         flags: [funsyntax]
       FUN`ROLL`THROWN:
