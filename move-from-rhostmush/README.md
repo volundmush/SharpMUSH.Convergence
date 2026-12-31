@@ -8,7 +8,7 @@ The script changes nothing in the old game's files. You can rehearse the whole m
 
 You need:
 
-- The new server, with Ubuntu or Debian, 4 GB of memory and 20 GB of free disk. Type all the commands there, as `root`.
+- The new server, with AlmaLinux 9 or 10, Ubuntu or Debian, 4 GB of memory and 20 GB of free disk. AlmaLinux 8 has a Python that is too old for the script. Type all the commands there, as `root`.
 - The domain at Cloudflare, with these DNS records and an origin certificate (**SSL/TLS > Origin Server > Create Certificate**):
 
 | Type | Name | Content | Proxy status |
@@ -21,11 +21,13 @@ You need:
 ## 1. Prepare the server
 
 ```
-apt-get install -y git
+dnf install -y git python3
 git clone https://github.com/volundmush/SharpMUSH.Convergence.git /opt/convergence
 cd /opt/convergence/move-from-rhostmush
 python3 move.py setup
 ```
+
+On Ubuntu or Debian the first line is `apt-get install -y git python3`.
 
 It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, and the certificate. Then it installs Docker if that is missing, gets SharpMUSH into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
 
@@ -97,7 +99,7 @@ Once the game is open, the script refuses every command that would replace it.
 
 ## 6. After the game opens
 
-- As a staff wizard, not as #1, type `+config travel/sweep=yes`. It turns on the idle sweep, and the job that does it belongs to whoever types this.
+- As a staff member who has the `immortal` role, not as #1, type `+config travel/sweep=yes`. It turns on the idle sweep, and the job that does it belongs to whoever types this.
 - Tell the player of each renamed account the new name.
 - Tell everybody what is different for them. [what-moves.md](what-moves.md) lists it.
 - `python3 move.py backups` turns on a nightly encrypted copy to a DigitalOcean Space.

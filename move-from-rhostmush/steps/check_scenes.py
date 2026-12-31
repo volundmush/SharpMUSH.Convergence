@@ -26,11 +26,12 @@ for p in sorted(rows(sql, "pose"), key=lambda p: p["pose_id"]):
     want[str(c["scene_id"])].append([int(at), TYPE[c["channel_category"]], who, shown, plain(p["pose_text"])])
 have, about = collections.defaultdict(list), {}
 for line in open(sys.argv[2], encoding="utf-8"):
-    match json.loads(line):
-        case [scene, title, pitch, outcome]:
-            about[scene] = (title, pitch, outcome)
-        case [scene, at, kind, who, _, shown, text]:
-            have[scene].append([at, kind, who, shown, text])
+    scene, *rest = json.loads(line)
+    if len(rest) == 3:  # title, pitch, outcome
+        about[scene] = tuple(rest)
+    elif len(rest) == 6:
+        at, kind, who, _, shown, text = rest
+        have[scene].append([at, kind, who, shown, text])
 differ = collections.Counter()
 same = right = 0
 for scene in want.keys() | have.keys():

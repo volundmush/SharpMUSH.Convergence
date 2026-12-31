@@ -98,7 +98,11 @@
 +config colors/speaker=green
 +config colors/quotes=cyan
 +config colors/ooc=red
-@@ In <OOC · 12> the scene's number is green, and the names and words after it are plain. An older colors package has no such settings.
+@@ Out-of-character lines as on the old game: -<OOC>- Ann says, "Hello." and -<OOC: 12>- in scene 12. An older scene package has no such settings.
+@if words(lsearch(all,eval,\[hasattr(##,DATA`CONFIG`OOC-MARK)\]))={+config scene/ooc-mark=-<OOC>-}
+@if words(lsearch(all,eval,\[hasattr(##,DATA`CONFIG`OOC-SCENE-MARK)\]))={+config scene/ooc-scene-mark=-<OOC: \%0>-}
+@if words(lsearch(all,eval,\[hasattr(##,DATA`CONFIG`OOC-SAYS)\]))={+config scene/ooc-says=yes}
+@@ In -<OOC: 12>- the scene's number is green, and the names and words after it are plain. An older colors package has no such settings.
 @if words(lsearch(all,eval,\[hasattr(##,DATA`CONFIG`OOC-NUMBER)\]))={+config colors/ooc-number=green}
 @if words(lsearch(all,eval,\[hasattr(##,DATA`CONFIG`OOC-NAMES)\]))={+config colors/ooc-names=no}
 @@ Boxes and tables on telnet: magenta double lines, green headings, no sides.

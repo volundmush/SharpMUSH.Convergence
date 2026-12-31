@@ -17,6 +17,17 @@ def said(*command, cwd=None):
     return None if result.returncode else result.stdout.strip()
 
 
+def fetched(url):
+    for wait in (2, 10, 0):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as answer:
+                return answer.read()
+        except OSError as fault:
+            if not wait:
+                sys.exit(f"{url} cannot be downloaded: {fault}. Type the same command again in a while.")
+            time.sleep(wait)
+
+
 def question(text, usual=""):
     return input(f"{text}{f' [{usual}]' if usual else ''}: ").strip() or usual
 
@@ -47,12 +58,25 @@ def write_env(deploy, **values):
 
 # Setup.
 
+def install_tools():
+    """What the move uses and a new server can lack."""
+    lost = [name for name in ("git", "curl", "openssl") if not shutil.which(name)]
+    if not lost:
+        return
+    print("\nInstalling", *lost, flush=True)
+    if shutil.which("dnf"):
+        run("dnf", "install", "-y", "-q", *lost)
+    else:
+        run("apt-get", "update", "-q")
+        run("apt-get", "install", "-y", "-q", *lost)
+
+
 def install_docker():
     if said("docker", "compose", "version"):
         return
     print("\nInstalling Docker", flush=True)
-    with urllib.request.urlopen("https://get.docker.com", timeout=60) as answer:
-        subprocess.run(["sh"], input=answer.read(), check=True)
+    if subprocess.run(["sh"], input=fetched("https://get.docker.com")).returncode:
+        sys.exit("Docker could not be installed. The lines above say why.")
     if not said("docker", "compose", "version"):
         sys.exit("Docker was installed, but \"docker compose version\" does not work.")
 
@@ -61,8 +85,7 @@ def tag():
     """`latest` when a release is out that is new enough for the move, and `dev`, the newest build, until then."""
     # The socket server's image is the last one that a release makes.
     url = "https://hub.docker.com/v2/repositories/sharpmush/sharpmush-socketserver/tags?page_size=50"
-    with urllib.request.urlopen(url, timeout=60) as answer:
-        names = [one["name"] for one in json.load(answer)["results"]]
+    names = [one["name"] for one in json.loads(fetched(url))["results"]]
     releases = [tuple(map(int, name.split("."))) for name in names if re.fullmatch(r"\d+\.\d+\.\d+", name)]
     return "latest" if any(release > LAST_TOO_OLD for release in releases) else "dev"
 
@@ -114,10 +137,11 @@ def certificate(domain):
 
 def set_up(deploy, domain, opened):
     """Installs Docker and SharpMUSH, and writes deploy/.env. Asks which web server to use."""
+    install_tools()
     install_docker()
     if not (deploy / "docker-compose.prod.yml").exists():
         print("\nGetting SharpMUSH", flush=True)
-        run("git", "clone", "--quiet", SOURCE, deploy.parent)
+        run("git", "clone", "--quiet", "--depth", "1", SOURCE, deploy.parent)
     else:
         run("git", "pull", "--quiet", "--ff-only", cwd=deploy)
     if not (deploy / ".env").exists():

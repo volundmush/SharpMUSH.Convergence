@@ -19,6 +19,11 @@ def people(value):
     return [person(ref) for ref in value.split()]
 
 
+tickets = [o for o in world.values() if "BUCKET" in o["a"] and "STATUS" in o["a"]]
+if damaged := [o["n"] for o in tickets if not o["name"].isdigit()]:
+    sys.exit("The database is damaged: a ticket's values are on " + ", ".join(f"#{n}" for n in damaged) + ". RhostMUSH does this when it "
+             "loads a flatfile. Use a flatfile from before that.")
+
 out = gzip.open(sys.argv[2], "wt", encoding="utf-8")
 
 
@@ -89,7 +94,6 @@ for holder in world.values():
 for bucket in sorted((o for o in world.values() if o["parent"] == BUCKETS and not o["gone"]), key=lambda o: o["n"]):
     put("bucket", number=bucket["n"], name=bucket["name"], about=text(bucket["a"].get(DESCRIPTION, "")))
 
-tickets = [o for o in world.values() if "BUCKET" in o["a"] and "STATUS" in o["a"]]
 for ticket in sorted(tickets, key=lambda o: int(o["name"])):
     a = ticket["a"]
     events = []
