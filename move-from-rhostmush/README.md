@@ -1,85 +1,65 @@
 # Moving Convergence MUSH to SharpMUSH
 
-One script, `move.py`, turns the old game's files into a finished SharpMUSH game. It compares every part with the old game and stops when something differs. This page has the steps. [what-moves.md](what-moves.md) says what each part of the old game becomes and what is left behind.
+One script, `move.py`, prepares the new server, turns the old game's files into a finished SharpMUSH game and puts it on the server. It compares every part with the old game and stops when something differs. [what-moves.md](what-moves.md) says what each part of the old game becomes and what is left behind.
 
-The script changes nothing in the old game's files, and works in a folder of its own on your computer. You can run the whole move as often as you like before the real one. It takes about ten minutes.
+The script changes nothing in the old game's files. You can rehearse the whole move as often as you like while the old game stays open.
 
 ## Before you start
 
 You need:
 
-- Linux with Python 3, git and Docker. Docker has to be running.
-- The .NET SDK that `global.json` in SharpMUSH's source names (11.0.100).
-- SharpMUSH's source, newer than version 1.4.0: the next release, or the main branch until it is out. The game's server must run the same version.
-- 10 GB of free disk.
+- The new server, with Ubuntu or Debian, 4 GB of memory and 20 GB of free disk. Type all the commands there, as `root`, in the folder this page is in.
+- The domain at Cloudflare, with these DNS records and an origin certificate (**SSL/TLS > Origin Server > Create Certificate**):
+
+| Type | Name | Content | Proxy status |
+|---|---|---|---|
+| A | `new` | The server's IPv4 address | Proxied (orange cloud) |
+| A | `telnet` | The server's IPv4 address | DNS only (grey cloud) |
+
 - `room-pictures.zip` and `newcomer-rooms.txt`, beside `move.py`. They come with the archive `move-tools.tar.gz` and are not in the public repository: the pictures are 35 MB, and the texts are the game's own.
 
-## 1. Collect the old game's files
-
-All the commands below are typed in the folder this page is in.
-
-Take these from the old game after it has stopped for good. For a rehearsal, any recent copy will do.
-
-- The database, as a flatfile (`netrhost.db.flat`).
-- The mail, which is two files (`RhostMUSH.dump.mail` and `RhostMUSH.dump.folder`).
-- `netrhost.conf`, `codesuite.conf` and `objects.conf`, all in one folder.
-- The backup of the scene database (an `.sql` file).
-
-Unpack any that are compressed. They hold password hashes and private texts, so keep them out of repositories and shared folders.
-
-## 2. Fill in move.conf
+## 1. Prepare the server
 
 ```
-cp move.conf.example move.conf
+python3 move.py setup
 ```
 
-Open `move.conf` in an editor. Set the paths to the files above and to SharpMUSH's source, and choose a name for the portal account that will play #1. Each setting has a remark that explains it.
+It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, and the certificate. Then it installs Docker if that is missing, gets SharpMUSH into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
 
-## 3. Check and build
+## 2. Put in the old game's files
+
+Put these in the folder `old`. They may be packed (`.gz`, `.bz2` or `.xz`) and may lie in folders of their own there. For a rehearsal, any recent copy will do.
+
+- `netrhost.db.flat`, the database as a flatfile
+- `RhostMUSH.dump.mail` and `RhostMUSH.dump.folder`, the mail
+- `netrhost.conf`, `codesuite.conf` and `objects.conf`, all three in one folder
+- The backup of the scene database, a file that ends in `.sql`
+
+They hold password hashes and private texts, so keep them out of repositories and shared folders.
+
+## 3. Rehearse
 
 ```
-python3 move.py ready
+python3 move.py rehearse
 ```
 
-This looks for everything the move needs and says what is missing. Then it builds SharpMUSH and the tool that writes to the game's database. It ends with "Ready."
+It asks you to choose the password for the account of #1. Then it makes the game, puts it on the server and tries the website and telnet. This takes about ten minutes. These are the steps:
 
-## 4. Make the game
+| Step | What it does |
+|---|---|
+| `import` | Reads the old database, mail and settings into a new game |
+| `accounts` | Makes the players' accounts, and puts in the scenes and poses |
+| `packages` | Does the first setup and installs the packages in `packages.txt` |
+| `data` | Puts in boards, tickets, and what the characters and rooms keep: info files, saved descriptions, finger fields, alts and more |
+| `game` | Types the commands in `settings.txt` and `newcomer-rooms.txt` as #1, makes the themes, groups, channels and radio, places the rooms on the map, and gives 65 of them a picture |
 
-```
-python3 move.py all
-```
-
-It asks you to choose the password for the account of #1. Then it does these five steps, and starts and stops the server itself:
-
-| Step | What it does | Time |
-|---|---|---|
-| `import` | Reads the old database, mail and settings into a new game | 30 seconds |
-| `accounts` | Makes the players' accounts, and puts in the scenes and poses | 40 seconds |
-| `packages` | Does the first setup and installs the packages in `packages.txt` | 1 minute |
-| `data` | Puts in boards, tickets, and what the characters and rooms keep: info files, saved descriptions, finger fields, alts and more | 20 seconds |
-| `game` | Types the commands in `settings.txt` and `newcomer-rooms.txt` as #1, makes the themes, groups, channels and radio, places the rooms on the map, and gives 65 of them a picture | 3 to 4 minutes |
-
-After each part it prints what it compared. `different {}` means that nothing differs. It ends with "The game is ready to try."
+After each part it prints what it compared. `different {}` means that nothing differs.
 
 The `accounts` step may name accounts that it had to rename. Write those down, because their players need to know the new name.
 
-If it stops, see "When something goes wrong" below.
+## 4. Let the staff try it
 
-## 5. Put the game on its server
-
-The finished game is the folder `work/game`. Copy that folder to the server, next to SharpMUSH's Compose file. With `docker-compose.prod.yml`, type this there:
-
-```
-docker compose -f docker-compose.prod.yml stop sharpmush-server socketserver
-docker compose -f docker-compose.prod.yml run --rm --no-deps -v ./game:/new:ro --entrypoint sh sharpmush-server -c 'rm -rf data/lightning data/lightning.* data/wiki-assets && cp -r /new/. data/'
-docker compose -f docker-compose.prod.yml start socketserver sharpmush-server
-```
-
-The second command deletes the game that server has now, and puts the new one in its place.
-
-## 6. Let the staff try it
-
-The old code is still in the game at this point. It no longer answers, so it can be compared with the new.
+The game is at `https://new.` and your domain. Everything people change there is lost at the next rehearsal and on opening day.
 
 Try at least these, as a player and as staff:
 
@@ -89,42 +69,41 @@ Try at least these, as a player and as staff:
 - `+bb`, `+request`, `+scenes`, and an old scene on the website
 - `+info`, `+abi`, `+desc`, `+theme`, `+group`, `+channel`, `+radio`, `+help`
 
-What people change on the server while they try is lost in step 7.
+To change what the move does, change `settings.txt` or `packages.txt` and rehearse again.
 
-## 7. Delete the old code
+## 5. Open the game
 
-Do this when the staff are content:
+Stop the old game for good, and put its last files in `old` in place of the earlier ones. Then type:
 
 ```
-python3 move.py clean
+python3 move.py open
 ```
 
-It deletes 1,215 objects: the old systems, their library, and their stores of accounts, tickets, boards, factions, channels, frequencies and themes. Rooms, exits, characters and regions stay. It also gives everything that #1 made during the move to the package manager character, so that nothing depends on #1. This takes about a minute.
+It makes the game once more from these files and deletes the old code: 1,215 objects in the rehearsals. Rooms, exits, characters and regions stay. It also gives everything that #1 made during the move to the package manager character, so that nothing depends on #1. Then it puts the game on the server under the real domain, and waits while you point the domain's DNS record at the server.
 
-Then put the game on its server again, as in step 5. Now it can open.
+Once the game is open, the script refuses every command that would replace it.
 
-## 8. After the game opens
+## 6. After the game opens
 
 - As a staff wizard, not as #1, type `+config travel/sweep=yes`. It turns on the idle sweep, and the job that does it belongs to whoever types this.
 - Tell the player of each renamed account the new name.
 - Tell everybody what is different for them. [what-moves.md](what-moves.md) lists it.
-- Keep the files from step 1 for as long as somebody may ask for something from the old game.
-- Delete the folder `work` on your computer. It holds private texts.
+- `python3 move.py backups` turns on a nightly encrypted copy to a DigitalOcean Space.
+- Keep the files from step 2 for as long as somebody may ask for something from the old game. Delete the folder `work`: it holds private texts.
 
 ## When something goes wrong
 
-The script says which part stopped and why. Correct the cause and type `python3 move.py all` again. It goes on with the step that stopped, from the copy it made before that step.
+The script says which part stopped and why. Correct the cause and type the same command again. It goes on with the step that stopped, from the copy it made before that step.
 
 | Command | What it does |
 |---|---|
+| `python3 move.py check` | Tries the website and telnet, and says what to correct |
 | `python3 move.py status` | Shows which steps are done |
 | `python3 move.py undo data` | Puts the game back as it was before `data`, or before any other step you name. The steps from there on have to be done again |
 | `python3 move.py game` | Does one step |
 | `MOVE_SHOW=1 python3 move.py game` | Also shows each command and the game's answer. These can hold names and private texts |
 
-What the server itself says is in `work/server.log`. To begin again with newer files from the old game, type `python3 move.py undo import`, then `python3 move.py all`.
-
-To leave out a package or add one, change `packages.txt` before step 4. To change a setting, change `settings.txt`.
+What the server itself says during a step is in `work/server.log`. The other settings of the script are in `move.conf`.
 
 ## Known problems
 
@@ -135,7 +114,7 @@ To leave out a package or add one, change `packages.txt` before step 4. To chang
 | File | What it is |
 |---|---|
 | `move.py` | The script |
-| `move.conf.example` | The settings to fill in |
+| `move.conf.example` | The settings. `setup` makes `move.conf` from it |
 | `packages.txt` | The packages the game gets |
 | `settings.txt` | The commands that fit the packages to the old game, and stop the old code |
 | `room-pictures.zip` | The pictures for the rooms. Keep it packed. Only in the archive |
