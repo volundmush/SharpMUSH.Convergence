@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
-"""Moves Convergence MUSH to SharpMUSH. README.md is the guide.
+"""Moves Convergence MUSH to SharpMUSH. README.md is the guide. Run it on the new server, as root.
 
-    python3 move.py ready      check move.conf and the files, and build SharpMUSH and the tool that writes to the world
-    python3 move.py all        do every step below that is not done yet, up to and with "game"
-
-    python3 move.py import     read the old game's database, mail and settings into a new world
-    python3 move.py accounts   accounts and scenes
-    python3 move.py packages   the first setup and every package
-    python3 move.py data       boards, tickets, and what the characters and rooms keep
-    python3 move.py game       settings, themes, factions, channels, radio, the map and the room pictures
-    python3 move.py clean      delete the old code, once the staff have tried the game
+    python3 move.py setup      prepare the server: Docker, SharpMUSH, the certificate and the settings
+    python3 move.py rehearse   make the new game from the files in "old", and put it on the server to try
+    python3 move.py open       opening day: the same with the last files, without the old code, under the real address
+    python3 move.py check      try the website and telnet
+    python3 move.py backups    turn on the nightly copy to a DigitalOcean Space
 
     python3 move.py status     which steps are done
     python3 move.py undo STEP  put the game back as it was before STEP
+    python3 move.py STEP       do one step
 
-The script starts and stops the server itself. It copies the game before every step. Each step compares its result with
-the old game and stops when something differs. It prints counts, never names or texts.
+"rehearse" and "open" go through these steps, and go on where they stopped:
+
+    import     read the old game's database, mail and settings into a new world
+    accounts   accounts and scenes
+    packages   the first setup and every package
+    data       boards, tickets, and what the characters and rooms keep
+    game       settings, themes, factions, channels, radio, the map and the room pictures
+    clean      delete the old code (only "open" does this)
+
+The script copies the game before every step. Each step compares its result with the old game and stops when something
+differs. It prints counts, never names or texts.
 """
-import configparser, contextlib, getpass, json, os, pathlib, re, shutil, signal, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import bz2, configparser, contextlib, getpass, gzip, hashlib, json, lzma, os, pathlib, re, shutil, signal, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 HOME = pathlib.Path(__file__).resolve().parent
 STEPS = HOME / "steps"
@@ -25,27 +31,58 @@ ORDER = ["import", "accounts", "packages", "data", "game", "clean"]
 ACCOUNTS = 105  # the parent of the old game's account objects
 MASTER_ROOM = 30
 sys.path.insert(0, str(STEPS))
-import game  # noqa: E402
+import game, hosting  # noqa: E402
+
+
+CONF = HOME / "move.conf"
 
 
 def settings():
-    file = HOME / "move.conf"
-    if not file.exists():
-        sys.exit("There is no move.conf. Copy move.conf.example to move.conf and fill it in.")
-    conf = configparser.ConfigParser(interpolation=None)
-    conf.read(file)
-    return conf
+    kept = configparser.ConfigParser(interpolation=None)
+    kept.read([HOME / "move.conf.example", CONF])
+    return kept
 
 
-conf = settings() if sys.argv[1:] else None
+conf = settings()
 
 
-def path(section, key):
-    return (HOME / os.path.expanduser(conf[section][key].strip())).resolve()
+def path(key):
+    return (HOME / os.path.expanduser(conf["move"][key].strip())).resolve()
+
+
+# The old game's files. They may lie anywhere in the folder "old", packed or not.
+
+OLD = {"flatfile": ("netrhost.db.flat", "the database"), "mail": ("RhostMUSH.dump.mail", "the mail"),
+       "mail folders": ("RhostMUSH.dump.folder", "the mail folders"), "config": ("netrhost.conf", "the settings"),
+       "scenes": ("*.sql", "the backup of the scene database")}
+UNPACK = {".gz": gzip.open, ".bz2": bz2.open, ".xz": lzma.open}
+
+
+def old(key):
+    name, what = OLD[key]
+    folder = path("old")
+    found = sorted(folder.rglob(name))
+    for ending, opened in UNPACK.items():
+        for packed in [] if found else sorted(folder.rglob(name + ending)):
+            print(f"Unpacking {packed.name}", flush=True)
+            part = packed.with_suffix(".part")
+            with opened(packed) as source, open(part, "wb") as target:
+                shutil.copyfileobj(source, target)
+            found.append(part.rename(packed.with_suffix("")))
+    if key == "config":
+        whole = [one for one in found if all((one.parent / name).is_file() for name in ("codesuite.conf", "objects.conf"))]
+        if found and not whole:
+            sys.exit("Put codesuite.conf and objects.conf beside netrhost.conf. Without them the game gets the wrong Master Room.")
+        found = whole
+    if not found:
+        sys.exit(f"{name} is not in {folder}: {what} of the old game.")
+    if len(found) > 1:
+        sys.exit(f"There is more than one {name}. Keep the one to use: " + ", ".join(str(one.relative_to(folder)) for one in found))
+    return found[0]
 
 
 def work(name):
-    return path("move", "folder") / name
+    return path("folder") / name
 
 
 GAME = "game"  # the finished game: the folder that goes to the real server
@@ -104,35 +141,53 @@ def answers(where="/ready"):
         return False
 
 
-def need_docker():
-    if "NATS_URL" not in os.environ and (not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode):
-        sys.exit("Docker does not run. The server needs it for its message broker.")
+def image():
+    """The server's program: the same image that the game runs on."""
+    return f"sharpmush/sharpmush-server:{hosting.read_env(deploy()).get('SHARPMUSH_IMAGE_TAG') or 'latest'}"
+
+
+def deploy():
+    return path("sharpmush") / "deploy"
+
+
+SERVER, BROKER, NETWORK = "convergence-move-server", "convergence-move-nats", "convergence-move"
+
+
+def remove_containers():
+    """Also those of a run that was cut off."""
+    if hosting.said("docker", "ps", "-q", "--filter", f"name={SERVER}"):
+        subprocess.run(["docker", "stop", "-t", "120", SERVER], capture_output=True)
+    subprocess.run(["docker", "rm", "-f", SERVER, BROKER], capture_output=True)
+    subprocess.run(["docker", "network", "rm", NETWORK], capture_output=True)
 
 
 @contextlib.contextmanager
 def server(**settings):
-    """Runs the server on the world while the block runs. It answers on this computer only."""
+    """Runs a server on the world while the block runs, apart from the one players use. Only this computer reaches it."""
+    remove_containers()
     if answers("/health"):
         sys.exit(f"Another program answers at {address()}. Stop it, or set another \"port\" in move.conf.")
-    need_docker()
-    environment = {key: value for key, value in os.environ.items() if not key.startswith("PENNMUSH_") and key != "MOVE_PASSWORD"}
-    environment |= {"SHARPMUSH_LIGHTNING_PATH": str(work(WORLD)), "Wiki__AssetRoot": str(work(GAME) / "wiki-assets"),
-                    "SHARPMUSH_MAP_PICTURES_PATH": str(work("map-pictures")), "ASPNETCORE_ENVIRONMENT": "Production", "DOTNET_ENVIRONMENT": "Production",
-                    "ASPNETCORE_URLS": address(), "SHARPMUSH_BACKUP_PACKAGE_KEEP": "0", **settings}
+    settings = {"SHARPMUSH_LIGHTNING_PATH": work(WORLD), "Wiki__AssetRoot": work(GAME) / "wiki-assets", "NATS_URL": f"nats://{BROKER}:4222",
+                "SHARPMUSH_MAP_PICTURES_PATH": work("map-pictures"), "ASPNETCORE_URLS": "http://+:8080", "SHARPMUSH_BACKUP_PACKAGE_KEEP": "0"} | settings
+    hosting.said("docker", "network", "create", NETWORK)
+    if hosting.said("docker", "run", "-d", "--name", BROKER, "--network", NETWORK, "nats:2.14-alpine", "-js") is None:
+        sys.exit("The message broker did not start. Does Docker run?")
+    command = ["docker", "run", "--name", SERVER, "--network", NETWORK, "-p", f"127.0.0.1:{conf['move']['port'].strip()}:8080",
+               "-v", f"{path('folder')}:{path('folder')}", "-v", f"{path('old')}:{path('old')}:ro"]
+    command += [part for name, value in settings.items() for part in ("-e", f"{name}={value}")]
     with open(work("server.log"), "a") as log:
-        process = subprocess.Popen(["dotnet", "run", "-c", "Release", "--no-build", "--no-launch-profile"], cwd=path("move", "source") / "SharpMUSH.Server",
-                                   env=environment, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        process = subprocess.Popen([*command, image()], stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
     try:
         yield process
     finally:
+        killed = False
         if process.poll() is None:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(120)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait()
-                sys.exit("The server did not stop within two minutes and was ended. Do this step again.")
+            subprocess.run(["docker", "stop", "-t", "120", SERVER], capture_output=True)
+            process.wait(30)
+            killed = process.returncode == 137
+        remove_containers()
+        if killed:
+            sys.exit("The server did not stop within two minutes and was ended. Do this step again.")
 
 
 def until_ready(process):
@@ -160,7 +215,10 @@ def script(what, name, *rest):
 
 
 def tool(what, step, *rest):
-    call(what, "dotnet", work("tool") / "ConvergenceMove.dll", step, work(WORLD), *rest)
+    # The tool runs among the server's own files, so that it has the server's version of everything.
+    files = [part for name in ("ConvergenceMove.dll", "SharpMUSH.Plugins.Scene.Abstractions.dll") for part in ("-v", f"{work('tool') / name}:/app/{name}:ro")]
+    call(what, "docker", "run", "--rm", "-v", f"{path('folder')}:{path('folder')}", *files, "--entrypoint", "dotnet", image(),
+         "exec", "--runtimeconfig", "/app/SharpMUSH.Server.runtimeconfig.json", "/app/ConvergenceMove.dll", step, work(WORLD), *rest)
 
 
 def online():
@@ -182,53 +240,70 @@ def password():
 
 
 def ready():
-    source = path("move", "source")
-    for key, what in (("flatfile", "the old game's database"), ("mail", "the old game's mail"), ("mail folders", "the old game's mail folders"),
-                      ("config", "the old game's main configuration file"), ("scenes", "the backup of the scene database")):
-        if not path("old game", key).is_file():
-            sys.exit(f"{path('old game', key)} is not there. Set \"{key}\" in move.conf: {what}.")
-    for name in ("codesuite.conf", "objects.conf"):
-        if not (path("old game", "config").parent / name).is_file():
-            sys.exit(f"Put {name} beside {path('old game', 'config').name}. Without it the game gets the wrong Master Room.")
-    with open(path("old game", "flatfile"), "rb") as flat, open(path("old game", "scenes"), "rb") as scenes:
-        if flat.read(1) != b"+" or scenes.read(2) == b"\x1f\x8b":
-            sys.exit("Unpack the database and the scene backup first. move.conf names a file that is still packed.")
+    """Looks for everything the move needs, and builds the tool that writes to the world."""
+    if not (deploy() / ".env").exists():
+        sys.exit("Do this first: python3 move.py setup")
+    if not conf["move"]["account"].strip():
+        sys.exit("Fill in \"account\" in move.conf: a name for the website account that will play #1.")
     for name in ("newcomer-rooms.txt", "room-pictures.zip"):
         if not (HOME / name).is_file():
             sys.exit(f"Put {name} beside move.py. It comes with the archive move-tools.tar.gz and is not in the public repository.")
-    if not (source / "SharpMUSH.sln").exists():
-        sys.exit(f"{source} is not SharpMUSH's source. Set \"source\" in move.conf.")
-    if not conf["move"]["account"].strip():
-        sys.exit("Fill in \"account\" in move.conf: a name for the portal account that will play #1.")
-    if not shutil.which("dotnet"):
-        sys.exit("There is no dotnet command. Install the .NET SDK that global.json in SharpMUSH's source names.")
-    need_docker()
-    path("move", "folder").mkdir(parents=True, exist_ok=True)
-    path("move", "folder").chmod(0o700)
-    free = shutil.disk_usage(path("move", "folder")).free >> 30
+    for key in OLD:
+        old(key)
+    with open(old("flatfile"), "rb") as flat:
+        if flat.read(1) != b"+":
+            sys.exit("netrhost.db.flat is not a flatfile. The running database, netrhost.db, does not work here.")
+    path("folder").mkdir(parents=True, exist_ok=True)
+    path("folder").chmod(0o700)
+    free = shutil.disk_usage(path("folder")).free >> 30
     if free < 10:
         sys.exit(f"The disk has {free} GB free. The copies of the game need 10.")
-    quiet = ("-c", "Release", "-v", "quiet", "--nologo", "-clp:ErrorsOnly")
-    call("Building SharpMUSH (a few minutes the first time)", "dotnet", "build", *quiet, source / "SharpMUSH.Server", "-p:SkipFormatVerification=true")
-    call("Building the tool that writes to the world", "dotnet", "build", *quiet, HOME / "world" / "ConvergenceMove.csproj", f"-p:SharpMush={source}", "-o", work("tool"))
-    print("\nReady. Next: python3 move.py all")
+    build_tool()
+
+
+def build_tool():
+    built = hosting.said("docker", "image", "inspect", image(), "--format", "{{.Id}}")
+    if not built:
+        sys.exit("Docker does not run, or the server's image is not here. Do this first: python3 move.py setup")
+    mark = work("tool") / "image"
+    if mark.exists() and mark.read_text() == built:
+        return
+    shutil.rmtree(work("tool"), ignore_errors=True)
+    app, scene = work("tool") / "app", work("tool") / "scene"
+    app.mkdir(parents=True)
+    scene.mkdir()
+    # The scene plugin's source, as it was when the image was made.
+    made_from = hosting.said("docker", "image", "inspect", image(), "--format", '{{index .Config.Labels "org.opencontainers.image.revision"}}')
+    if hosting.said("git", "cat-file", "-e", made_from, cwd=path("sharpmush")) is None:
+        hosting.run("git", "fetch", "--quiet", "origin", made_from, cwd=path("sharpmush"))
+    storage = "SharpMUSH.Plugins.Scene/Storage"
+    for name in hosting.said("git", "ls-tree", "--name-only", f"{made_from}:{storage}", cwd=path("sharpmush")).splitlines():
+        (scene / name).write_text(hosting.said("git", "show", f"{made_from}:{storage}/{name}", cwd=path("sharpmush")))
+    call("Building the tool that writes to the world", "docker", "run", "--rm", "-v", f"{app}:/to", "--entrypoint", "sh", image(),
+         "-c", "cp *.dll plugins/scene/*.dll /to/")
+    hosting.run("docker", "run", "--rm", "--network", "none", "-v", f"{HOME / 'world'}:/from:ro", "-v", f"{work('tool')}:/tool", "mcr.microsoft.com/dotnet/sdk:11.0",
+                "sh", "-c", "mkdir /tmp/world && cp /from/*.cs /from/*.csproj /tmp/world/ && dotnet build /tmp/world -c Release -v quiet --nologo "
+                "-clp:ErrorsOnly -nowarn:MSB3277 -p:App=/tool/app -p:Scene=/tool/scene -o /tool")
+    shutil.copy(app / "SharpMUSH.Plugins.Scene.Abstractions.dll", work("tool"))
+    shutil.rmtree(app)
+    mark.write_text(built)
 
 
 def bring_in(private):
-    old = {"PENNMUSH_DATABASE_PATH": "flatfile", "PENNMUSH_MAIL_DATABASE_PATH": "mail", "PENNMUSH_MAIL_FOLDERS_PATH": "mail folders", "PENNMUSH_CONFIG_PATH": "config"}
-    old = {name: str(path("old game", key)) for name, key in old.items()}
+    files = {"PENNMUSH_DATABASE_PATH": "flatfile", "PENNMUSH_MAIL_DATABASE_PATH": "mail", "PENNMUSH_MAIL_FOLDERS_PATH": "mail folders", "PENNMUSH_CONFIG_PATH": "config"}
+    files = {name: str(old(key)) for name, key in files.items()}
     work("server.log").unlink(missing_ok=True)
     work(GAME).mkdir(exist_ok=True)
     print("Reading the old game")
     # The server reads and checks the old game, then stops by itself. The second start opens the world it made.
-    with server(**old) as process:
+    with server(**files) as process:
         try:
             process.wait(900)
         except subprocess.TimeoutExpired:
             sys.exit(f"The import did not end. {work('server.log')} says how far it came.")
     if "is validated; a process restart is required" not in work("server.log").read_text(errors="replace"):
         sys.exit(f"The import failed. {work('server.log')} says why.")
-    with server(**old) as process:
+    with server(**files) as process:
         until_ready(process)
         if not game.ask("GET", "setup/status")["needsSetup"]:
             sys.exit("Somebody has set up this game already.")
@@ -238,10 +313,10 @@ def bring_in(private):
 
 def accounts(private):
     tool("Making the accounts", "accounts", ACCOUNTS)
-    script("Reading the scenes", "scenes.py", path("old game", "scenes"), private / "scenes.jsonl.gz")
+    script("Reading the scenes", "scenes.py", old("scenes"), private / "scenes.jsonl.gz")
     tool("Putting in the scenes", "scenes", private / "scenes.jsonl.gz")
     tool("Reading them back", "check", private / "poses.txt")
-    script("Comparing them with the backup", "check_scenes.py", path("old game", "scenes"), private / "poses.txt")
+    script("Comparing them with the backup", "check_scenes.py", old("scenes"), private / "poses.txt")
 
 
 def package_groups():
@@ -333,7 +408,7 @@ def set_up(where, account):
 
 
 def data(private):
-    flat = path("old game", "flatfile")
+    flat = old("flatfile")
     script("Reading the boards and tickets", "boards.py", flat, private / "boards.jsonl.gz")
     tool("Putting in the boards", "boards", private / "boards.jsonl.gz")
     tool("Putting in the tickets", "tickets", private / "boards.jsonl.gz")
@@ -375,7 +450,7 @@ def place_map():
 def play(private):
     with server() as process:
         until_ready(process)
-        play_on(path("old game", "flatfile"), online(), private / "groups.txt")
+        play_on(old("flatfile"), online(), private / "groups.txt")
 
 
 def play_on(flat, where, keys):
@@ -407,7 +482,7 @@ def clean(private):
     # A start of its own, so that nothing the old code was still doing is left.
     with server() as process:
         until_ready(process)
-        script("Deleting the old code, and handing over what #1 made", "clean.py", path("old game", "flatfile"), *online())
+        script("Deleting the old code, and handing over what #1 made", "clean.py", old("flatfile"), *online())
 
 
 DO = {"import": bring_in, "accounts": accounts, "packages": packages, "data": data, "game": play, "clean": clean}
@@ -420,8 +495,7 @@ def do(step):
     for before in ORDER[:ORDER.index(step)]:
         if done.get(before) != "done":
             sys.exit(f"Do this step first: python3 move.py {before}")
-    if not (work("tool") / "ConvergenceMove.dll").exists():
-        sys.exit("Do this first: python3 move.py ready")
+    ready()
     if step in ("packages", "game", "clean"):
         password()
     print(f"\n== {step} ==", flush=True)
@@ -432,29 +506,124 @@ def do(step):
         copy_game(step)
     note(**{step: "started"})
     # The old game's texts, posts and tickets pass through this folder. It is deleted however the step ends.
-    with tempfile.TemporaryDirectory(dir=path("move", "folder"), prefix="private-") as private:
+    with tempfile.TemporaryDirectory(dir=path("folder"), prefix="private-") as private:
         DO[step](pathlib.Path(private))
     note(**{step: "done"})
     print(f"\n{step} is done.")
 
 
+# The whole way: setup, rehearsals and opening day.
+
+def set_up_server():
+    if os.geteuid():
+        sys.exit("Run this as root.")
+    domain = hosting.question("The game's domain", conf["move"]["domain"].strip())
+    account = conf["move"]["account"].strip()
+    while not (name := hosting.question("A name for the website account that will play #1", account)):
+        pass
+    text = (CONF if CONF.exists() else HOME / "move.conf.example").read_text()
+    for key, value in (("domain", domain), ("account", name)):
+        text = re.sub(rf"^{key} =.*$", lambda _: f"{key} = {value}", text, flags=re.M)
+    CONF.write_text(text)
+    path("old").mkdir(exist_ok=True)
+    path("old").chmod(0o700)
+    hosting.set_up(deploy(), domain, record().get("opening") is not None or is_open())
+    for one in ("nats:2.14-alpine", "mcr.microsoft.com/dotnet/sdk:11.0"):
+        hosting.run("docker", "pull", "--quiet", one)
+    print(f"\nThe server is ready. Put the old game's files in {path('old')}, then type: python3 move.py rehearse")
+
+
+def is_open():
+    """Whether players use the game on the server. .env says so too, for when the folder "work" is gone."""
+    under_way = record().get("opening") in ("started", "on the server")
+    return not under_way and hosting.read_env(deploy()).get("SHARPMUSH_DOMAIN") == conf["move"]["domain"].strip()
+
+
+def not_open():
+    if is_open():
+        sys.exit("The game is open. This would delete what people have done in it since.")
+
+
+def fingerprint():
+    with open(old("flatfile"), "rb") as flat:
+        return hashlib.file_digest(flat, "sha256").hexdigest()
+
+
+def make(steps):
+    left = [step for step in steps if record().get(step) != "done"]
+    if {"packages", "game", "clean"} & set(left):
+        password()
+    for step in left:
+        do(step)
+
+
+def begin_again():
+    if record().get("import"):
+        undo("import")
+    note(on_server=None)
+
+
+def rehearse():
+    not_open()
+    if record().get("opening"):
+        sys.exit("Opening day has begun. Go on with: python3 move.py open")
+    ready()
+    if record().get("on_server"):  # the last rehearsal got to its end, so this is a new one
+        begin_again()
+    note(rehearsed=fingerprint())
+    make(ORDER[:-1])
+    hosting.put(deploy(), work(GAME))
+    note(on_server="yes")
+    good = hosting.check(deploy(), conf["move"]["domain"].strip())
+    print(f"\nThe game is on the server, at https://new.{conf['move']['domain'].strip()}." if good else
+          "\nThe game is on the server, but not everything answers. Correct what is named above, then type: python3 move.py check")
+
+
+def open_game():
+    not_open()
+    domain = conf["move"]["domain"].strip()
+    if not record().get("opening"):
+        ready()
+        if fingerprint() == record().get("rehearsed"):
+            print("The database in the folder \"old\" is the one from the rehearsal. What players did since then is not in it.")
+        if hosting.question("Is the old game stopped, and are its last files in the folder \"old\"? Type yes").lower() != "yes":
+            sys.exit("Nothing was changed.")
+        begin_again()
+        note(opening="started")
+    if record()["opening"] == "started":
+        make(ORDER)
+        hosting.write_env(deploy(), SHARPMUSH_DOMAIN=domain)
+        hosting.put(deploy(), work(GAME))
+        note(opening="on the server")
+    print(f"\nNow change the DNS records of {domain} in Cloudflare, as the guide says.")
+    input("Press Enter when that is done: ")
+    if not hosting.check(deploy(), domain):
+        sys.exit("\nCorrect what is named above, then type this again: python3 move.py open")
+    note(opening="done")
+    print(f"\nThe game is open, at https://{domain}.")
+
+
 def main(arguments):
     match arguments:
-        case ["ready"]:
-            ready()
+        case ["setup"]:
+            set_up_server()
+        case ["rehearse"]:
+            rehearse()
+        case ["open"]:
+            open_game()
+        case ["check"]:
+            sys.exit(0 if hosting.check(deploy(), conf["move"]["domain"].strip()) else 1)
+        case ["backups"]:
+            hosting.backups(deploy())
         case ["status"]:
             for one in ORDER:
                 print(f"{one:10}{record().get(one, 'not yet')}")
+            print(f"{'opening':10}{record().get('opening', 'not yet')}")
         case ["undo", step]:
+            not_open()
             undo(step)
-        case ["all"]:
-            left = [step for step in ORDER if step != "clean" and record().get(step) != "done"]
-            if {"packages", "game"} & set(left):
-                password()
-            for step in left:
-                do(step)
-            print(f"\nThe game is ready to try. It is in {work(GAME)}. README.md says how to put it on its server.")
         case [step] if step in ORDER:
+            not_open()
             do(step)
         case _:
             sys.exit(__doc__)
@@ -462,5 +631,6 @@ def main(arguments):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit("Stopped."))  # so that the server is stopped and the private files go
+    for end in (signal.SIGTERM, signal.SIGHUP):  # so that the server is stopped and the private files go
+        signal.signal(end, lambda *_: sys.exit("Stopped."))
     main(sys.argv[1:])

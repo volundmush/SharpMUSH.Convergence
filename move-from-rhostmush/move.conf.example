@@ -1,23 +1,17 @@
-# Copy this file to move.conf and fill it in. Paths may be absolute, or start from the folder this file is in.
-
-[old game]
-# The old game's database (a RhostMUSH flatfile) and mail, unpacked.
-flatfile = old/netrhost.db.flat
-mail = old/RhostMUSH.dump.mail
-mail folders = old/RhostMUSH.dump.folder
-# The main configuration file, with codesuite.conf and objects.conf beside it.
-config = old/netrhost.conf
-# The backup of the scene database, unpacked.
-scenes = old/scenes.sql
+# "python3 move.py setup" copies this file to move.conf, and fills in the domain and the account.
+# Paths may be absolute, or start from the folder this file is in.
 
 [move]
-# SharpMUSH's source, at the version the server will run.
-source = ../sharpmush
+domain = convergencemush.org
+# The website account that will play #1. The script makes it, and asks for its password.
+account =
+# The old game's files.
+old = old
 # Where the new game, its copies and the record of the finished steps go. It needs 10 GB.
 folder = work
-# A name for the portal account that will play #1. The script makes it, and asks for its password.
-account =
-# A free port on this computer. The server answers there while a step needs it.
+# Where SharpMUSH is, or will be.
+sharpmush = /opt/SharpMUSH
+# A free port on this computer. The new game answers there, only for this computer, while a step needs it.
 port = 8099
 
 [packages]
