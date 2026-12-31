@@ -38,8 +38,11 @@ A meter belongs to the scene running in the room, or to the room itself while no
 - **Balance** starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd. `/roll` and `/against`
   ask which way, so use `/raise` or `/lower`.
 
+A Fill bar runs from red through yellow to green as it fills. A Drain bar is green at its empty end and red when it is full. A Balance bar is blue for one
+side and pink for the other. The colours are the theme's own.
+
 A roll that reaches the target number is worth one point, and one more for every five over it. The room sees the roll
-and the meter's bar, with the points that changed marked.
+and the meter's bar. The points it just gained are hatched, and those it just lost are grey.
 
 | Command | What it does | Who |
 |---|---|---|

@@ -79,7 +79,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.3.2
+    version: 1.4.0
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"

@@ -64,7 +64,7 @@ What players roll and keep track of in a scene.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.3.2 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
+| <img src="challenges/logo.svg" alt="" width="20" /> [Challenges and meters](challenges/)<br><sub>`challenges`</sub> | 1.4.0 | +challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job. | [+config](challenges-config/) · [+help](challenges-help/) |
 | <img src="ic-calls/logo.svg" alt="" width="20" /> [Calls](ic-calls/)<br><sub>`ic-calls`</sub> | 1.0.2 | +call: what a character says to people who are elsewhere, sent like a page. +rcall answers everyone on the call. | [+config](ic-calls-config/) · [+help](ic-calls-help/) |
 | <img src="dice-and-beep/logo.svg" alt="" width="20" /> [Dice, coins and beeps](dice-and-beep/)<br><sub>`dice-and-beep`</sub> | 1.1.0 | +dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for one person. | [+help](dice-and-beep-help/) |
 
