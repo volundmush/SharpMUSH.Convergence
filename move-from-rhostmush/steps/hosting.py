@@ -135,6 +135,8 @@ def turn_on_updates(deploy, by_itself):
         said("docker", "rm", "-f", "sharpmush-watchtower")
     write_env(deploy, COMPOSE_FILE=":".join(files), SHARPMUSH_DEPLOY_DIR=deploy.resolve(),
               SHARPMUSH_UPDATE_AGENT_TOKEN=env.get("SHARPMUSH_UPDATE_AGENT_TOKEN") or secrets.token_hex(32))
+    if by_itself or "SHARPMUSH_WATCHTOWER" in env:  # releases after 1.4.2 have Watchtower themselves, and read this
+        write_env(deploy, SHARPMUSH_WATCHTOWER=int(by_itself))
 
 
 def has_watchtower(deploy):
