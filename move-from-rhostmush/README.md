@@ -29,7 +29,9 @@ python3 move.py setup
 
 On Ubuntu or Debian the first line is `apt-get install -y git python3`.
 
-It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, and the certificate. Then it installs Docker if that is missing, gets SharpMUSH into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
+It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, and the certificate. Then it installs Docker if that is missing, gets the newest SharpMUSH release into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
+
+The move needs SharpMUSH 1.4.2 or later. Until that is out, `setup` says so and stops.
 
 ## 2. Put in the old game's files
 
@@ -103,6 +105,7 @@ Once the game is open, the script refuses every command that would replace it.
 - Tell the player of each renamed account the new name.
 - Tell everybody what is different for them. [what-moves.md](what-moves.md) lists it.
 - `python3 move.py backups` turns on a nightly encrypted copy to a DigitalOcean Space.
+- `python3 move.py update` puts a newer SharpMUSH release on the server. Players are disconnected for a moment.
 - Keep the files from step 2 for as long as somebody may ask for something from the old game. Delete the folder `work`: it holds private texts.
 
 ## When something goes wrong

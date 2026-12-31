@@ -2,7 +2,7 @@
 import json, pathlib, re, shutil, socket, subprocess, sys, time, urllib.request
 
 SOURCE = "https://github.com/SharpMUSH/SharpMUSH.git"
-LAST_TOO_OLD = (1, 4, 0)  # the move needs a release after this one
+OLDEST = "1.4.2"  # the first release that the move works with
 CERTIFICATES = pathlib.Path("/etc/sharpmush/web-tls")
 
 
@@ -81,13 +81,46 @@ def install_docker():
         sys.exit("Docker was installed, but \"docker compose version\" does not work.")
 
 
-def tag():
-    """`latest` when a release is out that is new enough for the move, and `dev`, the newest build, until then."""
+def numbers(version):
+    return tuple(map(int, version.split(".")))
+
+
+def release():
+    """The newest release of SharpMUSH that can be downloaded in full. It has to be new enough for the move."""
     # The socket server's image is the last one that a release makes.
     url = "https://hub.docker.com/v2/repositories/sharpmush/sharpmush-socketserver/tags?page_size=50"
     names = [one["name"] for one in json.loads(fetched(url))["results"]]
-    releases = [tuple(map(int, name.split("."))) for name in names if re.fullmatch(r"\d+\.\d+\.\d+", name)]
-    return "latest" if any(release > LAST_TOO_OLD for release in releases) else "dev"
+    newest = max((name for name in names if re.fullmatch(r"\d+\.\d+\.\d+", name)), key=numbers, default="0.0.0")
+    if numbers(newest) < numbers(OLDEST):
+        sys.exit(f"SharpMUSH {OLDEST} is not out yet, and the move needs it. Type the same command again when it is.")
+    return newest
+
+
+def get_sharpmush(deploy, version):
+    """The files of this release, in /opt/SharpMUSH, and the setting that makes the server run releases."""
+    print(f"\nGetting SharpMUSH {version}", flush=True)
+    quiet = ("git", "-c", "advice.detachedHead=false")
+    if (deploy / "docker-compose.prod.yml").exists():
+        run(*quiet, "fetch", "--quiet", "--depth", "1", "origin", "tag", f"v{version}", "--no-tags", cwd=deploy)
+        run(*quiet, "checkout", "--quiet", f"v{version}", cwd=deploy)
+    else:
+        run(*quiet, "clone", "--quiet", "--depth", "1", "--branch", f"v{version}", SOURCE, deploy.parent)
+    if not (deploy / ".env").exists():
+        shutil.copy(deploy / ".env.example", deploy / ".env")
+    write_env(deploy, SHARPMUSH_IMAGE_TAG="latest")
+
+
+def right_version(image):
+    """Stops when the server's program is not a release that is new enough."""
+    version = said("docker", "image", "inspect", image, "--format", '{{index .Config.Labels "org.opencontainers.image.version"}}') or ""
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version) or numbers(version) < numbers(OLDEST):
+        sys.exit(f"This server does not have SharpMUSH {OLDEST} or a later release yet. Type this first: python3 move.py setup")
+
+
+def update(deploy):
+    get_sharpmush(deploy, release())
+    run("docker", "compose", "pull", "--quiet", cwd=deploy)
+    run("docker", "compose", "up", "-d", cwd=deploy)
 
 
 def pasted(what, ending):
@@ -135,17 +168,11 @@ def certificate(domain):
         print(f"{fault} Try again.")
 
 
-def set_up(deploy, domain, opened):
-    """Installs Docker and SharpMUSH, and writes deploy/.env. Asks which web server to use."""
+def set_up(deploy, version, domain, opened):
+    """Installs Docker and this release of SharpMUSH, and writes deploy/.env. Asks which web server to use."""
     install_tools()
     install_docker()
-    if not (deploy / "docker-compose.prod.yml").exists():
-        print("\nGetting SharpMUSH", flush=True)
-        run("git", "clone", "--quiet", "--depth", "1", SOURCE, deploy.parent)
-    else:
-        run("git", "pull", "--quiet", "--ff-only", cwd=deploy)
-    if not (deploy / ".env").exists():
-        shutil.copy(deploy / ".env.example", deploy / ".env")
+    get_sharpmush(deploy, version)
     had = "traefik" if "traefik" in read_env(deploy).get("COMPOSE_FILE", "") else "caddy"
     while (web := question("\nWhat serves the website, caddy or traefik?", had).lower()) not in ("caddy", "traefik"):
         print("Type caddy or traefik.")
@@ -154,7 +181,7 @@ def set_up(deploy, domain, opened):
     # Half of the memory, as .env.example advises.
     half = int(re.search(r"MemTotal:\s+(\d+)", pathlib.Path("/proc/meminfo").read_text())[1]) // 2048
     write_env(deploy, COMPOSE_FILE=files, SHARPMUSH_DOMAIN=domain if opened else f"new.{domain}", SHARPMUSH_WEB_EDGE="cloudflare",
-              SHARPMUSH_WEB_CERT_DIR=CERTIFICATES, SHARPMUSH_SERVER_MEMORY=f"{half}m", SHARPMUSH_IMAGE_TAG=tag())
+              SHARPMUSH_WEB_CERT_DIR=CERTIFICATES, SHARPMUSH_SERVER_MEMORY=f"{half}m")
     if web != had:  # both use the same address, so the other one has to go first
         subprocess.run(["docker", "rm", "-f", f"sharpmush-{had}"], capture_output=True)
     print("\nDownloading the parts of the game", flush=True)
