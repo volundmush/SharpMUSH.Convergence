@@ -166,7 +166,10 @@ def answers(faction):
     asked = COMMON + faction.own
     for line in lines(f"iter(lsearch(all,type,player,elock,role^group-{faction.key}),objid(%i0)~[iter({' '.join(asked)},strmatch(permission(%i1,group.{faction.key}.%i0),1))],,%r)"):
         who, said = line.split("~")
-        yield from ((who, permission, answer) for permission, answer in zip(asked, said.split(), strict=True))
+        said = said.split()
+        if len(said) != len(asked):
+            sys.exit(f"The game answered for {len(said)} of {len(asked)} permissions.")
+        yield from ((who, permission, answer) for permission, answer in zip(asked, said))
 
 
 def wanted_of(faction, who):

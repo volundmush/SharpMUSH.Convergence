@@ -31,7 +31,9 @@ def about(numbers, expression):
     said = []
     for piece in pieces(numbers):
         said += evaluate("iter(" + " ".join(f"#{number}" for number in piece) + f",{expression},,|)").split("|")
-    return dict(zip(numbers, said, strict=True))
+    if len(said) != len(numbers):
+        sys.exit(f"The game answered for {len(said)} of {len(numbers)} objects.")
+    return dict(zip(numbers, said))
 
 
 def is_old(number, objid):

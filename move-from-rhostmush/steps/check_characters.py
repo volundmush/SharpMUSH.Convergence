@@ -40,40 +40,40 @@ for entry in map(json.loads, gzip.open(sys.argv[1], "rt", encoding="utf-8")):
         gone[entry["kind"]] += 1
         continue
     has = who["values"]
-    match entry["kind"]:
-        case "file":
-            wanted[who["at"]][entry["tree"]].append((plain(entry["name"]), plain(entry["text"]).strip(), str(entry["at"]), objid(entry["by"]),
-                objid(entry["locker"]) if entry["locker"] else "", str(entry["locked"] or ""),
-                plain(entry["summary"]).strip(), entry["order"], entry["value"]))
-        case "piece":
-            wanted[who["at"]]["MULTIDESC`PIECE"].append((plain(entry["name"]), "whole", has[f"INFO.DESC.{entry['id']}.BODY"]))
-            if entry["worn"]:
-                worn = has["MULTIDESC`WORN"]
-                check("worn description", plain(entry["name"]), has[f"MULTIDESC`PIECE`{worn}`NAME"])
-        case "field":
-            check("field", plain(entry["text"]), has.get("PROFILE`" + entry["key"], ""))
-        case "short":
-            check("short description", plain(entry["text"]), has.get("SHORTDESC", ""))
-        case "zone":
-            check("time zone", entry["zone"], has.get("TZ") or has.get("ACCOUNT`TZ"))
-        case "watch":
-            wants = {objid(target) for target in entry["targets"] if find(target)} - {who["at"]}
-            check("watch list", wants, set(watch.get(f"WATCH`{who['at'].lstrip('#').replace(':', '_')}`LIST", "").split()))
-        case "alt":
-            grouped[has["ACCOUNT"].split(":")[1]].append((who, entry["group"]))
-        case "accountwatch":
-            account = has["ACCOUNT"].split(":")[1]
-            wants = {key(found) for target in entry["targets"] if (found := find(target)) and found["values"].get("ACCOUNT") != has["ACCOUNT"]}
-            branch = f"ACCOUNT`{account}`WATCH`"
-            check("account watch list", wants, {name[len(branch):] for name in watch if name.startswith(branch)})
-        case "color":
-            place = f"COLORS`PERSON`{key(find(entry['person']))}" if entry["person"] else f"PREF`COLORS`NAMES`{entry['group']}"
-            check("colour", entry["tone"], has.get("ACCOUNT`" + place))
-        case "names":
-            kept = [name for name in has.get("COLORS`NAMES", "").split("|") if name]
-            check("no invented names", True, {name.upper() for name in kept} <= {name.upper() for name in entry["names"]})
-            taken = {(p["name"].upper()) for p in players.values() if p is not who}
-            check("no names of other players", set(), {name.upper() for name in kept} & taken)
+    kind = entry["kind"]
+    if kind == "file":
+        wanted[who["at"]][entry["tree"]].append((plain(entry["name"]), plain(entry["text"]).strip(), str(entry["at"]), objid(entry["by"]),
+            objid(entry["locker"]) if entry["locker"] else "", str(entry["locked"] or ""),
+            plain(entry["summary"]).strip(), entry["order"], entry["value"]))
+    elif kind == "piece":
+        wanted[who["at"]]["MULTIDESC`PIECE"].append((plain(entry["name"]), "whole", has[f"INFO.DESC.{entry['id']}.BODY"]))
+        if entry["worn"]:
+            worn = has["MULTIDESC`WORN"]
+            check("worn description", plain(entry["name"]), has[f"MULTIDESC`PIECE`{worn}`NAME"])
+    elif kind == "field":
+        check("field", plain(entry["text"]), has.get("PROFILE`" + entry["key"], ""))
+    elif kind == "short":
+        check("short description", plain(entry["text"]), has.get("SHORTDESC", ""))
+    elif kind == "zone":
+        check("time zone", entry["zone"], has.get("TZ") or has.get("ACCOUNT`TZ"))
+    elif kind == "watch":
+        wants = {objid(target) for target in entry["targets"] if find(target)} - {who["at"]}
+        check("watch list", wants, set(watch.get(f"WATCH`{who['at'].lstrip('#').replace(':', '_')}`LIST", "").split()))
+    elif kind == "alt":
+        grouped[has["ACCOUNT"].split(":")[1]].append((who, entry["group"]))
+    elif kind == "accountwatch":
+        account = has["ACCOUNT"].split(":")[1]
+        wants = {key(found) for target in entry["targets"] if (found := find(target)) and found["values"].get("ACCOUNT") != has["ACCOUNT"]}
+        branch = f"ACCOUNT`{account}`WATCH`"
+        check("account watch list", wants, {name[len(branch):] for name in watch if name.startswith(branch)})
+    elif kind == "color":
+        place = f"COLORS`PERSON`{key(find(entry['person']))}" if entry["person"] else f"PREF`COLORS`NAMES`{entry['group']}"
+        check("colour", entry["tone"], has.get("ACCOUNT`" + place))
+    elif kind == "names":
+        kept = [name for name in has.get("COLORS`NAMES", "").split("|") if name]
+        check("no invented names", True, {name.upper() for name in kept} <= {name.upper() for name in entry["names"]})
+        taken = {(p["name"].upper()) for p in players.values() if p is not who}
+        check("no names of other players", set(), {name.upper() for name in kept} & taken)
 for account, members in grouped.items():
     branch = f"ACCOUNT`NODE_ACCOUNTS_{account}"
     public = any(group for _, group in members)
@@ -87,8 +87,8 @@ for at, trees in wanted.items():
         ids = {name.split("`")[-2] for name in has if name.startswith(tree + "`") and name.endswith("`NAME")}
         found = [tuple(has.get(f"{tree}`{n}`{leaf}", "") for leaf in leaves) for n in ids]
         left = collections.Counter(entries) - collections.Counter(found)
-        same[tree] += len(entries) - left.total()
-        differ[tree] += left.total() + max(0, len(found) - len(entries))
+        same[tree] += len(entries) - sum(left.values())
+        differ[tree] += sum(left.values()) + max(0, len(found) - len(entries))
 different = {what: many for what, many in differ.items() if many}
 print("same", dict(same), "\nof characters who are gone", dict(gone), "\ndifferent", different)
 sys.exit(bool(different))

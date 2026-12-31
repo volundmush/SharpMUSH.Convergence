@@ -256,11 +256,17 @@ def ready():
     with open(old("flatfile"), "rb") as flat:
         if flat.read(1) != b"+":
             sys.exit("netrhost.db.flat is not a flatfile. The running database, netrhost.db, does not work here.")
+    # A copy that was cut off, or that was taken while the old game was still writing it, lacks its end.
+    for key, end in (("flatfile", b"***END OF DUMP***"), ("scenes", b"-- Dump completed")):
+        with open(old(key), "rb") as file:
+            file.seek(max(0, file.seek(0, os.SEEK_END) - 200))
+            if end not in file.read():
+                sys.exit(f"The end of {old(key).name} is missing. Make the file again and copy it once more.")
     path("folder").mkdir(parents=True, exist_ok=True)
     path("folder").chmod(0o700)
     free = shutil.disk_usage(path("folder")).free >> 30
-    if free < 10:
-        sys.exit(f"The disk has {free} GB free. The copies of the game need 10.")
+    if free < 5 and record().get("import") != "done":
+        sys.exit(f"The disk has {free} GB free. The copies of the game need 5.")
     build_tool()
 
 
@@ -277,11 +283,8 @@ def build_tool():
     scene.mkdir()
     # The scene plugin's source, as it was when the image was made.
     made_from = hosting.said("docker", "image", "inspect", image(), "--format", '{{index .Config.Labels "org.opencontainers.image.revision"}}')
-    if hosting.said("git", "cat-file", "-e", made_from, cwd=path("sharpmush")) is None:
-        hosting.run("git", "fetch", "--quiet", "origin", made_from, cwd=path("sharpmush"))
-    storage = "SharpMUSH.Plugins.Scene/Storage"
-    for name in hosting.said("git", "ls-tree", "--name-only", f"{made_from}:{storage}", cwd=path("sharpmush")).splitlines():
-        (scene / name).write_text(hosting.said("git", "show", f"{made_from}:{storage}/{name}", cwd=path("sharpmush")))
+    for file in json.loads(hosting.fetched(f"https://api.github.com/repos/SharpMUSH/SharpMUSH/contents/SharpMUSH.Plugins.Scene/Storage?ref={made_from}")):
+        (scene / file["name"]).write_bytes(hosting.fetched(file["download_url"]))
     call("Building the tool that writes to the world", "docker", "run", "--rm", "-v", f"{app}:/to", "--entrypoint", "sh", image(),
          "-c", "cp *.dll plugins/scene/*.dll /to/")
     hosting.run("docker", "run", "--rm", "--network", "none", "-v", f"{HOME / 'world'}:/from:ro", "-v", f"{work('tool')}:/tool", "mcr.microsoft.com/dotnet/sdk:11.0",
@@ -429,7 +432,10 @@ def data(private):
 def type_lines(file):
     """Types a file line by line as #1. A line the game does not know or refuses ends the step."""
     print(f"\nTyping {file}", flush=True)
-    for number, line in enumerate((HOME / file).read_text().splitlines(), 1):
+    # A rehearsal has its website at another address than the open game.
+    domain = conf["move"]["domain"].strip()
+    site = f"https://{domain if record().get('opening') else f'new.{domain}'}"
+    for number, line in enumerate((HOME / file).read_text().replace("https://convergencemush.org", site).splitlines(), 1):
         if not line or line.startswith("@@"):
             continue
         started = time.time()
@@ -547,9 +553,22 @@ def not_open():
         sys.exit("The game is open. This would delete what people have done in it since.")
 
 
-def fingerprint():
-    with open(old("flatfile"), "rb") as flat:
-        return hashlib.file_digest(flat, "sha256").hexdigest()
+def fingerprint(*keys):
+    whole = hashlib.sha256()
+    for key in keys:
+        with open(old(key), "rb") as file:
+            while piece := file.read(1 << 20):
+                whole.update(piece)
+    return whole.hexdigest()
+
+
+def same_files():
+    """Begins again when the old game's files are not the ones that the finished steps used."""
+    files = fingerprint(*OLD)
+    if record().get("import") and record().get("files") not in (None, files):
+        print("The files in the folder \"old\" have changed, so the move begins again.")
+        begin_again()
+    note(files=files)
 
 
 def make(steps):
@@ -573,7 +592,8 @@ def rehearse():
     ready()
     if record().get("on_server"):  # the last rehearsal got to its end, so this is a new one
         begin_again()
-    note(rehearsed=fingerprint())
+    same_files()
+    note(rehearsed=fingerprint("flatfile"))
     make(ORDER[:-1])
     hosting.put(deploy(), work(GAME))
     note(on_server="yes")
@@ -587,13 +607,14 @@ def open_game():
     domain = conf["move"]["domain"].strip()
     if not record().get("opening"):
         ready()
-        if fingerprint() == record().get("rehearsed"):
+        if fingerprint("flatfile") == record().get("rehearsed"):
             print("The database in the folder \"old\" is the one from the rehearsal. What players did since then is not in it.")
         if hosting.question("Is the old game stopped, and are its last files in the folder \"old\"? Type yes").lower() != "yes":
             sys.exit("Nothing was changed.")
         begin_again()
         note(opening="started")
     if record()["opening"] == "started":
+        same_files()
         make(ORDER)
         hosting.write_env(deploy(), SHARPMUSH_DOMAIN=domain)
         hosting.put(deploy(), work(GAME))
@@ -607,33 +628,33 @@ def open_game():
 
 
 def main(arguments):
-    match arguments:
-        case ["setup"]:
-            set_up_server()
-        case ["rehearse"]:
-            rehearse()
-        case ["open"]:
-            open_game()
-        case ["check"]:
-            sys.exit(0 if hosting.check(deploy(), conf["move"]["domain"].strip()) else 1)
-        case ["backups"]:
-            hosting.backups(deploy())
-        case ["status"]:
-            for one in ORDER:
-                print(f"{one:10}{record().get(one, 'not yet')}")
-            print(f"{'opening':10}{record().get('opening', 'not yet')}")
-        case ["undo", step]:
-            not_open()
-            undo(step)
-        case [step] if step in ORDER:
-            not_open()
-            do(step)
-        case _:
-            sys.exit(__doc__)
+    step = arguments[-1] if arguments else ""
+    if arguments == ["setup"]:
+        set_up_server()
+    elif arguments == ["rehearse"]:
+        rehearse()
+    elif arguments == ["open"]:
+        open_game()
+    elif arguments == ["check"]:
+        sys.exit(0 if hosting.check(deploy(), conf["move"]["domain"].strip()) else 1)
+    elif arguments == ["backups"]:
+        hosting.backups(deploy())
+    elif arguments == ["status"]:
+        for one in ORDER:
+            print(f"{one:10}{record().get(one, 'not yet')}")
+        print(f"{'opening':10}{record().get('opening', 'not yet')}")
+    elif arguments == ["undo", step]:
+        not_open()
+        undo(step)
+    elif arguments == [step] and step in ORDER:
+        not_open()
+        do(step)
+    else:
+        sys.exit(__doc__)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
-    for end in (signal.SIGTERM, signal.SIGHUP):  # so that the server is stopped and the private files go
-        signal.signal(end, lambda *_: sys.exit("Stopped."))
+    for end in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):  # so that the server is stopped and the private files go
+        signal.signal(end, lambda *_: sys.exit("\nStopped. Type the same command again to go on."))
     main(sys.argv[1:])

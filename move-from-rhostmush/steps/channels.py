@@ -33,7 +33,9 @@ def about(players, expression):
     said = []
     for piece in pieces(players):
         said += evaluate("iter(" + " ".join(piece) + f",{expression},,|)").split("|")
-    return dict(zip(players, said, strict=True))
+    if len(said) != len(players):
+        sys.exit(f"The game answered for {len(said)} of {len(players)} characters.")
+    return dict(zip(players, said))
 
 
 def characters(refs):
