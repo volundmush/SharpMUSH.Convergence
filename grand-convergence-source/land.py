@@ -200,7 +200,7 @@ def outer():
     def jungle(l, m, s): wash(l, m, 'forest', s, ('grass', .2, 5), ('meadow', .07, 4), ('hills', .07, 3), ('lake', .035, 4)); sprinkle(l, m, 'titanbear', .004, s, 'grass', 12)
     def marsh(l, m, s): wash(l, m, 'red-grass', s, ('mire', .42, 5), ('red-forest', .16, 4), ('silverwood', .08, 3))
     def rocks(l, m, s): wash(l, m, 'rock', s, ('grass', .26, 4), ('mountain', .3, 4)); sprinkle(l, m, 'gold-hall', .16, s, 'rock', 2.6)
-    here = at(76, 57); broad(l, 71, [(*at(24, 91), jungle), (*at(76, 57), jungle), (*at(50, 60), jungle), (70, 104, jungle), (*at(101, 20), marsh), (*at(116, 40), marsh), (*at(122, 91), rocks), (*at(122, 106), rocks), (84, 88, jungle)], gone=.24, hollow=[(*at(122, 91), 24, .45)], keep=[(*BIN, 9), (*at(76, 57), 12), (*at(103, 20), 14)])
+    here = at(76, 57); broad(l, 71, [(*at(24, 91), jungle), (*at(76, 57), jungle), (*at(50, 60), jungle), (70, 104, jungle), (*at(101, 20), marsh), (*at(116, 40), marsh), (*at(122, 91), rocks), (*at(122, 106), rocks), (84, 88, jungle)], gone=.24, hollow=[(*at(122, 91), 24, .45)], keep=[(*BIN, 9), (*at(76, 57), 12), (*at(103, 20), 14)], solid=[(dist(x, r) + noise(2, x) < 3.8) for x, r in ((74, 54), (49, 75), (104, 111), (110, 109), (90, 112), (118, 52))])
     x, r = place(2, 66, 76)           # the dark Spire of Anos comes up here too
     for a, b in [(a, b) for b, a in np.argwhere(dist(x, r) < 3.4).tolist()]: g[b, a] = 'grass'
     for a, b in trio(x, r): g[b, a] = 'spire-dead'
@@ -236,7 +236,7 @@ def second():
     def gardens(l, m, s): wash(l, m, 'park', s, ('orchard', .34, 5), ('pool', .06, 3), ('white-court', .1, 3)); sprinkle(l, m, 'white-house', .5, s, 'white-court', 1.6)
     def neon(l, m, s): wash(l, m, 'neon-street', s, ('wasteland', .1, 4)); sprinkle(l, m, 'neon-tower', .34, s, 'neon-street', 1.3); sprinkle(l, m, 'screen-tower', .01, s, 'neon-street', 9)
     def waste(l, m, s): wash(l, m, 'wasteland', s, ('husk', .24, 4), ('blight', .2, 4)); sprinkle(l, m, 'metal-corn', .3, s, 'blight')
-    broad(l, 72, [(*at(27, 90), gardens), (30, 60, gardens), (*at(66, 73), old), (*at(75, 52), town), (46, 40, town), (*at(123, 93), neon), (90, 82, neon), (*at(108, 22), waste), (76, 34, waste), (112, 74, waste)], gone=.14, keep=[(51, 24, 12), (110, 20, 10), (120, 90, 9)])
+    broad(l, 72, [(*at(27, 90), gardens), (30, 60, gardens), (*at(66, 73), old), (*at(75, 52), town), (46, 40, town), (*at(123, 93), neon), (90, 82, neon), (*at(108, 22), waste), (76, 34, waste), (112, 74, waste)], gone=.14, keep=[(51, 24, 12), (110, 20, 10), (120, 90, 9)], solid=[(dist(x, r) + noise(2, x) < 3.8) for x, r in ((24, 100), (98, 95), (107, 98))])
     yonder(l, (9, 98, 3.4, False), (13, 29, 4.2, True), (118, 113, 4.4, True), (42, 8, 3.2, False)); skirts(l); crumbs(l); return l
 def third():
     l = Level(1); g = l.g
@@ -302,7 +302,7 @@ BALL = (64, 67, 62, 52)      # the Shell on the finished map: its middle and how
 BROAD = 9.5
 def broad(l, seed, kinds, gone=.08, hollow=(), solid=(), keep=()):
     """The rest of the Shell: great six-sided Plates with narrow gaps between them, on the finished map. Each has the land of the nearest borough.
-    kinds: (x, r, painter) for each borough; hollow: (x, r, how far, chance that a Plate is missing there); solid: masks filled without gaps."""
+    kinds: (x, r, painter) for each borough; hollow: (x, r, how far, chance that a Plate is missing there); solid: masks filled without gaps, such as over the rooms of the Shell below."""
     rng = np.random.default_rng(seed); old = l.g != ''; ph = rng.random(2) * 6; q = np.stack([PX + ph[0], PY + ph[1]]); c = []; S = BROAD
     for i in range(-1, int(W * .875 / (S * 1.5)) + 3):
         for j in range(-1, int(H / (S * 1.732)) + 3): c.append((i * S * 1.5, (j + .5 * (i % 2)) * S * 1.732))
