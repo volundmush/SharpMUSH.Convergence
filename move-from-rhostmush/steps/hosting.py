@@ -1,5 +1,5 @@
 """The parts of move.py that look after the server: its setup, putting the game in place, the checks and the backups."""
-import json, pathlib, re, shutil, socket, subprocess, sys, time, urllib.request
+import json, pathlib, re, secrets, shutil, socket, subprocess, sys, time, urllib.request
 
 SOURCE = "https://github.com/SharpMUSH/SharpMUSH.git"
 OLDEST = "1.4.2"  # the first release that the move works with
@@ -102,12 +102,45 @@ def get_sharpmush(deploy, version):
     quiet = ("git", "-c", "advice.detachedHead=false")
     if (deploy / "docker-compose.prod.yml").exists():
         run(*quiet, "fetch", "--quiet", "--depth", "1", "origin", "tag", f"v{version}", "--no-tags", cwd=deploy)
+        if copy := own_watchtower(deploy):  # it would stop git when this release brings the file
+            copy.unlink(missing_ok=True)
         run(*quiet, "checkout", "--quiet", f"v{version}", cwd=deploy)
     else:
         run(*quiet, "clone", "--quiet", "--depth", "1", "--branch", f"v{version}", SOURCE, deploy.parent)
     if not (deploy / ".env").exists():
         shutil.copy(deploy / ".env.example", deploy / ".env")
     write_env(deploy, SHARPMUSH_IMAGE_TAG="latest")
+
+
+AGENT = "docker-compose.update-agent.yml"
+WATCHTOWER = "docker-compose.watchtower.yml"
+
+
+def own_watchtower(deploy):
+    """The path of deploy/docker-compose.watchtower.yml while it is our copy, and not a file of the release."""
+    return None if said("git", "ls-files", "--error-unmatch", WATCHTOWER, cwd=deploy) else deploy / WATCHTOWER
+
+
+def turn_on_updates(deploy, by_itself):
+    """Lets staff install a new release on the website, at Admin > Server > Updates. With by_itself, Watchtower does it too."""
+    env = read_env(deploy)
+    files = [file for file in env["COMPOSE_FILE"].split(":") if file not in (AGENT, WATCHTOWER)]
+    if (deploy / AGENT).exists():
+        files.append(AGENT)
+    if by_itself:
+        files.append(WATCHTOWER)
+        if copy := own_watchtower(deploy):
+            shutil.copy(pathlib.Path(__file__).with_name("watchtower.yml"), copy)
+    else:
+        said("docker", "rm", "-f", "sharpmush-watchtower")
+    write_env(deploy, COMPOSE_FILE=":".join(files), SHARPMUSH_DEPLOY_DIR=deploy.resolve(),
+              SHARPMUSH_UPDATE_AGENT_TOKEN=env.get("SHARPMUSH_UPDATE_AGENT_TOKEN") or secrets.token_hex(32))
+    if by_itself or "SHARPMUSH_WATCHTOWER" in env:  # releases after 1.4.2 have Watchtower themselves, and read this
+        write_env(deploy, SHARPMUSH_WATCHTOWER=int(by_itself))
+
+
+def has_watchtower(deploy):
+    return WATCHTOWER in read_env(deploy).get("COMPOSE_FILE", "").split(":")
 
 
 def right_version(image):
@@ -119,6 +152,7 @@ def right_version(image):
 
 def update(deploy):
     get_sharpmush(deploy, release())
+    turn_on_updates(deploy, has_watchtower(deploy))
     run("docker", "compose", "pull", "--quiet", cwd=deploy)
     run("docker", "compose", "up", "-d", cwd=deploy)
 
@@ -176,12 +210,16 @@ def set_up(deploy, version, domain, opened):
     had = "traefik" if "traefik" in read_env(deploy).get("COMPOSE_FILE", "") else "caddy"
     while (web := question("\nWhat serves the website, caddy or traefik?", had).lower()) not in ("caddy", "traefik"):
         print("Type caddy or traefik.")
+    had_watchtower = "yes" if has_watchtower(deploy) else "no"
+    while (by_itself := question("Install new SharpMUSH releases without asking, with Watchtower? yes or no", had_watchtower).lower()) not in ("yes", "no"):
+        print("Type yes or no.")
     files = "docker-compose.prod.yml" + (":docker-compose.traefik.yml" if web == "traefik" else "")
     certificate(domain)
     # Half of the memory, as .env.example advises.
     half = int(re.search(r"MemTotal:\s+(\d+)", pathlib.Path("/proc/meminfo").read_text())[1]) // 2048
     write_env(deploy, COMPOSE_FILE=files, SHARPMUSH_DOMAIN=domain if opened else f"new.{domain}", SHARPMUSH_WEB_EDGE="cloudflare",
               SHARPMUSH_WEB_CERT_DIR=CERTIFICATES, SHARPMUSH_SERVER_MEMORY=f"{half}m")
+    turn_on_updates(deploy, by_itself == "yes")
     if web != had:  # both use the same address, so the other one has to go first
         subprocess.run(["docker", "rm", "-f", f"sharpmush-{had}"], capture_output=True)
     print("\nDownloading the parts of the game", flush=True)
