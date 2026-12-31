@@ -29,7 +29,7 @@ python3 move.py setup
 
 On Ubuntu or Debian the first line is `apt-get install -y git python3`.
 
-It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, and the certificate. Then it installs Docker if that is missing, gets the newest SharpMUSH release into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
+It asks for the domain, a name for the website account that will play #1, Caddy or Traefik, whether Watchtower installs new releases by itself, and the certificate. Then it installs Docker if that is missing, gets the newest SharpMUSH release into `/opt/SharpMUSH`, writes its settings and downloads the game's parts. You can run it again to change an answer.
 
 The move needs SharpMUSH 1.4.2 or later. Until that is out, `setup` says so and stops.
 
@@ -105,8 +105,9 @@ Once the game is open, the script refuses every command that would replace it.
 - Tell the player of each renamed account the new name.
 - Tell everybody what is different for them. [what-moves.md](what-moves.md) lists it.
 - `python3 move.py backups` turns on a nightly encrypted copy to a DigitalOcean Space.
-- The website shows new SharpMUSH releases at **Admin > Server > Updates**, and a wizard can install them there. It warns the players first, because updating the connection server disconnects them. `setup` turns this on.
-- `python3 move.py update` does the same on the server, without the warning. It also gets the newest settings files, so use it when a release's notes ask for a change to the server.
+- The website shows new SharpMUSH releases at **Admin > Server > Updates**, and a wizard can install them there. `setup` turns this on.
+- With Watchtower, the game server and the renderer get a new release by themselves, within five minutes. Players stay connected. The connection server keeps its old version until a wizard updates it on that page, because that disconnects everybody. The page warns the players first.
+- `python3 move.py update` installs the newest release on the server, without a warning to the players. It also gets the newest settings files, so use it when a release's notes ask for a change to the server.
 - Keep the files from step 2 for as long as somebody may ask for something from the old game. Delete the folder `work`: it holds private texts.
 
 ## When something goes wrong
