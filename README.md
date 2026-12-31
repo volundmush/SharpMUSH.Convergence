@@ -124,6 +124,10 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 The map does not install its tile set by itself: install **Grand Convergence Tiles** first, then **Grand Convergence**.
 
+## Move the old game
+
+[move-from-rhostmush](move-from-rhostmush/) holds the scripts that turn the RhostMUSH game into a SharpMUSH game with these packages, and a [step-by-step guide](move-from-rhostmush/README.md). [What moves](move-from-rhostmush/what-moves.md) says what each part of the old game becomes. It is not a package.
+
 ## Add a package
 
 1. Give it a folder of its own at the top of the repository, with a `package.yaml` and a `README.md`. A logo is `logo.svg`, and pictures go in `shots/`.

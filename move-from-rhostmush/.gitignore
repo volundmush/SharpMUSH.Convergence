@@ -1,0 +1,18 @@
+# Private files and the move's own output. They never go into this repository.
+/move.conf
+/old/
+/work/
+/newcomer-rooms.txt
+/room-pictures.zip
+*.flat
+*.flat.*
+*.sql
+*.sql.*
+*.dump.*
+*.jsonl.gz
+netrhost.conf
+codesuite.conf
+objects.conf
+__pycache__/
+bin/
+obj/

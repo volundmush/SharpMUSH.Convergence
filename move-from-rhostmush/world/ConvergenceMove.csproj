@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- One-off: finishes Convergence's move after the database import. Not part of SharpMUSH. See README.md. -->
+  <PropertyGroup>
+    <SharpMush Condition="'$(SharpMush)' == ''">$(MSBuildThisFileDirectory)../../sharpmush</SharpMush>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>default</LangVersion>
+    <RootNamespace>SharpMUSH.Plugins.Scene</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The scene plugin's own store, compiled in so the tool can add the import to it. -->
+    <Compile Include="$(SharpMush)/SharpMUSH.Plugins.Scene/Storage/LightningSceneStorage*.cs;$(SharpMush)/SharpMUSH.Plugins.Scene/Storage/ISceneStorage.cs;$(SharpMush)/SharpMUSH.Plugins.Scene/Storage/ScenePoseContent.cs" LinkBase="Scene" />
+    <ProjectReference Include="$(SharpMush)/SharpMUSH.Plugins.Scene.Abstractions/SharpMUSH.Plugins.Scene.Abstractions.csproj" />
+    <ProjectReference Include="$(SharpMush)/SharpMUSH.Library/SharpMUSH.Library.csproj" />
+    <ProjectReference Include="$(SharpMush)/SharpMUSH.Configuration/SharpMUSH.Configuration.csproj" />
+    <ProjectReference Include="$(SharpMush)/SharpMUSH.Contracts/SharpMUSH.Contracts.csproj" />
+    <ProjectReference Include="$(SharpMush)/SharpMUSH.Database.Lightning/SharpMUSH.Database.Lightning.csproj" />
+  </ItemGroup>
+</Project>
