@@ -1,5 +1,5 @@
 """The parts of move.py that look after the server: its setup, putting the game in place, the checks and the backups."""
-import json, pathlib, re, shutil, socket, subprocess, sys, time, urllib.request
+import json, pathlib, re, secrets, shutil, socket, subprocess, sys, time, urllib.request
 
 SOURCE = "https://github.com/SharpMUSH/SharpMUSH.git"
 OLDEST = "1.4.2"  # the first release that the move works with
@@ -110,6 +110,19 @@ def get_sharpmush(deploy, version):
     write_env(deploy, SHARPMUSH_IMAGE_TAG="latest")
 
 
+AGENT = "docker-compose.update-agent.yml"
+
+
+def updates_from_website(deploy):
+    """Adds the small program that lets staff install a new release on the website, at Admin > Server > Updates."""
+    env = read_env(deploy)
+    files = env["COMPOSE_FILE"].split(":")
+    if (deploy / AGENT).exists() and AGENT not in files:
+        files.append(AGENT)
+    write_env(deploy, COMPOSE_FILE=":".join(files), SHARPMUSH_DEPLOY_DIR=deploy.resolve(),
+              SHARPMUSH_UPDATE_AGENT_TOKEN=env.get("SHARPMUSH_UPDATE_AGENT_TOKEN") or secrets.token_hex(32))
+
+
 def right_version(image):
     """Stops when the server's program is not a release that is new enough."""
     version = said("docker", "image", "inspect", image, "--format", '{{index .Config.Labels "org.opencontainers.image.version"}}') or ""
@@ -119,6 +132,7 @@ def right_version(image):
 
 def update(deploy):
     get_sharpmush(deploy, release())
+    updates_from_website(deploy)
     run("docker", "compose", "pull", "--quiet", cwd=deploy)
     run("docker", "compose", "up", "-d", cwd=deploy)
 
@@ -182,6 +196,7 @@ def set_up(deploy, version, domain, opened):
     half = int(re.search(r"MemTotal:\s+(\d+)", pathlib.Path("/proc/meminfo").read_text())[1]) // 2048
     write_env(deploy, COMPOSE_FILE=files, SHARPMUSH_DOMAIN=domain if opened else f"new.{domain}", SHARPMUSH_WEB_EDGE="cloudflare",
               SHARPMUSH_WEB_CERT_DIR=CERTIFICATES, SHARPMUSH_SERVER_MEMORY=f"{half}m")
+    updates_from_website(deploy)
     if web != had:  # both use the same address, so the other one has to go first
         subprocess.run(["docker", "rm", "-f", f"sharpmush-{had}"], capture_output=True)
     print("\nDownloading the parts of the game", flush=True)

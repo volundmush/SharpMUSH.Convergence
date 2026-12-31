@@ -105,7 +105,8 @@ Once the game is open, the script refuses every command that would replace it.
 - Tell the player of each renamed account the new name.
 - Tell everybody what is different for them. [what-moves.md](what-moves.md) lists it.
 - `python3 move.py backups` turns on a nightly encrypted copy to a DigitalOcean Space.
-- `python3 move.py update` puts a newer SharpMUSH release on the server. Players are disconnected for a moment.
+- The website shows new SharpMUSH releases at **Admin > Server > Updates**, and a wizard can install them there. It warns the players first, because updating the connection server disconnects them. `setup` turns this on.
+- `python3 move.py update` does the same on the server, without the warning. It also gets the newest settings files, so use it when a release's notes ask for a change to the server.
 - Keep the files from step 2 for as long as somebody may ask for something from the old game. Delete the folder `work`: it holds private texts.
 
 ## When something goes wrong
