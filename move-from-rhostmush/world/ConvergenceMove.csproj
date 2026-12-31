@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- One-off: finishes Convergence's move after the database import. Not part of SharpMUSH. See README.md.
+       move.py builds it in a container. App holds the server's own program files, and Scene the scene plugin's source. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>default</LangVersion>
+    <RootNamespace>SharpMUSH.Plugins.Scene</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The scene plugin's own store, compiled in so the tool can add the import to it. -->
+    <Compile Include="$(Scene)/LightningSceneStorage*.cs;$(Scene)/ISceneStorage.cs;$(Scene)/ScenePoseContent.cs" LinkBase="Scene" />
+    <Reference Include="$(App)/*.dll" Exclude="$(App)/System.*.dll" Private="false" />
+  </ItemGroup>
+</Project>

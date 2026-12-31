@@ -1,7 +1,7 @@
 format: "1.28"
 package: dice-and-beep
 title: "Dice, coins and beeps"
-version: 1.0.2
+version: 1.1.0
 authors: [SharpMUSH]
 description: "+dice rolls dice in front of the room, +flip flips a coin, and +beep sounds a bell for somebody who isn't looking at the game."
 license: MIT
@@ -157,10 +157,13 @@ objects:
           @@(What the room reads after a roll. A roll whose dice take more than 400 characters gives its total
              only.
              %0 the formula
-             %1 the roll as the roll function records it
-          )[name(%#)] rolls [if(lte(strlen(json_query(%1,extract,$.text)),400),
-            json_query(%1,extract,$.text),
-            %0 = [json_query(%1,extract,$.total)])] [tone(muted,%(roll [json_query(%1,extract,$.id)]%))]
+             %1 the roll as the roll function records it)[
+          setqm(dice_text,json_query(%1,extract,$.text),
+            dice_total,json_query(%1,extract,$.total),
+            dice_id,json_query(%1,extract,$.id))][
+          name(%#)] rolls [
+          if(lte(strlen(%q<dice_text>),400),extract(%q<dice_text>,1,sub(words(%q<dice_text>,=),1),=),%0%b)]= [
+          cmdlink(tone(strong,%q<dice_total>),think rollinfo%(%q<dice_id>%),Show the record of this roll)]
         flags: [funsyntax]
       FUN`FLIP`LINE:
         value: |-
@@ -191,12 +194,12 @@ objects:
 
         ```
         > +dice 3d6
-        %[DICE%] Ann rolls 3d6%[4, 2, 5%] = 11 \(roll 57\)
+        %[DICE%] Ann rolls 3d6%[4, 2, 5%] = 11
         ```
 
-        Output: each die, the total, and the roll's number.
+        Output: each die and the total.
 
-        The game keeps every roll under its number. `think rollinfo\(57\)` shows roll 57 again, so anyone can check who rolled what.
+        The game keeps a record of every roll. Click the total to see it, so anyone can check who rolled what.
 
         `help roll dice` and `help roll modifiers` list everything a roll can have in it.
       SEE`FLIP: |-

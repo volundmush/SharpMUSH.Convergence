@@ -5,7 +5,7 @@
 `look` draws the whole room as one box:
 
 - the room's name at the left of the top edge, and at the right the regions it is in, the largest first, such as `Old Town > The Docks`
-- the description, with the name of the [`roomdesc`](../roomdesc/) one that shows, such as `Description - Storm`
+- the description. When it is one saved with [`roomdesc`](../roomdesc/), its name is on a line above it, such as `Storm`
 - who is there, you among them: name, short description and idle time, green while somebody is active and yellow after ten minutes. Staff see dbrefs too
 - objects in the room
 - the exits: what to type, the name, and where each leads

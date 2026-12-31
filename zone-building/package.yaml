@@ -8,8 +8,8 @@ license: MIT
 homepage: https://github.com/volundmush/SharpMUSH.Convergence
 keywords: [building, zone, dig]
 category: Building
-requires_server: ">1.4.0"
-verified_server: "1.4.0"
+requires_server: ">=1.4.1"
+verified_server: "1.4.1"
 
 commands:
   - name: "+zdig"

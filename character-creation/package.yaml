@@ -1,7 +1,7 @@
 format: "1.28"
 package: character-creation
 title: "Character creation"
-version: 1.1.0
+version: 1.2.1
 authors: [SharpMUSH]
 description: "From a new character to an approved one, the way Convergence does it: +ready shows a player what their character still needs and sends it to staff, and gives staff the same list, how long ago the player's last approval was, and the steps to check."
 license: MIT
@@ -154,58 +154,82 @@ objects:
         flags: [funsyntax]
 
       # ---- what a character needs -----------------------------------------------
-      # DATA`ITEM lists them in the order of the screen. Each has a name, HOW says how to do it, and CHECK`<the same word>
-      # tests it.
+      # DATA`ITEM lists them in the order of the screen. Each has a name, WHAT says what to write, HOW is the command, and
+      # CHECK`<the same word> tests it.
       DATA`ITEM: |-
         SPECIES JOB PROFILE DESC THEME ABILITIES COMPLICATIONS BACKGROUND PERSONALITY RESOURCES SHORTDESC NPCS
       DATA`ITEM`SPECIES: |-
         Species
+      DATA`ITEM`SPECIES`WHAT: |-
+        What they are, such as Human or Elf (Dunmer).
       DATA`ITEM`SPECIES`HOW: |-
-        +finger/set species=<text>
+        +finger/set species=<species>
       DATA`ITEM`JOB: |-
         Job
+      DATA`ITEM`JOB`WHAT: |-
+        What they do for a living, or are known for.
       DATA`ITEM`JOB`HOW: |-
-        +finger/set job=<text>
+        +finger/set job=<job>
       DATA`ITEM`PROFILE: |-
         Profile
+      DATA`ITEM`PROFILE`WHAT: |-
+        A short introduction: who they are, their personality and their history.
       DATA`ITEM`PROFILE`HOW: |-
-        +finger/set profile=<who they are, in thirty seconds>
+        +finger/set profile=<introduction>
       DATA`ITEM`DESC: |-
         Description
+      DATA`ITEM`DESC`WHAT: |-
+        What others see when they look at them.
       DATA`ITEM`DESC`HOW: |-
         @desc me=<how they look>
       DATA`ITEM`THEME: |-
         Theme
+      DATA`ITEM`THEME`WHAT: |-
+        The setting they come from. Ask the holder of one on +theme to add you, or create your own.
       DATA`ITEM`THEME`HOW: |-
-        +theme/create <name>=<text>, or ask the holder of a theme
+        +theme/create <setting>=<what it is about>
       DATA`ITEM`ABILITIES: |-
         Abilities
+      DATA`ITEM`ABILITIES`WHAT: |-
+        What they can do, such as a power or a skill. One entry for each.
       DATA`ITEM`ABILITIES`HOW: |-
-        +abi <name>=<text>
+        +abi <ability>=<what it does>
       DATA`ITEM`COMPLICATIONS: |-
         Complications
+      DATA`ITEM`COMPLICATIONS`WHAT: |-
+        What gets in their way: a physical, mental or social problem. One entry for each.
       DATA`ITEM`COMPLICATIONS`HOW: |-
-        +com <name>=<text>
+        +com <problem>=<how it gets in their way>
       DATA`ITEM`BACKGROUND: |-
         Background
+      DATA`ITEM`BACKGROUND`WHAT: |-
+        Their past, and how they got where they are now. Only you and staff can read it.
       DATA`ITEM`BACKGROUND`HOW: |-
         +pinfo Background=<their past>
       DATA`ITEM`PERSONALITY: |-
         Personality
+      DATA`ITEM`PERSONALITY`WHAT: |-
+        What drives them, and how they get along with others. Only you and staff can read it.
       DATA`ITEM`PERSONALITY`HOW: |-
-        +pinfo Personality=<what makes them tick>
+        +pinfo Personality=<what they are like>
       DATA`ITEM`RESOURCES: |-
         Resources
+      DATA`ITEM`RESOURCES`WHAT: |-
+        What they own and could lose, such as a ship. One entry for each.
       DATA`ITEM`RESOURCES`HOW: |-
-        +res <name>=<text>
+        +res <thing>=<what it is>
       DATA`ITEM`SHORTDESC: |-
         Short description
+      DATA`ITEM`SHORTDESC`WHAT: |-
+        A few words beside their name in the room.
       DATA`ITEM`SHORTDESC`HOW: |-
-        +shortdesc <what people see beside the name>
+        +shortdesc <a few words on how they look>
       DATA`ITEM`NPCS: |-
         NPCs
+      DATA`ITEM`NPCS`WHAT: |-
+        People in their story whom nobody plays, such as a sidekick. One entry for each.
       DATA`ITEM`NPCS`HOW: |-
-        +npc <name>=<text>, if any come with them
+        +npc <name>=<who they are>
 
       # Each test gets %0, the character. The files are read from the character, where info keeps them, so that it does
       # not matter who asks.
@@ -305,9 +329,11 @@ objects:
       # ---- the screen ------------------------------------------------------------
       FUN`SCREEN:
         value: |-
-          @@(The list for a character.
+          @@(The list for a character. The commands are left out for staff, whose own character they would change, and once
+             the character is approved, when staff keep its files.
              %0 the character
              %1 1 when staff read it)[
+          setq(ready_commands,cand(not(%1),not(isapproved(%0))))][
           box(
             [u(%!/FUN`SCREEN`PART,%0,needed,Needed)]%r%r[
             u(%!/FUN`SCREEN`PART,%0,suggested,Suggested)][
@@ -318,14 +344,15 @@ objects:
         flags: [funsyntax]
       FUN`SCREEN`PART:
         value: |-
-          @@(A table with a row for each thing: a mark, the name, and how to do it, which is dim once it is done.
+          @@(A table with a row for each thing: a mark, the name, and what to write with the command for it. Once a thing
+             is done, only its command is left, dimmed, where the reader can use it.
              %0 the character
              %1 needed or suggested
              %2 the heading)[
           if(words(setr(part_items,u(%!/FUN`ITEMS,%1))),
             ldatatable(
-              json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,%r,/nowrap,1%r2,/min,7%r17,/grow,%r%r1),
-              %b%r%2%rHow,
+              json_fill(get(%!/DATA`TEMPLATE`ROWS),/delim,~,/nowrap,1~2,/min,7~17,/grow,~~1),
+              %b~%2~What to write[if(%q<ready_commands>,%, and the command)],
               iter(%q<part_items>,u(%!/FUN`SCREEN`ROW,%0,%i0,%1),%b,|),
               |))]
         flags: [funsyntax]
@@ -335,9 +362,11 @@ objects:
         value: |-
           @@(%0 the character, %1 the thing, %2 needed or suggested: its row)[
           setq(row_done,t(u(%!/CHECK`%1,%0)))][
-          cond(%q<row_done>,badge(Done,ok),strmatch(%2,needed),badge(To do,warn),1,badge(Open,info))]%r[
-          get(%!/DATA`ITEM`%1)]%r[
-          if(%q<row_done>,tone(muted,get(%!/DATA`ITEM`%1`HOW)),get(%!/DATA`ITEM`%1`HOW))]
+          cond(%q<row_done>,badge(Done,ok),strmatch(%2,needed),badge(To do,warn),1,badge(Open,info))]~[
+          get(%!/DATA`ITEM`%1)]~[
+          if(%q<row_done>,
+            if(%q<ready_commands>,tone(muted,get(%!/DATA`ITEM`%1`HOW))),
+            [get(%!/DATA`ITEM`%1`WHAT)][if(%q<ready_commands>,%r[tone(primary,get(%!/DATA`ITEM`%1`HOW))])])]
         flags: [funsyntax]
       FUN`SCREEN`STAFF:
         value: |-
@@ -585,7 +614,7 @@ objects:
 
         | Command | Does |
         |---|---|
-        | `+ready` | Shows what your character has, what it still needs, and how to add it |
+        | `+ready` | Shows what your character has, what it still needs, what to write for each, and the command |
         | `+ready/submit <note>` | Sends your character to staff. The note is anything they should know |
         | `+app` | Shows where your application stands, and what staff said |
         | `+ready <name>` | Staff: the same list for someone else, with links to what there is to read |

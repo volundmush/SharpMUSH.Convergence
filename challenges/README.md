@@ -21,8 +21,8 @@ the modifier in the roll. With several tries, the best one counts. A number in p
 | `+challenge 5/-1` | 2d10, plus 5, minus 1 |
 | `+tchallenge 12=Archery` | the same dice, as a reply on job 12 |
 
-The room sees every die, what was added and the total, as in `Marisol rolls 2d10 (best of 5 6, 1 7, 9 6 = 15) + Archery 4
-+ 2: 21`, with the try that counts highlighted. While a scene is running in the room, the scene keeps the line. The total
+The room sees every die, what was added and the total, as in `Marisol rolls 2d10 (best of 5 6, 1 7, 9 6 = 15) + Archery(4)
++ 2: 21`, with the ability's number in a colour of its own and the try that counts highlighted. While a scene is running in the room, the scene keeps the line. The total
 is a link to the game's own record of the roll, so nobody has to take a player's word for it.
 
 ![Rolls against the meters of a scene](shots/rolls.webp)
@@ -35,10 +35,14 @@ A meter belongs to the scene running in the room, or to the room itself while no
 
 - **Fill** starts empty, and filling it is the goal.
 - **Drain** starts full, and emptying it is the goal.
-- **Balance** starts in the middle, for two sides who each want one end. Its size must be odd.
+- **Balance** starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd. `/roll` and `/against`
+  ask which way, so use `/raise` or `/lower`.
+
+A Fill bar runs from red through yellow to green as it fills. A Drain bar is green at its empty end and red when it is full. A Balance bar is blue for one
+side and pink for the other. The colours are the theme's own.
 
 A roll that reaches the target number is worth one point, and one more for every five over it. The room sees the roll
-and the meter's bar, with the points that changed marked.
+and the meter's bar. The points it just gained are hatched, and those it just lost are grey.
 
 | Command | What it does | Who |
 |---|---|---|
@@ -48,6 +52,7 @@ and the meter's bar, with the points that changed marked.
 | `+meter <scene>` | Another scene's meters | Whoever may see the scene |
 | `+meter <scene>=<date and time>` | The meters as they were then | Whoever may see the scene |
 | `+meter/roll <meter>=<roll>` | Rolls toward the meter's goal | Whoever may pose in scenes |
+| `+meter/against <meter>=<roll>` | Rolls away from it | Whoever may pose in scenes |
 | `+meter/raise <meter>=<roll>` | Rolls to add points | Whoever may pose in scenes |
 | `+meter/lower <meter>=<roll>` | Rolls to take points away | Whoever may pose in scenes |
 | `+meter/new <name>` | Makes a Fill meter of the usual size and target number | Whoever runs the scene |

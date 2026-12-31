@@ -1,7 +1,7 @@
 format: "1.28"
 package: faction-finger
 title: "The +finger card"
-version: 1.2.0
+version: 1.3.1
 authors: [SharpMUSH]
 description: "Lays +finger out as Convergence does: the alias beside the name, gender, species, job, origin and online time at the top, and the factions in a section of their own."
 license: MIT
@@ -50,7 +50,7 @@ contributes:
     attribute: TRANSFORM`FIELDS`COLUMNS
   - slot: finger/card
     object: faction_field
-    attribute: TRANSFORM`CARD`ALIAS
+    attribute: TRANSFORM`CARD`BOX
 
 objects:
   - ref: faction_field
@@ -140,13 +140,17 @@ objects:
         value: |-
           @@(How long the character has been connected and idle when the reader can see them on, else when they were last on,
              in the reader's time zone: when they left, or when they came for someone the game has not seen leave.
+             The time online is green, and the idle time has the colours it has in a room.
              %<target> the character
              %<viewer> who is reading)[
           if(member(lwho(%<viewer>),num(%<target>)),
-            [u(%!/FUN`DISPLAY`DURATION,conn(%<target>))]%, Idle: [u(%!/FUN`DISPLAY`DURATION,idle(%<target>))],
+            [tone(success,u(%!/FUN`DISPLAY`DURATION,conn(%<target>)))]%, Idle: [tone(u(%!/FUN`ONLINE`TONE,idle(%<target>)),u(%!/FUN`DISPLAY`DURATION,idle(%<target>)))],
             if(isint(setr(online_left,convtime(firstof(get(%<target>/LASTLOGOUT),get(%<target>/LAST))))),
               u(%!/FUN`ONLINE`DATE,%q<online_left>,if(strlen(%<viewer>),timezone(%<viewer>))) %([etime(max(0,sub(secs(),%q<online_left>)),1)] ago%)))]
         flags: [funsyntax]
+      # The colour of an idle time, %0 in seconds: the same steps as in a room (shortdescs).
+      FUN`ONLINE`TONE: |-
+        cond(lt(%0,600),success,lt(%0,3600),warning,1,muted)
       FUN`ONLINE`DATE:
         value: |-
           @@(A time as a short date.
@@ -196,18 +200,19 @@ objects:
             iter(%0,unmark(u(%!/FUN`CARD`SHOW,%i0)),,%*<|>),
             %*<|>)]
         flags: [funsyntax]
-      TRANSFORM`CARD`ALIAS:
+      # +finger and +oocfinger are the two lists with a line at each side, as on the old game.
+      DATA`CARD`FRAME: |-
+        {"border":"double"}
+      TRANSFORM`CARD`BOX:
         value: |-
-          @@(The card of a character with an alias, drawn with it beside the name. Every other card is left as it is.
+          @@(The card, drawn again in a closed box, with the alias of a character who has one beside the name.
              %0 the card so far
              %1 the character
              %3 the view, IC or OOC)[
-          if(cand(strmatch(%3,IC),strlen(alias(%1))),
-            box(
-              %q<card_top>[iter(%q<card_sections>,%r[rule(get(%i0))]%r[u(%!/FUN`CARD`SHOW,%i0)],,)]%r[rule()]%r[tone(muted,u(%!/FUN`CARD`FOOTER))],
-              name(%1) %([alias(%1)]%),,
-              u(%!/FUN`DISPLAY`FRAME)),
-            %0)]
+          box(
+            %q<card_top>[iter(%q<card_sections>,if(cor(strlen(%q<card_top>),gt(inum(0),1)),%r)[rule(get(%i0))]%r[u(%!/FUN`CARD`SHOW,%i0)],,)]%r[rule()]%r[tone(muted,u(%!/FUN`CARD`FOOTER))],
+            if(cand(strmatch(%3,IC),strlen(alias(%1))),name(%1) %([alias(%1)]%),u(%!/FUN`CARD`TITLE)),,
+            v(DATA`CARD`FRAME))]
         flags: [funsyntax]
 
   # The website's profile page cannot run a command, so there the factions and the origin are links to their wiki pages. The

@@ -1,7 +1,7 @@
 format: "1.28"
 package: room-look
 title: "The look of a room"
-version: 2.0.1
+version: 2.2.1
 authors: [SharpMUSH]
 description: "look draws a room as one box: its name and region, its description, who is there with their short descriptions, and where each exit leads."
 license: MIT
@@ -50,13 +50,19 @@ objects:
         if(cand(hasattr(<object>,LOOKEXITS),not(hasflag(<object>,GOING))),u(<object>/LOOKEXITS,%!,%<exits>),if(words(%<exits>),Obvious exits:%r[iter(%<exits>,name(%i0),%b,%b%b)]))
       DATA`HEADER: |-
         {"title":"left","titles":[{"text":"","side":"right"}]}
+      # A room is a closed box, whatever border the game draws its lists with.
+      DATA`BOX: |-
+        {"border":"double","title":"left","titles":[{"text":"","side":"right"}]}
       # The formats of a new game, which this package's own take the place of.
       DATA`NEWGAME`NAMEFORMAT: |-
         [rule(stripansi(%1),,json(object,title,json(string,left)))]
       DATA`NEWGAME`DESCFORMAT: |-
         [localize(setq(description,if(or(strlen(%0),hasattrp(%!,DESCRIBE)),%0,You see nothing special.))[if(hasattrval(%!,IMAGE),figure(v(IMAGE),v(IMAGE`ALT),,left,%q<description>),%q<description>)])]
       DATA`EXITTABLE: |-
-        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n\n1"}
+        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"\n1\n1"}
+      # The same for EXITLIST, whose first column is the name.
+      DATA`EXITTABLE`LIST: |-
+        {"rule":"","delim":"\n","nowrap":"1\n2","grow":"1\n\n1"}
       DATA`TABLE`PCS: |-
         {"rule":"","delim":"\n","nowrap":"1\n3","min":"\n16","grow":"\n1"}
       DATA`TABLE`PCS`STAFF: |-
@@ -138,12 +144,12 @@ objects:
           setq(room_things,sort(setdiff(%2,%q<room_people>),namei))][
           box(
             trim(
-              [if(strlen(%q<room_text>),%r[u(%!/FUN`SECTION,Description[u(%!/FUN`SAVED,%0)])]%r%q<room_text>)][
+              [if(strlen(%q<room_text>),[u(%!/FUN`SAVED,%0)]%r%q<room_text>)][
               if(words(%q<room_people>),%r[u(%!/FUN`SECTION,PCs)]%r[u(%!/FUN`PEOPLE,%q<room_people>)])][
               if(words(%q<room_things>),%r[u(%!/FUN`SECTION,Objects)]%r[u(%!/FUN`PEOPLE,%q<room_things>)])][
               if(words(%1),%r[u(%!/FUN`SECTION,Exits)]%r[u(%!/FUN`EXITS,%1)])],%r),
             %q<room_name>,,
-            json_fill(v(DATA`HEADER),/titles/0/text,u(%!/FUN`PLACE,%0)))]
+            json_fill(v(DATA`BOX),/titles/0/text,u(%!/FUN`PLACE,%0)))]
         flags: [funsyntax]
       FUN`IS`PLAYER: |-
         hastype(%0,PLAYER)
@@ -152,9 +158,9 @@ objects:
         rule(%0,,v(DATA`SECTION))
       FUN`SAVED:
         value: |-
-          @@(The name of the +rdesc description a room shows, after a dash, or nothing.
+          @@(A line across the box with the name of the +rdesc description a room shows, or nothing.
              %0 the room)[
-          if(strlen(setr(saved_id,get(%0/ROOMDESC`SHOWN))),%b-%b[get(%0/ROOMDESC`ENTRY`%q<saved_id>`NAME)])]
+          if(strlen(setr(saved_id,get(%0/ROOMDESC`SHOWN))),%r[u(%!/FUN`SECTION,get(%0/ROOMDESC`ENTRY`%q<saved_id>`NAME))])]
         flags: [funsyntax]
       FUN`PEOPLE:
         value: |-
@@ -163,10 +169,10 @@ objects:
           setqm(
             people_names,tone(success,Name)%r[iter(%0,cmdlink(moniker(%i0),look [name(%i0)],Look at [name(%i0)]),%b,%r)],
             people_lines,tone(success,Short-Desc)%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`LINE`SHOWN,%i0),%b,%r)],
-            people_idle,>[if(hastype(first(%0),PLAYER),tone(success,Idle))]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
+            people_idle,[if(hastype(first(%0),PLAYER),>[tone(success,Idle)])]%r[iter(%0,u({{shortdescs/shortdescs}}/FUN`ROOM`IDLE,%i0),%b,%r)])][
           if(cand(orflags(%#,Wr),not(hasflag(%#,MYOPIC))),
             datacolumns(v(DATA`TABLE`PCS`STAFF),
-              tone(success,Dbref)%r[iter(%0,tone(muted,[num(%i0)][flags(%i0)]),%b,%r)],
+              tone(success,Dbref)%r[iter(%0,tone(muted,num(%i0)),%b,%r)],
               %q<people_names>,%q<people_lines>,%q<people_idle>),
             datacolumns(v(DATA`TABLE`PCS),%q<people_names>,%q<people_lines>,%q<people_idle>))]
         flags: [funsyntax]
@@ -202,11 +208,11 @@ objects:
         flags: [public, visual, funsyntax]
       FUN`NAME:
         value: |-
-          @@(A room's name. Staff, and whoever controls the room, see its number and flags after it. The game gives
-             them to everybody for a room that anyone may link or teleport to, and players have no use for them.
+          @@(A room's name. Staff, and whoever controls the room, see its number after it. The game gives that
+             number to everybody for a room that anyone may link or teleport to, and players have no use for it.
              %0 the room
              %1 its name as the person looking sees it)[
-          if(cor(orflags(%#,Wr),controls(%#,%0)),%1,name(%0))]
+          if(cand(strmatch(%1,*%([num(%0)]*%)),cor(orflags(%#,Wr),controls(%#,%0))),[name(%0)]%([num(%0)]%),name(%0))]
         flags: [funsyntax]
       FUN`REGIONS:
         value: |-
@@ -221,7 +227,7 @@ objects:
         value: |-
           @@(A room's exits: the name, which goes there when clicked, the short name to type, and where it leads.
              %0 the exits the person looking sees)[
-          datacolumns(v(DATA`EXITTABLE),
+          datacolumns(v(DATA`EXITTABLE`LIST),
             Obvious exits:%r[iter(%0,cmdlink(name(%i0),goto [name(%i0)],Go [name(%i0)]),%b,%r)],
             %r[iter(%0,first(fullalias(%i0),;),%b,%r)],
             %r[iter(%0,if(hastype(loc(%i0),ROOM THING),name(loc(%i0)),-),%b,%r)])]

@@ -1,7 +1,7 @@
 format: "1.28"
 package: challenges
 title: "Challenges and meters"
-version: 1.2.0
+version: 1.4.0
 authors: [SharpMUSH]
 description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
 license: MIT
@@ -340,11 +340,20 @@ objects:
         flags: [funsyntax]
       FUN`ROLL`ADDED:
         value: |-
-          @@(A number that is added to the dice, with its sign, such as + Archery 4 or - 1. Nothing for a 0 that has
-             no name.
+          @@(A number that is added to the dice, with its sign and the name of the ability it comes from. Nothing
+             for a 0 that has no name.
              %0 the name of the ability it comes from, or nothing
              %1 the number)[
-          if(cor(strlen(%0),%1),%b[tone(success,if(strlen(%0),+ %0 %1,trim(u(%!/FUN`SIGNED,%1))))])]
+          if(cor(strlen(%0),%1),%b[if(strlen(%0),
+            tone(success,+ %0)[u(%!/FUN`ROLL`VALUE,%1)],
+            tone(success,trim(u(%!/FUN`SIGNED,%1))))])]
+        flags: [funsyntax]
+      FUN`ROLL`VALUE:
+        value: |-
+          @@(The number of an ability, as it stands right after the ability's name: in brackets, and in a colour of
+             its own.
+             %0 the number
+          )%([tone(strong,tone(info,%0))]%)
         flags: [funsyntax]
       FUN`ROLL`DICE:
         value: |-
@@ -364,7 +373,7 @@ objects:
           setq(roll_faces,iter(lnum(%q<roll_share>),
             json_map(%!/FUN`ROLL`DIE,json_query(%q<roll_record>,extract,$.dice%[[add(mul(%0,%q<roll_share>),%i0)]%].results),%b)))][
           if(strmatch(json_query(%q<roll_record>,extract,$.dice%[-1%].results%[%0%].active),true),
-            ansi(hu,tone(warning,%q<roll_faces>)),
+            tone(strong,tone(warning,%q<roll_faces>)),
             tone(muted,%q<roll_faces>))]
         flags: [funsyntax]
       FUN`ROLL`THROWN:
@@ -410,6 +419,8 @@ objects:
         ROLL
       DATA`SWITCH`TRY: |-
         ROLL
+      DATA`SWITCH`AGAINST: |-
+        AGAINST
       DATA`SWITCH`RAISE: |-
         RAISE
       DATA`SWITCH`GAIN: |-
@@ -470,7 +481,9 @@ objects:
       DATA`START: |-
         Starts of words that have a meaning of their own.
       DATA`START`SWITCH: |-
-        The starts of /create, /delete, /remove and /set.
+        The starts of /add, /create, /delete, /remove and /set.
+      DATA`START`SWITCH`A: |-
+        RAISE
       DATA`START`SWITCH`C: |-
         NEW
       DATA`START`SWITCH`D: |-
@@ -532,7 +545,8 @@ objects:
 
       # ---- the kinds of meter ---------------------------------------------------------------
       # GOAL is the direction /roll moves it: 1 up, -1 down, nothing when each side wants its own end.
-      # FULL and HOLLOW are the tone() colours of the points it has and the points it lacks.
+      # FULL and HOLLOW are the tone() colours of the points it has and the points it lacks. Colours with | between
+      # them blend from one end of the bar to the other.
       DATA`KIND: |-
         One branch for each kind of meter.
       DATA`KIND`FILL: |-
@@ -540,7 +554,7 @@ objects:
       DATA`KIND`FILL`GOAL: |-
         1
       DATA`KIND`FILL`FULL: |-
-        success
+        error|warning|success
       DATA`KIND`FILL`HOLLOW: |-
         muted
       DATA`KIND`DRAIN: |-
@@ -548,15 +562,15 @@ objects:
       DATA`KIND`DRAIN`GOAL: |-
         -1
       DATA`KIND`DRAIN`FULL: |-
-        error
+        success|warning|error
       DATA`KIND`DRAIN`HOLLOW: |-
         muted
       DATA`KIND`BALANCE: |-
         Starts in the middle. Each side wants its own end.
       DATA`KIND`BALANCE`FULL: |-
-        primary
+        cyan|blue
       DATA`KIND`BALANCE`HOLLOW: |-
-        info
+        purple|pink
       PALETTE`METERS: |-
         {"label":"Meters of the scene here","line":"+meter","when":["scene_here"],"icon":"Speed","keywords":"meter challenge progress"}
 
@@ -1131,15 +1145,26 @@ objects:
             before,%q<meter_value>
         flags: [cmdsyntax]
 
-      # ---- +meter/roll <meter>=<roll>, /raise, /lower -------------------------------------------------------------
+      # ---- +meter/roll <meter>=<roll>, /against, /raise, /lower --------------------------------------------------
       INC`DO`ROLL:
         value: |-
           @@ +meter/roll <meter>=<roll>: rolls toward the meter's goal, up for Fill and down for Drain.;
+          @include/args %!/INC`ROLL`GOAL=sign,1
+        flags: [cmdsyntax]
+      INC`DO`AGAINST:
+        value: |-
+          @@ +meter/against <meter>=<roll>: rolls away from the meter's goal, down for Fill and up for Drain.;
+          @include/args %!/INC`ROLL`GOAL=sign,-1
+        flags: [cmdsyntax]
+      INC`ROLL`GOAL:
+        value: |-
+          @@ Rolls toward the meter's goal, or away from it. A Balance meter has no goal, so it asks which way.
+             %<sign> 1 toward the goal, -1 away from it;
           @include %!/INC`NEED`PLAYER;
           @include/args %!/INC`NEED`METER=meter,%q<cmd_name>;
           @assert strlen(get(%!/DATA`KIND`%q<meter_kind>`GOAL))=
             @pemit %#=notice(METER,{[u(%!/FUN`TEXT`LABEL)] is a Balance meter, so say which way: +meter/raise %q<meter_id>=<roll> or +meter/lower %q<meter_id>=<roll>.},warn);
-          @include/args %!/INC`ROLL=way,get(%!/DATA`KIND`%q<meter_kind>`GOAL)
+          @include/args %!/INC`ROLL=way,mul(%<sign>,get(%!/DATA`KIND`%q<meter_kind>`GOAL))
         flags: [cmdsyntax]
       INC`DO`RAISE:
         value: |-
@@ -1253,7 +1278,7 @@ objects:
           @@(The line below the meters: the time they are shown at, or what the player can type next.)[
           if(strlen(%q<show_at>),
             As they were at [timefmt($Y-$m-$d $H:$M,%q<show_at>,u(%!/FUN`ZONE))],
-            {+meter/roll <meter>=<roll> rolls against one, and +meter/info <meter> shows its history.})]
+            [if(u({{scene/logger}}/FUN`MAY,%#,scene.pose),{+meter/roll <meter>=<roll> rolls toward a meter's goal, and%b})]+meter/info <meter> shows its history.)]
         flags: [funsyntax]
       FUN`ZONE:
         value: |-
@@ -1330,7 +1355,7 @@ objects:
              command to type.)[
           iflink(edit(squish([u(%!/FUN`ACTIONS`ROLL)]|[
                 if(u(%!/FUN`METER`RUNS),u(%!/FUN`ACTIONS`RUN))],|),|,%b·%b),
-            +meter/roll %q<meter_id>=<roll> rolls against it.)]
+            +meter/roll %q<meter_id>=<roll> rolls toward its goal.)]
         flags: [funsyntax]
       FUN`ACTIONS`ROLL:
         value: |-
@@ -1362,7 +1387,7 @@ objects:
              %1 the +abi file
           )[setq(ability_name,u({{info/info}}/API`LEAF,abi,name(%#),%1,NAME))][
           cmdlink(%q<ability_name>,+meter/%0 %q<meter_id>=%q<ability_name>)][
-          u({{challenges}}/FUN`SIGNED,firstof(u({{info/info}}/API`LEAF,abi,name(%#),%1,VALUE),0))]
+          u({{challenges}}/FUN`ROLL`VALUE,firstof(u({{info/info}}/API`LEAF,abi,name(%#),%1,VALUE),0))]
         flags: [funsyntax]
       FUN`SCREEN`NEW:
         value: |-
@@ -1387,12 +1412,12 @@ objects:
         value: |-
           @@(Draws the loaded meter: a block for each point up to 24 points, and one solid bar above that. The
              portal draws the same bar with css/meters.css.
-             %<before> the points it had before a change, or nothing. The points it gained or lost are in the
-               warning colour
+             %<before> the points it had before a change, or nothing. The points it gained are drawn with ▓ and
+               those it lost with ▒
              %q<bar_block> how many columns a block takes, or 0 for a solid bar
              %q<bar_width> how many columns the bar takes
-             %q<bar_tone> the colour of the points it has
-             %q<bar_hollow_tone> the colour of the points it lacks
+             %q<bar_tone> the colours of the points it has, with | between them
+             %q<bar_hollow_tone> the colours of the points it lacks
           )[setqm(
             bar_before,if(strlen(%<before>),%<before>,%q<meter_value>),
             bar_block,if(lte(%q<meter_size>,24),bound(div(48,%q<meter_size>),2,8),0),
@@ -1405,15 +1430,21 @@ objects:
         value: |-
           @@(The options gauge draws the bar with, as JSON.
           )%{"class":"[u(%!/FUN`BAR`CLASS)]","bar":%q<bar_width>,"show":"value","open":"","close":"","filled":"[
-          u(%!/FUN`BAR`PIECE,█,%q<meter_size>)]","empty":"[u(%!/FUN`BAR`LOST)][u(%!/FUN`BAR`HOLLOW)]","gradient":"[
-          u(%!/FUN`BAR`COLOURS)]"%}
+          u(%!/FUN`BAR`FULL)]","empty":"[u(%!/FUN`BAR`LOST)][u(%!/FUN`BAR`HOLLOW)]","gradient":"%q<bar_tone>"%}
         flags: [funsyntax]
       FUN`BAR`CLASS:
         value: |-
-          @@(The names css/meters.css knows the bar by.
+          @@(The names css/meters.css knows the bar by. After a change, meter-from-3x and meter-from-x5 say it stood
+             at 35: a number of points for a bar in blocks, a percentage for a solid one.
           )meter meter-[lcstr(%q<meter_kind>)][if(%q<bar_block>,%bmeter-of-%q<meter_size>)][
           if(not(%q<meter_open>),%bmeter-closed)][
-          if(cand(%q<bar_block>,gt(%q<bar_before>,%q<meter_value>)),%bmeter-from-%q<bar_before>)]
+          if(neq(%q<bar_before>,%q<meter_value>),u(%!/FUN`BAR`CLASS`FROM,if(%q<bar_block>,%q<bar_before>,
+            round(fdiv(mul(%q<bar_before>,100),%q<meter_size>),0))))]
+        flags: [funsyntax]
+      FUN`BAR`CLASS`FROM:
+        value: |-
+          @@(%0 where the bar stood, 0 to 100
+          )%bmeter-from meter-from-[div(%0,10)]x meter-from-x[mod(%0,10)]
         flags: [funsyntax]
       FUN`BAR`PIECE:
         value: |-
@@ -1428,25 +1459,27 @@ objects:
              %0 how many points)[
           round(fdiv(mul(%0,%q<bar_width>),%q<meter_size>),0)]
         flags: [funsyntax]
+      FUN`BAR`FULL:
+        value: |-
+          @@(The points the meter has: those it had, then those it just gained.)[
+          if(gt(%q<meter_value>,%q<bar_before>),
+            [u(%!/FUN`BAR`PIECE,█,%q<bar_before>)][
+            u(%!/FUN`BAR`PIECE,▓,sub(%q<meter_size>,%q<bar_before>))],
+            u(%!/FUN`BAR`PIECE,█,%q<meter_size>))]
+        flags: [funsyntax]
       FUN`BAR`LOST:
         value: |-
           @@(The points the meter just lost.)[
           if(gt(%q<bar_before>,%q<meter_value>),
-            tone(warning,u(%!/FUN`BAR`PIECE,▒,sub(%q<bar_before>,%q<meter_value>))))]
+            tone(foreground,u(%!/FUN`BAR`PIECE,▒,sub(%q<bar_before>,%q<meter_value>))))]
         flags: [funsyntax]
       FUN`BAR`HOLLOW:
         value: |-
           @@(The points the meter lacks. A Balance meter's are the other side's, so they are as solid as the
-             rest.)[
-          tone(%q<bar_hollow_tone>,u(%!/FUN`BAR`PIECE,if(strmatch(%q<meter_kind>,BALANCE),█,░),%q<meter_size>))]
-        flags: [funsyntax]
-      FUN`BAR`COLOURS:
-        value: |-
-          @@(A colour for each column of the bar: the points it had, then the points it just gained.)[
-          if(gt(%q<meter_value>,%q<bar_before>),
-            [repeat(%q<bar_tone>|,u(%!/FUN`BAR`CELLS,%q<bar_before>))][
-            repeat(warning|,dec(sub(%q<bar_width>,u(%!/FUN`BAR`CELLS,%q<bar_before>))))]warning,
-            %q<bar_tone>)]
+             rest. The colours run along the whole bar, so the part under the points it has, or just lost, is cut off. One
+             point always stays, as gauge wants something to draw with even when the meter is full.)[
+          delete(gradient(u(%!/FUN`BAR`PIECE,if(strmatch(%q<meter_kind>,BALANCE),█,░),%q<meter_size>),%q<bar_hollow_tone>),
+            0,strlen(u(%!/FUN`BAR`PIECE,█,min(max(%q<meter_value>,%q<bar_before>),dec(%q<meter_size>)))))]
         flags: [funsyntax]
 
   # Every meter of every scene and room. Inside the command object, so no player can reach it, and no_command.
@@ -1507,9 +1540,9 @@ objects:
 
         ```
         > +challenge 3x Archery/+2
-        <CHALLENGE> Marisol rolls 2d10 \(best of 5 6, 1 7, 9 6 = 15\) + Archery 4 + 2: 21
+        <CHALLENGE> Marisol rolls 2d10 \(best of 5 6, 1 7, 9 6 = 15\) + Archery\(4\) + 2: 21
         > +tchallenge 12=Archery
-        \[CHALLENGE\] Done: On job 12: Marisol rolls 2d10 \(6 7\) + Archery 4: 17
+        \[CHALLENGE\] Done: On job 12: Marisol rolls 2d10 \(6 7\) + Archery\(4\): 17
         ```
 
         Output: every die, what was added, and the total. With several tries, the one that counts is highlighted. Click the total to see the game's own record of the roll.
@@ -1520,6 +1553,7 @@ objects:
 
         - `+meter` shows the meters of the scene running in the room, or of the room itself when no scene is running. `+meters` is the same command.
         - `+meter/roll <meter>=<roll>` rolls toward the meter's goal.
+        - `+meter/against <meter>=<roll>` rolls the other way, for a GM who works against the players.
         - `+meter/raise <meter>=<roll>` rolls to add points, and `+meter/lower <meter>=<roll>` rolls to take points away.
         - `+meter/info <meter>` shows one meter and its history.
         - `+meter here` shows the meters of the room itself, also while a scene is running in it.
@@ -1533,18 +1567,18 @@ objects:
 
         ```
         > +meter/roll 1=Archery
-        <METER * 12> Marisol rolls 2d10 \(6 7\) + Archery 4: 17
+        <METER * 12> Marisol rolls 2d10 \(6 7\) + Archery\(4\): 17
         Barricade \(meter 1\): 17 reaches the target number 15, up by 1, to 3 of 8.
         ###############------------------------- 3/8
         ```
 
         Output: the room sees the roll, what it did and the meter's bar. A running scene keeps the same lines in its log.
       HELP`METER`KINDS: |-
-        What `+meter/roll` does depends on the meter's kind.
+        What `+meter/roll` and `+meter/against` do depends on the meter's kind.
 
-        - `Fill` starts empty, and filling it is the goal. `/roll` adds points.
-        - `Drain` starts full, and emptying it is the goal. `/roll` takes points away.
-        - `Balance` starts in the middle, for two sides who each want one end. Its size must be odd. Use `/raise` or `/lower`, because `/roll` can't tell which side you are on.
+        - `Fill` starts empty, and filling it is the goal. `/roll` adds points and `/against` takes them away.
+        - `Drain` starts full, and emptying it is the goal. `/roll` takes points away and `/against` adds them.
+        - `Balance` starts in the middle, for two sides who each want one end, or for players who want to keep it in the middle. Its size must be odd. Use `/raise` or `/lower`, because the game can't tell which way you want it to go.
 
         `Positive` and `Negative` are other names for `Fill` and `Drain`.
       HELP`METER`RUNNING: |-

@@ -5,7 +5,7 @@ players:
   staff: { room: hall, roles: [wizard] }
 steps:
   - god: "@permission/allow ${staff}=softcode.finger.edit"
-  - { as: ann, run: "+ready", sees: ["Needed", "Species", "+finger/set species=", "Suggested", "8 to do before you can send"] }
+  - { as: ann, run: "+ready", sees: ["Needed", "Species", "What they are, such as Human", "+finger/set species=<species>", "+abi <ability>=<what it does>", "Suggested", "8 to do before you can send"] }
   - { as: ann, run: "+ready ${staff.name}", sees: "Only staff see what another character needs." }
   - { as: ann, run: "+ready/submit", sees: "Your character still needs: species, job, profile, description, theme, abilities, complications, and background." }
   - { as: ann, run: "+welcome", sees: "needs: 8 to do." }
@@ -17,10 +17,10 @@ steps:
   - { as: ann, run: "+theme/create Lantern Coast=**A harbour** of blown glass." }
   - { as: ann, run: "+abi Glass=Shapes it by hand." }
   - { as: ann, run: "+com Debt=Owes the guild." }
-  - { as: ann, run: "+ready", sees: ["1 to do before you can send", "+finger/set species="]  }
+  - { as: ann, run: "+ready", sees: ["1 to do before you can send", "+finger/set species=", "Their past, and how"], not_sees: "What they are, such as Human" }
   - { as: ann, run: "+pinfo Backstory=Born by the sea." }
   - { as: ann, run: "+ready", sees: "Send your character to staff with +ready/submit" }
-  - { as: staff, run: "+ready ${ann.name}", sees: ["For staff", "Lantern Coast (waits for staff)", "0 approved", "Not sent to staff yet."] }
+  - { as: staff, run: "+ready ${ann.name}", sees: ["For staff", "Lantern Coast (waits for staff)", "0 approved", "Not sent to staff yet."], not_sees: "+pinfo Personality=" }
   - { as: ann, run: "+ready/submit My first [add(1,1)], be kind.", sees: "Submitted." }
   - { as: ann, run: "+ready/submit", sees: "Staff have your character." }
   - { as: staff, run: "+app ${ann.name}", sees: "My first 2, be kind." }
@@ -28,6 +28,7 @@ steps:
   - { as: staff, run: "+job/next", sees: ["Follows the character rules", "Has everything that is needed.", "Left open: personality", "Last approval: none"] }
   - { as: ann, run: +job 1, not_sees: "Left open" }
   - { as: staff, run: "+approve ${ann.name}", sees: "pproved ${ann.name}" }
+  - { as: ann, run: "+ready", sees: ["Personality", "Approved."], not_sees: "+pinfo Personality=" }
   - { as: ann, run: "+finger/set species=Cat", sees: "Staff change your Species now that your character is approved." }
   - { as: staff, run: "+finger/set ${ann.name}/species=Cat", sees: "Cat" }
   - { as: staff, run: "+finger ${ann.name}", sees: "Cat" }

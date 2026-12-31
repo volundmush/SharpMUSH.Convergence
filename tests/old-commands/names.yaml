@@ -225,6 +225,17 @@ steps:
   - as: ann
     run: +finfo
     sees: Groups keep their files on the wiki now.
+    not_sees: +group/set
+  - as: staff
+    run: +group/create Kettlecrew
+    sees: Kettlecrew
+  - as: staff
+    run: +finfo Kettlecrew/Shifts
+    sees: +group/set <group>/wiki=<page>
+  - as: ann
+    run: +finfo Kettlecrew/Shifts
+    sees: +group <group> shows the page of a group.
+    not_sees: +group/set
   - as: ann
     run: +id
     sees: Everything has its number from the start now
