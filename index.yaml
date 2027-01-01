@@ -4,12 +4,12 @@ packages:
   - path: tiles-grand-convergence/
     name: Grand Convergence Tiles
     package: tiles-grand-convergence
-    version: 1.0.0
+    version: 1.1.0
     description: "Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level."
   - path: grand-convergence/
     name: Grand Convergence
     package: grand-convergence
-    version: 2.1.1
+    version: 2.2.0
     description: "The layered world of Convergence MUSH as one hex map: Gapspace, the First, Second and Third Shell, and the ground below them, joined by the Spires. It finds the game's own 70 rooms by name and puts each on its place, with its zones, description and exits as they were. The land painted around them is only a picture: nobody can walk on it. Each level has its own tile set."
   - path: theme-umiwa/
     name: Umiwa
@@ -79,7 +79,7 @@ packages:
   - path: challenges/
     name: "Challenges and meters"
     package: challenges
-    version: 1.3.2
+    version: 1.4.0
     description: "+challenge rolls dice with an ability, +meter shows a scene's progress as bars that rolls fill or empty, and +tchallenge puts a roll on a job."
   - path: challenges-help/
     name: "Challenges and meters: +help topics"
@@ -111,6 +111,11 @@ packages:
     package: page-look
     version: 1.0.0
     description: "Pages read as they always have here: PAGE, who it went to, and what was said."
+  - path: ooc-look/
+    name: "The look of out-of-character lines"
+    package: ooc-look
+    version: 1.0.0
+    description: "Out-of-character lines read as they always have here, with the scene's number in the mark when a scene is running."
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep
@@ -124,7 +129,7 @@ packages:
   - path: zone-building/
     name: "Building in a zone"
     package: zone-building
-    version: 1.0.1
+    version: 1.0.2
     description: "+zdig and +zopen build a room or an exit, put it in the zone you are building in and give it to the zone's owner. +region lists those zones and says who may build in each."
   - path: zone-building-help/
     name: "Building in a zone: +help topics"

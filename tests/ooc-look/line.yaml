@@ -1,0 +1,13 @@
+# The line, as the Scene Logger is asked for it.
+install: [scene, ooc-look]
+steps:
+  - god: "think u(${object:scene/logger}/OOC`LINE`MARK) / [u(${object:scene/logger}/OOC`LINE`MARK,12)] / [stripansi(u(${object:scene/logger}/OOC`LINE`MARK,12,red))]"
+    sees: "-<OOC>- / -<OOC: 12>- / -<OOC: 12>-"
+  - god: "think uargs(${object:scene/logger}/OOC`LINE,mark,1,scene,12,tone,red,name,Tilda,words,Back in five.,how,say)"
+    sees: '-<OOC: 12>- Tilda says, "Back in five."'
+  - god: "think uargs(${object:scene/logger}/OOC`LINE,mark,1,scene,,tone,,name,Tilda,words,waves.,how,pose)"
+    sees: "-<OOC>- Tilda waves."
+  - god: "think uargs(${object:scene/logger}/OOC`LINE,mark,0,scene,12,tone,,name,Tilda,words,'s back.,how,semipose)"
+    sees: "Tilda's back."
+  - god: "think uargs(${object:scene/logger}/OOC`LINE,mark,1,scene,,tone,,name,,words,Tilda waves.,how,recorded)"
+    sees: "-<OOC>- Tilda waves."

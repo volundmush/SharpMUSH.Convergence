@@ -1,7 +1,7 @@
 format: "1.34"
 package: tiles-grand-convergence
 title: "Grand Convergence Tiles"
-version: 1.0.0
+version: 1.1.0
 kind: tile_map
 authors: [SharpMUSH]
 description: "Four pixel tile sets for the layered world of Grand Convergence: the First Shell, the Second Shell, the Third Shell and the ground under it. The Plates end in girders and hanging stone, with open air between them, and the Spires stand on every level."
@@ -55,6 +55,12 @@ tile_maps:
       - { id: silverhome, types: [silver-homestead, cottage], category: homes, on: red, cover: [ { file: tiles/outer-shell/silverhomes.png, depth: tiles/outer-shell/silverhomes-depth.png, variants: 5, shadow: cast, stray: 2, light: [[0, -6, 44]] } ] }
       - { id: regrets, types: [tree-of-regrets], category: plants, tags: [trees], on: red, cover: [ { file: tiles/outer-shell/regrets.png, depth: tiles/outer-shell/regrets-depth.png, landmark: true, shadow: cast, light: [[0, -26, 70]] } ] }
       - { id: cross, types: [cross, crossroads], category: monuments, on: red, cover: [ { file: tiles/outer-shell/cross.png, depth: tiles/outer-shell/cross-depth.png, shadow: cast, light: [[0, -36, 44]] } ] }
+      - { id: giant-bin, types: [spire-bin], category: monuments, tags: [power], on: grass, cover: [ { file: tiles/outer-shell/giant-bin.png, depth: tiles/outer-shell/giant-bin-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-ever, types: [spire-ever], category: monuments, tags: [power], on: paving, cover: [ { file: tiles/outer-shell/giant-ever.png, depth: tiles/outer-shell/giant-ever-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-drasin, types: [spire-drasin], category: monuments, tags: [power], on: paving, cover: [ { file: tiles/outer-shell/giant-drasin.png, depth: tiles/outer-shell/giant-drasin-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-lost, types: [spire-lost], category: monuments, tags: [power], on: paving, cover: [ { file: tiles/outer-shell/giant-lost.png, depth: tiles/outer-shell/giant-lost-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-dead, types: [spire-dead], category: monuments, tags: [power], on: grass, cover: [ { file: tiles/outer-shell/giant-dead.png, depth: tiles/outer-shell/giant-dead-depth.png, landmark: true, shadow: cast, light: [[-20, -8, 60], [20, -8, 60]] } ] }
+      - { id: range, types: [mountain-range], category: rocks, tags: [stone], on: crag, cover: [ { file: tiles/outer-shell/range.png, depth: tiles/outer-shell/range-depth.png, variants: 3, group: true, shadow: cast, soft: 25 }, { file: tiles/outer-shell/range.png, depth: tiles/outer-shell/range-depth.png, variants: 3, between: true, shadow: cast, soft: 25 } ] }
       - { id: mast, types: [mast, dock, docks, pier], category: buildings, tags: [air], on: span, cover: [ { file: tiles/outer-shell/mast.png, depth: tiles/outer-shell/mast-depth.png, shadow: cast, light: [[0, -54, 50]] } ] }
       - { id: lamps, types: [lamp], category: objects, on: paving, cover: [ { file: tiles/outer-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
       - { id: titanbear, types: [titanbear, bear], category: objects, on: grass, cover: [ { file: tiles/outer-shell/bear.png, depth: tiles/outer-shell/bear-depth.png, frames: 4, shadow: cast } ] }
@@ -127,6 +133,11 @@ tile_maps:
       - { id: corn, types: [metal-corn, corn, farmland], category: plants, on: blight, cover: [ { file: tiles/second-shell/corn.png, depth: tiles/second-shell/corn-depth.png, variants: 3, shadow: cast, between: true } ] }
       - { id: lamps, types: [lamp], category: objects, on: brown, cover: [ { file: tiles/second-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
       - { id: spire, types: [spire, tower], category: monuments, tags: [power], on: deck, cover: [ { file: tiles/second-shell/spire.png, depth: tiles/second-shell/spire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96], [0, -20, 90]] } ] }
+      - { id: giant-bin, types: [spire-bin], category: monuments, tags: [power], on: deck, cover: [ { file: tiles/second-shell/giant-bin.png, depth: tiles/second-shell/giant-bin-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-ever, types: [spire-ever], category: monuments, tags: [power], on: white, cover: [ { file: tiles/second-shell/giant-ever.png, depth: tiles/second-shell/giant-ever-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-drasin, types: [spire-drasin], category: monuments, tags: [power], on: neon, cover: [ { file: tiles/second-shell/giant-drasin.png, depth: tiles/second-shell/giant-drasin-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-lost, types: [spire-lost], category: monuments, tags: [power], on: dust, cover: [ { file: tiles/second-shell/giant-lost.png, depth: tiles/second-shell/giant-lost-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-dead, types: [spire-dead], category: monuments, tags: [power], on: old, cover: [ { file: tiles/second-shell/giant-dead.png, depth: tiles/second-shell/giant-dead-depth.png, landmark: true, shadow: cast, light: [[-20, -8, 60], [20, -8, 60]] } ] }
     ways:
       - { id: street, types: [road, street], joins: [deco, visitors, spire, mall, stand], tiles: tiles/second-shell/asphalt.png, rim: tiles/second-shell/asphalt-rim.png, width: 14, wide: true }
       - { id: path, types: [path, trail], joins: [shellhouse, hospital, academy, basin, spire, street], tiles: tiles/second-shell/path.png, rim: tiles/second-shell/path-rim.png, width: 11, wide: true }
@@ -196,6 +207,11 @@ tile_maps:
       - { id: lamps, types: [lamp], category: objects, on: terrace, cover: [ { file: tiles/third-shell/lamp.png, shadow: cast, light: [[0, -18, 50]] } ] }
       - { id: redlamps, types: [red-lamp], category: objects, on: gloom, cover: [ { file: tiles/third-shell/redlamp.png, shadow: cast, light: [[0, -18, 60]], flame: { colour: "#ff4858", flicker: 40 } } ] }
       - { id: spire, types: [spire, tower], category: monuments, tags: [power], on: deck, cover: [ { file: tiles/third-shell/spire.png, depth: tiles/third-shell/spire-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -60, 96], [0, -20, 90]] } ] }
+      - { id: giant-dele, types: [spire-dele], category: monuments, tags: [power], on: iron, cover: [ { file: tiles/third-shell/giant-dele.png, depth: tiles/third-shell/giant-dele-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-ever, types: [spire-ever], category: monuments, tags: [power], on: terrace, cover: [ { file: tiles/third-shell/giant-ever.png, depth: tiles/third-shell/giant-ever-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-drasin, types: [spire-drasin], category: monuments, tags: [power], on: gloom, cover: [ { file: tiles/third-shell/giant-drasin.png, depth: tiles/third-shell/giant-drasin-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: giant-lost, types: [spire-lost], category: monuments, tags: [power], on: sand, cover: [ { file: tiles/third-shell/giant-lost.png, depth: tiles/third-shell/giant-lost-depth.png, landmark: true, shadow: cast, frames: 4, light: [[0, -60, 96], [0, -128, 96]] } ] }
+      - { id: range, types: [mountain-range, mountain, mountains], category: rocks, tags: [stone], on: sandstone, cover: [ { file: tiles/third-shell/range.png, depth: tiles/third-shell/range-depth.png, variants: 3, group: true, shadow: cast, soft: 25 }, { file: tiles/third-shell/range.png, depth: tiles/third-shell/range-depth.png, variants: 3, between: true, shadow: cast, soft: 25 } ] }
     ways:
       - { id: path, types: [path, road, street, trail], joins: [stepped, hive, spire, pipeworks, deck], tiles: tiles/third-shell/path.png, rim: tiles/third-shell/path-rim.png, width: 12, wide: true }
       - { id: track, types: [track], joins: [ringspire, memorial, tents, sandstone, deck], tiles: tiles/third-shell/track.png, rim: tiles/third-shell/track-rim.png, width: 12, wide: true }
@@ -236,12 +252,14 @@ tile_maps:
       - { id: core, types: [core], category: monuments, tags: [power], on: plating, cover: [ { file: tiles/depths/core.png, depth: tiles/depths/core-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -50, 96]], flame: { colour: "#ff5070", flicker: 40 } } ] }
       - { id: root, types: [spire-foot, spire, tower], category: monuments, tags: [power], on: plating, cover: [ { file: tiles/depths/root.png, depth: tiles/depths/root-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -20, 96], [0, -70, 80]], flame: { colour: "#f45cc8", flicker: 40 } } ] }
       - { id: lab, types: [laboratory, lab], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/labs.png, depth: tiles/depths/labs-depth.png, variants: 4, shadow: cast, light: [[0, -8, 50]], flame: { colour: "#8cd8f4", flicker: 40 } } ] }
-      - { id: sun, types: [midnight-sun], category: monuments, tags: [power], on: labfloor, cover: [ { file: tiles/depths/sun.png, depth: tiles/depths/sun-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -92, 96], [0, -40, 96]], flame: { colour: "#8ce8f4", flicker: 40 } } ] }
+      - { id: sun, types: [small-sun], category: monuments, tags: [power], on: labfloor, cover: [ { file: tiles/depths/sun.png, depth: tiles/depths/sun-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -92, 96], [0, -40, 96]], flame: { colour: "#8ce8f4", flicker: 40 } } ] }
       - { id: fractal, types: [fractal-foundation], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/fractal.png, depth: tiles/depths/fractal-depth.png, shadow: cast, light: [[0, -12, 60]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
       - { id: research, types: [research-centre], category: buildings, tags: [learning], on: labfloor, cover: [ { file: tiles/depths/research.png, depth: tiles/depths/research-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -18, 96]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
       - { id: siphon, types: [siphon-complex], category: buildings, tags: [power], on: labfloor, cover: [ { file: tiles/depths/siphon.png, depth: tiles/depths/siphon-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -30, 96]], flame: { colour: "#70dcf8", flicker: 40 } } ] }
       - { id: shard, types: [shards, rock, cave], category: rocks, on: ash, cover: [ { file: tiles/depths/shards.png, depth: tiles/depths/shards-depth.png, variants: 3, shadow: cast, stray: 4 } ] }
       - { id: lamps, types: [lamp], category: objects, on: plating, cover: [ { file: tiles/depths/lamp.png, shadow: cast, light: [[0, -18, 50]], flame: { colour: "#ff4858", flicker: 40 } } ] }
+      - { id: giant-sun, types: [midnight-sun], category: monuments, tags: [power], on: labfloor, cover: [ { file: tiles/depths/giant-sun.png, depth: tiles/depths/giant-sun-depth.png, landmark: true, frames: 4, shadow: cast, light: [[0, -92, 96], [0, -128, 96]], flame: { colour: "#8ce8f4", flicker: 40 } } ] }
+      - { id: cavern, types: [cavern-wall], category: rocks, tags: [stone], on: labfloor, cover: [ { file: tiles/depths/cavern.png, depth: tiles/depths/cavern-depth.png, variants: 3, group: true, shadow: cast, light: [[0, -30, 80]] }, { file: tiles/depths/cavern.png, depth: tiles/depths/cavern-depth.png, variants: 3, between: true, shadow: cast } ] }
     ways:
       - { id: cable, types: [catwalk, road, path], joins: [plating, labfloor, root, engine, core, coil, deadtower, sun, research, siphon, lab], tiles: tiles/depths/cable.png, rim: tiles/depths/cable-rim.png, width: 10, wide: true, turn: true }
     rooms:

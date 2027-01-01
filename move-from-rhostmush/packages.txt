@@ -1,0 +1,32 @@
+# The packages the finished game has. "python3 move.py packages" installs them, each line after the one above it.
+# server: shipped with SharpMUSH. library: SharpMUSH's package library. convergence: Convergence's own repository.
+# The server also installs every package that these need.
+
+server: softcode-editor mail-composer messages plus-help plus-config http-handler profile-handler room-contents comm-feed
+server: scene scene-help scene-config scene-here typing typing-help typing-config typing-scene onboarding onboarding-help onboarding-config
+server: jobs jobs-help jobs-config jobs-app bboards bboards-help bboards-config bboards-app
+server: chargen chargen-help chargen-config chargen-app chargen-jobs chargen-jobs-help
+server: finger finger-help finger-config finger-profile info info-help info-config multidescer multidescer-help multidescer-config
+server: time time-help time-config watch watch-help watch-config who-where who-where-help who-where-config
+server: staff staff-help staff-config census census-help census-config census-profile alts alts-help alts-config watch-alts colors colors-help colors-config world-map
+server: groups groups-help groups-config groups-bboards groups-profile groups-who
+server: availability availability-help availability-config availability-alts scene-availability availability-app
+
+library: travel radio palette
+library: radio-scene radio-play groups-radio
+library: travel-help travel-config radio-help radio-config palette-help
+
+convergence: sheet-files roomdesc ic-calls themes dice-and-beep shortdescs zone-building
+convergence: sheet-files-help roomdesc-help roomdesc-config ic-calls-help ic-calls-config themes-help themes-config dice-and-beep-help shortdescs-help zone-building-help
+convergence: faction-finger room-look page-look ooc-look
+convergence: theme-convergence
+convergence: challenges
+convergence: challenges-help challenges-config
+convergence: character-creation
+convergence: character-creation-help character-creation-config
+convergence: old-commands
+convergence: old-commands-radio convergence-help convergence-wiki
+
+# These two go in after settings.txt: the map becomes the first zone of its rooms, and a line there reads the first zone.
+map: tiles-grand-convergence
+map: grand-convergence

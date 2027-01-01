@@ -9,7 +9,7 @@ unique: [zone, plain, hall, shed, door]
 steps:
   - as: ann
     run: +zdig ${plain}
-    sees: "${plain} is yours, in no zone."
+    sees: ") is yours, in no zone."
   - as: owner
     run: "@create ${zone}"
   - eval: "locate(${owner},${zone},*)"
@@ -22,7 +22,7 @@ steps:
     run: "@lock/chzone ${zone}=*${ann.name}"
   - as: ann
     run: +zdig ${hall}=${hall} Door;hd,Back Out;bo
-    sees: "Put ${hall}, ${hall} Door, and Back Out in the zone ${zone}. The owner is now ${owner.name}."
+    sees: "), ${hall} Door, and Back Out in the zone ${zone}. The owner is now ${owner.name}."
   - eval: "setr(room,loc(first(iter(lexits(${here}),if(strmatch(name(%i0),${hall} Door),%i0)))))[null(%q<room>)]"
     capture: room
   - eval: "iter(${room} [lexits(${room})],strmatch(num(zone(%i0)),${zmo})[strmatch(owner(%i0),${owner})])"
@@ -45,7 +45,7 @@ steps:
     is: "10"
   - as: bo
     run: +zdig ${shed}
-    sees: "${shed} is yours, in no zone."
+    sees: ") is yours, in no zone."
     because: the zone's lock does not let bo in
   - as: bo
     run: +zopen Hole=${room}
@@ -61,4 +61,4 @@ steps:
     sees: There is no room called Nosuchplace here.
   - as: ann
     run: +help zdig
-    sees: "Put Kitchen, North, and South in the zone Old Town."
+    sees: "Put Kitchen (#210), North, and South in the zone Old Town."

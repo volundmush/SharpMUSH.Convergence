@@ -1,0 +1,22 @@
+# "python3 move.py setup" copies this file to move.conf, and fills in the domain and the account.
+# Paths may be absolute, or start from the folder this file is in.
+
+[move]
+domain = convergencemush.org
+# The website account that will play #1. The script makes it, and asks for its password.
+account =
+# The old game's files.
+old = old
+# Where the new game, its copies and the record of the finished steps go. It needs 5 GB.
+folder = work
+# Where SharpMUSH is, or will be.
+sharpmush = /opt/SharpMUSH
+# A free port on this computer. The new game answers there, only for this computer, while a step needs it.
+port = 8099
+
+[packages]
+library = https://github.com/SharpMUSH/SharpMUSH.Packages
+convergence = https://github.com/volundmush/SharpMUSH.Convergence
+# Fill these in only to try packages from another branch than the main one.
+library branch =
+convergence branch =

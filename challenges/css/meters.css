@@ -1,9 +1,10 @@
 /* The bars of +meter, wherever the portal draws one: Play, a scene's story and its card. gauge() gives each bar the
-   class "meter", its kind (meter-fill, meter-drain, meter-balance), and "meter-of-<n>" when it is drawn as n blocks. "meter-from-<n>"
-   is there when it just lost points: it stood at n before. */
+   class "meter", its kind (meter-fill, meter-drain, meter-balance), and "meter-of-<n>" when it is drawn as n blocks. After a change,
+   "meter-from" with "meter-from-<tens>x" and "meter-from-x<units>" says where it stood before: how many points for blocks, what
+   percentage for a solid bar. */
 .ms-c-meter { --meter-hollow: color-mix(in srgb, var(--text) 14%, transparent); --meter-glow: var(--success); margin-block: 0.25em; padding-inline-start: 0.3em; }
 .ms-c-meter-drain { --meter-glow: var(--danger); }
-.ms-c-meter-balance { --meter-hollow: var(--special); --meter-glow: var(--accent); }
+.ms-c-meter-balance { --meter-hollow: linear-gradient(to right, var(--hue-purple), var(--hue-pink)); --meter-glow: var(--hue-blue); }
 .ms-c-meter-closed { --meter-hollow: color-mix(in srgb, var(--text) 8%, transparent); --meter-glow: transparent; opacity: 0.7; }
 .ms-c-meter .ms-gauge-bar { height: 1.15em; border: 0; border-radius: 0.2em; overflow: hidden; background: var(--meter-hollow); transform: skewX(-14deg); }
 .ms-c-meter .ms-gauge-fill { box-shadow: inset 0 0.35em 0.3em -0.2em rgb(255 255 255 / 0.45), inset 0 -0.35em 0.3em -0.2em rgb(0 0 0 / 0.3); }
@@ -11,8 +12,11 @@
 .ms-c-meter:not(.ms-c-meter-closed) { filter: drop-shadow(0 0 0.3em color-mix(in srgb, var(--meter-glow) 45%, transparent)); }
 /* One block for each point: gaps cut through the bar at equal steps. */
 .ms-c-meter[class*="meter-of-"] .ms-gauge-bar { border-radius: 0; mask-image: linear-gradient(to right, #000 calc(100% - 0.3em), transparent 0); mask-size: calc(100% / var(--points)) 100%; mask-repeat: repeat-x; }
-/* The points it just lost, between where it stands and where it stood. */
-.ms-c-meter[class*="meter-from-"] .ms-gauge-bar { background: linear-gradient(to right, color-mix(in srgb, var(--warn) 55%, transparent) calc(100% * var(--from) / var(--points)), var(--meter-hollow) 0); }
+/* The points it just lost, between where it stands and where it stood, and those it just gained, from there to where it stands. */
+.ms-c-meter-from { --was: calc(100% * (10 * var(--tens) + var(--units)) / var(--points, 100)); --meter-lost: color-mix(in srgb, var(--text) 55%, transparent); }
+.ms-c-meter-from .ms-gauge-bar { background: linear-gradient(to right, var(--meter-lost) var(--was), transparent 0), var(--meter-hollow); }
+.ms-c-meter-from .ms-gauge-fill { clip-path: inset(0); }
+.ms-c-meter-from .ms-gauge-fill::after { content: ""; position: absolute; inset: 0 0 0 var(--was); background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--text) 45%, transparent) 0 0.25em, transparent 0 0.55em); }
 .ms-c-meter-of-1 { --points: 1; } .ms-c-meter-of-2 { --points: 2; } .ms-c-meter-of-3 { --points: 3; }
 .ms-c-meter-of-4 { --points: 4; } .ms-c-meter-of-5 { --points: 5; } .ms-c-meter-of-6 { --points: 6; }
 .ms-c-meter-of-7 { --points: 7; } .ms-c-meter-of-8 { --points: 8; } .ms-c-meter-of-9 { --points: 9; }
@@ -21,11 +25,10 @@
 .ms-c-meter-of-16 { --points: 16; } .ms-c-meter-of-17 { --points: 17; } .ms-c-meter-of-18 { --points: 18; }
 .ms-c-meter-of-19 { --points: 19; } .ms-c-meter-of-20 { --points: 20; } .ms-c-meter-of-21 { --points: 21; }
 .ms-c-meter-of-22 { --points: 22; } .ms-c-meter-of-23 { --points: 23; } .ms-c-meter-of-24 { --points: 24; }
-.ms-c-meter-from-1 { --from: 1; } .ms-c-meter-from-2 { --from: 2; } .ms-c-meter-from-3 { --from: 3; }
-.ms-c-meter-from-4 { --from: 4; } .ms-c-meter-from-5 { --from: 5; } .ms-c-meter-from-6 { --from: 6; }
-.ms-c-meter-from-7 { --from: 7; } .ms-c-meter-from-8 { --from: 8; } .ms-c-meter-from-9 { --from: 9; }
-.ms-c-meter-from-10 { --from: 10; } .ms-c-meter-from-11 { --from: 11; } .ms-c-meter-from-12 { --from: 12; }
-.ms-c-meter-from-13 { --from: 13; } .ms-c-meter-from-14 { --from: 14; } .ms-c-meter-from-15 { --from: 15; }
-.ms-c-meter-from-16 { --from: 16; } .ms-c-meter-from-17 { --from: 17; } .ms-c-meter-from-18 { --from: 18; }
-.ms-c-meter-from-19 { --from: 19; } .ms-c-meter-from-20 { --from: 20; } .ms-c-meter-from-21 { --from: 21; }
-.ms-c-meter-from-22 { --from: 22; } .ms-c-meter-from-23 { --from: 23; } .ms-c-meter-from-24 { --from: 24; }
+.ms-c-meter-from-0x { --tens: 0; } .ms-c-meter-from-1x { --tens: 1; } .ms-c-meter-from-2x { --tens: 2; }
+.ms-c-meter-from-3x { --tens: 3; } .ms-c-meter-from-4x { --tens: 4; } .ms-c-meter-from-5x { --tens: 5; }
+.ms-c-meter-from-6x { --tens: 6; } .ms-c-meter-from-7x { --tens: 7; } .ms-c-meter-from-8x { --tens: 8; }
+.ms-c-meter-from-9x { --tens: 9; } .ms-c-meter-from-10x { --tens: 10; } .ms-c-meter-from-x0 { --units: 0; }
+.ms-c-meter-from-x1 { --units: 1; } .ms-c-meter-from-x2 { --units: 2; } .ms-c-meter-from-x3 { --units: 3; }
+.ms-c-meter-from-x4 { --units: 4; } .ms-c-meter-from-x5 { --units: 5; } .ms-c-meter-from-x6 { --units: 6; }
+.ms-c-meter-from-x7 { --units: 7; } .ms-c-meter-from-x8 { --units: 8; } .ms-c-meter-from-x9 { --units: 9; }
