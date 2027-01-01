@@ -18,7 +18,7 @@ library: travel-help travel-config radio-help radio-config palette-help
 
 convergence: sheet-files roomdesc ic-calls themes dice-and-beep shortdescs zone-building
 convergence: sheet-files-help roomdesc-help roomdesc-config ic-calls-help ic-calls-config themes-help themes-config dice-and-beep-help shortdescs-help zone-building-help
-convergence: faction-finger room-look page-look
+convergence: faction-finger room-look page-look ooc-look
 convergence: theme-convergence
 convergence: challenges
 convergence: challenges-help challenges-config

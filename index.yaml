@@ -111,6 +111,11 @@ packages:
     package: page-look
     version: 1.0.0
     description: "Pages read as they always have here: PAGE, who it went to, and what was said."
+  - path: ooc-look/
+    name: "The look of out-of-character lines"
+    package: ooc-look
+    version: 1.0.0
+    description: "Out-of-character lines read as they always have here, with the scene's number in the mark when a scene is running."
   - path: dice-and-beep/
     name: "Dice, coins and beeps"
     package: dice-and-beep

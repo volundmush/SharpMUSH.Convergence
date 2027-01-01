@@ -1,0 +1,47 @@
+format: "1.28"
+package: ooc-look
+title: "The look of out-of-character lines"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Out-of-character lines read as they always have here, with the scene's number in the mark when a scene is running."
+license: MIT
+homepage: https://github.com/volundmush/SharpMUSH.Convergence
+keywords: [ooc, look, color, scene]
+category: Community
+requires_server: ">=1.2.0"
+verified_server: "1.4.2"
+
+depends:
+  - package: scene
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/scene/
+      branch: main
+
+# The Scene Logger writes each out-of-character line with its OOC`LINE, from scene 1.42.0 on. An older scene package
+# does not read it: there the scene/ooc-mark, scene/ooc-scene-mark and scene/ooc-says settings give the same line.
+objects:
+  - ref: scene_ooc
+    target: "{{scene/logger}}"
+    attributes:
+      # By name:
+      #   mark   1 when the line needs its mark, 0 for the line as the scene keeps it
+      #   scene  the scene's number, or empty
+      #   tone   the colour this reader has for the mark, or empty
+      #   name   who speaks
+      #   words  what they said
+      #   how    say, pose or semipose; or recorded, where words is a whole line the scene kept
+      OOC`LINE: |-
+        [if(%<mark>,u(%!/OOC`LINE`MARK,%<scene>,%<tone>)%b)][if(cand(%<mark>,not(strmatch(%<how>,recorded))),u(%!/OOC`LINE`PLAIN,u(%!/OOC`LINE`WORDS,%<name>,%<words>,%<how>)),u(%!/OOC`LINE`WORDS,%<name>,%<words>,%<how>))]
+      # %0 the scene's number or nothing, %1 a colour or nothing. With a colour, OOC has it, the number is green and the
+      # rest is grey.
+      OOC`LINE`MARK: |-
+        if(strlen(%1),[tone(subtle,-<)][tone(%1,OOC)][if(strlen(%0),[tone(subtle,:%b)][tone(green,%0)])][tone(subtle,>-)],-<OOC[if(strlen(%0),:%b%0)]>-)
+      # %0 a name, %1 the words, %2 how they are said.
+      OOC`LINE`WORDS: |-
+        switch(%2,say,%0 says\, "%1",pose,%0 %1,%0%1)
+      # %0 text in the reader's ordinary text colour: the theme's on the website, the terminal's own on telnet. Text that
+      # has a colour is not painted again, so the name colours of +color do not reach it.
+      OOC`LINE`PLAIN: |-
+        tone(foreground,ansi(d,%0))
