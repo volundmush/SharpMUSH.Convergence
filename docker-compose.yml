@@ -1,0 +1,189 @@
+services:
+  traefik:
+    image: traefik:v3
+    restart: unless-stopped
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+      - "--certificatesresolvers.letsencrypt.acme.email=${LETSENCRYPT_EMAIL:-admin@example.com}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      - "--core.defaultRuleSyntax=v2"
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./letsencrypt:/letsencrypt
+    networks:
+      - sharpmush-net
+
+  nats:
+    image: nats:2.14-alpine
+    container_name: sharpmush-nats
+    # -js: enable JetStream   -sd /data: persist JetStream state   -m 8222: monitoring/health port
+    command: ["-js", "-sd", "/data", "-m", "8222", "-c", "/etc/nats/nats.conf"]
+    volumes:
+      - ./data/nats:/data
+      # max_payload (6 MB) is a server-level limit with no CLI flag, so it needs a config file.
+      - ./data/nats/nats.conf:/etc/nats/nats.conf:ro
+    networks:
+      - sharpmush-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q http://localhost:8222/healthz -O /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    logging: *default-logging
+
+  # Rendering can restart independently; the stable socketserver service owns client sockets.
+  renderer:
+    build:
+      context: ../
+      dockerfile: SharpMUSH.RenderingWorker/Dockerfile
+    container_name: sharpmush-renderer
+    image: sharpmush/sharpmush-renderer:${SHARPMUSH_IMAGE_TAG:-latest}
+    stop_grace_period: 60s
+    environment:
+      - Rendering__SocketPath=/run/sharpmush/render.sock
+    volumes:
+      - render-socket:/run/sharpmush
+    # A network of its own, so it can fetch the pictures terminals draw (SOCKSET graphics) while reaching
+    # none of the other services. The fetch also refuses private and loopback addresses.
+    networks:
+      - sharpmush-renderer-egress
+    restart: unless-stopped
+    logging: *default-logging
+
+  socketserver:
+    build:
+      context: ../
+      dockerfile: SharpMUSH.SocketServer/Dockerfile
+    image: sharpmush/sharpmush-socketserver:${SHARPMUSH_IMAGE_TAG:-latest}
+    container_name: sharpmush-socketserver
+    stop_grace_period: 60s
+    volumes:
+      - render-socket:/run/sharpmush
+    environment:
+      Rendering__SocketPath: /run/sharpmush/render.sock
+      NATS_URL: "nats://nats:4222"
+    depends_on:
+      renderer:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    ports:
+#      - "10000:4201"   # raw telnet — exposed directly (plaintext protocol)
+      - "127.0.0.1:10000:4201"   # raw telnet — exposed directly (plaintext protocol)
+    networks:
+      - sharpmush-net
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    logging: *default-logging
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.socketserver-https.rule=PathPrefix(`/ws`)"
+      - "traefik.http.routers.socketserver-https.entrypoints=websecure"
+      - "traefik.http.routers.socketserver-https.tls=true"
+      - "traefik.http.routers.socketserver-https.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.socketserver-https.priority=100"
+      - "traefik.http.routers.socketserver-http.rule=PathPrefix(`/ws`)"
+      - "traefik.http.routers.socketserver-http.entrypoints=web"
+      - "traefik.http.routers.socketserver-http.priority=100"
+      - "traefik.http.services.socketserver.loadbalacner.server.port=4202"
+
+  sharpmush-server:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    image: sharpmush/sharpmush-server:${SHARPMUSH_IMAGE_TAG:-latest}
+    container_name: sharpmush-server
+    stop_grace_period: 60s
+    environment:
+      # --- Object database: LMDB embedded through Lightning.NET (no separate DB server) ---
+      # Relative path resolves under the /app WORKDIR -> /app/data/lightning, on the mounted volume.
+      SHARPMUSH_LIGHTNING_PATH: data/lightning
+      # Durability. `periodic` syncs to disk once a second instead of on every commit, so a power
+      # loss costs at most the last second of writes and the file stays consistent. `full` syncs
+      # every commit.
+      SHARPMUSH_LIGHTNING_SYNC: periodic
+      # File-size ceiling for the LMDB map in bytes — NOT memory; the file is sparse. Default 64 GiB.
+      # Raise it before a world grows past it: the server refuses writes with MDB_MAP_FULL rather
+      # than corrupting anything.
+      # SHARPMUSH_LIGHTNING_MAPSIZE: 68719476736
+      # Hot backup: a consistent copy of the world, taken with LMDB's own copy routine while the game
+      # keeps running, into /app/data/backup. This is what the restic sidecar snapshots — it must never
+      # read the live world. Six-hourly, so the 03:30 run always finds a copy at most six hours old;
+      # @backup takes one on demand. Each copy is a whole world, so KEEP is what the disk can afford.
+      SHARPMUSH_BACKUP_INTERVAL: 6h
+      SHARPMUSH_BACKUP_KEEP: 2
+      # Set rather than left to default (<world>.backups) so the copies sit at a path the
+      # restic service names, well away from the live world it must not read.
+      SHARPMUSH_BACKUP_PATH: data/backup
+      # Version histories (wiki revisions, scene pose edits, deleted poses) are kept forever unless a
+      # policy is set; see "History retention" in deploy/README.md. @storage/history counts them.
+      # SHARPMUSH_HISTORY_INTERVAL: 1d
+      # SHARPMUSH_HISTORY_WIKI_KEEP: 50
+      # SHARPMUSH_HISTORY_SCENE_EDITS_KEEP: 10
+      # SHARPMUSH_HISTORY_SCENE_DELETED_MAX_AGE: 90d
+      # SHARPMUSH_HISTORY_ARCHIVE_PATH: data/history-archive
+      # Wiki asset uploads (filesystem) land in the same persisted volume.
+      Wiki__AssetRoot: /app/data/wiki-assets
+      # --- Messaging ---
+      NATS_URL: "nats://nats:4222"
+      # --- Web: serve HTTP only. A TLS-terminating proxy (Caddy, below) is REQUIRED: the app always
+      #     calls UseHttpsRedirection(), so exposing 8080 directly WITHOUT a proxy that sets
+      #     X-Forwarded-Proto=https would bounce clients to an unbound HTTPS URL. Caddy sets that header
+      #     and ASPNETCORE_FORWARDEDHEADERS_ENABLED (below) makes the app trust it. ---
+      ASPNETCORE_URLS: "http://+:8080"
+      # Neutralize the dev-cert path baked into the image's ENV. We serve HTTP only (TLS is at the
+      # proxy), but Kestrel eagerly loads the "Default" certificate whenever that config exists, and
+      # the dev .pfx isn't in a prod image — so it would crash on boot. Empty path = no cert loaded.
+      ASPNETCORE_Kestrel__Certificates__Default__Path: ""
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ""
+    volumes:
+      - ./data/sharpmush:/app/data
+    # /metrics (plain HTTP, nothing else on it), on the host's loopback only, for a scraper on the host
+    # or an ssh tunnel to it.
+    ports:
+      - "127.0.0.1:9092:9092"
+    depends_on:
+      nats:
+        condition: service_healthy
+      socketserver:
+        condition: service_started
+    networks:
+      - sharpmush-net
+    # The most memory the server may use; .NET keeps its heap under three quarters of it. Docker kills the
+    # server at this limit however much the host has free. No CPU limit: the server may use every core.
+    mem_limit: ${SHARPMUSH_SERVER_MEMORY:-1536m}
+    restart: unless-stopped
+    logging: *default-logging
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.sharpmush-server-https.rule=!PathPrefix(`/`)"
+      - "traefik.http.routers.sharpmush-server-https.entrypoints=websecure"
+      - "traefik.http.routers.sharpmush-server-https.tls=true"
+      - "traefik.http.routers.sharpmush-server-https.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.sharpmush-server-https.priority=100"
+      - "traefik.http.routers.sharpmush-server-http.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.sharpmush-server-http.entrypoints=web"
+      - "traefik.http.routers.sharpmush-server-http.priority=1"
+      - "traefik.http.services.sharpmush-server.loadbalacner.server.port=4202"
+
+networks:
+  sharpmush-net:
+    driver: bridge
+  sharpmush-renderer-egress:
+    driver: bridge
+
+volumes:
+  render-socket: # Private Unix socket shared only by socket owner and rendering worker
