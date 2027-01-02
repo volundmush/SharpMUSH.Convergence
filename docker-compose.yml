@@ -173,7 +173,7 @@ services:
       - "traefik.http.routers.sharpmush-server-http.rule=PathPrefix(`/`)"
       - "traefik.http.routers.sharpmush-server-http.entrypoints=web"
       - "traefik.http.routers.sharpmush-server-http.priority=1"
-      - "traefik.http.services.sharpmush-server.loadbalancer.server.port=4202"
+      - "traefik.http.services.sharpmush-server.loadbalancer.server.port=8080"
 
 networks:
   sharpmush-net:
