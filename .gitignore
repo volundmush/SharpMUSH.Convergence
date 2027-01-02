@@ -1,1 +1,4 @@
 __pycache__/
+data/letsencrypt/acme.json
+data/nats/jetstream
+data/sharpmush/lightning*
