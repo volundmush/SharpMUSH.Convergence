@@ -169,7 +169,7 @@ services:
       - "traefik.http.routers.sharpmush-server-https.entrypoints=websecure"
       - "traefik.http.routers.sharpmush-server-https.tls=true"
       - "traefik.http.routers.sharpmush-server-https.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.sharpmush-server-https.priority=100"
+      - "traefik.http.routers.sharpmush-server-https.priority=1"
       - "traefik.http.routers.sharpmush-server-http.rule=PathPrefix(`/`)"
       - "traefik.http.routers.sharpmush-server-http.entrypoints=web"
       - "traefik.http.routers.sharpmush-server-http.priority=1"
