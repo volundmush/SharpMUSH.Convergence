@@ -41,7 +41,6 @@ services:
     mem_limit: 512m
     cpus: 1.0
     restart: unless-stopped
-    logging: *default-logging
 
   # Rendering can restart independently; the stable socketserver service owns client sockets.
   renderer:
@@ -60,7 +59,6 @@ services:
     networks:
       - sharpmush-renderer-egress
     restart: unless-stopped
-    logging: *default-logging
 
   socketserver:
     build:
@@ -87,7 +85,6 @@ services:
     mem_limit: 512m
     cpus: 1.0
     restart: unless-stopped
-    logging: *default-logging
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.socketserver-https.rule=PathPrefix(`/ws`)"
@@ -166,7 +163,6 @@ services:
     # server at this limit however much the host has free. No CPU limit: the server may use every core.
     mem_limit: ${SHARPMUSH_SERVER_MEMORY:-1536m}
     restart: unless-stopped
-    logging: *default-logging
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.sharpmush-server-https.rule=!PathPrefix(`/`)"
