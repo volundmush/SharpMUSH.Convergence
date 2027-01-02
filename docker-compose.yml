@@ -165,7 +165,7 @@ services:
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.sharpmush-server-https.rule=!PathPrefix(`/`)"
+      - "traefik.http.routers.sharpmush-server-https.rule=PathPrefix(`/`)"
       - "traefik.http.routers.sharpmush-server-https.entrypoints=websecure"
       - "traefik.http.routers.sharpmush-server-https.tls=true"
       - "traefik.http.routers.sharpmush-server-https.tls.certresolver=letsencrypt"
