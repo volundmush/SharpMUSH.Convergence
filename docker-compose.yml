@@ -95,7 +95,7 @@ services:
       - "traefik.http.routers.socketserver-http.rule=PathPrefix(`/ws`)"
       - "traefik.http.routers.socketserver-http.entrypoints=web"
       - "traefik.http.routers.socketserver-http.priority=100"
-      - "traefik.http.services.socketserver.loadbalacner.server.port=4202"
+      - "traefik.http.services.socketserver.loadbalancer.server.port=4202"
 
   sharpmush-server:
     build:
@@ -173,7 +173,7 @@ services:
       - "traefik.http.routers.sharpmush-server-http.rule=PathPrefix(`/`)"
       - "traefik.http.routers.sharpmush-server-http.entrypoints=web"
       - "traefik.http.routers.sharpmush-server-http.priority=1"
-      - "traefik.http.services.sharpmush-server.loadbalacner.server.port=4202"
+      - "traefik.http.services.sharpmush-server.loadbalancer.server.port=4202"
 
 networks:
   sharpmush-net:
